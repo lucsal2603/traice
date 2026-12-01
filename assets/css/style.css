@@ -298,12 +298,23 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
   .card:hover .bubble--q { transform: translateY(-8px) rotate(-2deg); }
   .card:hover .bubble--a { transform: translateY(-4px) rotate(1.5deg); }
 }
-.card__meta { display: flex; gap: 12px; align-items: center; }
+.card__meta { display: flex; gap: 16px; align-items: center; padding-left: 2px; }
 .card__meta h3 { font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: 1.45rem; line-height: 1; }
 .card__meta p { font-size: .88rem; color: var(--blue-hi); font-weight: 550; margin-top: 3px; }
-.card__ico { width: 42px; height: 42px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; flex: none; }
-.card__ico svg { width: 22px; height: 22px; }
-.card__ico path { fill: none; stroke: var(--cream); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* icone disegnate su misura, una per settore, stile tessera come nei servizi */
+.card__ico {
+  width: 50px; height: 50px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+  background: var(--blue); box-shadow: 3px 3px 0 var(--cream);
+  transform: rotate(-6deg); transition: transform .5s var(--ease-out);
+}
+.card:nth-child(even) .card__ico { transform: rotate(5deg); }
+@media (hover: hover) { .card:hover .card__ico { transform: rotate(0deg) scale(1.08); } }
+.card__ico svg { width: 74%; height: 74%; overflow: visible; }
+.card__ico .s { fill: none; stroke: var(--cream); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.card__ico .f { fill: var(--cream); stroke: var(--cream); stroke-width: 1.9; stroke-linejoin: round; }
+.card__ico .k { fill: var(--ink); }
+.card__ico .ks { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; }
 
 /* ---------- Numeri ---------- */
 
