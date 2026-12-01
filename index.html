@@ -181,7 +181,7 @@
         <h2 class="display" id="sectors-title" data-reveal-lines>Ogni mercato fa domande diverse</h2>
       </div>
 
-      <ul class="cards">
+      <ul class="cards" data-cards tabindex="0" aria-label="Settori: scorri per vederli tutti">
         <li class="card" data-card>
           <div class="card__media card__media--blue">
             <p class="bubble bubble--q">Dove dormire a Venezia vicino a San Marco con due bambini?</p>
@@ -225,6 +225,11 @@
           <div class="card__meta"><span class="card__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="f" d="M8.5 3h4v5.2c2.6 1.2 3.3 2.9 3.3 5.6V27a1.5 1.5 0 0 1-1.5 1.5H6.7A1.5 1.5 0 0 1 5.2 27V13.8c0-2.7.7-4.4 3.3-5.6z"/><rect class="k" x="7" y="16" width="7" height="6" rx="1"/><path class="s" d="M19.5 11.5h9c.2 5.3-1.8 8.6-4.5 8.6s-4.7-3.3-4.5-8.6z"/><path class="f" d="M19.9 14.5h8.2c-.5 3.3-2 5.1-4.1 5.1s-3.6-1.8-4.1-5.1z"/><path class="s" d="M24 20.1v7.4M20.8 28h6.4"/></svg></span><div><h3>Food &amp; wine</h3><p>Cantine, ristoranti, produttori</p></div></div>
         </li>
       </ul>
+      <div class="cards-nav" aria-label="Scorri i settori">
+        <button class="cards-nav__btn" type="button" data-dir="-1" aria-label="Settore precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="cards-nav__count" aria-live="polite"><span data-cur>1</span> / <span data-tot>6</span></p>
+        <button class="cards-nav__btn" type="button" data-dir="1" aria-label="Settore successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <!-- NUMERI (esempio, vedi DA-VERIFICARE.md) -->

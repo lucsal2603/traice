@@ -148,10 +148,13 @@
     const svg = $('[data-ribbon="hero"]');
     const { width: w, height: h } = svg.getBoundingClientRect();
     if (w < 700) {
-      const p = new Pen(-40, h * 0.9);
-      p.curve(w * 0.15, h * 0.88, w * 0.18, h * 0.78, w * 0.3, h * 0.78)
-        .curl(-8, w * 0.22, h * 0.12, 1)
-        .curve(w * 0.72, h * 0.76, w * 0.86, h * 0.86, w + 40, h * 0.8);
+      // telefono: un solo tratto con un ricciolo, nello spazio tra i bottoni e i loghi
+      const logos = $('.logos');
+      const base = logos.offsetTop + 34;
+      const p = new Pen(-40, base + 18);
+      p.curve(w * 0.12, base + 22, w * 0.2, base, w * 0.34, base)
+        .curl(-6, w * 0.2, 52, 1)
+        .curve(w * 0.72, base + 4, w * 0.86, base + 26, w + 40, base + 10);
       setRibbon('hero', svg, p.d);
       return;
     }
@@ -198,8 +201,30 @@
       const dx = b.x - a.x;
       const sg = Math.sign(dx) || 1;
       const gapMid = (a.bottom + b.top) / 2;
-      const kind = narrow ? (k % 2 ? 's' : 'wide') : kinds[k % kinds.length];
-      if (kind === 's') {
+      const kind = kinds[k % kinds.length];
+      if (narrow) {
+        // Telefono: le voci sono quasi in colonna, quindi è il filo a fare strada.
+        // Tra una voce e l'altra corre fino a un lato dello schermo (alternando
+        // destra e sinistra) e torna indietro; nei tratti più lunghi fa un ricciolo.
+        const sx = clampX(k % 2 === 0 ? W * 0.84 : W * 0.16);
+        const hs = Math.sign(sx - a.x) || 1;
+        const gy = (a.bottom + b.top) / 2;
+        const gap = b.top - a.bottom;
+        if (kind === 'loop' && gap >= 120) {
+          // il ricciolo sta più verso il centro, così non si schiaccia contro il bordo
+          const lsx = k % 2 === 0 ? W * 0.64 : W * 0.36;
+          const lhs = Math.sign(lsx - a.x) || 1;
+          const len = Math.min(W * 0.22, 92);
+          const tall = Math.min(gap * 0.4, 90);
+          const px = clampX(lsx - lhs * len * 0.7);
+          pen.curve(a.x, a.y + (gy - a.y) * 0.8, px - lhs * Math.max(40, Math.abs(px - a.x) * 0.55), gy, px, gy)
+            .curl(lhs > 0 ? 0 : 180, len, tall, lhs > 0 ? 1 : -1);
+          pen.curve(pen.x + lhs * 30, gy + (b.y - gy) * 0.25, b.x, b.y - (b.y - gy) * 0.8, b.x, b.y);
+        } else {
+          pen.curve(a.x, a.y + (gy - a.y) * 0.8, sx - hs * W * 0.22, gy, sx, gy)
+            .curve(sx + hs * W * 0.1, gy + (b.y - gy) * 0.35, b.x, b.y - (b.y - gy) * 0.8, b.x, b.y);
+        }
+      } else if (kind === 's') {
         pen.curve(a.x, a.y + dy * 0.6, b.x, b.y - dy * 0.6, b.x, b.y);
       } else if (kind === 'wide') {
         // scende, corre in orizzontale a metà strada, poi si tuffa nell'icona
@@ -221,8 +246,8 @@
         } else {
           const th = Math.atan2(dy * 0.35, dx || 1);
           const dir = [Math.cos(th), Math.sin(th)];
-          const len = Math.min(W * 0.12, 175);
-          const tall = Math.min(gap * 0.42, 150);
+          const len = narrow ? Math.min(W * 0.24, 96) : Math.min(W * 0.12, 175);
+          const tall = Math.min(gap * 0.42, narrow ? 96 : 150);
           const side = dir[0] >= 0 ? 1 : -1; // l'ovale sale sopra la linea
           const my = a.bottom + gap * 0.62;
           const mx = Math.min(W - pad - len * 1.3, Math.max(pad + len * 1.3, (a.x + b.x) / 2 - dir[0] * len * 0.62));
@@ -407,6 +432,39 @@
       msg.textContent = 'Stiamo aprendo la tua email con la richiesta già compilata.';
     });
   }
+
+  /* Settori: su telefono le card scorrono in orizzontale (carosello nativo) */
+  function setupCarousel() {
+    const list = $('[data-cards]');
+    if (!list) return;
+    const cards = $$('.card', list);
+    const prev = $('.cards-nav [data-dir="-1"]');
+    const next = $('.cards-nav [data-dir="1"]');
+    const cur = $('[data-cur]');
+    $('[data-tot]').textContent = cards.length;
+    const step = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 14);
+    const index = () => Math.round(list.scrollLeft / step());
+    const update = () => {
+      const i = Math.min(cards.length - 1, Math.max(0, index()));
+      cur.textContent = i + 1;
+      prev.disabled = list.scrollLeft < 8;
+      next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 8;
+    };
+    const go = (dir) => {
+      const i = Math.min(cards.length - 1, Math.max(0, index() + dir));
+      list.scrollTo({ left: cards[i].offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft), behavior: reduced ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    list.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  setupCarousel();
 
   /* Ogni card mostra in grande il logo dell'assistente che risponde */
   $$('[data-card]').forEach((c) => {
