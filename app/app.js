@@ -288,6 +288,49 @@ async function renderClient(slug) {
   onSubmit('intervention', (d) => store.addIntervention({ client_id: c.id, done_on: d.done_on, kind: d.kind, description: d.description.trim(), author: state.user?.name || state.user?.email || null }));
 }
 
+/* ---------------- Analisi gratuite ---------------- */
+const WORKFLOW_URL = 'https://github.com/lucsal2603/traice/actions/workflows/analisi.yml';
+async function renderProspects() {
+  main().innerHTML = '<p class="muted">Caricamento...</p>';
+  let list = [];
+  try {
+    const res = await fetch('../analisi/index.json', { cache: 'no-store' });
+    if (res.ok) list = await res.json();
+  } catch (e) { /* nessuna analisi */ }
+  const host = location.origin.includes('github.io') ? `${location.origin}/traice` : location.origin;
+  main().innerHTML = `
+    <header class="page-head">
+      <div><h1>Analisi gratuite</h1><p class="muted">Per i potenziali clienti: quanto li nominano le AI e chi consigliano al posto loro. Si manda il link della pagina.</p></div>
+      <a class="btn" href="${WORKFLOW_URL}" target="_blank" rel="noopener">Nuova analisi</a>
+    </header>
+    <section class="panel">
+      <h2>Come si fa</h2>
+      <ol class="steps">
+        <li>Premi <strong>Nuova analisi</strong>: si apre GitHub. Premi <strong>Run workflow</strong> e compila nome, città e settore del potenziale cliente.</li>
+        <li>Dopo 2-3 minuti, nel riepilogo dell'esecuzione trovi il link della pagina. Compare anche qui sotto.</li>
+        <li>Prima di mandarla, aprila e controlla che i nomi trovati abbiano senso.</li>
+      </ol>
+      <p class="foot muted">Servono le chiavi API degli assistenti nei Secrets di GitHub (vedi GESTIONALE.md). Ogni analisi fa 10 domande a ciascun assistente attivo.</p>
+    </section>
+    <section class="panel">
+      <h2>Analisi fatte</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Attività</th><th>Città</th><th>Settore</th><th class="num">Presenza</th><th>Data</th><th>Link</th></tr></thead>
+        <tbody>${list.map((x) => `<tr>
+          <td>${esc(x.nome)}${x.demo ? ' <span class="status">esempio</span>' : ''}</td>
+          <td>${esc(x.citta)}</td><td>${esc(x.settore)}</td>
+          <td class="num"><strong>${esc(x.presenza)}%</strong></td>
+          <td>${esc(longDate(x.data))}</td>
+          <td class="links"><a href="../analisi/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">Apri</a><button class="btn btn--ghost btn--small" type="button" data-copy-link="${esc(`${host}/analisi/${x.file}`)}">Copia link</button></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="muted">Ancora nessuna analisi.</td></tr>'}</tbody>
+      </table></div>
+    </section>`;
+  main().querySelectorAll('[data-copy-link]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copyLink); b.textContent = 'Copiato'; } catch (e) { b.textContent = b.dataset.copyLink; }
+    setTimeout(() => { b.textContent = 'Copia link'; }, 1800);
+  }));
+}
+
 /* ---------------- Nuovo cliente ---------------- */
 function openNewClient() {
   const dlg = $('#new-client');
@@ -337,6 +380,7 @@ async function loadData() {
 
 function route() {
   window.scrollTo(0, 0);
+  if (location.hash.startsWith('#/analisi')) { renderProspects(); return; }
   const g = location.hash.match(/^#\/cliente\/([a-z0-9-]+)\/geo$/);
   if (g) {
     const c = state.clients.find((x) => x.slug === g[1]);

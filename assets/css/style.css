@@ -398,6 +398,9 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
 .field input:focus { outline: none; border-color: var(--cream); background: rgba(250, 246, 238, .14); }
 .field input[aria-invalid="true"] { border-color: #FFB4A8; }
 .form__msg { min-height: 1.3em; font-size: .92rem; }
+.form__note { font-size: .82rem; color: rgba(250, 246, 238, .7); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .btn[disabled] { opacity: .7; cursor: wait; }
 
 .footer__mid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: end; margin-top: clamp(64px, 10vh, 120px); }
 .footer__mid .footer__small:last-child { text-align: right; }

@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { extractNames } from '../monitor/analyze.mjs';
+import { questionsFor, summarize } from '../monitor/prospect.mjs';
+
+test('extractNames: elenchi numerati, grassetti, niente parole comuni', () => {
+  const a = 'Ecco alcuni hotel:\n\n1. **Hotel Serralta** – terrazza panoramica.\n2. **Casa Merlani**: tranquilla.\n3. Residenza dei Tintori (centro storico)\n\n**Perché**: ottime recensioni.\n- Posizione: centrale\n- prenota presto';
+  assert.deepEqual(extractNames(a), ['Hotel Serralta', 'Casa Merlani', 'Residenza dei Tintori']);
+  assert.deepEqual(extractNames('Nessun elenco qui.'), []);
+});
+
+test('domande per settore e città', () => {
+  const q = questionsFor('hotel', 'Firenze');
+  assert.equal(q.length, 10);
+  assert.ok(q.every((x) => x.includes('Firenze')));
+  const altro = questionsFor('altro', 'Bari', 'idraulico');
+  assert.match(altro[0], /idraulico a Bari/);
+  assert.match(altro[2], /^Idraulico a Bari/);
+});
+
+test('riepilogo: presenza, assistenti e nomi consigliati al posto del cliente', () => {
+  const rows = [
+    { engine: 'chatgpt', mentioned: true, position: 2, names: ['Hotel A', 'Hotel Rossi'] },
+    { engine: 'chatgpt', mentioned: false, position: null, names: ['Hotel A', 'Hotel B'] },
+    { engine: 'gemini', mentioned: false, position: null, names: ['Hotel B'] },
+    { engine: 'gemini', error: 'timeout', names: [] },
+  ];
+  const s = summarize(rows, 'Hotel Rossi');
+  assert.equal(s.answers, 3);
+  assert.equal(s.errors, 1);
+  assert.equal(Math.round(s.presence), 33);
+  assert.equal(s.byEngine.chatgpt, 50);
+  assert.equal(s.byEngine.gemini, 0);
+  assert.deepEqual(s.rivals.map((r) => [r.name, Math.round(r.pct)]), [['Hotel A', 67], ['Hotel B', 67]]);
+});
+
+test('analisi demo: crea la pagina e l\'elenco', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'analisi-'));
+  const out = execFileSync('node', [new URL('../monitor/prospect.mjs', import.meta.url).pathname, '--demo', '--nome=Studio Prova', '--citta=Torino', '--settore=commercialista', `--out=${dir}`], { encoding: 'utf8' });
+  assert.match(out, /10 domande/);
+  const files = readdirSync(dir);
+  const page = files.find((f) => f.endsWith('.html'));
+  assert.ok(page && page.startsWith('studio-prova-'));
+  const html = readFileSync(join(dir, page), 'utf8');
+  assert.match(html, /noindex/);
+  assert.match(html, /Studio Prova/);
+  assert.equal(JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'))[0].nome, 'Studio Prova');
+});
+
+test('testo del potenziale cliente non diventa HTML', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'analisi-'));
+  execFileSync('node', [new URL('../monitor/prospect.mjs', import.meta.url).pathname, '--demo', '--nome=<script>alert(1)</script>', '--citta=Roma', `--out=${dir}`], { encoding: 'utf8' });
+  const page = readdirSync(dir).find((f) => f.endsWith('.html'));
+  const html = readFileSync(join(dir, page), 'utf8');
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.ok(html.includes('&lt;script&gt;'));
+});

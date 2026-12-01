@@ -1,0 +1,72 @@
+# TrAIce: analisi gratuita per un potenziale cliente.
+# Avvio: scheda Actions > "Analisi gratuita" > Run workflow, compilare i campi.
+# Il risultato è una pagina su https://traice.it/analisi/... da mandare al cliente
+# (il link compare nel riepilogo dell'esecuzione). Usa le stesse chiavi API del monitoraggio.
+name: Analisi gratuita
+
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: Nome dell'attività (come lo scriverebbe un cliente)
+        required: true
+      citta:
+        description: Città o zona (es. Firenze, Langhe, Milano centro)
+        required: true
+      settore:
+        description: Settore
+        required: true
+        type: choice
+        options: [hotel, ristorante, studio-legale, commercialista, clinica, dentista, cantina, immobiliare, altro]
+      servizio:
+        description: Solo per "altro" - che attività è (es. idraulico, palestra)
+        required: false
+      alias:
+        description: Altri nomi con cui può essere citato, separati da virgola (facoltativo)
+        required: false
+      concorrenti:
+        description: Concorrenti noti, separati da virgola (facoltativo)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analisi
+  cancel-in-progress: false
+
+jobs:
+  analisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Analisi
+        env:
+          # i campi passano come variabili, mai dentro il comando
+          PROSPECT_NOME: ${{ inputs.nome }}
+          PROSPECT_CITTA: ${{ inputs.citta }}
+          PROSPECT_SETTORE: ${{ inputs.settore }}
+          PROSPECT_SERVIZIO: ${{ inputs.servizio }}
+          PROSPECT_ALIAS: ${{ inputs.alias }}
+          PROSPECT_CONCORRENTI: ${{ inputs.concorrenti }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          PERPLEXITY_MODEL: ${{ vars.PERPLEXITY_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node monitor/prospect.mjs
+      - name: Pubblica la pagina
+        run: |
+          git config user.name "TrAIce analisi"
+          git config user.email "actions@users.noreply.github.com"
+          git add analisi/
+          git commit -m "Analisi gratuita: ${PROSPECT_NOME}" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+        env:
+          PROSPECT_NOME: ${{ inputs.nome }}

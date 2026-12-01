@@ -74,3 +74,33 @@ export function sourceDomain(source) {
     return title ? String(title).toLowerCase() : null;
   }
 }
+
+/* ---------- Nomi consigliati in una risposta ----------
+   Per le analisi gratuite non conosciamo i concorrenti: li ricaviamo dalle
+   risposte stesse (voci di elenco e nomi in grassetto). */
+const NOT_NAMES = new Set(['posizione', 'prezzo', 'prezzi', 'perche', 'pro', 'contro', 'nota', 'note', 'consiglio', 'consigli', 'vantaggi', 'svantaggi', 'indirizzo', 'contatti', 'orari', 'servizi', 'recensioni', 'punti di forza', 'ideale per', 'in sintesi', 'conclusione', 'riepilogo', 'fonti', 'cosa considerare', 'suggerimento', 'atmosfera', 'colazione', 'camere', 'zona', 'posizione centrale']);
+
+function cleanName(raw) {
+  let s = String(raw).replace(/\*\*|__|`|\[|\]\([^)]*\)/g, '').replace(/\[\d+\]/g, '').trim();
+  s = s.split(/\s[–—-]\s|:\s|\s\(|,\s(?=[a-zà-ù])/)[0].trim().replace(/[.:;,]+$/, '');
+  return s;
+}
+
+export function extractNames(answer) {
+  const found = [];
+  const text = String(answer || '');
+  for (const m of text.matchAll(/\*\*([^*\n]{2,70})\*\*/g)) found.push(m[1]);
+  for (const m of text.matchAll(/^[ \t]*(?:\d{1,2}[.)]|[-*•])[ \t]+(.{2,90})$/gm)) found.push(m[1]);
+  const out = [];
+  const seen = new Set();
+  for (const raw of found) {
+    const name = cleanName(raw);
+    const key = normalize(name);
+    if (name.length < 3 || name.length > 60 || seen.has(key) || NOT_NAMES.has(key)) continue;
+    if (!/^[A-ZÀ-Ý0-9"«']/.test(name)) continue;          // i nomi propri iniziano con la maiuscola
+    if (name.split(/\s+/).length > 7) continue;            // una frase, non un nome
+    seen.add(key);
+    out.push(name);
+  }
+  return out;
+}

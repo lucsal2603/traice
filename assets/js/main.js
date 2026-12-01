@@ -417,13 +417,23 @@
       }
       const data = Object.fromEntries(new FormData(form));
       if (form.dataset.endpoint) {
+        const btn = form.querySelector('button[type="submit"]');
+        const label = btn.querySelector('.btn__label');
+        const original = label.textContent;
+        btn.disabled = true;
+        label.textContent = 'Invio in corso...';
         try {
           const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error(res.status);
+          const out = await res.json().catch(() => ({}));
+          // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
+          if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
           form.reset();
           msg.textContent = 'Richiesta inviata. Ti scriviamo entro 48 ore con la tua analisi.';
         } catch (err) {
-          msg.textContent = 'Invio non riuscito. Riprova o scrivici a info@traice.it.';
+          msg.textContent = 'Invio non riuscito. Riprova tra poco o scrivici a info@traice.it.';
+        } finally {
+          btn.disabled = false;
+          label.textContent = original;
         }
         return;
       }

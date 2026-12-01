@@ -58,6 +58,16 @@ Nel repository: *Settings > Secrets and variables > Actions > New repository sec
 
 Il giro parte da solo ogni mattina (file `.github/workflows/monitoraggio.yml`). Per provarlo subito: scheda *Actions > Monitoraggio AI > Run workflow*.
 
+## Analisi gratuite per i potenziali clienti
+
+Lo strumento per vendere: per un'attività che non è ancora cliente, fa 10 domande tipiche del suo settore nella sua città a ogni assistente attivo, misura in quante risposte viene nominata e chi viene consigliato al posto suo, e crea una pagina da mandarle (`https://traice.it/analisi/...`, non indicizzata dai motori di ricerca).
+
+1. Nel gestionale: *Analisi gratuite > Nuova analisi* (oppure su GitHub: *Actions > Analisi gratuita > Run workflow*).
+2. Compilate nome, città e settore (hotel, ristorante, studio legale, commercialista, clinica, dentista, cantina, immobiliare, altro). Facoltativi: altri nomi con cui può essere citato e concorrenti noti.
+3. Dopo 2-3 minuti il link compare nel riepilogo dell'esecuzione e nell'elenco del gestionale. Apritela e controllatela prima di mandarla.
+
+Usa le stesse chiavi API del monitoraggio (Secrets di GitHub). Prova senza chiavi: `node monitor/prospect.mjs --demo --nome="Hotel di Esempio" --citta=Firenze --settore=hotel`.
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).
@@ -76,9 +86,11 @@ Il giro parte da solo ogni mattina (file `.github/workflows/monitoraggio.yml`). 
 
 - `app/`: il gestionale (`index.html`), il report mensile (`report.html`) e l'editor GEO (`geo.js`); HTML, CSS e JavaScript, nessuna compilazione
 - `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
-- `monitor/`: il programma di monitoraggio (`run.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
+- `monitor/`: il programma di monitoraggio (`run.mjs`), le analisi gratuite (`prospect.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
+- `analisi/`: le pagine delle analisi gratuite e il loro elenco (`index.json`)
 - `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
+- `.github/workflows/analisi.yml`: l'analisi gratuita, avviata a mano con i campi da compilare
 
 Prova senza rete e senza chiavi: `node monitor/run.mjs --demo`.
 

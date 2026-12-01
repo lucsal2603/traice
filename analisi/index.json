@@ -1,0 +1,12 @@
+[
+  {
+    "file": "hotel-di-esempio-a9dd5f.html",
+    "nome": "Hotel di Esempio",
+    "citta": "Firenze",
+    "settore": "hotel",
+    "data": "2026-12-01",
+    "presenza": 27,
+    "risposte": 30,
+    "demo": true
+  }
+]

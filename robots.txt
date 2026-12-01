@@ -25,6 +25,7 @@ Allow: /
 
 Disallow: /tests/
 Disallow: /app/
+Disallow: /analisi/
 Disallow: /integrations/
 
 Sitemap: https://traice.it/sitemap.xml

@@ -10,10 +10,7 @@ Dati che non mi hai fornito e che ho scritto io come segnaposto. Vanno confermat
 - Link Privacy vuoto (`#`): servono informativa privacy, cookie policy e banner cookie se usate analytics.
 
 ## Numeri (sezione dopo i settori)
-Sono **esempi**: non vanno pubblicati se non sono dati reali dei vostri clienti.
-- +240% menzioni nelle risposte AI nei primi sei mesi
-- 3,4x visite arrivate dagli assistenti AI
-- 87% dei clienti tra i primi tre nomi consigliati
+I numeri di esempio sono stati tolti. Ora la sezione descrive il servizio ("1 riga", "3 AI", "1 report"). Quando avrete i primi clienti, si possono aggiungere risultati veri.
 
 ## Promesse di servizio
 - Analisi gratuita **entro 48 ore**, "Caffè offerto", "Senza impegno" (etichette sulla frase finale).
@@ -28,7 +25,7 @@ I loghi (ChatGPT/OpenAI, Gemini, Google, Perplexity, Claude, Copilot, DeepSeek, 
 Le domande e le risposte nelle card sono esempi realistici, non conversazioni reali.
 
 ## Form contatti
-Senza un backend il form apre l'email dell'utente con la richiesta già compilata. Per l'invio diretto aggiungete `data-endpoint="https://..."` al tag `<form>` (Formspree, Make, un CRM o un vostro endpoint che accetta JSON).
+Il form invia le richieste a `info@traice.it` tramite il servizio FormSubmit (formsubmit.co), senza account. **Alla prima richiesta** FormSubmit manda a info@traice.it un'email di attivazione: va confermata una volta, poi le richieste arrivano normalmente. I dati del form passano da FormSubmit: va citato nell'informativa privacy. Se in futuro preferite un altro servizio, basta cambiare `data-endpoint` nel tag `<form>` di `index.html`.
 
 ## Immagine per i social
 `og:image` usa il logo quadrato. Meglio un'immagine 1200×630 dedicata e l'URL assoluto del dominio definitivo.

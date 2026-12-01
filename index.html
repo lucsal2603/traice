@@ -86,7 +86,7 @@
       </div>
 
       <div class="logos" data-hero-fade>
-        <p class="logos__label">Monitoriamo ogni giorno le risposte di</p>
+        <p class="logos__label">Lavoriamo per farti trovare su</p>
         <div class="logos__track" data-marquee>
           <ul class="logos__list">
             <li><img src="assets/img/ai/openai.svg" alt="" width="28" height="28">ChatGPT</li>
@@ -238,12 +238,12 @@
     </section>
 
     <!-- NUMERI (esempio, vedi DA-VERIFICARE.md) -->
-    <section class="numbers" aria-label="Risultati medi">
+    <section class="numbers" aria-label="Come lavoriamo, in numeri">
       <svg class="ribbon ribbon--swoosh" data-ribbon="swoosh" aria-hidden="true"><path/></svg>
       <div class="numbers__grid">
-        <div class="num"><p class="num__v">+<span data-count="240">240</span>%</p><p class="num__t">menzioni nelle risposte AI nei primi sei mesi</p></div>
-        <div class="num"><p class="num__v"><span data-count="3.4" data-decimals="1">3,4</span>x</p><p class="num__t">visite al sito arrivate dagli assistenti AI</p></div>
-        <div class="num"><p class="num__v"><span data-count="87">87</span>%</p><p class="num__t">dei clienti tra i primi tre nomi consigliati</p></div>
+        <div class="num"><p class="num__v"><span data-count="1">1</span> riga</p><p class="num__t">di codice sul tuo sito, una volta sola. Da lì aggiorniamo tutto noi, da remoto.</p></div>
+        <div class="num"><p class="num__v"><span data-count="3">3</span> AI</p><p class="num__t">ChatGPT, Perplexity e Gemini, interrogati ogni giorno con le domande dei tuoi clienti.</p></div>
+        <div class="num"><p class="num__v"><span data-count="1">1</span> report</p><p class="num__t">al mese con i numeri veri: quante volte ti citano, in che posizione, chi ti sta davanti.</p></div>
       </div>
     </section>
 
@@ -280,7 +280,7 @@
         </div>
         <div class="q">
           <button class="q__btn" type="button" aria-expanded="false" aria-controls="a5" id="q5">Con quali assistenti AI lavorate?</button>
-          <div class="q__ans" id="a5" role="region" aria-labelledby="q5" hidden><div class="answer"><p>ChatGPT, Gemini, Google AI Overview e AI Mode, Perplexity, Claude, Copilot, DeepSeek, Grok e Mistral. Il mix si adatta a dove si trovano i tuoi clienti.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+          <div class="q__ans" id="a5" role="region" aria-labelledby="q5" hidden><div class="answer"><p>Ogni giorno misuriamo le risposte di ChatGPT, Perplexity e Gemini, i più usati. Il lavoro su contenuti, dati strutturati e fonti fa effetto anche su Google AI Overview, Claude, Copilot e gli altri assistenti, che leggono le stesse informazioni.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
         </div>
         <div class="q">
           <button class="q__btn" type="button" aria-expanded="false" aria-controls="a6" id="q6">Serve un team tecnico interno?</button>
@@ -307,12 +307,16 @@
         </div>
       </div>
 
-      <form class="form" data-form novalidate>
+      <form class="form" data-form data-endpoint="https://formsubmit.co/ajax/info@traice.it" novalidate>
+        <input type="hidden" name="_subject" value="Nuova richiesta di analisi gratuita dal sito TrAIce">
+        <input type="hidden" name="_template" value="table">
+        <div class="hp" aria-hidden="true"><label for="f-hp">Non compilare</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
         <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="nome" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Email aziendale</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-site">Sito web dell'azienda</label><input id="f-site" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required></div>
         <button class="btn btn--cream btn--wide" type="submit" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></button>
         <p class="form__msg" data-form-msg role="status" aria-live="polite"></p>
+        <p class="form__note">Usiamo questi dati solo per rispondere alla tua richiesta.</p>
       </form>
     </div>
 
