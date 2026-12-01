@@ -21,6 +21,15 @@ Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiav
 5. Ti dice in poche righe com'è andata e cosa resta da fare **fuori dal sito**
    (recensioni, articoli, schede su portali): quelle cose il tag non le può fare.
 
+## Grok programmato
+
+Grok può fare le domande da solo, con un'attività programmata (Tasks) nell'app.
+Prompt per l'attività: `node monitor/grok.mjs prompt <id> grok --programmato` (la data la scrive Grok).
+Frequenza consigliata: una volta a settimana, con tutte le domande. Le risposte delle AI cambiano un po'
+ogni giorno anche senza motivo, e le modifiche si fanno al massimo una volta a settimana: più spesso è solo rumore.
+Un'attività per cliente; il nome dell'attività non deve contenere il nome del cliente.
+Se la memoria di Grok è attiva e sa che lavoriamo per quel cliente, va disattivata.
+
 ## Le altre AI
 
 Lo stesso prompt funziona con ChatGPT, Gemini, Perplexity, Claude e Copilot: `node monitor/grok.mjs prompt <id> chatgpt`

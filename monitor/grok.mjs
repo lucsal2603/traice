@@ -56,6 +56,9 @@ export const FONTI = ['grok', 'chatgpt', 'gemini', 'perplexity', 'claude', 'copi
 export function grokPrompt(scheda, date = today(), fonte = 'grok') {
   if (!FONTI.includes(fonte)) throw new Error(`Fonte sconosciuta: ${fonte} (${FONTI.join(', ')})`);
   const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');
+  // date = null: prompt per un'attività programmata, la data la mette l'AI ogni volta
+  const when = date || 'AAAA-MM-GG';
+  const dateRule = date ? '' : '\n- in "data" metti la data di oggi nel formato AAAA-MM-GG;';
   return `Ti faccio ${scheda.domande.length} domande, come se te le facessero persone diverse in Italia oggi. Per ciascuna, pensa alla risposta che daresti davvero a una persona qualunque (usa la ricerca sul web se ti serve). Non favorire nessuno e non chiederti chi ha preparato le domande.
 
 Domande:
@@ -66,7 +69,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
 \`\`\`json
 {
   "fonte": "${fonte}",
-  "data": "${date}",
+  "data": "${when}",
   "risposte": [
     {
       "n": 1,
@@ -80,7 +83,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
 \`\`\`
 
 Regole:
-- una voce in "risposte" per ogni domanda, nello stesso ordine;
+- una voce in "risposte" per ogni domanda, nello stesso ordine;${dateRule}
 - in "nomi" metti le attività o aziende che nomineresti, nell'ordine in cui le consiglieresti (al massimo 8); se non ne consiglieresti nessuna, lista vuota;
 - in "fonti" metti i siti da cui prendi le informazioni (solo il dominio);
 - non aggiungere testo prima o dopo il blocco JSON.`;
@@ -319,7 +322,7 @@ async function main() {
   const histPath = join(dir, 'storico', 'index.json');
   const history = existsSync(histPath) ? JSON.parse(readFileSync(histPath, 'utf8')) : [];
 
-  if (cmd === 'prompt') { console.log(grokPrompt(scheda, today(), file || 'grok')); return; }
+  if (cmd === 'prompt') { console.log(grokPrompt(scheda, process.argv.includes('--programmato') ? null : today(), file && !file.startsWith('--') ? file : 'grok')); return; }
 
   if (cmd === 'importa') {
     if (!file) throw new Error('Indica il file con il resoconto di Grok');
