@@ -232,7 +232,6 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 .services__head .display { max-width: 9ch; }
 .snake { position: relative; display: flex; flex-direction: column; gap: clamp(110px, 17vh, 200px); padding: clamp(120px, 16vh, 200px) 0 clamp(200px, 24vh, 260px); }
 .ribbon--snake { z-index: 0; }
-.ribbon--snake .ribbon__ghost { stroke: rgba(61, 107, 255, .2); }
 /* ogni voce ha la sua posizione orizzontale (--x), così il filo cambia strada */
 .svc {
   position: relative; z-index: 1;
