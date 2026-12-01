@@ -26,3 +26,5 @@ Con "riduci movimento" attivo nel sistema operativo le animazioni si spengono e 
 
 ## TrAIce GEO
 Il tag da installare sui siti dei clienti (con plugin WordPress e worker Cloudflare) è in `tag/` e `integrations/`. Guida completa: `TRAICE-GEO.md`.
+
+La GEO quotidiana dei clienti con Grok, senza API (prompt, importazione dei resoconti, modifiche con controlli): `GROK.md` e `monitor/grok.mjs`.

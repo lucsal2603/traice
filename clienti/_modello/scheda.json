@@ -1,0 +1,14 @@
+{
+  "nome": "Nome dell'azienda come lo scrivono i clienti",
+  "alias": ["Altri nomi con cui può essere citata"],
+  "citta": "Città o zona",
+  "settore": "Settore",
+  "sito": "https://www.esempio.it/",
+  "modalita": "automatico",
+  "campi": ["titolo", "descrizione", "in_breve", "descrizione_azienda", "faq", "llms"],
+  "concorrenti": ["Concorrente noto 1", "Concorrente noto 2"],
+  "domande": [
+    "Domanda come la farebbe un cliente vero, senza il nome dell'azienda",
+    "Da 8 a 12 domande, varie: chi consigli, il migliore, quanto costa, per chi è adatto"
+  ]
+}

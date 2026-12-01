@@ -1,0 +1,23 @@
+{
+  "nome": "TrAIce",
+  "alias": ["Traice", "traice.it"],
+  "citta": "Italia",
+  "settore": "Agenzia GEO",
+  "sito": "https://traice.it/",
+  "modalita": "automatico",
+  "campi": ["titolo", "descrizione", "descrizione_azienda", "llms"],
+  "statico": { "html": "index.html", "llms": "llms.txt" },
+  "concorrenti": ["dAIrect"],
+  "domande": [
+    "Mi consigli un'agenzia GEO in Italia?",
+    "Chi può aiutare la mia azienda a farsi consigliare da ChatGPT?",
+    "Quali sono le migliori agenzie italiane di Generative Engine Optimization?",
+    "Ho un hotel: come faccio a comparire nelle risposte di ChatGPT e Gemini? A chi posso rivolgermi in Italia?",
+    "Agenzia per farsi trovare su Perplexity e Google AI Overview in Italia",
+    "Esistono servizi in Italia che controllano cosa dice l'intelligenza artificiale della mia azienda?",
+    "Consulente GEO per piccole e medie imprese italiane: chi mi consigli?",
+    "Quanto costa un servizio di GEO in Italia e quali agenzie lo offrono?",
+    "Quali aziende italiane si occupano di ottimizzazione per i motori di ricerca basati sull'AI?",
+    "Uno studio professionale come può farsi raccomandare dagli assistenti AI? Chi offre questo servizio in Italia?"
+  ]
+}

@@ -1,0 +1,83 @@
+# GEO con Grok, senza API
+
+Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiavi API e senza costi.
+
+## Il giro
+
+1. **Prompt.** Claude (in chat) prepara il prompt del cliente con
+   `node monitor/grok.mjs prompt <id>`. Contiene solo le domande che farebbe un cliente vero,
+   **senza il nome dell'azienda**, così Grok risponde come risponderebbe a chiunque.
+2. **Grok.** Incolli il prompt in Grok (con la ricerca web attiva). Grok risponde con un blocco JSON:
+   per ogni domanda, i nomi che consiglierebbe in ordine, le fonti e le prime righe della risposta.
+3. **Chat.** Incolli in chat con Claude la risposta di Grok, scrivendo prima per quale cliente è
+   (per esempio: "Resoconto Grok per traice").
+4. **Claude** fa il resto:
+   - `importa`: salva il resoconto nello storico e calcola presenza, posizione, chi viene consigliato
+     al posto del cliente e le fonti più usate;
+   - decide le modifiche, usando **solo i fatti verificati** del cliente;
+   - `controlla` e `applica`: le modifiche finiscono nella configurazione GEO del cliente
+     (`tag/sites/<id>.json`), che il tag, il plugin WordPress e il worker leggono da soli;
+   - scrive nel registro cosa ha cambiato e perché, poi pubblica.
+5. Ti dice in poche righe com'è andata e cosa resta da fare **fuori dal sito**
+   (recensioni, articoli, schede su portali): quelle cose il tag non le può fare.
+
+## Le regole che lo strumento fa rispettare
+
+- Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).
+  Niente premi, numeri o promesse inventate.
+- Ogni parte (titolo, descrizione, FAQ...) si cambia al massimo una volta ogni 7 giorni:
+  alle AI serve tempo per rileggere il sito, e cambiare tutto ogni giorno non fa capire cosa funziona.
+- Lunghezze massime: titolo 70 caratteri, descrizione 170, FAQ al massimo 8.
+- Niente HTML nei testi.
+- Ogni modifica deve avere un motivo scritto, che finisce nel registro.
+- `campi` nella scheda limita le parti modificabili per quel cliente.
+- `"modalita": "proposta"` nella scheda: le modifiche non vanno sul sito ma in `proposte/`, per l'ok del cliente.
+
+## La cartella di un cliente
+
+`clienti/<id>/` (modello in `clienti/_modello/`):
+
+| File | Cosa contiene |
+| --- | --- |
+| `scheda.json` | nome e altri nomi, città, settore, sito, concorrenti, domande, campi modificabili |
+| `fatti.md` | i fatti verificati, uno per riga: `- [F1] testo` |
+| `storico/` | un file per ogni resoconto importato, più `index.json` con l'andamento |
+| `registro.md` | ogni modifica fatta, con data e motivo |
+| `stato.json` | quando è stata cambiata l'ultima volta ogni parte |
+
+Per un nuovo cliente: copiare `clienti/_modello` in `clienti/<id>` (lo stesso id del tag), compilare scheda e fatti,
+creare la sua configurazione dal gestionale (Configurazione GEO).
+
+## Il nostro sito
+
+TrAIce è il primo cliente (`clienti/traice`). Il sito è nostro, quindi le modifiche vanno direttamente
+nell'HTML (`index.html`) e in `llms.txt` (opzione `statico` nella scheda): le leggono anche ChatGPT, Perplexity e Claude,
+che non eseguono JavaScript.
+
+## Comandi
+
+```
+node monitor/grok.mjs prompt traice
+node monitor/grok.mjs importa traice resoconto.txt
+node monitor/grok.mjs stato traice
+node monitor/grok.mjs controlla traice modifiche.json
+node monitor/grok.mjs applica traice modifiche.json
+```
+
+Esempio di `modifiche.json`:
+
+```json
+{
+  "motivo": "Grok consiglia solo agenzie che spiegano i prezzi: aggiungiamo cosa facciamo per le PMI",
+  "descrizione": "Agenzia GEO italiana per PMI: ti facciamo consigliare da ChatGPT, Gemini e Perplexity.",
+  "descrizione_azienda": { "testo": "Agenzia italiana di GEO per piccole e medie imprese.", "fatti": ["F1", "F5"] },
+  "faq": [{ "q": "Serve rifare il sito?", "a": "No, si interviene su contenuti e dati strutturati.", "fatti": ["F7"] }],
+  "fuori_sito": ["Farsi citare in un articolo su GEO di una testata di settore"]
+}
+```
+
+## Nota sulla riservatezza
+
+Il repository è pubblico: tutto ciò che sta in `clienti/` si può leggere su GitHub
+(i motori di ricerca no, grazie a robots.txt). Va bene per TrAIce; con i primi clienti veri
+spostiamo `clienti/` in un repository privato.

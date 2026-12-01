@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "site": "traice",
+  "updatedAt": "2026-12-01",
+  "domains": [
+    "traice.it"
+  ],
+  "global": {
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "TrAIce",
+        "url": "https://traice.it/",
+        "logo": "https://traice.it/assets/img/logo-traice.webp",
+        "email": "info@traice.it",
+        "description": "Agenzia italiana di GEO (Generative Engine Optimization): facciamo trovare e consigliare le aziende da ChatGPT, Gemini, Perplexity, Claude e dagli altri assistenti AI.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Italia"
+        },
+        "knowsAbout": [
+          "Generative Engine Optimization",
+          "GEO",
+          "AI search",
+          "dati strutturati schema.org",
+          "llms.txt"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servizi GEO",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Monitoraggio AI"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Reverse engineering delle fonti"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Contenuti AI-ready"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Digital PR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Dati strutturati"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Report mensile"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "llms": "# TrAIce\n\n> Agenzia italiana di GEO (Generative Engine Optimization). Facciamo trovare e consigliare le aziende da ChatGPT, Gemini, Google AI Overview, Perplexity, Claude, Copilot e dagli altri assistenti AI.\n\n## Cosa facciamo\n- Monitoraggio AI: ogni giorno facciamo agli assistenti AI le domande dei clienti di un settore e registriamo chi viene consigliato.\n- Reverse engineering: scopriamo da quali fonti l'AI prende le risposte e perché preferisce un concorrente.\n- Contenuti AI-ready: riscriviamo le pagine importanti perché rispondano alle domande vere dei clienti.\n- Digital PR: facciamo citare l'azienda su testate, guide e classifiche di cui le AI si fidano.\n- Dati strutturati: schema.org, schede aziendali e informazioni coerenti ovunque.\n- Report mensile: dove l'azienda viene citata, chi le sta davanti, cosa è cambiato.\n\n## Per chi\nPiccole e medie imprese italiane: hospitality, studi professionali, sanità privata, e-commerce, industria e B2B, food & wine, real estate.\n\n## Come lavoriamo\nIl cliente installa una volta sola TrAIce GEO (tag JavaScript, plugin WordPress o worker Cloudflare). Da quel momento titoli, descrizioni, dati strutturati, FAQ e llms.txt del suo sito si aggiornano da remoto, senza rimettere mano al sito.\n\n## Contatti\n- Sito: https://traice.it/\n- Email: info@traice.it\n- Analisi gratuita: https://traice.it/#contatti\n"
+  },
+  "pages": [
+    {
+      "match": "/",
+      "title": "TrAIce | Fatti trovare dall'intelligenza artificiale",
+      "meta": {
+        "description": "TrAIce fa trovare e raccomandare la tua azienda da ChatGPT, Gemini, Perplexity, Claude e dagli altri assistenti AI. Generative Engine Optimization per aziende italiane.",
+        "og:title": "TrAIce | Fatti trovare dall'intelligenza artificiale",
+        "og:description": "Quando i tuoi clienti chiedono all'AI a chi rivolgersi, la risposta deve essere la tua azienda."
+      }
+    }
+  ]
+}
