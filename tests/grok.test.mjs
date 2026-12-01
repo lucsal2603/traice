@@ -122,3 +122,21 @@ test('riga di comando: importa, controlla, applica, registro e attesa', () => {
   assert.match(readFileSync(join(root, 'tag', 'sites', 'rossi.json'), 'utf8'), /A 200 metri dal Duomo/);
   assert.throws(() => run('applica', 'rossi', 'm.json'), (e) => /in_breve: modificabile tra 7 giorni/.test(e.stdout));
 });
+
+test('chiedi: risposte libere trasformate in resoconto', async () => {
+  const { toReport, askAll, rotate } = await import('../monitor/chiedi.mjs');
+  const L = ['a', 'b', 'c', 'd', 'e'];
+  assert.deepEqual(rotate(L, 0), L);
+  assert.equal(rotate(L, 2, '2026-12-01').length, 2);
+  assert.notDeepEqual(rotate(L, 2, '2026-12-01'), rotate(L, 2, '2026-12-02'));
+  const rep = toReport('chatgpt', '2026-12-01', { nome: 'Hotel Rossi', concorrenti: ['Casa Verdi'], domande: [] }, [
+    { question: 'Hotel a Firenze?', answer: 'Ecco:\n1. **Hotel Bianchi**: centrale.\n2. **Hotel Rossi**: bello.\nAnche Casa Verdi va bene.', sources: [{ url: 'https://www.tripadvisor.it/x' }, { url: 'https://tripadvisor.it/y' }] },
+  ]);
+  assert.deepEqual(rep.risposte[0].nomi, ['Hotel Bianchi', 'Hotel Rossi', 'Casa Verdi']);
+  assert.deepEqual(rep.risposte[0].fonti, ['tripadvisor.it']);
+  const a = analyzeReport(rep, { nome: 'Hotel Rossi', domande: ['Hotel a Firenze?'] });
+  assert.equal(a.risposte[0].posizione, 2);
+  const res = await askAll({ nome: 'Hotel Rossi', concorrenti: ['Hotel A', 'Hotel B'], domande: ['Uno?', 'Due?'] }, ['chatgpt', 'grok'], {}, { demo: true, date: '2026-12-01' });
+  assert.equal(res.grok.report.fonte, 'grok');
+  assert.equal(res.chatgpt.report.risposte.length, 2);
+});

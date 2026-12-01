@@ -29,6 +29,12 @@ Usare una **chat temporanea** o un account senza memoria: un'AI che sa che lavor
 Le AI da controllare ogni settimana sono ChatGPT, Gemini e Perplexity (le più usate in Italia), più Grok.
 Con molti clienti conviene passare al monitoraggio automatico via API (`monitor/run.mjs`, vedi GESTIONALE.md).
 
+## Domande fatte direttamente da Claude (via API)
+
+`node monitor/chiedi.mjs <id> --proxy --domande=4` fa le domande della scheda a ChatGPT, Gemini, Perplexity e Grok
+(quelli di cui c'è la chiave) e salva i resoconti come se fossero stati incollati. Il giro quotidiano è descritto
+in `GIRO-GIORNALIERO.md`.
+
 ## Le regole che lo strumento fa rispettare
 
 - Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).

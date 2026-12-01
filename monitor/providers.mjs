@@ -71,6 +71,31 @@ async function gemini(question, env) {
   return { answer, sources, model };
 }
 
+/** Grok (API di xAI, compatibile con le Responses di OpenAI, con ricerca web).
+    Da verificare alla prima chiamata vera: nomi dei modelli e degli strumenti di xAI cambiano spesso. */
+async function grok(question, env) {
+  const model = env.XAI_MODEL || 'grok-4';
+  const data = await post('https://api.x.ai/v1/responses', { authorization: `Bearer ${env.XAI_API_KEY}` }, {
+    model,
+    instructions: SYSTEM,
+    input: question,
+    tools: [{ type: 'web_search' }],
+  });
+  const parts = [];
+  const sources = [];
+  for (const item of data.output || []) {
+    if (item.type !== 'message') continue;
+    for (const c of item.content || []) {
+      if (c.type !== 'output_text') continue;
+      parts.push(c.text);
+      for (const a of c.annotations || []) if (a.url) sources.push({ url: a.url, title: a.title || '' });
+    }
+  }
+  const answer = parts.join('\n').trim() || data.output_text || '';
+  const cited = (data.citations || []).map((u) => ({ url: typeof u === 'string' ? u : u.url }));
+  return { answer, sources: sources.length ? sources : cited.length ? cited : urlsInText(answer).map((url) => ({ url })), model };
+}
+
 /** Assistente finto per prove e demo: nessuna chiamata in rete. */
 async function demo(question, env, ctx = {}) {
   const names = [...(ctx.competitors || []).map((c) => c.name)];
@@ -84,6 +109,7 @@ export const ENGINES = {
   chatgpt: { ask: chatgpt, key: 'OPENAI_API_KEY', label: 'ChatGPT' },
   perplexity: { ask: perplexity, key: 'PERPLEXITY_API_KEY', label: 'Perplexity' },
   gemini: { ask: gemini, key: 'GEMINI_API_KEY', label: 'Gemini' },
+  grok: { ask: grok, key: 'XAI_API_KEY', label: 'Grok' },
 };
 
 export { demo as demoProvider };
