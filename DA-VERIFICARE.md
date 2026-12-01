@@ -6,7 +6,7 @@ Dati che non mi hai fornito e che ho scritto io come segnaposto. Vanno confermat
 - Email `info@traice.it` (footer e form): dominio e indirizzo da confermare.
 - Orari in alto a destra: "Lunedì–Venerdì 9:00–18:00".
 - Link LinkedIn: ora punta alla home di LinkedIn, serve l'URL della pagina aziendale.
-- `P.IVA 00000000000`: inserire partita IVA, ragione sociale e sede legale.
+- Partita IVA: tolta dal footer su richiesta. Per legge va comunque indicata sul sito di un'attività in Italia: da reinserire quando l'azienda sarà aperta.
 - Link Privacy vuoto (`#`): servono informativa privacy, cookie policy e banner cookie se usate analytics.
 
 ## Numeri (sezione dopo i settori)
