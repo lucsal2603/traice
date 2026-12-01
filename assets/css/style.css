@@ -95,7 +95,9 @@ button, input { font: inherit; color: inherit; }
 }
 .btn__label { display: inline-block; white-space: nowrap; font-variation-settings: "wdth" var(--wdth); }
 .btn:active { transform: scale(.97); }
-@media (hover: hover) { .btn:hover::before { transform: translateY(0); } }
+@media (hover: hover) { .btn:hover::before { transform: translateY(0); } .btn:hover { color: var(--ink); } }
+/* il bottone blu si riempie di crema: sul fondo nero resta sempre ben visibile */
+.btn::before { background: var(--cream); }
 .btn--dark { background: var(--cream); color: var(--ink); min-height: 46px; padding: 0 22px; font-size: .95rem; }
 .btn--dark::before { background: var(--blue); }
 @media (hover: hover) { .btn--dark:hover { color: var(--cream); } }
@@ -103,6 +105,7 @@ button, input { font: inherit; color: inherit; }
 .btn--ghost::before { background: var(--cream); }
 @media (hover: hover) { .btn--ghost:hover { color: var(--ink); } }
 .btn--cream { background: var(--cream); color: var(--blue); }
+.btn--cream::before { background: var(--ink); }
 @media (hover: hover) { .btn--cream:hover { color: var(--cream); } }
 .btn--wide { width: 100%; }
 
