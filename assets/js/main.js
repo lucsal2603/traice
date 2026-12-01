@@ -498,12 +498,17 @@
     });
 
     /* Settori: le card si aprono dal basso, le bolle arrivano dopo */
+    // stato iniziale impostato subito: le card restano nascoste finché non arrivi,
+    // così non compaiono per un attimo prima dell'animazione
+    gsap.set('.card__media', { clipPath: 'inset(100% 0% 0% 0% round 14px)' });
+    gsap.set('.card .bubble', { y: 40, autoAlpha: 0 });
+    gsap.set('.card__meta', { y: 16, autoAlpha: 0 });
     ScrollTrigger.batch('[data-card]', {
       start: 'top 88%', once: true,
       onEnter: (batch) => {
-        gsap.fromTo(batch.map((c) => $('.card__media', c)), { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', stagger: 0.12, duration: 1.3, ease: 'expo.inOut' });
-        gsap.from(batch.map((c) => $$('.bubble', c)).flat(), { y: 40, autoAlpha: 0, stagger: 0.08, duration: 1, delay: 0.5, ease: 'back.out(1.4)' });
-        gsap.from(batch.map((c) => $('.card__meta', c)), { y: 16, autoAlpha: 0, stagger: 0.12, duration: 0.9, delay: 0.4 });
+        gsap.to(batch.map((c) => $('.card__media', c)), { clipPath: 'inset(0% 0% 0% 0% round 14px)', stagger: 0.12, duration: 1.3, ease: 'expo.inOut' });
+        gsap.to(batch.map((c) => $$('.bubble', c)).flat(), { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1, delay: 0.5, ease: 'back.out(1.4)' });
+        gsap.to(batch.map((c) => $('.card__meta', c)), { y: 0, autoAlpha: 1, stagger: 0.12, duration: 0.9, delay: 0.4 });
       },
     });
 
