@@ -34,3 +34,7 @@ Il form invia le richieste a `info@traice.it` tramite il servizio FormSubmit (fo
 - **Dominio**: `traice.it` acquistato. Tag, plugin e worker puntano già a `https://traice.it/`. Da verificare quando il dominio è collegato: sito raggiungibile, HTTPS attivo, email `info@traice.it` funzionante.
 - **Configurazione demo**: `tag/sites/demo.json` descrive un hotel di fantasia (Palazzo Vieri) solo per prova.
 - **Pannello e statistiche**: per modificare le configurazioni senza file e contare le visite dalle AI serve un progetto Supabase dedicato a TrAIce, da creare dal vostro account.
+
+## Scheda cliente (traice.it/scheda/)
+- Invia a info@traice.it tramite FormSubmit, come il form contatti: serve che FormSubmit sia attivato (primo invio dal sito e conferma via email).
+- Raccoglie dati del referente: serve una privacy policy sul sito prima di mandarla ai clienti.
