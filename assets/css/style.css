@@ -260,10 +260,10 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 .svc__icon path, .svc__icon circle { fill: none; stroke: var(--cream); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .pill {
   align-self: flex-end; margin: 10px -1rem 0 0;
-  max-width: 34ch; text-align: left;
+  max-width: 38ch; text-align: left;
   background: var(--bg-2); color: var(--cream);
-  border: 1.5px solid var(--blue-hi); border-radius: 999px;
-  padding: 10px 20px; font-size: .95rem; line-height: 1.35;
+  border: 1.5px solid var(--blue-hi); border-radius: 22px;
+  padding: 12px 20px; font-size: .95rem; line-height: 1.4;
   transform: rotate(-2.5deg);
 }
 .svc:nth-child(even) .pill { transform: rotate(2deg); }
