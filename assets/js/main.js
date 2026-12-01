@@ -99,6 +99,7 @@
     constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
     move(x, y) { this.x = x; this.y = y; this.d += ` M${x.toFixed(1)},${y.toFixed(1)}`; return this; }
     curve(x1, y1, x2, y2, x, y) {
+      if (this.bounds) { const [lo, hi] = this.bounds; const c = (v) => Math.min(hi, Math.max(lo, v)); x1 = c(x1); x2 = c(x2); x = c(x); }
       this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
       this.x = x; this.y = y;
       return this;
@@ -127,10 +128,10 @@
 
   const ribbons = {};
   function setRibbon(name, svg, d) {
-    const path = $('path', svg);
+    const path = $('.ribbon__main', svg) || $('path', svg);
     const box = svg.getBoundingClientRect();
     svg.setAttribute('viewBox', `0 0 ${Math.max(1, box.width)} ${Math.max(1, box.height)}`);
-    path.setAttribute('d', d);
+    $$('path', svg).forEach((pa) => pa.setAttribute('d', d));
     const L = path.getTotalLength();
     const rb = ribbons[name] || (ribbons[name] = { p: reduced ? 1 : 0 });
     rb.path = path; rb.L = L;
@@ -166,57 +167,75 @@
     setRibbon('hero', svg, `${left.d} ${right.d}`);
   }
 
-  // Servizi: la linea corre sotto ogni voce da un lato all'altro, fa un ricciolo
-  // nello spazio libero accanto al titolo, esce dal bordo e rientra per la voce dopo.
+  // Servizi: un unico filo che entra dall'alto in ogni icona e ne esce dal basso.
+  // Tra una voce e l'altra cambia strada (S morbida, giro largo, ricciolo appeso)
+  // e resta sempre dentro lo schermo. Davanti è accennato in tenue, si accende scorrendo.
   function buildSnakeRibbon() {
     const wrap = $('[data-snake]');
     const svg = $('[data-ribbon="snake"]', wrap);
     const W = wrap.clientWidth;
-    const items = $$('[data-svc]', wrap);
     const narrow = W < 700;
-    let pen = null;
-    items.forEach((el, i) => {
-      // offset* ignora le trasformazioni delle animazioni d'ingresso
-      const title = $('.svc__title', el);
-      const pill = $('.pill', el);
-      const y = el.offsetTop + pill.offsetTop + pill.offsetHeight / 2;
-      const tTop = el.offsetTop + title.offsetTop;
-      const xl = el.offsetLeft + title.offsetLeft;
-      const xr = xl + title.offsetWidth;
-      const d = i % 2 === 0 ? -1 : 1; // verso di percorrenza della riga
-      const ax = d < 0 ? W + 40 : -40;
-      const bx = d < 0 ? -40 : W + 40;
-      if (!pen) {
-        pen = new Pen(W * 0.62, tTop - 140);
-        pen.curve(W * 0.86, tTop - 150, W + 120, y - 40, ax, y);
-      }
-      // spazio libero oltre il titolo, dove può stare il ricciolo
-      const tall = Math.min((y - tTop) * 1.05, narrow ? 90 : 190);
-      const len = Math.min(narrow ? 90 : 210, W * 0.16);
-      const free = d < 0 ? xl - 30 : W - xr - 30;
-      const canCurl = free > len * 1.35 + 30;
-      if (canCurl) {
-        const cx = d < 0 ? xl - 30 : xr + 30; // inizio del ricciolo
-        const span = Math.abs(cx - ax);
-        pen.curve(ax + d * span * 0.35, y + 14, cx - d * span * 0.3, y - 10, cx, y)
-          .curl(d < 0 ? 180 : 0, len, tall, 1);
-        const rest = Math.abs(bx - pen.x);
-        pen.curve(pen.x + d * rest * 0.4, y + 12, bx - d * rest * 0.3, y - 6, bx, y);
-      } else {
-        const span = Math.abs(bx - ax);
-        pen.curve(ax + d * span * 0.33, y + 18, bx - d * span * 0.33, y - 18, bx, y);
-      }
-      const next = items[i + 1];
-      if (next) {
-        const np = $('.pill', next);
-        const ny = next.offsetTop + np.offsetTop + np.offsetHeight / 2;
-        // grande arco fuori dal bordo, la linea rientra all'altezza della voce successiva
-        const reach = narrow ? 120 : 340;
-        pen.curve(bx + d * reach, y, bx + d * reach, ny, bx, ny);
-      } else {
-        pen.curve(bx + d * 200, y, bx + d * 260, y + 120, bx + d * 300, y + 200);
-      }
+    const sw = parseFloat(getComputedStyle($('.ribbon__main', svg)).strokeWidth) || 20;
+    const pad = sw / 2 + 4;
+    const clampX = (v) => Math.min(W - pad, Math.max(pad, v));
+    const nodes = $$('[data-svc]', wrap).map((el) => {
+      const ic = $('.svc__icon', el);
+      const t = $('.svc__title', el);
+      return { x: el.offsetLeft + ic.offsetLeft + ic.offsetWidth / 2, y: el.offsetTop + ic.offsetTop + ic.offsetHeight / 2, h: ic.offsetHeight, top: el.offsetTop + t.offsetTop, bottom: el.offsetTop + el.offsetHeight, left: el.offsetLeft + t.offsetLeft, right: el.offsetLeft + t.offsetLeft + t.offsetWidth, tBottom: el.offsetTop + t.offsetTop + t.offsetHeight };
     });
+    const first = nodes[0];
+    const sy = first.top - (narrow ? 80 : 170);
+    const pen = new Pen(W - pad, sy);
+    pen.bounds = [pad, W - pad];
+    // ingresso: dal bordo destro scivola verso sinistra e scende nell'icona
+    pen.curve(W - pad - Math.abs(W - first.x) * 0.55, sy, first.x, first.y - (first.y - sy) * 0.75, first.x, first.y);
+
+    const kinds = ['loop', 's', 'wide', 'loop', 's'];
+    for (let k = 0; k < nodes.length - 1; k++) {
+      const a = nodes[k];
+      const b = nodes[k + 1];
+      const dy = b.y - a.y;
+      const dx = b.x - a.x;
+      const sg = Math.sign(dx) || 1;
+      const gapMid = (a.bottom + b.top) / 2;
+      const kind = narrow ? (k % 2 ? 's' : 'wide') : kinds[k % kinds.length];
+      if (kind === 's') {
+        pen.curve(a.x, a.y + dy * 0.6, b.x, b.y - dy * 0.6, b.x, b.y);
+      } else if (kind === 'wide') {
+        // scende, corre in orizzontale a metà strada, poi si tuffa nell'icona
+        const mx = clampX((a.x + b.x) / 2);
+        pen.curve(a.x, a.y + dy * 0.4, mx - sg * Math.abs(dx) * 0.32, gapMid, mx, gapMid)
+          .curve(mx + sg * Math.abs(dx) * 0.32, gapMid, b.x, b.y - dy * 0.4, b.x, b.y);
+      } else if (kind === 'swoop') {
+        // supera la voce successiva, gira largo e torna indietro verso l'icona
+        const ox = clampX(b.x + sg * W * 0.2);
+        const oy = gapMid + dy * 0.08;
+        pen.curve(a.x, a.y + dy * 0.45, ox - sg * W * 0.12, oy - dy * 0.05, ox, oy)
+          .curve(ox + sg * W * 0.08, oy + dy * 0.12, b.x + sg * W * 0.06, b.y - dy * 0.45, b.x, b.y);
+      } else {
+        // ricciolo dentro una lunga diagonale: la linea scende verso la voce
+        // successiva, a metà strada si arrotola su se stessa e prosegue
+        const gap = b.top - a.bottom;
+        if (gap < 150) {
+          pen.curve(a.x, a.y + dy * 0.6, b.x, b.y - dy * 0.6, b.x, b.y);
+        } else {
+          const th = Math.atan2(dy * 0.35, dx || 1);
+          const dir = [Math.cos(th), Math.sin(th)];
+          const len = Math.min(W * 0.12, 175);
+          const tall = Math.min(gap * 0.42, 150);
+          const side = dir[0] >= 0 ? 1 : -1; // l'ovale sale sopra la linea
+          const my = a.bottom + gap * 0.62;
+          const mx = Math.min(W - pad - len * 1.3, Math.max(pad + len * 1.3, (a.x + b.x) / 2 - dir[0] * len * 0.62));
+          pen.curve(a.x, a.y + (my - a.y) * 0.75, mx - dir[0] * len * 0.9, my - dir[1] * len * 0.9, mx, my)
+            .curl(th * 180 / Math.PI, len, tall, side);
+          pen.curve(pen.x + dir[0] * len * 0.8, pen.y + dir[1] * len * 0.8, b.x, b.y - (b.y - pen.y) * 0.8, b.x, b.y);
+        }
+      }
+    }
+    // uscita: scende dall'ultima icona e si chiude verso sinistra, dentro lo schermo
+    const last = nodes[nodes.length - 1];
+    const endY = last.bottom + (narrow ? 70 : 150);
+    pen.curve(last.x, last.y + (endY - last.y) * 0.7, last.x - Math.abs(last.x - pad) * 0.35, endY, pad, endY);
     setRibbon('snake', svg, pen.d);
   }
 

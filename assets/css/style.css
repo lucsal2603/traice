@@ -230,16 +230,20 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 .services { position: relative; padding: 0 var(--pad) clamp(100px, 16vh, 180px); }
 .services__head { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; align-items: start; margin-bottom: clamp(60px, 10vh, 120px); }
 .services__head .display { max-width: 9ch; }
-.snake { position: relative; display: flex; flex-direction: column; gap: clamp(110px, 17vh, 200px); padding: 40px 0 60px; }
+.snake { position: relative; display: flex; flex-direction: column; gap: clamp(110px, 17vh, 200px); padding: clamp(120px, 16vh, 200px) 0 clamp(200px, 24vh, 260px); }
 .ribbon--snake { z-index: 0; }
-.svc { position: relative; z-index: 1; width: fit-content; max-width: 100%; }
-.svc--r { margin-left: auto; text-align: right; }
+.ribbon--snake .ribbon__ghost { stroke: rgba(61, 107, 255, .2); }
+/* ogni voce ha la sua posizione orizzontale (--x), così il filo cambia strada */
+.svc {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: fit-content; margin-left: var(--x, 0); max-width: calc(100% - var(--x, 0));
+}
 .svc__title {
   display: flex; flex-wrap: wrap; align-items: center; gap: .16em;
-  font-weight: 850; font-stretch: 62%; text-transform: uppercase; color: var(--blue-hi);
-  font-size: clamp(3rem, 1.2rem + 6.4vw, 8rem); line-height: .9;
+  font-weight: 850; font-stretch: 62%; text-transform: uppercase; color: var(--cream);
+  font-size: clamp(2.6rem, 1rem + 4.9vw, 6.2rem); line-height: .9;
 }
-.svc--r .svc__title { justify-content: flex-end; }
 .svc__icon {
   display: inline-grid; place-items: center; flex: none;
   width: .86em; height: .86em; border-radius: .16em;
@@ -247,17 +251,19 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
   box-shadow: .05em .05em 0 var(--cream);
 }
 .svc:nth-child(odd) .svc__icon { transform: rotate(6deg); }
+/* più spazio sopra le voci precedute da un ricciolo */
+.svc[data-far] { margin-top: clamp(120px, 20vh, 220px); }
 .svc__icon svg { width: 62%; height: 62%; }
 .svc__icon path, .svc__icon circle { fill: none; stroke: var(--cream); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .pill {
-  display: inline-block; margin-top: 10px;
+  align-self: flex-end; margin: 10px -1rem 0 0;
   max-width: 34ch; text-align: left;
   background: var(--bg-2); color: var(--cream);
   border: 1.5px solid var(--blue-hi); border-radius: 999px;
   padding: 10px 20px; font-size: .95rem; line-height: 1.35;
   transform: rotate(-2.5deg);
 }
-.svc--r .pill { transform: rotate(2.5deg); }
+.svc:nth-child(even) .pill { transform: rotate(2deg); }
 
 /* ---------- Settori ---------- */
 
@@ -405,8 +411,9 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
   .nav.menu-open { color: var(--cream); }
   .nav.menu-open .nav__logo span { color: var(--ink); }
   .services__head, .sectors__head { grid-template-columns: 1fr; }
-  .svc--r { margin-left: 0; text-align: left; }
-  .svc--r .svc__title { justify-content: flex-start; }
+  .svc { margin-left: calc(var(--x, 0) * .35); max-width: 100%; }
+  .svc[data-far] { margin-top: 0; }
+  .pill { margin-right: 0; }
   .numbers__grid { grid-template-columns: 1fr; }
   .footer__mid { grid-template-columns: 1fr; justify-items: start; }
   .footer__mid .footer__small:last-child { text-align: left; }
