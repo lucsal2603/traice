@@ -106,8 +106,12 @@ function traice_geo_config() {
     return null;
 }
 
-function traice_geo_active_config() {
-    if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed()) {
+function traice_geo_active_config($check_feed = true) {
+    if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return null;
+    }
+    // is_feed() funziona solo dopo che WordPress ha letto la richiesta: non va usato su "init"
+    if ($check_feed && did_action('wp') && is_feed()) {
         return null;
     }
     $cfg = traice_geo_config();
@@ -126,7 +130,7 @@ add_action('init', function () {
     if (traice_geo_request_path() !== '/llms.txt') {
         return;
     }
-    $cfg = traice_geo_active_config();
+    $cfg = traice_geo_active_config(false);
     if (!$cfg || empty($cfg['global']['llms']) || !is_string($cfg['global']['llms'])) {
         return;
     }

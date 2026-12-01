@@ -59,5 +59,12 @@ $r3 = $r; $r3['meta'] = array('description' => 'Prezzi da $100 \\1');
 $out3 = traice_geo_apply_html($html, $r3);
 check(strpos($out3, 'content="Prezzi da $100 \\1"') !== false, 'dollaro e backslash');
 
+// $ e \ nel titolo
+$r4 = $r; $r4['title'] = 'Camere da $120 \\1';
+$out4 = traice_geo_apply_html($html, $r4);
+check(strpos($out4, '<title>Camere da $120 \\1</title>') !== false, 'titolo con dollaro');
+$out5 = traice_geo_apply_html('<html><head></head><body></body></html>', $r4);
+check(strpos($out5, '<title>Camere da $120 \\1</title>') !== false, 'titolo aggiunto con dollaro');
+
 if ($fails) { echo "FALLITI: $fails\n"; exit(1); }
 echo "OK\n";

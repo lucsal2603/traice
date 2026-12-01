@@ -245,10 +245,12 @@ function traice_geo_apply_html($html, $r) {
         return $html;
     }
     if ($r['title'] !== null) {
+        // $ e \ nel titolo non devono essere letti come riferimenti della regex
+        $title = '<title>' . traice_geo_esc($r['title']) . '</title>';
         $count = 0;
-        $html = preg_replace('#<title\b[^>]*>.*?</title>#is', '<title>' . traice_geo_esc($r['title']) . '</title>', $html, 1, $count);
+        $html = preg_replace_callback('#<title\b[^>]*>.*?</title>#is', function () use ($title) { return $title; }, $html, 1, $count);
         if (!$count) {
-            $html = preg_replace('#</head>#i', '<title>' . traice_geo_esc($r['title']) . '</title></head>', $html, 1);
+            $html = preg_replace_callback('#</head>#i', function () use ($title) { return $title . '</head>'; }, $html, 1);
         }
     }
     foreach (array_keys($r['meta']) as $k) {
@@ -256,7 +258,7 @@ function traice_geo_apply_html($html, $r) {
         $html = preg_replace('#<meta\b[^>]*\b' . $attr . '\s*=\s*["\']' . preg_quote($k, '#') . '["\'][^>]*>\s*#i', '', $html);
     }
     $head = traice_geo_head_html($r);
-    $html = preg_replace('#</head>#i', str_replace(array('\\', '$'), array('\\\\', '\\$'), $head) . '</head>', $html, 1);
+    $html = preg_replace_callback('#</head>#i', function () use ($head) { return $head . '</head>'; }, $html, 1);
 
     foreach ($r['blocks'] as $b) {
         $html = traice_geo_insert_block($html, $b);
