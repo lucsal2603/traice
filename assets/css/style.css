@@ -282,7 +282,7 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 .sectors { padding: 0 var(--pad) clamp(100px, 16vh, 180px); }
 .sectors__head { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; align-items: start; margin-bottom: clamp(48px, 8vh, 96px); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
-.card { display: grid; gap: 14px; }
+.card { display: grid; gap: 14px; align-content: start; }
 .cards-nav { display: none; }
 .card__media {
   position: relative; overflow: hidden;
@@ -491,3 +491,10 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* link alle pagine di settore dentro le card */
+.card__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding-left: 2px; font-weight: 650; font-size: .92rem; color: var(--cream); }
+.card__more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease-out); }
+.card__more:hover { color: var(--blue-hi); }
+.card__more:hover svg { transform: translateX(4px); }
+.form__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

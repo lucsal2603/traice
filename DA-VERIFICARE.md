@@ -38,3 +38,11 @@ Il form invia le richieste a `info@traice.it` tramite il servizio FormSubmit (fo
 ## Scheda cliente (traice.it/scheda/)
 - Invia a info@traice.it tramite FormSubmit, come il form contatti: serve che FormSubmit sia attivato (primo invio dal sito e conferma via email).
 - Raccoglie dati del referente: serve una privacy policy sul sito prima di mandarla ai clienti.
+
+## Privacy (traice.it/privacy/)
+- Il titolare è indicato come "TrAIce" con email info@traice.it: quando la società esiste vanno aggiunti ragione sociale, sede e P.IVA.
+- Tempi di conservazione (24 mesi per le richieste non diventate clienti) da confermare.
+- Farla rivedere da un professionista prima di avere clienti.
+
+## Frequenza del monitoraggio
+- Il sito ora dice "ogni settimana" (prima "ogni giorno"). Senza chiavi API il controllo settimanale lo fa Grok; ChatGPT, Gemini e Perplexity vanno interrogati a mano o con le chiavi API.

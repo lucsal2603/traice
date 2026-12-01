@@ -1,33 +1,14 @@
-# TrAIce: il sito è aperto a motori di ricerca e assistenti AI
+# TrAIce: il sito è aperto a tutti i motori di ricerca e a tutti gli assistenti AI
+# (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended...).
+# Le regole valgono per tutti: un gruppo dedicato a un bot farebbe ignorare queste esclusioni.
 User-agent: *
 Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
 Disallow: /tests/
 Disallow: /app/
 Disallow: /analisi/
 Disallow: /clienti/
 Disallow: /scheda/
 Disallow: /integrations/
+Disallow: /tag/demo/
 
 Sitemap: https://traice.it/sitemap.xml
