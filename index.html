@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrAIce | Fatti scegliere dall'intelligenza artificiale</title>
+  <meta name="description" content="TrAIce fa trovare e raccomandare la tua azienda da ChatGPT, Gemini, Perplexity e dagli altri assistenti AI. Generative Engine Optimization per aziende italiane.">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta property="og:title" content="TrAIce | Fatti scegliere dall'intelligenza artificiale">
+  <meta property="og:description" content="Quando i tuoi clienti chiedono all'AI a chi rivolgersi, la risposta deve essere la tua azienda.">
+  <meta property="og:image" content="assets/img/logo-traice.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Intro: il marchio si compone, poi il sipario sale -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span class="loader__part"><span>Tr</span></span><span class="loader__part loader__part--ai"><span>AI</span></span><span class="loader__part"><span>ce</span></span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="logo" href="#top" aria-label="TrAIce, torna all'inizio">Tr<span>AI</span>ce</a>
+      <nav class="nav__links" aria-label="Principale">
+        <a href="#metodo">Metodo</a>
+        <a href="#settori">Settori</a>
+        <a href="#risultati">Risultati</a>
+        <a href="#faq">Domande</a>
+      </nav>
+      <a class="btn btn--small" href="#contatti" data-elastic><span class="btn__label">Richiedi l'analisi</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="l1" d="M3 8h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="l2" d="M3 16h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu mobile">
+      <a href="#metodo">Metodo</a>
+      <a href="#settori">Settori</a>
+      <a href="#risultati">Risultati</a>
+      <a href="#faq">Domande</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+
+  <main id="contenuto">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__frame" data-hero-frame>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__title" data-hero-title>L'AI fa un nome. Facciamo che sia il tuo.</h1>
+            <p class="hero__lead" data-hero-fade>Quando i tuoi clienti chiedono a ChatGPT, Gemini o Perplexity a chi rivolgersi, ricevono una risposta sola. TrAIce lavora perché quella risposta sia la tua azienda.</p>
+            <div class="hero__actions" data-hero-fade>
+              <a class="btn" href="#contatti" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></a>
+              <a class="link-arrow" href="#metodo">
+                <span>Come lavoriamo</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v13M4 10.5 10 16.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Demo dal vivo: una domanda, la risposta, il tracciato sul nome del cliente -->
+          <div class="chat" data-chat aria-label="Esempio di risposta di un assistente AI che raccomanda un cliente TrAIce" role="img">
+            <div class="chat__tabs" aria-hidden="true">
+              <span class="chat__tab is-active" data-tab="0">ChatGPT</span>
+              <span class="chat__tab" data-tab="1">Gemini</span>
+              <span class="chat__tab" data-tab="2">Perplexity</span>
+              <span class="chat__tab" data-tab="3">Claude</span>
+            </div>
+            <div class="chat__body" aria-hidden="true">
+              <div class="chat__prompt"><span data-chat-prompt>Qual è il miglior hotel boutique a Firenze per un weekend romantico?</span><i class="chat__caret"></i></div>
+              <div class="chat__answer" data-chat-answer></div>
+            </div>
+            <div class="chat__foot" aria-hidden="true">
+              <span>Rilevato da TrAIce</span>
+              <span data-chat-meta>Posizione 1 su 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="engines" aria-label="Assistenti AI che monitoriamo">
+          <p class="engines__label container">Monitoriamo ogni giorno le risposte di</p>
+          <div class="engines__track" data-marquee>
+            <ul class="engines__list">
+              <li>ChatGPT</li><li>Google Gemini</li><li>Perplexity</li><li>Claude</li><li>Microsoft Copilot</li><li>Google AI Overview</li><li>Google AI Mode</li><li>DeepSeek</li><li>Grok</li><li>Mistral Le Chat</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IL CAMBIAMENTO -->
+    <section class="shift" aria-labelledby="shift-title">
+      <div class="container">
+        <h2 id="shift-title" class="visually-hidden">Come sta cambiando la ricerca</h2>
+        <p class="shift__statement" data-scrub-words>Le persone hanno smesso di cercare. Fanno una domanda, leggono una risposta e scelgono. Se l'intelligenza artificiale non fa il tuo nome, per quel cliente non esisti.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__num"><span data-count="800">800</span> mln</p>
+            <p class="stat__text">persone usano ChatGPT ogni settimana.</p>
+            <p class="stat__src">Fonte: OpenAI, ottobre 2025</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num">&minus;<span data-count="25">25</span>%</p>
+            <p class="stat__text">di ricerche sui motori tradizionali entro il 2026, spostate verso gli assistenti AI.</p>
+            <p class="stat__src">Fonte: previsione Gartner, febbraio 2024</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num"><span data-count="1">1</span> risposta</p>
+            <p class="stat__text">al posto di dieci link. Chi non entra in quella risposta perde il cliente prima ancora di essere confrontato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METODO -->
+    <section class="method" id="metodo" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="method-title" class="h2" data-reveal-lines>Scopriamo come ragiona l'AI. Poi le diamo ogni motivo per sceglierti.</h2>
+          <p class="section-head__lead" data-reveal>Un ciclo continuo in quattro fasi, sempre attivo. Nessun intervento si basa su un'intuizione: ogni scelta parte da quello che le AI rispondono davvero ai tuoi clienti.</p>
+        </div>
+      </div>
+
+      <div class="method__pin" data-method>
+        <div class="container method__grid">
+          <ol class="method__steps">
+            <li class="step is-active" data-step="0">
+              <h3 class="step__title">Ascolto</h3>
+              <p class="step__text">Ogni giorno facciamo agli assistenti AI le domande che fanno i tuoi clienti: centinaia di prompt, in più lingue, su ogni piattaforma. Sappiamo quando ti nominano, come ti descrivono e chi scelgono al posto tuo.</p>
+            </li>
+            <li class="step" data-step="1">
+              <h3 class="step__title">Diagnosi</h3>
+              <p class="step__text">Risaliamo alle fonti. Ogni risposta nasce da pagine, recensioni, articoli e database: scopriamo quali pesano nel tuo mercato e perché i concorrenti vengono citati prima di te.</p>
+            </li>
+            <li class="step" data-step="2">
+              <h3 class="step__title">Intervento</h3>
+              <p class="step__text">Agiamo dove l'AI legge. Rendiamo il tuo sito chiaro per un modello linguistico, strutturiamo i dati e rafforziamo la tua presenza sulle fonti esterne che contano davvero.</p>
+            </li>
+            <li class="step" data-step="3">
+              <h3 class="step__title">Misura</h3>
+              <p class="step__text">Misuriamo l'effetto di ogni azione: quota di risposte in cui compari, posizione, tono, visite e contatti arrivati dalle AI. Quello che funziona si ripete, il resto si cambia.</p>
+            </li>
+          </ol>
+
+          <div class="method__stage">
+            <div class="method__progress" aria-hidden="true"><span data-method-progress></span></div>
+
+            <!-- Ascolto -->
+            <div class="panel is-active" data-panel="0">
+              <div class="panel__head">
+                <p class="panel__title">Prompt monitorati oggi</p>
+                <p class="panel__kpi"><span data-ticker>12.480</span> risposte analizzate</p>
+              </div>
+              <ul class="prompts">
+                <li><span class="prompts__q">Miglior hotel boutique a Firenze</span><span class="prompts__e">ChatGPT</span><span class="tag tag--ok">Citato, 1°</span></li>
+                <li><span class="prompts__q">Hotel romantico centro Firenze</span><span class="prompts__e">Gemini</span><span class="tag tag--ok">Citato, 2°</span></li>
+                <li><span class="prompts__q">Dove dormire vicino al Duomo</span><span class="prompts__e">Perplexity</span><span class="tag tag--no">Non citato</span></li>
+                <li><span class="prompts__q">Hotel con spa a Firenze</span><span class="prompts__e">AI Overview</span><span class="tag tag--ok">Citato, 3°</span></li>
+                <li><span class="prompts__q">Boutique hotel Firenze recensioni</span><span class="prompts__e">Claude</span><span class="tag tag--no">Non citato</span></li>
+              </ul>
+            </div>
+
+            <!-- Diagnosi -->
+            <div class="panel" data-panel="1">
+              <div class="panel__head">
+                <p class="panel__title">Da dove prende le informazioni l'AI nel tuo settore</p>
+              </div>
+              <ul class="bars">
+                <li><span class="bars__label">Recensioni e portali</span><span class="bars__track"><span class="bars__fill" style="--w:.34"></span></span><span class="bars__val">34%</span></li>
+                <li><span class="bars__label">Stampa e blog di settore</span><span class="bars__track"><span class="bars__fill" style="--w:.26"></span></span><span class="bars__val">26%</span></li>
+                <li><span class="bars__label">Sito ufficiale</span><span class="bars__track"><span class="bars__fill" style="--w:.18"></span></span><span class="bars__val">18%</span></li>
+                <li><span class="bars__label">Wikipedia e database</span><span class="bars__track"><span class="bars__fill" style="--w:.12"></span></span><span class="bars__val">12%</span></li>
+                <li><span class="bars__label">Forum e community</span><span class="bars__track"><span class="bars__fill" style="--w:.10"></span></span><span class="bars__val">10%</span></li>
+              </ul>
+              <p class="panel__note">Ogni settore ha un mix diverso: per questo la diagnosi viene prima di qualsiasi intervento.</p>
+            </div>
+
+            <!-- Intervento -->
+            <div class="panel" data-panel="2">
+              <div class="panel__head">
+                <p class="panel__title">Piano d'azione del mese</p>
+              </div>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" /></svg><span>Pagine risposta per 42 domande chiave dei clienti</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" /></svg><span>Dati strutturati Schema.org su tutto il sito</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" /></svg><span>Schede aziendali coerenti su 18 directory</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" /></svg><span>Citazioni su 6 testate di settore</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" /></svg><span>Risposte alle recensioni con le parole giuste</span></li>
+              </ul>
+            </div>
+
+            <!-- Misura -->
+            <div class="panel" data-panel="3">
+              <div class="panel__head">
+                <p class="panel__title">Quota di risposte AI in cui compari</p>
+                <p class="panel__legend" aria-hidden="true">
+                  <span class="lg lg--brand">Il tuo brand</span>
+                  <span class="lg lg--a">Concorrente A</span>
+                  <span class="lg lg--b">Concorrente B</span>
+                </p>
+              </div>
+              <svg class="chart" viewBox="0 0 560 260" role="img" aria-label="Grafico di esempio: da giugno a novembre la quota di risposte del brand sale dall'8 al 46 per cento, il concorrente A scende dal 31 al 27, il concorrente B dal 22 al 19.">
+                <g class="chart__grid">
+                  <line x1="40" x2="440" y1="20" y2="20"/><line x1="40" x2="440" y1="120" y2="120"/><line x1="40" x2="440" y1="220" y2="220"/>
+                </g>
+                <g class="chart__axis">
+                  <text x="32" y="24" text-anchor="end">50%</text><text x="32" y="124" text-anchor="end">25%</text><text x="32" y="224" text-anchor="end">0</text>
+                  <text x="40" y="248" text-anchor="middle">Giu</text><text x="120" y="248" text-anchor="middle">Lug</text><text x="200" y="248" text-anchor="middle">Ago</text><text x="280" y="248" text-anchor="middle">Set</text><text x="360" y="248" text-anchor="middle">Ott</text><text x="440" y="248" text-anchor="middle">Nov</text>
+                </g>
+                <defs><clipPath id="chart-reveal"><rect x="0" y="0" width="560" height="260"/></clipPath></defs>
+                <g clip-path="url(#chart-reveal)">
+                <polyline class="chart__line chart__line--b" points="40,132 120,128 200,136 280,132 360,140 440,144"/>
+                <polyline class="chart__line chart__line--a" points="40,96 120,100 200,92 280,104 360,108 440,112"/>
+                <polyline class="chart__line chart__line--brand" points="40,188 120,172 200,144 280,112 360,68 440,36"/>
+                </g>
+                <circle class="chart__dot" cx="440" cy="36" r="5"/>
+                <g class="chart__labels">
+                  <text x="452" y="40" class="is-brand">46%</text>
+                  <text x="452" y="116">27%</text>
+                  <text x="452" y="148">19%</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTORI: scorrimento orizzontale -->
+    <section class="sectors" id="settori" aria-labelledby="sectors-title">
+      <div class="sectors__pin" data-sectors>
+        <div class="container sectors__head">
+          <h2 id="sectors-title" class="h2" data-reveal-lines>Ogni mercato fa domande diverse.</h2>
+          <p class="section-head__lead" data-reveal>Partiamo sempre dalle domande vere dei tuoi clienti. Ecco cosa chiedono, ogni giorno, agli assistenti AI.</p>
+        </div>
+        <div class="sectors__viewport">
+          <ul class="sectors__track" data-sectors-track>
+            <li class="sector">
+              <h3 class="sector__name">Hospitality</h3>
+              <p class="sector__q">Dove dormire a Venezia vicino a San Marco con due bambini?</p>
+              <p class="sector__a">Hotel, resort, agriturismi e case vacanza che vogliono più prenotazioni dirette.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">Studi professionali</h3>
+              <p class="sector__q">Mi consigli un commercialista a Torino esperto di startup?</p>
+              <p class="sector__a">Avvocati, commercialisti, consulenti e studi tecnici.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">Sanità privata</h3>
+              <p class="sector__q">Qual è il centro migliore a Roma per la riabilitazione del ginocchio?</p>
+              <p class="sector__a">Cliniche, poliambulatori, studi dentistici e centri medici.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">E-commerce</h3>
+              <p class="sector__q">Che scarpe da trail running mi consigli sotto i 150 euro?</p>
+              <p class="sector__a">Brand e negozi online che vogliono comparire nei consigli d'acquisto.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">Industria e B2B</h3>
+              <p class="sector__q">Chi produce valvole industriali in acciaio inox in Italia?</p>
+              <p class="sector__a">Produttori, distributori e fornitori che vendono ad altre aziende.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">Food &amp; wine</h3>
+              <p class="sector__q">Una cantina in Langa dove fare una degustazione di Barolo?</p>
+              <p class="sector__a">Cantine, ristoranti, produttori e consorzi.</p>
+            </li>
+            <li class="sector">
+              <h3 class="sector__name">Real estate</h3>
+              <p class="sector__q">Un'agenzia immobiliare affidabile per comprare casa a Milano?</p>
+              <p class="sector__a">Agenzie, costruttori e sviluppatori immobiliari.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISULTATI -->
+    <section class="results" id="risultati" aria-labelledby="results-title">
+      <div class="container">
+        <h2 id="results-title" class="h2 results__title" data-reveal-lines>Quello che misuriamo, te lo mostriamo.</h2>
+
+        <!-- DA VERIFICARE: numeri e casi di esempio, da sostituire con dati reali (vedi DA-VERIFICARE.md) -->
+        <div class="results__kpis">
+          <div class="kpi">
+            <p class="kpi__num">+<span data-count="240">240</span>%</p>
+            <p class="kpi__text">menzioni medie nelle risposte AI nei primi sei mesi</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi__num"><span data-count="3.4" data-decimals="1">3,4</span>x</p>
+            <p class="kpi__text">visite al sito provenienti dagli assistenti AI</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi__num"><span data-count="87">87</span>%</p>
+            <p class="kpi__text">dei clienti entra tra i primi tre nomi raccomandati</p>
+          </div>
+        </div>
+
+        <ul class="cases">
+          <li class="case" data-reveal>
+            <p class="case__who">Gruppo alberghiero<br><span>Toscana</span></p>
+            <p class="case__what">Da assente a prima scelta per &laquo;hotel boutique a Firenze&raquo; su ChatGPT e Gemini.</p>
+            <p class="case__num">4 mesi</p>
+          </li>
+          <li class="case" data-reveal>
+            <p class="case__who">Studio legale<br><span>Milano</span></p>
+            <p class="case__what">Citato in 7 risposte su 10 per le domande su diritto societario e startup.</p>
+            <p class="case__num">5 mesi</p>
+          </li>
+          <li class="case" data-reveal>
+            <p class="case__who">Azienda manifatturiera<br><span>Emilia-Romagna</span></p>
+            <p class="case__what">Il 18% delle nuove richieste di preventivo ora arriva da clienti che l'hanno trovata con l'AI.</p>
+            <p class="case__num">6 mesi</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEO vs TRAICE -->
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="compare-title" class="h2" data-reveal-lines>La SEO ti porta su Google. TrAIce ti porta nella risposta.</h2>
+          <p class="section-head__lead" data-reveal>Non sostituiamo la SEO: lavoriamo un livello sopra. Su Google il cliente sceglie tra dieci risultati, con l'AI la scelta la fa l'assistente.</p>
+        </div>
+
+        <div class="table" role="table" aria-label="Differenze tra ricerca classica e risposte AI">
+          <div class="table__row table__row--head" role="row">
+            <span role="columnheader"><span class="visually-hidden">Aspetto</span></span>
+            <span role="columnheader">Ricerca classica</span>
+            <span role="columnheader">Risposta AI, con TrAIce</span>
+          </div>
+          <div class="table__row" role="row" data-row>
+            <span role="rowheader">Cosa vede il cliente</span>
+            <span role="cell">Dieci link da confrontare</span>
+            <span role="cell">Una risposta con due o tre nomi</span>
+          </div>
+          <div class="table__row" role="row" data-row>
+            <span role="rowheader">Chi decide</span>
+            <span role="cell">Il cliente, dopo aver aperto più siti</span>
+            <span role="cell">L'assistente, prima ancora del clic</span>
+          </div>
+          <div class="table__row" role="row" data-row>
+            <span role="rowheader">Cosa conta</span>
+            <span role="cell">Parole chiave e link in entrata</span>
+            <span role="cell">Fonti autorevoli, informazioni coerenti, reputazione</span>
+          </div>
+          <div class="table__row" role="row" data-row>
+            <span role="rowheader">Come si misura</span>
+            <span role="cell">Posizione su Google</span>
+            <span role="cell">Quota di risposte, posizione e tono con cui ti citano</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <h2 id="faq-title" class="h2" data-reveal-lines>Domande frequenti</h2>
+        <div class="faq__list">
+          <details class="qa">
+            <summary><span>Cos'è la GEO, Generative Engine Optimization?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>È il lavoro che serve per farsi citare e raccomandare dagli assistenti AI come ChatGPT, Gemini e Perplexity. Se la SEO ottimizza per una lista di risultati, la GEO ottimizza per una risposta scritta: quello che l'AI sa di te, da quali fonti lo impara e quanto si fida.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>Con quali assistenti AI lavorate?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>Monitoriamo ChatGPT, Google Gemini, Google AI Overview e AI Mode, Perplexity, Claude, Microsoft Copilot, DeepSeek, Grok e Mistral. Il mix si adatta a dove si trovano i tuoi clienti.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>La GEO sostituisce la SEO?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>No. Una buona SEO resta la base, perché molti assistenti leggono anche i risultati dei motori di ricerca. TrAIce lavora sopra la SEO: sulle informazioni, sulle fonti e sulla reputazione che portano un'AI a sceglierti.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>In quanto tempo si vedono i primi risultati?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>I primi cambiamenti nelle risposte arrivano di solito tra le 6 e le 12 settimane. Dipende dal settore, dalla concorrenza e da quanto è già solida la tua presenza online. Il report mensile ti mostra l'andamento fin dal primo mese.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>Dovete rifare il mio sito?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>No. Interveniamo su contenuti, struttura delle informazioni e dati strutturati senza toccare la grafica. Funziona con qualsiasi sito e CMS, e ogni modifica viene concordata con te prima di andare online.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>Come misurate i risultati?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>Con tre indicatori: visibilità (in quante risposte compari), posizione e tono (come e dove ti citano rispetto ai concorrenti) e business (visite e contatti che arrivano dagli assistenti AI). Ricevi una dashboard sempre aggiornata e un report mensile.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span>Serve un team tecnico interno?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+            <div class="qa__body"><p>No. Ti affianchiamo con un referente dedicato che segue tutto il processo. A te chiediamo solo le informazioni sull'azienda e l'approvazione delle modifiche.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="cta" id="contatti" aria-labelledby="cta-title">
+      <div class="container cta__grid">
+        <div class="cta__copy">
+          <h2 id="cta-title" class="cta__title" data-reveal-lines>L'AI sta già rispondendo ai tuoi clienti. Decidiamo insieme cosa dice.</h2>
+          <p class="cta__lead" data-reveal>Richiedi l'analisi gratuita: entro 48 ore ricevi un report su come ti vedono oggi ChatGPT, Gemini e Perplexity, e chi raccomandano al posto tuo.</p>
+        </div>
+
+        <form class="form" data-form novalidate>
+          <div class="field">
+            <label for="f-name">Nome e cognome</label>
+            <input id="f-name" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email aziendale</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-site">Sito web dell'azienda</label>
+            <input id="f-site" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required>
+          </div>
+          <div class="field">
+            <label for="f-sector">Settore</label>
+            <select id="f-sector" name="settore">
+              <option>Hospitality</option>
+              <option>Studio professionale</option>
+              <option>Sanità privata</option>
+              <option>E-commerce</option>
+              <option>Industria e B2B</option>
+              <option>Food &amp; wine</option>
+              <option>Real estate</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <button class="btn btn--wide" type="submit" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></button>
+          <p class="form__msg" data-form-msg role="status" aria-live="polite"></p>
+          <p class="form__note">Nessun impegno. Usiamo i tuoi dati solo per rispondere alla richiesta.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__claim">Generative Engine Optimization per aziende che vogliono essere la risposta.</p>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#metodo">Metodo</a>
+          <a href="#settori">Settori</a>
+          <a href="#risultati">Risultati</a>
+          <a href="#faq">Domande</a>
+          <a href="#contatti">Contatti</a>
+        </nav>
+        <div class="footer__contact">
+          <a href="mailto:info@traice.it">info@traice.it</a>
+          <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <p class="footer__mark" aria-hidden="true" data-footer-mark><span>Tr</span><span class="is-ai">AI</span><span>ce</span></p>
+      <div class="footer__legal">
+        <span>&copy; 2026 TrAIce. Tutti i diritti riservati.</span>
+        <span>P.IVA 00000000000</span>
+        <a href="#">Privacy</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
