@@ -93,29 +93,36 @@
   }
 
   /* ---------------- Striscia: geometria ---------------- */
-  // Curva morbida che passa per tutti i punti (Catmull-Rom convertita in Bézier).
-  function smoothPath(pts) {
-    if (pts.length < 2) return '';
-    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i - 1] || pts[i];
-      const p1 = pts[i];
-      const p2 = pts[i + 1];
-      const p3 = pts[i + 2] || p2;
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  // Penna che disegna con poche Bézier cubiche dalle maniglie ampie, come una linea
+  // tracciata a mano: curve lunghe e riccioli ovali "corsivi", mai cerchi.
+  class Pen {
+    constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
+    move(x, y) { this.x = x; this.y = y; this.d += ` M${x.toFixed(1)},${y.toFixed(1)}`; return this; }
+    curve(x1, y1, x2, y2, x, y) {
+      this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+      this.x = x; this.y = y;
+      return this;
     }
-    return d;
-  }
-  // Un ricciolo: punti su un cerchio, un giro abbondante, nel verso indicato.
-  function loop(cx, cy, r, startDeg, dir = 1, turn = 1.12, steps = 9) {
-    const out = [];
-    for (let i = 0; i <= steps; i++) {
-      const a = (startDeg + dir * 360 * turn * (i / steps)) * Math.PI / 180;
-      out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    // Ricciolo corsivo: avanza nella direzione `deg`, sale di lato (side = 1 o -1),
+    // torna indietro incrociandosi e riparte nella stessa direzione.
+    // len = ingombro lungo la direzione, tall = altezza dell'ovale.
+    curl(deg, len, tall, side = 1) {
+      const a = deg * Math.PI / 180;
+      const t = [Math.cos(a), Math.sin(a)];
+      const n = [-Math.sin(a) * side, Math.cos(a) * side];
+      const o = [this.x, this.y];
+      const P = (u, v) => [o[0] + u * len * t[0] + v * tall * n[0], o[1] + u * len * t[1] + v * tall * n[1]];
+      const seg = [
+        [0.55, 0, 0.82, -0.22, 0.74, -0.66],
+        [0.68, -1.08, 0.26, -1.04, 0.3, -0.6],
+        [0.34, -0.16, 0.72, 0.04, 1.25, 0],
+      ];
+      seg.forEach(([u1, v1, u2, v2, u3, v3]) => {
+        const c1 = P(u1, v1); const c2 = P(u2, v2); const e = P(u3, v3);
+        this.curve(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+      });
+      return this;
     }
-    return out;
   }
 
   const ribbons = {};
@@ -135,78 +142,110 @@
     if (rb && rb.path) rb.path.style.strokeDashoffset = rb.L * (1 - rb.p);
   }
 
+  // Hero: due grandi archi ai lati, ognuno con un ricciolo ovale, che escono dallo schermo
   function buildHeroRibbon() {
     const svg = $('[data-ribbon="hero"]');
     const { width: w, height: h } = svg.getBoundingClientRect();
     if (w < 700) {
-      // su telefono un solo tratto sotto i bottoni, lontano dal testo
-      const pts = [[-60, h * 0.86], [w * 0.22, h * 0.76], ...loop(w * 0.52, h * 0.73, 24, 90, -1, 1.05, 8), [w * 0.8, h * 0.8], [w + 60, h * 0.72]];
-      setRibbon('hero', svg, smoothPath(pts));
+      const p = new Pen(-40, h * 0.9);
+      p.curve(w * 0.15, h * 0.88, w * 0.18, h * 0.78, w * 0.3, h * 0.78)
+        .curl(-8, w * 0.22, h * 0.12, 1)
+        .curve(w * 0.72, h * 0.76, w * 0.86, h * 0.86, w + 40, h * 0.8);
+      setRibbon('hero', svg, p.d);
       return;
     }
-    const r = Math.min(w * 0.042, 70);
-    const left = [[-80, h * 0.92], [w * 0.02, h * 0.8], [w * 0.05, h * 0.66], ...loop(w * 0.055, h * 0.52, r, 90, -1), [w * 0.015, h * 0.36], [-80, h * 0.26]];
-    const right = [[w + 80, h * 0.1], [w * 0.975, h * 0.2], ...loop(w * 0.95, h * 0.38, r, 270, 1), [w * 0.98, h * 0.58], [w + 80, h * 0.68]];
-    setRibbon('hero', svg, `${smoothPath(left)} ${smoothPath(right)}`);
+    const s = Math.min(w / 1440, h / 900);
+    const left = new Pen(-60, h * 1.02);
+    left.curve(w * 0.08, h * 0.92, w * 0.1, h * 0.78, w * 0.07, h * 0.66)
+      .curl(-100, 230 * s, 170 * s, -1)
+      .curve(w * 0.04, h * 0.3, w * 0.02, h * 0.2, -60, h * 0.1);
+    const right = new Pen(w + 60, -20);
+    right.curve(w * 0.93, h * 0.06, w * 0.9, h * 0.18, w * 0.935, h * 0.3)
+      .curl(78, 240 * s, 180 * s, -1)
+      .curve(w * 0.97, h * 0.78, w * 0.99, h * 0.84, w + 60, h * 0.92);
+    setRibbon('hero', svg, `${left.d} ${right.d}`);
   }
 
+  // Servizi: la linea corre sotto ogni voce da un lato all'altro, fa un ricciolo
+  // nello spazio libero accanto al titolo, esce dal bordo e rientra per la voce dopo.
   function buildSnakeRibbon() {
     const wrap = $('[data-snake]');
     const svg = $('[data-ribbon="snake"]', wrap);
-    const base = wrap.getBoundingClientRect();
-    const W = base.width;
+    const W = wrap.clientWidth;
     const items = $$('[data-svc]', wrap);
-    const pts = [];
     const narrow = W < 700;
+    let pen = null;
     items.forEach((el, i) => {
-      // offset* ignora le trasformazioni in corso (le animazioni d'ingresso)
+      // offset* ignora le trasformazioni delle animazioni d'ingresso
       const title = $('.svc__title', el);
       const pill = $('.pill', el);
       const y = el.offsetTop + pill.offsetTop + pill.offsetHeight / 2;
-      const isR = el.classList.contains('svc--r') && !narrow;
+      const tTop = el.offsetTop + title.offsetTop;
       const xl = el.offsetLeft + title.offsetLeft;
       const xr = xl + title.offsetWidth;
-      // Alterna il verso: destra→sinistra, poi sinistra→destra
-      const rtl = i % 2 === 0;
-      if (i === 0) pts.push([W + 60, y - 220], [W * 0.92, y - 120]);
-      const a = rtl ? [Math.min(W + 30, xr + 60), y] : [Math.max(-30, xl - 60), y];
-      const b = rtl ? [Math.max(-30, (isR ? xl : xl) - 50), y] : [Math.min(W + 30, xr + 50), y];
-      pts.push(a, [(a[0] * 2 + b[0]) / 3, y + 6], [(a[0] + b[0] * 2) / 3, y - 6], b);
+      const d = i % 2 === 0 ? -1 : 1; // verso di percorrenza della riga
+      const ax = d < 0 ? W + 40 : -40;
+      const bx = d < 0 ? -40 : W + 40;
+      if (!pen) {
+        pen = new Pen(W * 0.62, tTop - 140);
+        pen.curve(W * 0.86, tTop - 150, W + 120, y - 40, ax, y);
+      }
+      // spazio libero oltre il titolo, dove può stare il ricciolo
+      const tall = Math.min((y - tTop) * 1.05, narrow ? 90 : 190);
+      const len = Math.min(narrow ? 90 : 210, W * 0.16);
+      const free = d < 0 ? xl - 30 : W - xr - 30;
+      const canCurl = free > len * 1.35 + 30;
+      if (canCurl) {
+        const cx = d < 0 ? xl - 30 : xr + 30; // inizio del ricciolo
+        const span = Math.abs(cx - ax);
+        pen.curve(ax + d * span * 0.35, y + 14, cx - d * span * 0.3, y - 10, cx, y)
+          .curl(d < 0 ? 180 : 0, len, tall, 1);
+        const rest = Math.abs(bx - pen.x);
+        pen.curve(pen.x + d * rest * 0.4, y + 12, bx - d * rest * 0.3, y - 6, bx, y);
+      } else {
+        const span = Math.abs(bx - ax);
+        pen.curve(ax + d * span * 0.33, y + 18, bx - d * span * 0.33, y - 18, bx, y);
+      }
       const next = items[i + 1];
       if (next) {
-        const nt = $('.svc__title', next);
-        const nTop = next.offsetTop + nt.offsetTop;
-        const nxl = next.offsetLeft + nt.offsetLeft;
-        const nxr = nxl + nt.offsetWidth;
-        const nRtl = (i + 1) % 2 === 0;
-        const entryX = nRtl ? Math.min(W + 30, nxr + 60) : Math.max(-30, nxl - 60);
-        // ricciolo nel vuoto tra le due voci, poi corsa orizzontale e discesa lungo il bordo
-        const gapY = (y + nTop) / 2 + 10;
-        const lr = Math.max(26, Math.min(narrow ? 30 : 58, (nTop - y) * 0.22));
-        const cx = rtl ? Math.max(lr + 16, b[0] + lr + (narrow ? 20 : 60)) : Math.min(W - lr - 16, b[0] - lr - (narrow ? 20 : 60));
-        pts.push(...loop(cx, gapY - lr * 0.2, lr, 270, rtl ? -1 : 1, 1.05, 8));
-        pts.push([(cx + entryX) / 2, gapY + 6], [entryX, nTop - 24]);
+        const np = $('.pill', next);
+        const ny = next.offsetTop + np.offsetTop + np.offsetHeight / 2;
+        // grande arco fuori dal bordo, la linea rientra all'altezza della voce successiva
+        const reach = narrow ? 120 : 340;
+        pen.curve(bx + d * reach, y, bx + d * reach, ny, bx, ny);
       } else {
-        pts.push([rtl ? -80 : W + 80, y + 140]);
+        pen.curve(bx + d * 200, y, bx + d * 260, y + 120, bx + d * 300, y + 200);
       }
     });
-    setRibbon('snake', svg, smoothPath(pts));
+    setRibbon('snake', svg, pen.d);
   }
 
+  // Numeri: un'onda lunga che attraversa la sezione con un ricciolo al centro
   function buildSwoosh() {
     const svg = $('[data-ribbon="swoosh"]');
     const { width: w, height: h } = svg.getBoundingClientRect();
-    const top = Math.min(h * 0.16, 110);
-    const pts = [[-80, top * 1.6], [w * 0.18, top * 0.7], [w * 0.36, top * 1.1], ...loop(w * 0.5, top * 0.95, Math.min(60, top * 0.6), 90, -1, 1.05, 8), [w * 0.68, top * 0.7], [w * 0.86, top * 1.2], [w + 80, top * 0.4]];
-    setRibbon('swoosh', svg, smoothPath(pts));
+    const base = Math.min(h * 0.24, 170);
+    const tall = Math.min(base * 0.85, 140);
+    const p = new Pen(-60, base * 0.55);
+    p.curve(w * 0.14, base * 0.2, w * 0.3, base * 1.15, w * 0.44, base)
+      .curl(-4, Math.min(w * 0.13, 190), tall, 1)
+      .curve(w * 0.72, base * 0.85, w * 0.84, base * 0.15, w + 60, base * 0.45);
+    setRibbon('swoosh', svg, p.d);
   }
 
+  // Footer: una riga scritta a mano, con riccioli di misure diverse
   function buildFooterLoops() {
     const svg = $('[data-ribbon="footer"]');
     const { width: w, height: h } = svg.getBoundingClientRect();
-    const r = Math.min(w, h) * 0.09;
-    const pts = [[-80, h * 0.2], [w * 0.12, h * 0.12], ...loop(w * 0.22, h * 0.26, r, 270, 1), [w * 0.3, h * 0.48], [w * 0.42, h * 0.4], ...loop(w * 0.52, h * 0.22, r * 0.8, 180, 1), [w * 0.64, h * 0.34], [w * 0.74, h * 0.56], ...loop(w * 0.86, h * 0.44, r, 180, -1), [w * 0.95, h * 0.7], [w + 80, h * 0.62]];
-    setRibbon('footer', svg, smoothPath(pts));
+    const u = Math.min(w / 1440, 1.2);
+    const y = h * 0.52;
+    const p = new Pen(-60, y + 60 * u);
+    p.curve(w * 0.06, y + 80 * u, w * 0.1, y, w * 0.16, y - 20 * u)
+      .curl(-12, 300 * u, 330 * u, 1)
+      .curve(w * 0.48, y - 120 * u, w * 0.5, y + 40 * u, w * 0.58, y + 10 * u)
+      .curl(8, 240 * u, 260 * u, -1)
+      .curve(w * 0.84, y - 40 * u, w * 0.9, y - 160 * u, w + 60, y - 120 * u);
+    setRibbon('footer', svg, p.d);
   }
 
   function buildAllRibbons() {
@@ -398,13 +437,27 @@
     // in uscita dall'hero il titolo si allontana
     gsap.to('.hero__inner', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-    /* Chi siamo: il testo si colora parola per parola */
-    const fill = SplitText.create('[data-fill-words]', { type: 'words', wordsClass: 'word' });
-    gsap.set(fill.words, { color: '#B9CBFF' });
-    gsap.timeline({ scrollTrigger: { trigger: '[data-fill-words]', start: 'top 78%', end: 'bottom 45%', scrub: 0.5 } })
-      .to(fill.words, { color: '#0046FD', stagger: 0.1, duration: 0.4, ease: 'none' }, 0)
-      .to(fill.words, { color: '#0A0B0B', stagger: 0.1, duration: 0.4, ease: 'none' }, 0.35);
-    $$('.about [data-pop]').forEach((s) => popSticker(s, s));
+    /* Chi siamo: la sezione resta ferma e il testo si svela lettera per lettera.
+       Davanti alla fascia le lettere sono spente, nella fascia sono blu e sollevate,
+       dietro diventano piene. Le etichette saltano fuori quando la fascia le raggiunge. */
+    const fill = SplitText.create('[data-fill-words]', { type: 'words,chars', wordsClass: 'word', charsClass: 'char' });
+    const chars = fill.chars;
+    gsap.set(chars, { color: 'rgba(250, 246, 238, .16)' });
+    const st = 0.06;
+    const total = chars.length * st + 1.6;
+    const reveal = gsap.timeline({ defaults: { ease: 'none' } })
+      .to(chars, { color: '#3D6BFF', y: '-0.05em', duration: 0.5, stagger: st }, 0)
+      .to(chars, { color: '#FAF6EE', y: 0, duration: 0.7, stagger: st }, 0.75);
+    $$('.about [data-pop]').forEach((s, k) => {
+      reveal.fromTo(s, { scale: 0.2, autoAlpha: 0, rotate: k % 2 ? 24 : -24 }, { scale: 1, autoAlpha: 1, rotate: getComputedStyle(s).getPropertyValue('--r'), duration: total * 0.08, ease: 'back.out(2.6)' }, total * (0.22 + k * 0.26));
+    });
+    const aboutMM = gsap.matchMedia();
+    aboutMM.add('(min-width: 861px)', () => {
+      ScrollTrigger.create({ trigger: '.about', start: 'top top', end: '+=170%', pin: true, scrub: 0.6, animation: reveal, anticipatePin: 1 });
+    });
+    aboutMM.add('(max-width: 860px)', () => {
+      ScrollTrigger.create({ trigger: '[data-fill-words]', start: 'top 80%', end: 'bottom 35%', scrub: 0.6, animation: reveal });
+    });
 
     /* Titoli a righe */
     $$('[data-reveal-lines]').forEach((el) => {
