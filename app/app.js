@@ -1,65 +1,14 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
 import { openStore, ENGINES, isDemo, DAYS } from './data.js';
+import { renderGeo } from './geo.js';
+import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const pct = (v) => (v == null ? 'n.d.' : `${Math.round(v)}%`);
-const eur = (v) => (v ? new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v) : 'n.d.');
-const dayKey = (d) => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
-const shortDate = (k) => { const [y, m, d] = k.split('-'); return `${d}/${m}`; };
-const longDate = (k) => new Date(`${k}T12:00:00`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
 const ENG = Object.fromEntries(ENGINES.map((e) => [e.id, e]));
 
 let store;
 let state = { clients: [], results: [], since: '' };
-
-/* ---------------- Calcoli ---------------- */
-function lastDays(n) {
-  const out = [];
-  const now = new Date();
-  for (let i = n - 1; i >= 0; i--) out.push(dayKey(now.getTime() - i * 86400000));
-  return out;
-}
-
-function presence(rows) {
-  const ok = rows.filter((r) => !r.error);
-  const m = ok.filter((r) => r.mentioned);
-  const pos = m.filter((r) => r.position).map((r) => r.position);
-  return { answers: ok.length, mentions: m.length, pct: ok.length ? (100 * m.length) / ok.length : null, avgPos: pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : null };
-}
-
-function windowRows(rows, fromDaysAgo, toDaysAgo) {
-  const days = lastDays(fromDaysAgo);
-  const keep = new Set(days.slice(0, days.length - toDaysAgo));
-  return rows.filter((r) => keep.has(dayKey(r.asked_at)));
-}
-
-function trend(rows) {
-  const now = presence(windowRows(rows, 7, 0));
-  const before = presence(windowRows(rows, 14, 7));
-  return { ...now, delta: now.pct != null && before.pct != null ? now.pct - before.pct : null };
-}
-
-/** Presenza giornaliera in % come media mobile su 7 giorni, per gli ultimi n giorni. */
-function dailySeries(rows, n = DAYS) {
-  const days = lastDays(n + 6);
-  const byDay = new Map(days.map((d) => [d, { a: 0, m: 0 }]));
-  for (const r of rows) {
-    if (r.error) continue;
-    const b = byDay.get(dayKey(r.asked_at));
-    if (b) { b.a++; if (r.mentioned) b.m++; }
-  }
-  const vals = days.map((d) => byDay.get(d));
-  const out = [];
-  for (let i = 6; i < vals.length; i++) {
-    const w = vals.slice(i - 6, i + 1);
-    const a = w.reduce((s, x) => s + x.a, 0);
-    const m = w.reduce((s, x) => s + x.m, 0);
-    out.push({ day: days[i], value: a ? (100 * m) / a : null });
-  }
-  return out;
-}
 
 /* ---------------- Grafici ---------------- */
 function sparkline(values) {
@@ -176,7 +125,7 @@ function renderOverview() {
             <td>${esc(c.sector || '')}</td>
             <td class="num"><strong>${pct(t.pct)}</strong></td>
             <td>${deltaHtml(t.delta)}</td>
-            <td class="num">${t.avgPos ? t.avgPos.toFixed(1).replace('.', ',') : 'n.d.'}</td>
+            <td class="num">${fmtPos(t.avgPos)}</td>
             <td>${sparkline(s)}</td>
             <td><span class="status status--${esc(c.status)}">${esc(c.status)}</span></td>
           </tr>`).join('') || '<tr><td colspan="7" class="muted">Nessun cliente. Aggiungi il primo con "Nuovo cliente".</td></tr>'}
@@ -197,27 +146,20 @@ async function renderClient(slug) {
   const c = state.clients.find((x) => x.slug === slug);
   if (!c) { main().innerHTML = '<p class="muted">Cliente non trovato. <a href="#/">Torna alla panoramica</a></p>'; return; }
   main().innerHTML = '<p class="muted">Caricamento...</p>';
-  const [detail, answers] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10)]);
+  const [detail, answers, visits] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10), store.aiVisits(c.slug, new Date(Date.now() - 30 * 86400000).toISOString())]);
+  const VLABEL = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', copilot: 'Copilot', claude: 'Claude', deepseek: 'DeepSeek', grok: 'Grok', mistral: 'Mistral' };
+  const vCount = [...visits.reduce((m, v) => m.set(v.source, (m.get(v.source) || 0) + 1), new Map())].sort((x, y) => y[1] - x[1]);
+  const vMax = vCount.length ? vCount[0][1] : 1;
+  const vPrev = windowRows(visits.map((v) => ({ ...v, asked_at: v.visited_at })), 14, 7).length;
+  const vNow = windowRows(visits.map((v) => ({ ...v, asked_at: v.visited_at })), 7, 0).length;
   const rs = state.results.filter((r) => r.client_id === c.id);
   const t = trend(rs);
   const perEngine = ENGINES.map((e) => ({ e, t: trend(rs.filter((r) => r.engine === e.id)) }));
   const last30 = windowRows(rs, 30, 0).filter((r) => !r.error);
 
-  // concorrenti: quota di risposte in cui compaiono, ultimi 30 giorni
-  const compCount = new Map(detail.competitors.map((x) => [x.name, 0]));
-  for (const r of last30) for (const cm of r.competitors_mentioned || []) if (compCount.has(cm.name)) compCount.set(cm.name, compCount.get(cm.name) + 1);
-  const n30 = last30.length || 1;
-  const bars = [{ name: c.name, v: (100 * last30.filter((r) => r.mentioned).length) / n30, me: true }, ...[...compCount].map(([name, k]) => ({ name, v: (100 * k) / n30 }))].sort((a, b) => b.v - a.v);
-
-  // fonti più citate
-  const dom = new Map();
-  for (const r of last30) for (const s of r.sources || []) {
-    let d = null;
-    try { d = new URL(s.url || s.uri || s).hostname.replace(/^www\./, ''); } catch (e) { d = s.title || null; }
-    if (/vertexaisearch|googleusercontent/.test(d || '') && s.title) d = s.title;
-    if (d) dom.set(d, (dom.get(d) || 0) + 1);
-  }
-  const topDom = [...dom].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  // concorrenti e fonti, ultimi 30 giorni (stessi calcoli del report)
+  const bars = nameShares(last30, c.name, detail.competitors);
+  const topDom = topSources(last30, 8);
   const maxDom = topDom.length ? topDom[0][1] : 1;
 
   // ultimo esito di ogni domanda per assistente
@@ -241,6 +183,10 @@ async function renderClient(slug) {
       <div>
         <h1>${esc(c.name)} <span class="status status--${esc(c.status)}">${esc(c.status)}</span></h1>
         <p class="muted">${esc([c.sector, c.city].filter(Boolean).join(', '))}${c.website ? `, <a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\//, ''))}</a>` : ''}${c.monthly_fee ? `, canone ${eur(c.monthly_fee)} al mese` : ''}</p>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn--ghost" href="#/cliente/${encodeURIComponent(c.slug)}/geo">Configurazione GEO</a>
+        <a class="btn" href="report.html?cliente=${encodeURIComponent(c.slug)}">Report mensile</a>
       </div>
     </header>
 
@@ -272,6 +218,13 @@ async function renderClient(slug) {
         <ul class="bars bars--src">${topDom.map(([d, k]) => `<li><span class="bars__name">${esc(d)}</span><span class="bars__track"><span style="width:${((100 * k) / maxDom).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('') || '<li class="muted">Nessuna fonte registrata.</li>'}</ul>
       </section>
     </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Visite arrivate dalle AI, 30 giorni</h2><p class="muted small">${vNow} negli ultimi 7 giorni${vPrev ? `, ${vPrev} nei 7 precedenti` : ''}</p></div>
+      ${vCount.length ? `<div class="visits"><p class="visits__total"><strong>${visits.length.toLocaleString('it-IT')}</strong><span class="muted">visite da persone che hanno cliccato un link in una risposta AI</span></p>
+      <ul class="bars">${vCount.map(([src, k]) => `<li><span class="bars__name">${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * k) / vMax).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('')}</ul></div>`
+      : '<p class="muted small">Nessuna visita registrata. Le visite si contano quando il tag è installato e la configurazione GEO ha il campo "beacon" (l\'editor GEO lo aggiunge da solo quando Supabase è collegato).</p>'}
+    </section>
 
     <section class="panel">
       <h2>Domande monitorate</h2>
@@ -383,8 +336,13 @@ async function loadData() {
 }
 
 function route() {
-  const m = location.hash.match(/^#\/cliente\/([a-z0-9-]+)/);
   window.scrollTo(0, 0);
+  const g = location.hash.match(/^#\/cliente\/([a-z0-9-]+)\/geo$/);
+  if (g) {
+    const c = state.clients.find((x) => x.slug === g[1]);
+    if (c) { renderGeo(main(), c, { toast }); return; }
+  }
+  const m = location.hash.match(/^#\/cliente\/([a-z0-9-]+)/);
   if (m) renderClient(m[1]); else renderOverview();
 }
 

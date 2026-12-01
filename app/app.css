@@ -46,6 +46,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .page-head h1 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; font-stretch: 90%; letter-spacing: -.03em; line-height: 1.1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .page-head p { margin-top: 6px; }
+.head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+a.btn:hover { text-decoration: none; }
 .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 14px; color: var(--soft); }
 .back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
@@ -128,7 +130,7 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
 /* moduli */
 .inline-form { display: flex; gap: 8px; margin-top: 14px; }
 .inline-form input { flex: 1; }
-input, select { min-height: 40px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+input, select, textarea { min-height: 40px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
 input:focus, select:focus { border-color: var(--blue-hi); outline: none; }
 .stack-form { display: grid; gap: 12px; }
 .stack-form label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
@@ -181,3 +183,31 @@ dialog h2 { font-size: 20px; margin-bottom: 4px; }
   .bars li { grid-template-columns: minmax(90px, 40%) 1fr 42px; }
   .chart { height: 240px; }
 }
+
+/* editor GEO */
+textarea { width: 100%; padding: 10px 12px; line-height: 1.45; resize: vertical; font: inherit; color: var(--text); }
+.geo-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.geo-form .panel { display: grid; gap: 12px; }
+.geo-form .panel h2 { margin-bottom: 0; }
+.geo-form label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
+.geo-form label input, .geo-form label select, .geo-form label textarea { color: var(--text); font-size: 15px; }
+.geo-form .check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; }
+.geo-form .check input { min-height: 0; }
+.count { font-variant-numeric: tabular-nums; margin-left: 6px; color: var(--soft); }
+.count.over { color: var(--down); font-weight: 650; }
+.faq-list { display: grid; gap: 12px; }
+.faq-item { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.faq-item .btn { justify-self: start; }
+.geo-out { position: sticky; top: 76px; display: grid; gap: 10px; }
+.geo-out pre { margin: 0; max-height: 52vh; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: #CFE0FF; white-space: pre; }
+.geo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.geo-steps { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+[data-geo-msg].warn { color: #F2C46B; }
+@media (max-width: 900px) { .geo-cols { grid-template-columns: 1fr; } .geo-out { position: static; } }
+
+/* visite dalle AI */
+.visits { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 24px; align-items: center; margin-top: 6px; }
+.visits__total { display: grid; gap: 4px; }
+.visits__total strong { font-size: 38px; font-weight: 750; letter-spacing: -.02em; line-height: 1; }
+.visits__total span { font-size: 13px; }
+@media (max-width: 700px) { .visits { grid-template-columns: 1fr; } }

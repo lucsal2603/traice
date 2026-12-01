@@ -5,6 +5,9 @@ Il gestionale serve a voi due per seguire tutti i clienti in un posto solo:
 - **Panoramica**: clienti, canoni, presenza di ognuno nelle risposte delle AI e andamento.
 - **Scheda cliente**: presenza per assistente (ChatGPT, Perplexity, Gemini), grafico nel tempo, confronto con i concorrenti, siti da cui le AI prendono le informazioni, esito di ogni domanda monitorata, diario degli interventi, ultime risposte complete, tag da installare.
 - **Monitoraggio automatico**: ogni mattina un programma fa le domande di ogni cliente agli assistenti e salva le risposte.
+- **Report mensile**: dalla scheda cliente, "Report mensile". Due pagine A4 con presenza del mese rispetto al mese prima, andamento, domande, concorrenti, fonti, interventi e prossimi passi (proposti dai dati e modificabili). "Scarica PDF" lo salva pronto da mandare al cliente.
+- **Configurazione GEO**: dalla scheda cliente, "Configurazione GEO". Un modulo al posto del file JSON: tipo di attività (proposto in base al settore), dati dell'azienda, titolo e descrizione della home con il conteggio dei caratteri, FAQ, testo "In breve" e scheda llms.txt. Genera il file `ID.json` da caricare in `tag/sites/` su GitHub; se il file esiste già lo carica e conserva le parti che il modulo non gestisce.
+- **Visite dalle AI**: quante persone arrivano sul sito del cliente cliccando un link in una risposta di ChatGPT, Perplexity, Gemini e gli altri, divise per assistente.
 
 Indirizzo: `https://traice.it/app/` (finché il dominio non è attivo: `https://lucsal2603.github.io/traice/app/`).
 
@@ -37,7 +40,16 @@ Si può partire anche con uno solo: il programma usa solo gli assistenti di cui 
 
 I modelli predefiniti sono `gpt-5-mini`, `sonar` e `gemini-2.5-flash`. I nomi dei modelli cambiano spesso: si aggiornano senza toccare il codice, con le variabili `OPENAI_MODEL`, `PERPLEXITY_MODEL`, `GEMINI_MODEL` (vedi sotto).
 
-### 3. Monitoraggio automatico (GitHub Actions)
+### 3. Visite dalle AI (funzione Supabase)
+Il tag riconosce le visite che arrivano dagli assistenti AI e le manda a una piccola funzione su Supabase, che le salva.
+
+1. Installate la Supabase CLI e collegatela al progetto (`supabase login`, poi `supabase link`).
+2. Pubblicate la funzione: `supabase functions deploy ai-visit --no-verify-jwt`
+3. Dal momento in cui `app/config.js` è compilato, l'editor GEO aggiunge da solo a ogni configurazione il campo `beacon` con l'indirizzo della funzione. Basta riscaricare e ricaricare su GitHub la configurazione di ogni cliente.
+
+La funzione accetta solo dati validi e solo per siti che esistono tra i clienti; non salva dati personali dei visitatori (solo sito, assistente, pagina e ora).
+
+### 4. Monitoraggio automatico (GitHub Actions)
 Nel repository: *Settings > Secrets and variables > Actions > New repository secret*, e aggiungete:
 
 - `SUPABASE_URL`: il Project URL di Supabase
@@ -62,7 +74,8 @@ Il giro parte da solo ogni mattina (file `.github/workflows/monitoraggio.yml`). 
 
 ## File
 
-- `app/`: il gestionale (HTML, CSS, JavaScript, nessuna compilazione)
+- `app/`: il gestionale (`index.html`), il report mensile (`report.html`) e l'editor GEO (`geo.js`); HTML, CSS e JavaScript, nessuna compilazione
+- `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
 - `monitor/`: il programma di monitoraggio (`run.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
 - `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
@@ -70,6 +83,5 @@ Il giro parte da solo ogni mattina (file `.github/workflows/monitoraggio.yml`). 
 Prova senza rete e senza chiavi: `node monitor/run.mjs --demo`.
 
 ## Prossimi passi
-- Report mensile in PDF per cliente, generato dai dati del gestionale.
-- Editor delle configurazioni GEO (titoli, FAQ, dati strutturati) dentro il gestionale, al posto dei file JSON.
-- Raccolta delle visite arrivate dalle AI (la tabella `ai_visits` è pronta; serve una piccola funzione su Supabase che riceva i dati dal tag).
+- Salvare le configurazioni GEO direttamente da gestionale (senza passare da GitHub), quando i clienti saranno tanti.
+- Invio automatico del report mensile via email al cliente.

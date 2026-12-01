@@ -87,7 +87,22 @@ function buildDemo() {
       { id: uid(), client_id: c.id, done_on: day(14).toISOString().slice(0, 10), kind: 'digital pr', description: 'Citazione ottenuta su una guida di settore', author: 'Seba' },
     );
   }
-  return { clients, competitors, prompts, results, interventions };
+  // visite arrivate dagli assistenti AI (quelle che il tag segnala con il campo "beacon")
+  const visits = [];
+  const mix = [['chatgpt', 0.55], ['perplexity', 0.2], ['gemini', 0.12], ['copilot', 0.08], ['claude', 0.05]];
+  clients.forEach((c, ci) => {
+    const scale = [9, 4, 2][ci] || 2;
+    for (let off = DAYS - 1; off >= 0; off--) {
+      const t = (DAYS - 1 - off) / (DAYS - 1);
+      const n = Math.round(R() * scale * (0.3 + t * 1.4));
+      for (let k = 0; k < n; k++) {
+        let x = R(); let src = 'chatgpt';
+        for (const [id, w] of mix) { if (x < w) { src = id; break; } x -= w; }
+        visits.push({ site: c.slug, source: src, path: '/', visited_at: day(off).toISOString() });
+      }
+    }
+  });
+  return { clients, competitors, prompts, results, interventions, visits };
 }
 
 function demoStore() {
@@ -106,6 +121,7 @@ function demoStore() {
         interventions: d.interventions.filter((x) => x.client_id === clientId).sort((a, b) => b.done_on.localeCompare(a.done_on)),
       };
     },
+    async aiVisits(site, sinceIso) { return d.visits.filter((v) => v.site === site && v.visited_at >= sinceIso); },
     async latestAnswers(clientId, limit = 12) {
       return d.results.filter((r) => r.client_id === clientId).sort((a, b) => b.asked_at.localeCompare(a.asked_at)).slice(0, limit);
     },
@@ -146,6 +162,7 @@ async function supabaseStore() {
       ]);
       return { prompts: must(prompts), competitors: must(competitors), interventions: must(interventions) };
     },
+    async aiVisits(site, sinceIso) { return must(await sb.from('ai_visits').select('source,path,visited_at').eq('site', site).gte('visited_at', sinceIso).limit(5000)); },
     async latestAnswers(clientId, limit = 12) {
       return must(await sb.from('results').select('*').eq('client_id', clientId).is('error', null).order('asked_at', { ascending: false }).limit(limit));
     },
