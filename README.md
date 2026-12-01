@@ -10,9 +10,10 @@ python3 -m http.server 8000
 Poi apri http://localhost:8000.
 
 ## Struttura
-- `index.html`: tutte le sezioni (hero con demo chat, manifesto, metodo, settori, risultati, confronto SEO, FAQ, contatti, footer)
+- `index.html`: tutte le sezioni (hero con loghi AI che si alternano, fascia curva, chi siamo, servizi con la striscia, settori, numeri, FAQ in stile chat, contatti nel footer)
 - `assets/css/style.css`: token di colore, tipografia, layout e responsive
-- `assets/js/main.js`: animazioni (GSAP + ScrollTrigger + SplitText + Lenis), demo chat, form
+- `assets/js/main.js`: animazioni (GSAP + ScrollTrigger + SplitText + Lenis). La striscia blu viene disegnata in JavaScript sulle posizioni reali degli elementi, quindi si adatta da sola se cambiano i testi
+- `assets/img/ai/`: loghi ufficiali degli assistenti AI
 - `assets/vendor/`: librerie salvate in locale (nessuna dipendenza da CDN)
 - `assets/fonts/`: Archivo variabile (Google Fonts, licenza OFL)
 - `DA-VERIFICARE.md`: dati segnaposto da confermare prima di andare online

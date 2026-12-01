@@ -2,37 +2,33 @@
 
 Dati che non mi hai fornito e che ho scritto io come segnaposto. Vanno confermati o sostituiti.
 
-## Contatti e dati legali (footer e form)
-- Email `info@traice.it`: dominio e indirizzo da confermare (compare nel footer e nel form).
+## Contatti e dati legali
+- Email `info@traice.it` (footer e form): dominio e indirizzo da confermare.
+- Orari in alto a destra: "Lunedì–Venerdì 9:00–18:00".
 - Link LinkedIn: ora punta alla home di LinkedIn, serve l'URL della pagina aziendale.
 - `P.IVA 00000000000`: inserire partita IVA, ragione sociale e sede legale.
-- Pagine Privacy e Cookie: i link sono vuoti (`#`). Servono i testi legali (GDPR) e un banner cookie se usate analytics.
+- Link Privacy vuoto (`#`): servono informativa privacy, cookie policy e banner cookie se usate analytics.
 
-## Numeri dell'azienda (sezione "Risultati")
+## Numeri (sezione dopo i settori)
 Sono **esempi**: non vanno pubblicati se non sono dati reali dei vostri clienti.
-- +240% menzioni medie nelle risposte AI nei primi sei mesi
-- 3,4x visite dagli assistenti AI
-- 87% dei clienti tra i primi tre nomi raccomandati
-- I tre casi: gruppo alberghiero in Toscana (4 mesi), studio legale a Milano (5 mesi), azienda manifatturiera in Emilia-Romagna (6 mesi)
-
-## Dati di mercato (sezione nera dopo l'hero)
-Fonti reali, ma da ricontrollare e aggiornare se ci sono dati più recenti:
-- 800 milioni di utenti settimanali di ChatGPT: annuncio OpenAI, ottobre 2025.
-- −25% di volume di ricerca sui motori tradizionali entro il 2026: previsione Gartner, febbraio 2024.
+- +240% menzioni nelle risposte AI nei primi sei mesi
+- 3,4x visite arrivate dagli assistenti AI
+- 87% dei clienti tra i primi tre nomi consigliati
 
 ## Promesse di servizio
-Da confermare che corrispondano a ciò che offrite davvero:
-- Analisi gratuita consegnata **entro 48 ore**.
+- Analisi gratuita **entro 48 ore**, "Caffè offerto", "Senza impegno" (etichette sulla frase finale).
 - Primi risultati **tra 6 e 12 settimane** (FAQ).
-- Referente dedicato, dashboard sempre aggiornata, report mensile.
-- Elenco degli assistenti monitorati (ChatGPT, Gemini, AI Overview, AI Mode, Perplexity, Claude, Copilot, DeepSeek, Grok, Mistral).
-- Settori serviti (hospitality, studi professionali, sanità privata, e-commerce, industria/B2B, food & wine, real estate).
+- Referente dedicato e report mensile.
+- Elenco degli assistenti monitorati e settori serviti.
 
-## Pannelli dimostrativi
-Nomi di aziende (Palazzo Vieri, Studio Ferrandi & Associati, Officine Morra, Cantina Valdora e i concorrenti) e numeri nei pannelli del metodo sono di fantasia, servono solo a mostrare il servizio. Se preferite, si possono sostituire con clienti veri (con il loro permesso).
+## Loghi degli assistenti AI
+I loghi (ChatGPT/OpenAI, Gemini, Google, Perplexity, Claude, Copilot, DeepSeek, Grok, Mistral) sono quelli ufficiali, presi dalla raccolta open source `@lobehub/icons` e salvati in `assets/img/ai/`. Sono marchi dei rispettivi proprietari e qui sono usati solo per indicare le piattaforme che monitorate, come fanno gli altri operatori del settore. Se volete stare tranquilli al 100%, fate verificare l'uso al vostro legale.
+
+## Card dei settori
+Le domande e le risposte nelle card sono esempi realistici, non conversazioni reali.
 
 ## Form contatti
-Senza un backend il form apre l'email dell'utente con la richiesta precompilata. Per l'invio diretto aggiungete `data-endpoint="https://..."` al tag `<form>` (Formspree, Make, un CRM o un vostro endpoint che accetta JSON).
+Senza un backend il form apre l'email dell'utente con la richiesta già compilata. Per l'invio diretto aggiungete `data-endpoint="https://..."` al tag `<form>` (Formspree, Make, un CRM o un vostro endpoint che accetta JSON).
 
 ## Immagine per i social
 `og:image` usa il logo quadrato. Meglio un'immagine 1200×630 dedicata e l'URL assoluto del dominio definitivo.
