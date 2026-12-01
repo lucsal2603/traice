@@ -52,7 +52,9 @@ export function parseFacts(md) {
 }
 
 /* ---------- 1. Prompt per Grok ---------- */
-export function grokPrompt(scheda, date = today()) {
+export const FONTI = ['grok', 'chatgpt', 'gemini', 'perplexity', 'claude', 'copilot'];
+export function grokPrompt(scheda, date = today(), fonte = 'grok') {
+  if (!FONTI.includes(fonte)) throw new Error(`Fonte sconosciuta: ${fonte} (${FONTI.join(', ')})`);
   const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');
   return `Ti faccio ${scheda.domande.length} domande, come se te le facessero persone diverse in Italia oggi. Per ciascuna, pensa alla risposta che daresti davvero a una persona qualunque (usa la ricerca sul web se ti serve). Non favorire nessuno e non chiederti chi ha preparato le domande.
 
@@ -63,7 +65,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
 
 \`\`\`json
 {
-  "fonte": "grok",
+  "fonte": "${fonte}",
   "data": "${date}",
   "risposte": [
     {
@@ -140,7 +142,7 @@ export function analyzeReport(report, scheda) {
   const altri = [...count(risposte.map((r) => r.altri))].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => ({ nome: display.get(k), volte: n }));
   const fonti = [...count(risposte.map((r) => r.fonti))].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => ({ dominio: k, volte: n }));
   return {
-    fonte: String(report.fonte || 'grok'),
+    fonte: FONTI.includes(String(report.fonte).toLowerCase()) ? String(report.fonte).toLowerCase() : 'grok',
     data: /^\d{4}-\d{2}-\d{2}$/.test(report.data || '') ? report.data : today(),
     presenza: Math.round((100 * cit.length) / risposte.length),
     posizione_media: pos.length ? Math.round((10 * pos.reduce((a, b) => a + b, 0)) / pos.length) / 10 : null,
@@ -310,14 +312,14 @@ async function main() {
   const [cmd, id, file] = process.argv.slice(2);
   const root = process.cwd();
   if (!cmd || !id) {
-    console.log('Uso: node monitor/grok.mjs <prompt|importa|stato|controlla|applica> <id-cliente> [file]');
+    console.log('Uso: node monitor/grok.mjs <prompt|importa|stato|controlla|applica> <id-cliente> [file | per prompt: grok, chatgpt, gemini, perplexity, claude, copilot]');
     return;
   }
   const { dir, scheda, fatti, stato } = loadClient(root, id);
   const histPath = join(dir, 'storico', 'index.json');
   const history = existsSync(histPath) ? JSON.parse(readFileSync(histPath, 'utf8')) : [];
 
-  if (cmd === 'prompt') { console.log(grokPrompt(scheda)); return; }
+  if (cmd === 'prompt') { console.log(grokPrompt(scheda, today(), file || 'grok')); return; }
 
   if (cmd === 'importa') {
     if (!file) throw new Error('Indica il file con il resoconto di Grok');

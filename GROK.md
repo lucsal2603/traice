@@ -21,6 +21,14 @@ Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiav
 5. Ti dice in poche righe com'è andata e cosa resta da fare **fuori dal sito**
    (recensioni, articoli, schede su portali): quelle cose il tag non le può fare.
 
+## Le altre AI
+
+Lo stesso prompt funziona con ChatGPT, Gemini, Perplexity, Claude e Copilot: `node monitor/grok.mjs prompt <id> chatgpt`
+(cambia solo il campo "fonte"). Ogni resoconto finisce nello storico con il nome dell'AI.
+Usare una **chat temporanea** o un account senza memoria: un'AI che sa che lavoriamo per quel cliente risponde in modo diverso.
+Le AI da controllare ogni settimana sono ChatGPT, Gemini e Perplexity (le più usate in Italia), più Grok.
+Con molti clienti conviene passare al monitoraggio automatico via API (`monitor/run.mjs`, vedi GESTIONALE.md).
+
 ## Le regole che lo strumento fa rispettare
 
 - Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).

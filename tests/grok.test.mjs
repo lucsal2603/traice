@@ -23,6 +23,8 @@ test('il prompt contiene le domande ma non il nome del cliente', () => {
   assert.match(p, /1\. Hotel a Firenze\?/);
   assert.ok(!p.includes('Rossi'));
   assert.match(p, /"data": "2026-12-01"/);
+  assert.match(grokPrompt(scheda, '2026-12-01', 'chatgpt'), /"fonte": "chatgpt"/);
+  assert.throws(() => grokPrompt(scheda, '2026-12-01', 'altro'), /Fonte sconosciuta/);
 });
 
 test('estrae il JSON anche con testo intorno e virgole finali', () => {
