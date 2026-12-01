@@ -24,6 +24,7 @@ User-agent: Google-Extended
 Allow: /
 
 Disallow: /tests/
+Disallow: /app/
 Disallow: /integrations/
 
 Sitemap: https://traice.it/sitemap.xml

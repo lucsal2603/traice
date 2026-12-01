@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+
+// Lo schema del gestionale gira in un PostgreSQL vero (PGlite), con un finto "auth" di Supabase
+const sql = readFileSync(new URL('../supabase/migrations/001_gestionale.sql', import.meta.url), 'utf8')
+  .replace('create extension if not exists pgcrypto;', '');
+
+test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
+  const db = new PGlite();
+  await db.exec(`
+    create role authenticated; create role anon;
+    create schema auth;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated;
+  `);
+  await db.exec(sql);
+  await db.exec(`grant select, insert, update, delete on all tables in schema public to authenticated; grant select on daily_presence to authenticated;`);
+
+  // dati di prova come amministratore
+  await db.exec(`insert into team_members (email, name) values ('socio@traice.it', 'Socio');`);
+  const c = await db.query(`insert into clients (name, slug, brand_names) values ('Palazzo Vieri', 'palazzo-vieri', '{"Palazzo Vieri"}') returning id`);
+  const id = c.rows[0].id;
+  await db.query(`insert into results (client_id, engine, mentioned, position, asked_at) values ($1, 'chatgpt', true, 1, now()), ($1, 'chatgpt', false, null, now()), ($1, 'gemini', true, 2, now())`, [id]);
+
+  // vista giornaliera
+  const v = await db.query(`select engine, answers, mentions, presence_pct::float as pct from daily_presence order by engine`);
+  assert.deepEqual(v.rows.map((r) => [r.engine, r.answers, r.mentions, r.pct]), [['chatgpt', 2, 1, 50], ['gemini', 1, 1, 100]]);
+
+  // slug non valido rifiutato
+  await assert.rejects(db.query(`insert into clients (name, slug) values ('X', 'Non Valido!')`));
+
+  // regole di accesso: un membro del team vede i dati, un estraneo no
+  await db.exec(`set role authenticated; set test.jwt = '{"email":"socio@traice.it"}';`);
+  assert.equal((await db.query('select count(*)::int as n from clients')).rows[0].n, 1);
+  await db.exec(`set test.jwt = '{"email":"estraneo@gmail.com"}';`);
+  assert.equal((await db.query('select count(*)::int as n from clients')).rows[0].n, 0);
+  assert.equal((await db.query('select count(*)::int as n from results')).rows[0].n, 0);
+  await assert.rejects(db.query(`insert into clients (name, slug) values ('Intruso', 'intruso')`));
+  await db.exec('reset role;');
+  await db.close();
+});

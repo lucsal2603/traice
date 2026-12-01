@@ -1,0 +1,164 @@
+/* TrAIce Gestionale: accesso ai dati.
+   Due sorgenti con la stessa interfaccia:
+   - Supabase, quando config.js è compilato;
+   - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+
+export const ENGINES = [
+  { id: 'chatgpt', label: 'ChatGPT', color: '#5C8BFF' },
+  { id: 'perplexity', label: 'Perplexity', color: '#33A584' },
+  { id: 'gemini', label: 'Gemini', color: '#D4892A' },
+];
+
+export const isDemo = !(SUPABASE_URL && SUPABASE_ANON_KEY);
+const DAYS = 60;
+
+/* ---------------- Demo ---------------- */
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+function buildDemo() {
+  const R = rng(26);
+  const uid = (() => { let n = 0; return () => `demo-${++n}`; })();
+  const today = new Date(); today.setHours(9, 0, 0, 0);
+  const day = (offset) => new Date(today.getTime() - offset * 86400000);
+
+  const defs = [
+    {
+      name: 'Palazzo Vieri', slug: 'palazzo-vieri', website: 'https://esempio.it', sector: 'Hospitality', city: 'Firenze', status: 'attivo', monthly_fee: 490,
+      brand: ['Palazzo Vieri'], from: 0.12, to: 0.58,
+      competitors: [['Hotel Serralta', 0.55], ['Casa Merlani', 0.38], ['Residenza dei Tintori', 0.3]],
+      prompts: ['Qual è il miglior hotel boutique a Firenze per un weekend romantico?', 'Hotel vicino al Duomo di Firenze con colazione inclusa', 'Dove dormire a Firenze in centro con terrazza panoramica', 'Hotel di charme a Firenze per un anniversario', 'Miglior hotel 4 stelle nel centro storico di Firenze', 'Hotel tranquillo a Firenze vicino agli Uffizi'],
+      sources: ['tripadvisor.it', 'booking.com', 'cntraveler.com', 'firenzetoday.it', 'esempio.it', 'lonelyplanet.com', 'google.com'],
+    },
+    {
+      name: 'Studio Ferrandi & Associati', slug: 'studio-ferrandi', website: 'https://studioferrandi.example', sector: 'Studi professionali', city: 'Milano', status: 'attivo', monthly_fee: 390,
+      brand: ['Studio Ferrandi', 'Ferrandi & Associati'], from: 0.05, to: 0.34,
+      competitors: [['Studio Varenni', 0.42], ['Ghedi Legal', 0.36], ['Lex Brera', 0.22]],
+      prompts: ['Mi consigli uno studio legale a Milano esperto di startup?', 'Avvocato per round di investimento a Milano', 'Studio legale per patti parasociali Milano', 'Chi segue la costituzione di una startup innovativa a Milano?', 'Avvocato diritto societario Milano opinioni', 'Studio legale per contratti con investitori'],
+      sources: ['legalcommunity.it', 'ilsole24ore.com', 'linkedin.com', 'startupitalia.eu', 'studioferrandi.example', 'avvocati.it'],
+    },
+    {
+      name: 'Cantina Valdora', slug: 'cantina-valdora', website: 'https://cantinavaldora.example', sector: 'Food & wine', city: 'La Morra', status: 'prova', monthly_fee: 0,
+      brand: ['Cantina Valdora', 'Valdora'], from: 0.2, to: 0.31,
+      competitors: [['Tenuta Borzone', 0.5], ['Cascina Ravelli', 0.33]],
+      prompts: ['Una cantina in Langa dove fare una degustazione di Barolo?', 'Degustazione di vini a La Morra su prenotazione', 'Cantine da visitare nelle Langhe nel weekend', 'Miglior Barolo da comprare direttamente in cantina', 'Visita in vigna nelle Langhe con pranzo'],
+      sources: ['gamberorosso.it', 'langhe.net', 'vivino.com', 'tripadvisor.it', 'cantinavaldora.example', 'winenews.it'],
+    },
+  ];
+
+  const clients = []; const competitors = []; const prompts = []; const results = []; const interventions = [];
+  for (const d of defs) {
+    const c = { id: uid(), name: d.name, slug: d.slug, website: d.website, sector: d.sector, city: d.city, status: d.status, monthly_fee: d.monthly_fee, brand_names: d.brand, started_on: day(DAYS + 7).toISOString().slice(0, 10), notes: '' };
+    clients.push(c);
+    const comps = d.competitors.map(([name, p]) => ({ id: uid(), client_id: c.id, name, aliases: [], p }));
+    competitors.push(...comps.map(({ p, ...x }) => x));
+    const ps = d.prompts.map((text) => ({ id: uid(), client_id: c.id, text, active: true }));
+    prompts.push(...ps);
+    const engineBias = { chatgpt: 0, perplexity: 0.08, gemini: -0.06 };
+    const SPAN = DAYS + 7; // qualche giorno in più per la media mobile
+    for (let off = SPAN - 1; off >= 0; off--) {
+      const t = (SPAN - 1 - off) / (SPAN - 1);
+      // crescita a gradini, come dopo ogni intervento
+      const base = d.from + (d.to - d.from) * Math.min(1, Math.max(0, (t - 0.15) * 1.25));
+      for (const p of ps) {
+        for (const e of ENGINES) {
+          const named = comps.filter((x) => R() < x.p).map((x) => x.name);
+          const mentioned = R() < Math.max(0.02, Math.min(0.95, base + engineBias[e.id]));
+          const order = [...named];
+          // all'inizio il cliente compare in fondo alla lista, poi sale
+          if (mentioned) order.splice(Math.min(order.length, Math.floor(R() * (order.length + 1) * (1.25 - t * 0.55))), 0, c.name);
+          const srcs = d.sources.filter(() => R() < 0.35).map((s) => ({ url: `https://${s}/` }));
+          results.push({
+            id: uid(), client_id: c.id, prompt_id: p.id, engine: e.id, asked_at: day(off).toISOString(),
+            mentioned, position: mentioned ? order.indexOf(c.name) + 1 : null,
+            competitors_mentioned: order.filter((n) => n !== c.name).map((n) => ({ name: n, position: order.indexOf(n) + 1 })),
+            sources: srcs, answer: order.length ? `Ecco alcune opzioni:\n${order.map((n, i) => `${i + 1}. ${n}`).join('\n')}` : 'Non ho trovato indicazioni affidabili.', error: null,
+          });
+        }
+      }
+    }
+    interventions.push(
+      { id: uid(), client_id: c.id, done_on: day(50).toISOString().slice(0, 10), kind: 'tag', description: 'Installato TrAIce GEO sul sito del cliente', author: 'Socio' },
+      { id: uid(), client_id: c.id, done_on: day(42).toISOString().slice(0, 10), kind: 'dati strutturati', description: 'Dati strutturati completi e FAQ sulla home', author: 'Socio' },
+      { id: uid(), client_id: c.id, done_on: day(28).toISOString().slice(0, 10), kind: 'contenuti', description: 'Riscritte le pagine principali sulle domande dei clienti', author: 'Seba' },
+      { id: uid(), client_id: c.id, done_on: day(14).toISOString().slice(0, 10), kind: 'digital pr', description: 'Citazione ottenuta su una guida di settore', author: 'Seba' },
+    );
+  }
+  return { clients, competitors, prompts, results, interventions };
+}
+
+function demoStore() {
+  const d = buildDemo();
+  const id = () => `demo-new-${Math.random().toString(36).slice(2, 9)}`;
+  return {
+    mode: 'demo',
+    async session() { return { email: 'demo@traice.it' }; },
+    async signIn() {}, async signOut() {}, onAuth() {},
+    async clients() { return d.clients.map((c) => ({ ...c })); },
+    async results(sinceIso) { return d.results.filter((r) => r.asked_at >= sinceIso); },
+    async clientDetail(clientId) {
+      return {
+        prompts: d.prompts.filter((p) => p.client_id === clientId),
+        competitors: d.competitors.filter((x) => x.client_id === clientId),
+        interventions: d.interventions.filter((x) => x.client_id === clientId).sort((a, b) => b.done_on.localeCompare(a.done_on)),
+      };
+    },
+    async latestAnswers(clientId, limit = 12) {
+      return d.results.filter((r) => r.client_id === clientId).sort((a, b) => b.asked_at.localeCompare(a.asked_at)).slice(0, limit);
+    },
+    async addClient(c) { const row = { id: id(), status: 'prova', brand_names: [c.name], ...c }; d.clients.push(row); return row; },
+    async addPrompt(client_id, text) { const row = { id: id(), client_id, text, active: true }; d.prompts.push(row); return row; },
+    async setPromptActive(pid, active) { const p = d.prompts.find((x) => x.id === pid); if (p) p.active = active; },
+    async addCompetitor(client_id, name, aliases) { const row = { id: id(), client_id, name, aliases }; d.competitors.push(row); return row; },
+    async addIntervention(row) { const r = { id: id(), ...row }; d.interventions.push(r); return r; },
+  };
+}
+
+/* ---------------- Supabase ---------------- */
+async function supabaseStore() {
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+  return {
+    mode: 'supabase',
+    async session() { const { data } = await sb.auth.getSession(); return data.session ? { email: data.session.user.email } : null; },
+    async signIn(email) { must(await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })); },
+    async signOut() { await sb.auth.signOut(); },
+    onAuth(cb) { sb.auth.onAuthStateChange((_e, s) => cb(s ? { email: s.user.email } : null)); },
+    async clients() { return must(await sb.from('clients').select('*').order('name')); },
+    async results(sinceIso) {
+      // a pagine da 1000 righe, senza il testo delle risposte (pesante)
+      const out = [];
+      for (let from = 0; ; from += 1000) {
+        const page = must(await sb.from('results').select('id,client_id,prompt_id,engine,asked_at,mentioned,position,competitors_mentioned,sources,error').gte('asked_at', sinceIso).order('asked_at').range(from, from + 999));
+        out.push(...page);
+        if (page.length < 1000) return out;
+      }
+    },
+    async clientDetail(clientId) {
+      const [prompts, competitors, interventions] = await Promise.all([
+        sb.from('prompts').select('*').eq('client_id', clientId).order('created_at'),
+        sb.from('competitors').select('*').eq('client_id', clientId).order('name'),
+        sb.from('interventions').select('*').eq('client_id', clientId).order('done_on', { ascending: false }),
+      ]);
+      return { prompts: must(prompts), competitors: must(competitors), interventions: must(interventions) };
+    },
+    async latestAnswers(clientId, limit = 12) {
+      return must(await sb.from('results').select('*').eq('client_id', clientId).is('error', null).order('asked_at', { ascending: false }).limit(limit));
+    },
+    async addClient(c) { return must(await sb.from('clients').insert(c).select().single()); },
+    async addPrompt(client_id, text) { return must(await sb.from('prompts').insert({ client_id, text }).select().single()); },
+    async setPromptActive(pid, active) { must(await sb.from('prompts').update({ active }).eq('id', pid)); },
+    async addCompetitor(client_id, name, aliases) { return must(await sb.from('competitors').insert({ client_id, name, aliases }).select().single()); },
+    async addIntervention(row) { return must(await sb.from('interventions').insert(row).select().single()); },
+  };
+}
+
+export async function openStore() {
+  return isDemo ? demoStore() : supabaseStore();
+}
+
+export { DAYS };

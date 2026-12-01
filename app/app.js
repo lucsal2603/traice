@@ -1,0 +1,409 @@
+/* TrAIce Gestionale: interfaccia.
+   Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
+import { openStore, ENGINES, isDemo, DAYS } from './data.js';
+
+const $ = (s, c = document) => c.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const pct = (v) => (v == null ? 'n.d.' : `${Math.round(v)}%`);
+const eur = (v) => (v ? new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v) : 'n.d.');
+const dayKey = (d) => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+const shortDate = (k) => { const [y, m, d] = k.split('-'); return `${d}/${m}`; };
+const longDate = (k) => new Date(`${k}T12:00:00`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+const ENG = Object.fromEntries(ENGINES.map((e) => [e.id, e]));
+
+let store;
+let state = { clients: [], results: [], since: '' };
+
+/* ---------------- Calcoli ---------------- */
+function lastDays(n) {
+  const out = [];
+  const now = new Date();
+  for (let i = n - 1; i >= 0; i--) out.push(dayKey(now.getTime() - i * 86400000));
+  return out;
+}
+
+function presence(rows) {
+  const ok = rows.filter((r) => !r.error);
+  const m = ok.filter((r) => r.mentioned);
+  const pos = m.filter((r) => r.position).map((r) => r.position);
+  return { answers: ok.length, mentions: m.length, pct: ok.length ? (100 * m.length) / ok.length : null, avgPos: pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : null };
+}
+
+function windowRows(rows, fromDaysAgo, toDaysAgo) {
+  const days = lastDays(fromDaysAgo);
+  const keep = new Set(days.slice(0, days.length - toDaysAgo));
+  return rows.filter((r) => keep.has(dayKey(r.asked_at)));
+}
+
+function trend(rows) {
+  const now = presence(windowRows(rows, 7, 0));
+  const before = presence(windowRows(rows, 14, 7));
+  return { ...now, delta: now.pct != null && before.pct != null ? now.pct - before.pct : null };
+}
+
+/** Presenza giornaliera in % come media mobile su 7 giorni, per gli ultimi n giorni. */
+function dailySeries(rows, n = DAYS) {
+  const days = lastDays(n + 6);
+  const byDay = new Map(days.map((d) => [d, { a: 0, m: 0 }]));
+  for (const r of rows) {
+    if (r.error) continue;
+    const b = byDay.get(dayKey(r.asked_at));
+    if (b) { b.a++; if (r.mentioned) b.m++; }
+  }
+  const vals = days.map((d) => byDay.get(d));
+  const out = [];
+  for (let i = 6; i < vals.length; i++) {
+    const w = vals.slice(i - 6, i + 1);
+    const a = w.reduce((s, x) => s + x.a, 0);
+    const m = w.reduce((s, x) => s + x.m, 0);
+    out.push({ day: days[i], value: a ? (100 * m) / a : null });
+  }
+  return out;
+}
+
+/* ---------------- Grafici ---------------- */
+function sparkline(values) {
+  const v = values.map((x) => x.value);
+  const W = 120; const H = 32;
+  const pts = v.map((y, i) => (y == null ? null : [(i / (v.length - 1)) * W, H - 3 - (y / 100) * (H - 6)])).filter(Boolean);
+  if (pts.length < 2) return '<span class="muted">n.d.</span>';
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="2.5"/></svg>`;
+}
+
+/** Grafico a linee: presenza % per assistente nel tempo, con legenda, etichette finali e tooltip. */
+function lineChart(el, series) {
+  const draw = () => {
+    const W = el.clientWidth;
+    const H = el.clientHeight;
+    if (W < 120 || H < 80) return; // non ancora visibile
+    const narrow = W < 520;
+    const m = { l: 40, r: narrow ? 16 : 118, t: 14, b: 28 };
+    const days = series[0].points.map((p) => p.day);
+    const x = (i) => m.l + (i / (days.length - 1)) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - v / 100) * (H - m.t - m.b);
+    let svg = `<svg width="${W}" height="${H}" role="img" aria-label="Presenza nelle risposte, media su 7 giorni, per assistente">`;
+    for (const g of [0, 25, 50, 75, 100]) svg += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}"/><text class="tick" x="${m.l - 8}" y="${y(g) + 4}" text-anchor="end">${g}%</text>`;
+    const every = narrow ? 20 : 10;
+    days.forEach((d, i) => { if (i % every === 0 || i === days.length - 1) svg += `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${shortDate(d)}</text>`; });
+    const ends = [];
+    for (const s of series) {
+      let path = ''; let pen = false;
+      s.points.forEach((p, i) => {
+        if (p.value == null) { pen = false; return; }
+        path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`; pen = true;
+      });
+      svg += `<path class="line" d="${path}" stroke="${s.color}"/>`;
+      const last = [...s.points].reverse().find((p) => p.value != null);
+      if (last) ends.push({ s, v: last.value, yy: y(last.value) });
+    }
+    if (!narrow) {
+      // etichette finali senza sovrapposizioni
+      ends.sort((a, b) => a.yy - b.yy);
+      for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 18) ends[i].yy = ends[i - 1].yy + 18;
+      for (const e of ends) svg += `<circle cx="${W - m.r}" cy="${y(e.v)}" r="4" fill="${e.s.color}" class="dot"/><text class="endlabel" x="${W - m.r + 10}" y="${e.yy + 4}">${esc(e.s.label)} ${Math.round(e.v)}%</text>`;
+    }
+    svg += `<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+    el.innerHTML = svg + '<div class="tip" hidden></div>';
+    const hit = $('.hit', el); const cross = $('.cross', el); const tip = $('.tip', el);
+    const move = (ev) => {
+      const r = el.getBoundingClientRect();
+      const px = ev.clientX - r.left;
+      const i = Math.max(0, Math.min(days.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (days.length - 1))));
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+      tip.hidden = false;
+      tip.innerHTML = `<strong>${longDate(days[i])}</strong>` + series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}<b>${pct(s.points[i].value)}</b></span>`).join('');
+      const left = Math.min(W - tip.offsetWidth - 8, Math.max(8, x(i) + 12));
+      tip.style.left = `${left}px`;
+    };
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); });
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(el);
+}
+
+/* ---------------- Interfaccia comune ---------------- */
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.hidden = true; }, 3200);
+}
+const demoNote = () => isDemo && toast('Modalità demo: la modifica resta finché non ricarichi la pagina.');
+
+function deltaHtml(d) {
+  if (d == null) return '<span class="delta">n.d.</span>';
+  const r = Math.round(d);
+  const cls = r > 0 ? 'up' : r < 0 ? 'down' : '';
+  const arrow = r > 0 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 9 8H1z"/></svg>' : r < 0 ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8 1 2h8z"/></svg>' : '';
+  return `<span class="delta ${cls}">${arrow}${r > 0 ? '+' : ''}${r} punti</span>`;
+}
+
+const main = () => $('#main');
+
+/* ---------------- Panoramica ---------------- */
+function renderOverview() {
+  const { clients, results } = state;
+  const active = clients.filter((c) => c.status === 'attivo' || c.status === 'prova');
+  const fee = clients.filter((c) => c.status === 'attivo').reduce((s, c) => s + Number(c.monthly_fee || 0), 0);
+  const last30 = windowRows(results, 30, 0).filter((r) => !r.error).length;
+  const all = trend(results);
+  const rows = clients.map((c) => {
+    const rs = results.filter((r) => r.client_id === c.id);
+    return { c, t: trend(rs), s: dailySeries(rs, 30) };
+  });
+
+  main().innerHTML = `
+    <header class="page-head">
+      <div><h1>Panoramica</h1><p class="muted">Presenza dei clienti nelle risposte di ChatGPT, Perplexity e Gemini.</p></div>
+      <button class="btn" type="button" data-new-client>Nuovo cliente</button>
+    </header>
+    <section class="kpis">
+      <div class="kpi"><p>Clienti seguiti</p><strong>${active.length}</strong></div>
+      <div class="kpi"><p>Canoni mensili</p><strong>${eur(fee)}</strong></div>
+      <div class="kpi"><p>Risposte analizzate, 30 giorni</p><strong>${last30.toLocaleString('it-IT')}</strong></div>
+      <div class="kpi"><p>Presenza media, 7 giorni</p><strong>${pct(all.pct)}</strong>${deltaHtml(all.delta)}</div>
+    </section>
+    <section class="panel">
+      <h2>Clienti</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Cliente</th><th>Settore</th><th class="num">Presenza 7 gg</th><th>Variazione</th><th class="num">Posizione media</th><th>Ultimi 30 giorni</th><th>Stato</th></tr></thead>
+        <tbody>${rows.map(({ c, t, s }) => `
+          <tr data-go="${esc(c.slug)}" tabindex="0">
+            <td><a href="#/cliente/${encodeURIComponent(c.slug)}">${esc(c.name)}</a><small>${esc(c.city || '')}</small></td>
+            <td>${esc(c.sector || '')}</td>
+            <td class="num"><strong>${pct(t.pct)}</strong></td>
+            <td>${deltaHtml(t.delta)}</td>
+            <td class="num">${t.avgPos ? t.avgPos.toFixed(1).replace('.', ',') : 'n.d.'}</td>
+            <td>${sparkline(s)}</td>
+            <td><span class="status status--${esc(c.status)}">${esc(c.status)}</span></td>
+          </tr>`).join('') || '<tr><td colspan="7" class="muted">Nessun cliente. Aggiungi il primo con "Nuovo cliente".</td></tr>'}
+        </tbody>
+      </table></div>
+      <p class="foot muted">Presenza: quota di risposte in cui il cliente viene nominato. Posizione: 1 = primo nome citato. Variazione: ultimi 7 giorni rispetto ai 7 precedenti.</p>
+    </section>`;
+  main().querySelectorAll('tr[data-go]').forEach((tr) => {
+    const go = () => { location.hash = `#/cliente/${tr.dataset.go}`; };
+    tr.addEventListener('click', (e) => { if (!e.target.closest('a')) go(); });
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  });
+  $('[data-new-client]').addEventListener('click', openNewClient);
+}
+
+/* ---------------- Scheda cliente ---------------- */
+async function renderClient(slug) {
+  const c = state.clients.find((x) => x.slug === slug);
+  if (!c) { main().innerHTML = '<p class="muted">Cliente non trovato. <a href="#/">Torna alla panoramica</a></p>'; return; }
+  main().innerHTML = '<p class="muted">Caricamento...</p>';
+  const [detail, answers] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10)]);
+  const rs = state.results.filter((r) => r.client_id === c.id);
+  const t = trend(rs);
+  const perEngine = ENGINES.map((e) => ({ e, t: trend(rs.filter((r) => r.engine === e.id)) }));
+  const last30 = windowRows(rs, 30, 0).filter((r) => !r.error);
+
+  // concorrenti: quota di risposte in cui compaiono, ultimi 30 giorni
+  const compCount = new Map(detail.competitors.map((x) => [x.name, 0]));
+  for (const r of last30) for (const cm of r.competitors_mentioned || []) if (compCount.has(cm.name)) compCount.set(cm.name, compCount.get(cm.name) + 1);
+  const n30 = last30.length || 1;
+  const bars = [{ name: c.name, v: (100 * last30.filter((r) => r.mentioned).length) / n30, me: true }, ...[...compCount].map(([name, k]) => ({ name, v: (100 * k) / n30 }))].sort((a, b) => b.v - a.v);
+
+  // fonti più citate
+  const dom = new Map();
+  for (const r of last30) for (const s of r.sources || []) {
+    let d = null;
+    try { d = new URL(s.url || s.uri || s).hostname.replace(/^www\./, ''); } catch (e) { d = s.title || null; }
+    if (/vertexaisearch|googleusercontent/.test(d || '') && s.title) d = s.title;
+    if (d) dom.set(d, (dom.get(d) || 0) + 1);
+  }
+  const topDom = [...dom].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const maxDom = topDom.length ? topDom[0][1] : 1;
+
+  // ultimo esito di ogni domanda per assistente
+  const latest = new Map();
+  for (const r of rs) {
+    const k = `${r.prompt_id}|${r.engine}`;
+    if (!latest.has(k) || latest.get(k).asked_at < r.asked_at) latest.set(k, r);
+  }
+  const cell = (pid, eid) => {
+    const r = latest.get(`${pid}|${eid}`);
+    if (!r) return '<td class="res res--none">n.d.</td>';
+    if (r.error) return '<td class="res res--err" title="Errore nella richiesta">errore</td>';
+    return r.mentioned ? `<td class="res res--yes"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg>${r.position}°</td>` : '<td class="res res--no">assente</td>';
+  };
+
+  const snippet = `<script src="https://traice.it/tag/traice.js" data-site="${c.slug}" async></script>`;
+
+  main().innerHTML = `
+    <a class="back" href="#/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Panoramica</a>
+    <header class="page-head">
+      <div>
+        <h1>${esc(c.name)} <span class="status status--${esc(c.status)}">${esc(c.status)}</span></h1>
+        <p class="muted">${esc([c.sector, c.city].filter(Boolean).join(', '))}${c.website ? `, <a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\//, ''))}</a>` : ''}${c.monthly_fee ? `, canone ${eur(c.monthly_fee)} al mese` : ''}</p>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi kpi--main"><p>Presenza nelle risposte, 7 giorni</p><strong>${pct(t.pct)}</strong>${deltaHtml(t.delta)}</div>
+      ${perEngine.map(({ e, t: et }) => `<div class="kpi"><p><i class="sw" style="background:${e.color}"></i>${e.label}</p><strong>${pct(et.pct)}</strong>${deltaHtml(et.delta)}</div>`).join('')}
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Andamento della presenza</h2>
+        <p class="legend">${ENGINES.map((e) => `<span><i style="background:${e.color}"></i>${e.label}</span>`).join('')}</p></div>
+      <p class="muted small">Quota di risposte in cui ${esc(c.name)} viene nominato, media su 7 giorni.</p>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Chi viene nominato, 30 giorni</h2>
+        <ul class="bars">${bars.map((b) => `<li class="${b.me ? 'me' : ''}"><span class="bars__name">${esc(b.name)}</span><span class="bars__track"><span style="width:${Math.max(1, b.v).toFixed(1)}%"></span></span><span class="bars__val">${pct(b.v)}</span></li>`).join('')}</ul>
+        <form class="inline-form" data-form="competitor">
+          <label class="visually-hidden" for="comp-name">Nuovo concorrente</label>
+          <input id="comp-name" name="name" placeholder="Aggiungi un concorrente" required>
+          <button class="btn btn--ghost" type="submit">Aggiungi</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Fonti più usate dalle AI, 30 giorni</h2>
+        <p class="muted small">I siti da cui gli assistenti prendono le informazioni: è lì che conviene essere presenti.</p>
+        <ul class="bars bars--src">${topDom.map(([d, k]) => `<li><span class="bars__name">${esc(d)}</span><span class="bars__track"><span style="width:${((100 * k) / maxDom).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('') || '<li class="muted">Nessuna fonte registrata.</li>'}</ul>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Domande monitorate</h2>
+      <div class="table-wrap"><table class="table table--prompts">
+        <thead><tr><th>Domanda</th>${ENGINES.map((e) => `<th class="res-h"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th>Attiva</th></tr></thead>
+        <tbody>${detail.prompts.map((p) => `<tr class="${p.active ? '' : 'off'}"><td>${esc(p.text)}</td>${ENGINES.map((e) => cell(p.id, e.id)).join('')}<td><input type="checkbox" aria-label="Domanda attiva" data-toggle="${esc(p.id)}" ${p.active ? 'checked' : ''}></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessuna domanda: aggiungi quelle che i clienti fanno davvero.</td></tr>'}</tbody>
+      </table></div>
+      <p class="foot muted">Ultimo esito per ogni assistente: posizione in cui viene nominato il cliente, oppure assente.</p>
+      <form class="inline-form" data-form="prompt">
+        <label class="visually-hidden" for="prompt-text">Nuova domanda</label>
+        <input id="prompt-text" name="text" placeholder="Es. Qual è il miglior hotel boutique a Firenze?" required>
+        <button class="btn btn--ghost" type="submit">Aggiungi domanda</button>
+      </form>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Interventi</h2>
+        <form class="stack-form" data-form="intervention">
+          <div class="row">
+            <label>Data<input type="date" name="done_on" value="${dayKey(Date.now())}" required></label>
+            <label>Tipo<select name="kind"><option>contenuti</option><option>dati strutturati</option><option>digital pr</option><option>tag</option><option>altro</option></select></label>
+          </div>
+          <label>Cosa è stato fatto<input name="description" required placeholder="Es. Aggiunte le FAQ sulla pagina camere"></label>
+          <button class="btn btn--ghost" type="submit">Registra intervento</button>
+        </form>
+        <ol class="timeline">${detail.interventions.map((i) => `<li><time>${esc(longDate(i.done_on))}</time><span class="kind">${esc(i.kind)}</span><p>${esc(i.description)}${i.author ? ` <span class="muted">(${esc(i.author)})</span>` : ''}</p></li>`).join('') || '<li class="muted">Nessun intervento registrato.</li>'}</ol>
+      </section>
+      <section class="panel">
+        <h2>Ultime risposte</h2>
+        <p class="muted small">Cosa hanno risposto davvero gli assistenti.</p>
+        <div class="answers">${answers.map((r) => `<details><summary><i class="sw" style="background:${ENG[r.engine]?.color}"></i>${esc(ENG[r.engine]?.label || r.engine)}, ${esc(longDate(dayKey(r.asked_at)))}<span class="${r.mentioned ? 'yes' : 'no'}">${r.mentioned ? `citato ${r.position}°` : 'assente'}</span></summary><pre>${esc(r.answer || '')}</pre></details>`).join('') || '<p class="muted">Ancora nessuna risposta.</p>'}</div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Tag da installare sul sito</h2>
+      <p class="muted small">Una riga prima di &lt;/head&gt;. Con WordPress si usa il plugin TrAIce GEO con l'id <code>${esc(c.slug)}</code>.</p>
+      <div class="snippet"><code>${esc(snippet)}</code><button class="btn btn--ghost" type="button" data-copy>Copia</button></div>
+    </section>`;
+
+  const series = ENGINES.map((e) => ({ label: e.label, color: e.color, points: dailySeries(rs.filter((r) => r.engine === e.id), DAYS) }));
+  lineChart($('#chart'), series);
+
+  $('[data-copy]').addEventListener('click', async (ev) => {
+    try { await navigator.clipboard.writeText(snippet); ev.target.textContent = 'Copiato'; } catch (e) { ev.target.textContent = 'Seleziona e copia'; }
+    setTimeout(() => { ev.target.textContent = 'Copia'; }, 1800);
+  });
+  main().querySelectorAll('[data-toggle]').forEach((cb) => cb.addEventListener('change', async () => {
+    await store.setPromptActive(cb.dataset.toggle, cb.checked);
+    cb.closest('tr').classList.toggle('off', !cb.checked);
+    demoNote();
+  }));
+  const onSubmit = (name, fn) => $(`[data-form="${name}"]`).addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    try { await fn(data); demoNote(); if (!isDemo) toast('Salvato.'); renderClient(slug); } catch (err) { toast(`Non salvato: ${err.message}`); }
+  });
+  onSubmit('prompt', (d) => store.addPrompt(c.id, d.text.trim()));
+  onSubmit('competitor', (d) => store.addCompetitor(c.id, d.name.trim(), []));
+  onSubmit('intervention', (d) => store.addIntervention({ client_id: c.id, done_on: d.done_on, kind: d.kind, description: d.description.trim(), author: state.user?.name || state.user?.email || null }));
+}
+
+/* ---------------- Nuovo cliente ---------------- */
+function openNewClient() {
+  const dlg = $('#new-client');
+  const form = $('form', dlg);
+  form.reset();
+  const name = form.elements.name; const slug = form.elements.slug;
+  name.oninput = () => { if (!slug.dataset.touched) slug.value = name.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64); };
+  slug.oninput = () => { slug.dataset.touched = '1'; };
+  dlg.showModal();
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (e.submitter && e.submitter.value === 'annulla') { dlg.close(); return; }
+    const d = Object.fromEntries(new FormData(form));
+    const row = { name: d.name.trim(), slug: d.slug.trim(), website: d.website.trim() || null, sector: d.sector || null, city: d.city.trim() || null, status: d.status, monthly_fee: d.monthly_fee ? Number(d.monthly_fee) : null, brand_names: [d.name.trim(), ...d.aliases.split(',').map((s) => s.trim()).filter(Boolean)] };
+    try {
+      await store.addClient(row);
+      dlg.close();
+      state.clients = await store.clients();
+      demoNote();
+      location.hash = `#/cliente/${row.slug}`;
+    } catch (err) { toast(`Non salvato: ${err.message}`); }
+  };
+}
+
+/* ---------------- Accesso e avvio ---------------- */
+function renderLogin() {
+  document.body.classList.add('is-login');
+  main().innerHTML = `
+    <section class="login">
+      <h1>Accedi al gestionale</h1>
+      <p class="muted">Ti mandiamo un link via email. Possono entrare solo i membri del team TrAIce.</p>
+      <form data-form="login"><label for="login-email">Email</label><input id="login-email" type="email" name="email" autocomplete="email" required><button class="btn" type="submit">Mandami il link</button></form>
+      <p class="muted small" data-login-msg role="status"></p>
+    </section>`;
+  $('[data-form="login"]').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('[data-login-msg]');
+    try { await store.signIn(e.target.elements.email.value.trim()); msg.textContent = 'Controlla la posta: il link per entrare è in arrivo.'; } catch (err) { msg.textContent = `Invio non riuscito: ${err.message}`; }
+  });
+}
+
+async function loadData() {
+  const since = new Date(Date.now() - (DAYS + 7) * 86400000).toISOString();
+  const [clients, results] = await Promise.all([store.clients(), store.results(since)]);
+  state = { ...state, clients, results, since };
+}
+
+function route() {
+  const m = location.hash.match(/^#\/cliente\/([a-z0-9-]+)/);
+  window.scrollTo(0, 0);
+  if (m) renderClient(m[1]); else renderOverview();
+}
+
+async function start() {
+  store = await openStore();
+  $('#mode').hidden = !isDemo;
+  const session = await store.session();
+  if (!session) { renderLogin(); store.onAuth((s) => { if (s) location.reload(); }); return; }
+  state.user = session;
+  $('#user').textContent = session.email;
+  $('#logout').hidden = isDemo;
+  $('#logout').addEventListener('click', async () => { await store.signOut(); location.reload(); });
+  main().innerHTML = '<p class="muted">Caricamento dei dati...</p>';
+  try { await loadData(); } catch (err) {
+    main().innerHTML = `<section class="panel"><h2>Dati non disponibili</h2><p class="muted">${esc(err.message)}. Se l'email non è tra i membri del team, chiedi di aggiungerla nella tabella team_members.</p></section>`;
+    return;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+start();
