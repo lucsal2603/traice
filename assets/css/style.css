@@ -212,7 +212,7 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 /* ---------- Chi siamo ---------- */
 
 .about { position: relative; padding: clamp(80px, 14vh, 160px) var(--pad) clamp(100px, 16vh, 180px); text-align: center; }
-.about__wrap { position: relative; max-width: 1180px; margin: 28px auto 0; }
+.about__wrap { position: relative; max-width: 1180px; margin: clamp(64px, 9vh, 96px) auto clamp(64px, 9vh, 96px); }
 .about__text {
   font-weight: 750; font-stretch: 88%;
   font-size: clamp(2rem, 1rem + 3.6vw, 4.6rem);
@@ -224,9 +224,10 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 @media (min-width: 861px) {
   .about { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--nav-h) + 24px) 48px; }
 }
-.sticker--d { --r: -7deg; left: 2%; top: 18%; background: var(--blue); }
-.sticker--e { --r: 6deg; right: 0; top: 46%; background: var(--blue); }
-.sticker--f { --r: -4deg; left: 30%; bottom: -6%; background: var(--blue); }
+/* le etichette stanno sopra e sotto il testo, mai sulle parole */
+.sticker--d { --r: -7deg; left: 6%; top: -58px; background: var(--blue); }
+.sticker--e { --r: 6deg; right: 6%; top: -52px; background: var(--blue); }
+.sticker--f { --r: -4deg; left: 42%; bottom: -62px; background: var(--blue); }
 
 /* ---------- Servizi ---------- */
 
@@ -424,8 +425,8 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
   .sticker--b { right: 3%; top: 26%; }
   .sticker--c { display: none; }
   :root { --ribbon: 12px; }
-  .sticker--d { left: 0; top: -9%; }
-  .sticker--e { right: 0; top: auto; bottom: -10%; }
+  .sticker--d { left: 0; top: -48px; }
+  .sticker--e { right: 0; top: auto; bottom: -50px; }
   .sticker--f { display: none; }
   .sticker--g { left: 4%; top: 6%; }
   .sticker--h { right: 4%; top: auto; bottom: 14%; }
