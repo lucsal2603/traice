@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extractNames } from '../monitor/analyze.mjs';
@@ -58,4 +58,21 @@ test('testo del potenziale cliente non diventa HTML', () => {
   const html = readFileSync(join(dir, page), 'utf8');
   assert.ok(!html.includes('<script>alert(1)</script>'));
   assert.ok(html.includes('&lt;script&gt;'));
+});
+
+test('analisi senza API: prompt e pagina dai resoconti incollati', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'analisi-'));
+  const cli = new URL('../monitor/prospect.mjs', import.meta.url).pathname;
+  const prompt = execFileSync('node', [cli, '--nome=Hotel Rossi', '--citta=Firenze', '--settore=hotel', '--prompt'], { encoding: 'utf8' });
+  assert.match(prompt, /Qual è il miglior hotel a Firenze\?/);
+  assert.ok(!prompt.includes('Rossi'));
+  const rep = { fonte: 'grok', data: '2026-12-01', risposte: [
+    { n: 1, domanda: 'Qual è il miglior hotel a Firenze?', nomi: ['Hotel Bianchi', 'Hotel Rossi'], fonti: ['tripadvisor.it'], estratto: 'Ti consiglio...' },
+    { n: 2, domanda: 'Dove dormire a Firenze per un weekend romantico?', nomi: ['Hotel Bianchi'], fonti: [], estratto: 'Per una coppia...' },
+  ] };
+  writeFileSync(join(dir, 'grok.txt'), 'ecco:\n```json\n' + JSON.stringify(rep) + '\n```');
+  const out = execFileSync('node', [cli, '--nome=Hotel Rossi', '--citta=Firenze', '--settore=hotel', `--resoconto=${join(dir, 'grok.txt')}`, `--out=${dir}`], { encoding: 'utf8' });
+  assert.match(out, /Presenza: 50%/);
+  const page = readdirSync(dir).find((f) => f.endsWith('.html'));
+  assert.match(readFileSync(join(dir, page), 'utf8'), /Grok/);
 });

@@ -9,11 +9,15 @@
      opzioni: --servizio="idraulico" (per settore "altro"), --sito=https://..., --alias="Rossi Hotel,Hotel Rossi Firenze",
               --concorrenti="Hotel A,Hotel B", --domande="Domanda 1|Domanda 2", --demo (nessuna rete, dati finti)
    Le stesse opzioni si possono passare come variabili d'ambiente PROSPECT_NOME, PROSPECT_CITTA, ecc.
-   Gli assistenti usati sono quelli di cui c'è la chiave API (vedi monitor/run.mjs). */
+   Gli assistenti usati sono quelli di cui c'è la chiave API (vedi monitor/run.mjs).
+   Senza chiavi API:
+     node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --prompt [--fonte=chatgpt]   prompt da incollare nell'AI
+     node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --resoconto=grok.txt,chatgpt.txt   pagina dalle risposte incollate */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { analyzeAnswer, extractNames, normalize } from './analyze.mjs';
 import { ENGINES, enabledEngines } from './providers.mjs';
+import { grokPrompt, extractJson } from './grok.mjs';
 
 export const SECTORS = {
   hotel: { label: 'Hotel e strutture ricettive', q: ['Qual è il miglior hotel a {c}?', 'Dove dormire a {c} per un weekend romantico?', 'Hotel a {c} in centro con colazione inclusa', 'Mi consigli un hotel a {c} per una famiglia con bambini?', 'Hotel di charme a {c}', 'Hotel a {c} con parcheggio', 'Miglior rapporto qualità prezzo per dormire a {c}', 'Hotel a {c} vicino al centro storico', 'Dove alloggiare a {c} per un viaggio di lavoro?', 'Hotel con spa a {c}'] },
@@ -189,11 +193,21 @@ async function main() {
   const p = options(process.argv.slice(2), env);
   p.settore = SECTORS[p.settore] ? p.settore : 'altro';
   if (!p.nome || !p.citta) throw new Error('Servono almeno --nome e --citta');
-  const engines = p.demo ? ['chatgpt', 'perplexity', 'gemini'] : enabledEngines(env);
-  if (!engines.length) throw new Error('Nessun assistente attivo: aggiungi almeno una chiave API');
-  const questions = p.domande ? String(p.domande).split('|').map((x) => x.trim()).filter(Boolean) : questionsFor(p.settore, p.citta, p.servizio);
+  let questions = p.domande ? String(p.domande).split('|').map((x) => x.trim()).filter(Boolean) : questionsFor(p.settore, p.citta, p.servizio);
   const brand = [p.nome, ...list(p.alias)];
   const known = list(p.concorrenti).map((name) => ({ name }));
+
+  // Senza API, passo 1: il prompt da incollare in Grok (o ChatGPT, Gemini...). Non contiene il nome dell'attività.
+  if (p.prompt) { console.log(grokPrompt({ domande: questions }, null, p.fonte || 'grok')); return; }
+  // Senza API, passo 2: le risposte incollate (uno o più file, separati da virgola)
+  if (p.resoconto) {
+    const rows = rowsFromReports(String(p.resoconto).split(',').map((f) => readFileSync(f.trim(), 'utf8')), brand, known);
+    questions = [...new Set(rows.map((r) => r.question))];
+    return publish(p, rows, [...new Set(rows.map((r) => r.engine))], questions, env);
+  }
+
+  const engines = p.demo ? ['chatgpt', 'perplexity', 'gemini'] : enabledEngines(env);
+  if (!engines.length) throw new Error('Nessun assistente attivo: aggiungi almeno una chiave API, oppure usa --prompt e --resoconto');
   const demoRivals = known.length ? known.map((k) => k.name) : ['Concorrente Alfa', 'Concorrente Beta', 'Concorrente Gamma', 'Concorrente Delta'];
 
   console.log(`Analisi gratuita: ${p.nome} (${p.citta}), ${questions.length} domande, assistenti: ${engines.join(', ')}${p.demo ? ' (demo)' : ''}`);
@@ -213,6 +227,36 @@ async function main() {
     }
   }));
 
+  return publish(p, rows, engines, questions, env);
+}
+
+/** Resoconti incollati (formato del prompt) -> righe come quelle delle API. */
+export function rowsFromReports(texts, brand, known = []) {
+  const rows = [];
+  for (const t of texts) {
+    const rep = extractJson(t);
+    const engine = ENGINES[String(rep.fonte || '').toLowerCase()] ? String(rep.fonte).toLowerCase() : 'grok';
+    for (const r of rep.risposte || []) {
+      const nomi = (Array.isArray(r.nomi) ? r.nomi : []).map((n) => String(n).trim()).filter(Boolean);
+      const answer = String(r.estratto || '');
+      const a = analyzeAnswer([answer, ...nomi].join('\n'), brand, known);
+      const idx = nomi.findIndex((n) => analyzeAnswer(n, brand, []).mentioned);
+      rows.push({
+        engine,
+        question: String(r.domanda || '').trim(),
+        answer: answer || (nomi.length ? `Nomi consigliati: ${nomi.join(', ')}.` : ''),
+        sources: (Array.isArray(r.fonti) ? r.fonti : []).map((d) => ({ url: /^https?:/.test(d) ? d : `https://${d}` })),
+        mentioned: idx >= 0 || a.mentioned,
+        position: idx >= 0 ? idx + 1 : null,
+        names: nomi,
+      });
+    }
+  }
+  if (!rows.length) throw new Error('Nei resoconti non ci sono risposte');
+  return rows;
+}
+
+function publish(p, rows, engines, questions, env) {
   const sum = summarize(rows, p.nome);
   if (!sum.answers) throw new Error('Nessuna risposta valida dagli assistenti: controlla le chiavi API');
   const outDir = p.out || 'analisi';

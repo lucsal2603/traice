@@ -143,3 +143,26 @@ test('chiedi: risposte libere trasformate in resoconto', async () => {
   assert.equal(res.grok.report.fonte, 'grok');
   assert.equal(res.chatgpt.report.risposte.length, 2);
 });
+
+test('report mensile dai dati del cliente', async () => {
+  const { parseRegistro, monthData, renderReport } = await import('../monitor/report-mese.mjs');
+  const reg = parseRegistro('# Registro\n\n## 2026-12-01\n**Perché:** Motivo uno\n**Modificato:** titolo\n- titolo: X\n**Da fare fuori dal sito:**\n- Fare A\n\n## 2026-11-20\n**Perché:** Vecchio\n');
+  assert.equal(reg.length, 2);
+  assert.deepEqual(reg[0].fuori, ['Fare A']);
+  const root = mkdtempSync(join(tmpdir(), 'rep-'));
+  const dir = join(root, 'c');
+  mkdirSync(join(dir, 'storico'), { recursive: true });
+  const sch = { nome: 'Hotel <Rossi>', alias: ['Hotel Rossi', 'Rossi Hotel'], domande: ['Hotel a Firenze?', 'Hotel romantico a Firenze?', 'Hotel vicino al Duomo?'] };
+  const { saveImport } = await import('../monitor/grok.mjs');
+  saveImport(dir, analyzeReport(extractJson(report), sch));
+  saveImport(dir, { ...analyzeReport(extractJson(report), sch), data: '2026-11-10', presenza: 33 });
+  writeFileSync(join(dir, 'registro.md'), '## 2026-12-01\n**Perché:** Motivo uno\n**Modificato:** titolo\n');
+  const d = monthData(dir, '2026-12');
+  assert.equal(d.presenza, 67);
+  assert.equal(d.presenzaPrima, 33);
+  assert.equal(d.altri[0].nome, 'Hotel Bianchi');
+  const html = renderReport(sch, d);
+  assert.match(html, /\+34 punti sul mese prima/);
+  assert.match(html, /Hotel &lt;Rossi&gt;/);
+  assert.match(html, /Motivo uno/);
+});

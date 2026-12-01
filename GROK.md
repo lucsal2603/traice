@@ -44,6 +44,16 @@ Con molti clienti conviene passare al monitoraggio automatico via API (`monitor/
 (quelli di cui c'è la chiave) e salva i resoconti come se fossero stati incollati. Il giro quotidiano è descritto
 in `GIRO-GIORNALIERO.md`.
 
+## Analisi gratuita e report mensile, senza API
+
+- Analisi gratuita per un potenziale cliente:
+  `node monitor/prospect.mjs --nome="Hotel Rossi" --citta=Firenze --settore=hotel --prompt` stampa il prompt (senza il nome);
+  le risposte incollate si salvano in file e
+  `node monitor/prospect.mjs --nome="Hotel Rossi" --citta=Firenze --settore=hotel --resoconto=grok.txt,chatgpt.txt`
+  crea la pagina in `analisi/` da mandare al cliente.
+- Report mensile: `node monitor/report-mese.mjs <id> [AAAA-MM]` crea `clienti/<id>/report/<mese>.html`
+  (presenza, andamento, concorrenti, fonti, modifiche fatte, prossimi passi), da salvare in PDF.
+
 ## Le regole che lo strumento fa rispettare
 
 - Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).
