@@ -1,0 +1,15 @@
+# TrAIce GEO — worker Cloudflare per un cliente
+# 1. Sostituisci "hotel-demo" con l'id del cliente e "esempio.it" con il suo dominio.
+# 2. npx wrangler deploy
+name = "traice-geo-hotel-demo"
+main = "dist/worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+  { pattern = "esempio.it/*", zone_name = "esempio.it" },
+  { pattern = "www.esempio.it/*", zone_name = "esempio.it" }
+]
+
+[vars]
+TRAICE_SITE = "hotel-demo"
+# TRAICE_CONFIG_URL = "https://TUO-DOMINIO/tag/sites/{site}.json"

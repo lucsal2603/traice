@@ -23,3 +23,6 @@ Basta caricare la cartella su qualsiasi hosting statico (Netlify, Vercel, Cloudf
 
 ## Accessibilità
 Con "riduci movimento" attivo nel sistema operativo le animazioni si spengono e la pagina resta completa e leggibile.
+
+## TrAIce GEO
+Il tag da installare sui siti dei clienti (con plugin WordPress e worker Cloudflare) è in `tag/` e `integrations/`. Guida completa: `TRAICE-GEO.md`.

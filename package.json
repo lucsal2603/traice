@@ -1,0 +1,14 @@
+{
+  "name": "traice",
+  "private": true,
+  "type": "module",
+  "description": "Sito TrAIce e sistema TrAIce GEO (tag, worker Cloudflare, plugin WordPress)",
+  "scripts": {
+    "build": "esbuild tag/src/browser.mjs --bundle --minify --format=iife --target=es2018 --outfile=tag/traice.js && esbuild integrations/cloudflare-worker/src/index.mjs --bundle --format=esm --target=es2022 --outfile=integrations/cloudflare-worker/dist/worker.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "miniflare": "^3.20250718.3"
+  }
+}
