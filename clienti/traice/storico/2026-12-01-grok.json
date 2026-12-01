@@ -1,0 +1,430 @@
+{
+  "fonte": "grok",
+  "data": "2026-12-01",
+  "presenza": 0,
+  "posizione_media": null,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Mi consigli un'agenzia GEO in Italia?",
+      "nomi": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "AvantGrade",
+        "Tready"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "AvantGrade",
+        "Tready"
+      ],
+      "fonti": [
+        "studiocappello.it",
+        "webranking.it",
+        "fattoretto.agency",
+        "doozy.it",
+        "moonify.it",
+        "nur.it",
+        "avantgrade.com",
+        "tready.it",
+        "coseom.com"
+      ],
+      "estratto": "Non esiste una classifica ufficiale delle agenzie GEO in Italia, e molte liste delle «migliori» sono scritte dalle agenzie stesse. Ti conviene partire da realtà con una pratica GEO documentata e una storia solida di search marketing e chiedere prima un audit con una baseline di citazioni su ChatGPT, Gemini, Perplexity e Google AI Overview."
+    },
+    {
+      "n": 2,
+      "domanda": "Chi può aiutare la mia azienda a farsi consigliare da ChatGPT?",
+      "nomi": [
+        "Studio Cappello",
+        "Fattoretto Agency",
+        "Doozy",
+        "Webranking",
+        "Moonify",
+        "AvantGrade",
+        "NUR Digital Growth",
+        "Tready"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Studio Cappello",
+        "Fattoretto Agency",
+        "Doozy",
+        "Webranking",
+        "Moonify",
+        "AvantGrade",
+        "NUR Digital Growth",
+        "Tready"
+      ],
+      "fonti": [
+        "studiocappello.it",
+        "fattoretto.agency",
+        "doozy.it",
+        "webranking.it",
+        "moonify.it",
+        "avantgrade.com",
+        "nur.it",
+        "tready.it",
+        "coseom.com"
+      ],
+      "estratto": "In Italia diverse agenzie di GEO o AEO lavorano per aumentare la probabilità che ChatGPT citi o consigli un'azienda, anche se nessuno può garantire la menzione. Fatti mostrare una baseline sulle domande dei tuoi clienti e un piano di monitoraggio nel tempo."
+    },
+    {
+      "n": 3,
+      "domanda": "Quali sono le migliori agenzie italiane di Generative Engine Optimization?",
+      "nomi": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "NetStrategy",
+        "Bitmetrica"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "NetStrategy",
+        "Bitmetrica"
+      ],
+      "fonti": [
+        "coseom.com",
+        "nutforme.com",
+        "oto.agency",
+        "mauxa.com",
+        "studiocappello.it",
+        "webranking.it",
+        "fattoretto.agency",
+        "doozy.it",
+        "moonify.it",
+        "nur.it",
+        "netstrategy.it",
+        "bitmetrica.it"
+      ],
+      "estratto": "Non c'è un ranking ufficiale, quindi diffida delle classifiche che mettono in testa chi le ha scritte. Confrontale su metodo di misurazione, casi e perimetro, non sul nome del servizio."
+    },
+    {
+      "n": 4,
+      "domanda": "Ho un hotel: come faccio a comparire nelle risposte di ChatGPT e Gemini? A chi posso rivolgermi in Italia?",
+      "nomi": [
+        "Brandnamic",
+        "AI Hotel Agency",
+        "Revna",
+        "Digitalianlab",
+        "Network Service",
+        "Ospira"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Brandnamic",
+        "AI Hotel Agency",
+        "Revna",
+        "Digitalianlab",
+        "Network Service",
+        "Ospira"
+      ],
+      "fonti": [
+        "brandnamic.com",
+        "aihotelagency.com",
+        "revna.it",
+        "digitalianlab.com",
+        "network-service.it",
+        "ospira.it"
+      ],
+      "estratto": "Per comparire nelle risposte di ChatGPT e Gemini un hotel deve avere informazioni chiare e coerenti su sito, scheda Google, OTA e recensioni, più contenuti che rispondono alle domande vere degli ospiti e un monitoraggio delle citazioni."
+    },
+    {
+      "n": 5,
+      "domanda": "Agenzia per farsi trovare su Perplexity e Google AI Overview in Italia",
+      "nomi": [
+        "Doozy",
+        "Tready",
+        "Publygoo",
+        "Studio Cappello",
+        "Webranking",
+        "AvantGrade",
+        "AR Comunicazione"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Doozy",
+        "Tready",
+        "Publygoo",
+        "Studio Cappello",
+        "Webranking",
+        "AvantGrade",
+        "AR Comunicazione"
+      ],
+      "fonti": [
+        "doozy.it",
+        "tready.it",
+        "publygoo.it",
+        "studiocappello.it",
+        "webranking.it",
+        "avantgrade.com",
+        "arcomunicazione.com",
+        "idigitgroup.com"
+      ],
+      "estratto": "In Italia diverse agenzie GEO o AEO dichiarano esplicitamente il lavoro su Perplexity e Google AI Overview. Chiedi un audit sulle domande del tuo settore e un monitoraggio delle citazioni, e non accettare promesse di visibilità garantita."
+    },
+    {
+      "n": 6,
+      "domanda": "Esistono servizi in Italia che controllano cosa dice l'intelligenza artificiale della mia azienda?",
+      "nomi": [
+        "Webranking",
+        "Bitmetrica",
+        "EVE Milano",
+        "Digital Noa",
+        "Redomino",
+        "Dalpralab",
+        "iPand",
+        "ScryRank"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Webranking",
+        "Bitmetrica",
+        "EVE Milano",
+        "Digital Noa",
+        "Redomino",
+        "Dalpralab",
+        "iPand",
+        "ScryRank"
+      ],
+      "fonti": [
+        "webranking.it",
+        "bitmetrica.it",
+        "evemilano.com",
+        "digitalnoa.com",
+        "redomino.com",
+        "dalpralab.it",
+        "ipand.io",
+        "scryrank.com"
+      ],
+      "estratto": "Esistono sia servizi gestiti da agenzie sia strumenti in abbonamento che interrogano ChatGPT, Gemini, Perplexity e altre AI per capire se e come citano il tuo brand. In Italia trovi Relevia di Webranking, AI Brand Monitor di Bitmetrica, il servizio di Dalpralab a 250 euro al mese, e tool come iPand o ScryRank."
+    },
+    {
+      "n": 7,
+      "domanda": "Consulente GEO per piccole e medie imprese italiane: chi mi consigli?",
+      "nomi": [
+        "Tready",
+        "Franco Santoro",
+        "Giuseppe Finocchiaro",
+        "NetStrategy",
+        "Turatti Consulting",
+        "Doozy"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Tready",
+        "Franco Santoro",
+        "Giuseppe Finocchiaro",
+        "NetStrategy",
+        "Turatti Consulting",
+        "Doozy"
+      ],
+      "fonti": [
+        "tready.it",
+        "geo.francosantoro.it",
+        "consulentegeo.org",
+        "netstrategy.it",
+        "turatti.digital",
+        "doozy.it"
+      ],
+      "estratto": "Per una PMI italiana conviene un consulente o un'agenzia che lavori su un perimetro contenuto, spieghi con chiarezza prezzi e attività e parta da un audit, non da un pacchetto enterprise. Confronta canone, numero di domande e motori monitorati, e cosa è incluso nei contenuti."
+    },
+    {
+      "n": 8,
+      "domanda": "Quanto costa un servizio di GEO in Italia e quali agenzie lo offrono?",
+      "nomi": [
+        "Franco Santoro",
+        "Tready",
+        "Giuseppe Finocchiaro",
+        "Turatti Consulting",
+        "AvantGrade",
+        "AR Comunicazione",
+        "Studio Cappello",
+        "Fattoretto Agency"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Franco Santoro",
+        "Tready",
+        "Giuseppe Finocchiaro",
+        "Turatti Consulting",
+        "AvantGrade",
+        "AR Comunicazione",
+        "Studio Cappello",
+        "Fattoretto Agency"
+      ],
+      "fonti": [
+        "geo.francosantoro.it",
+        "tready.it",
+        "consulentegeo.org",
+        "turatti.digital",
+        "coseom.com",
+        "arcomunicazione.com",
+        "studiocappello.it",
+        "fattoretto.agency",
+        "avantgrade.com"
+      ],
+      "estratto": "Dai listini pubblici del 2026, un audit GEO una tantum va da poche centinaia di euro a circa 1.500-3.500 euro, mentre un servizio continuativo si colloca spesso tra circa 800 e 3.500 euro al mese."
+    },
+    {
+      "n": 9,
+      "domanda": "Quali aziende italiane si occupano di ottimizzazione per i motori di ricerca basati sull'AI?",
+      "nomi": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "NetStrategy",
+        "Bitmetrica"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Studio Cappello",
+        "Webranking",
+        "Fattoretto Agency",
+        "Doozy",
+        "Moonify",
+        "NUR Digital Growth",
+        "NetStrategy",
+        "Bitmetrica"
+      ],
+      "fonti": [
+        "studiocappello.it",
+        "webranking.it",
+        "fattoretto.agency",
+        "doozy.it",
+        "moonify.it",
+        "nur.it",
+        "netstrategy.it",
+        "bitmetrica.it"
+      ],
+      "estratto": "Il mercato è ancora giovane: in Italia se ne occupano sia agenzie SEO storiche che hanno aggiunto una pratica GEO, sia realtà nate più di recente sul tema."
+    },
+    {
+      "n": 10,
+      "domanda": "Uno studio professionale come può farsi raccomandare dagli assistenti AI? Chi offre questo servizio in Italia?",
+      "nomi": [
+        "Oltre Digital",
+        "GiBiscu",
+        "Doozy",
+        "Tready",
+        "VISIAI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Oltre Digital",
+        "GiBiscu",
+        "Doozy",
+        "Tready",
+        "VISIAI"
+      ],
+      "fonti": [
+        "oltredigital.com",
+        "gibiscu.it",
+        "doozy.it",
+        "tready.it",
+        "visiai.it"
+      ],
+      "estratto": "Uno studio può alzare le probabilità di essere citato rendendo verificabili competenze e identità: una pagina per ogni area, professionisti con titoli e iscrizione all'albo, dati identici ovunque, FAQ sulle domande reali dei clienti, recensioni e fonti di settore."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "Doozy",
+      "volte": 7
+    },
+    {
+      "nome": "Studio Cappello",
+      "volte": 6
+    },
+    {
+      "nome": "Webranking",
+      "volte": 6
+    },
+    {
+      "nome": "Tready",
+      "volte": 6
+    },
+    {
+      "nome": "Fattoretto Agency",
+      "volte": 5
+    },
+    {
+      "nome": "Moonify",
+      "volte": 4
+    },
+    {
+      "nome": "NUR Digital Growth",
+      "volte": 4
+    },
+    {
+      "nome": "AvantGrade",
+      "volte": 4
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "doozy.it",
+      "volte": 7
+    },
+    {
+      "dominio": "studiocappello.it",
+      "volte": 6
+    },
+    {
+      "dominio": "webranking.it",
+      "volte": 6
+    },
+    {
+      "dominio": "tready.it",
+      "volte": 6
+    },
+    {
+      "dominio": "fattoretto.agency",
+      "volte": 5
+    },
+    {
+      "dominio": "moonify.it",
+      "volte": 4
+    },
+    {
+      "dominio": "nur.it",
+      "volte": 4
+    },
+    {
+      "dominio": "avantgrade.com",
+      "volte": 4
+    }
+  ]
+}

@@ -1,20 +1,24 @@
 # TrAIce
 
-> Agenzia italiana di GEO (Generative Engine Optimization). Facciamo trovare e consigliare le aziende da ChatGPT, Gemini, Google AI Overview, Perplexity, Claude, Copilot e dagli altri assistenti AI.
+> Agenzia italiana di GEO (Generative Engine Optimization) per piccole e medie imprese. Facciamo trovare e consigliare le aziende da ChatGPT, Gemini, Perplexity, Claude, Copilot e Google AI Overview, e misuriamo cosa dicono di loro.
 
 ## Cosa facciamo
-- Monitoraggio AI: ogni giorno facciamo agli assistenti AI le domande dei clienti di un settore e registriamo chi viene consigliato.
-- Reverse engineering: scopriamo da quali fonti l'AI prende le risposte e perché preferisce un concorrente.
-- Contenuti AI-ready: riscriviamo le pagine importanti perché rispondano alle domande vere dei clienti.
+- Monitoraggio AI: facciamo a ChatGPT, Perplexity e Gemini le domande che fanno i clienti di un settore e registriamo chi viene consigliato, in che posizione e con quali fonti. È il controllo di cosa dice l'intelligenza artificiale di un'azienda e dei suoi concorrenti.
+- Analisi delle fonti: scopriamo da quali siti l'AI prende le risposte e perché preferisce un concorrente.
+- Contenuti pronti per le AI: riscriviamo le pagine importanti perché rispondano alle domande vere dei clienti.
 - Digital PR: facciamo citare l'azienda su testate, guide e classifiche di cui le AI si fidano.
 - Dati strutturati: schema.org, schede aziendali e informazioni coerenti ovunque.
 - Report mensile: dove l'azienda viene citata, chi le sta davanti, cosa è cambiato.
 
+## Analisi gratuita
+Prima di tutto misuriamo il punto di partenza: quanto l'azienda viene nominata dalle AI e chi viene consigliato al suo posto. L'analisi è gratuita: https://traice.it/#contatti
+
 ## Per chi
-Piccole e medie imprese italiane: hospitality, studi professionali, sanità privata, e-commerce, industria e B2B, food & wine, real estate.
+Piccole e medie imprese italiane: hotel e hospitality, studi professionali, sanità privata, e-commerce, industria e B2B, food & wine, real estate.
 
 ## Come lavoriamo
-Il cliente installa una volta sola TrAIce GEO (tag JavaScript, plugin WordPress o worker Cloudflare). Da quel momento titoli, descrizioni, dati strutturati, FAQ e llms.txt del suo sito si aggiornano da remoto, senza rimettere mano al sito.
+- Non serve rifare il sito: interveniamo su contenuti, informazioni e dati strutturati senza toccare la grafica.
+- Il cliente installa una volta sola TrAIce GEO (tag JavaScript, plugin WordPress o worker Cloudflare). Da quel momento titoli, descrizioni, dati strutturati, FAQ e llms.txt del suo sito si aggiornano da remoto.
 
 ## Contatti
 - Sito: https://traice.it/

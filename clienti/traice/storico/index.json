@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "data": "2026-12-01",
+    "fonte": "grok",
+    "presenza": 0,
+    "posizione_media": null,
+    "domande": 10,
+    "file": "2026-12-01-grok.json"
+  }
+]
