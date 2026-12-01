@@ -122,7 +122,7 @@ function metaAttr(key) {
 }
 
 // integrations/cloudflare-worker/src/index.mjs
-var DEFAULT_CONFIG_URL = "https://lucsal2603.github.io/traice/tag/sites/{site}.json";
+var DEFAULT_CONFIG_URL = "https://traice.it/tag/sites/{site}.json";
 var POSITIONS = { beforebegin: "before", afterbegin: "prepend", beforeend: "append", afterend: "after" };
 async function loadConfig(env) {
   const site = env.TRAICE_SITE;

@@ -16,8 +16,8 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/includes/core.php';
 
-const TRAICE_GEO_DEFAULT_CONFIG = 'https://lucsal2603.github.io/traice/tag/sites/{site}.json';
-const TRAICE_GEO_DEFAULT_TAG = 'https://lucsal2603.github.io/traice/tag/traice.js';
+const TRAICE_GEO_DEFAULT_CONFIG = 'https://traice.it/tag/sites/{site}.json';
+const TRAICE_GEO_DEFAULT_TAG = 'https://traice.it/tag/traice.js';
 const TRAICE_GEO_CACHE = 300; // secondi
 
 /* ---------- Impostazioni ---------- */

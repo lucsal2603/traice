@@ -1,0 +1,22 @@
+# TrAIce
+
+> Agenzia italiana di GEO (Generative Engine Optimization). Facciamo trovare e consigliare le aziende da ChatGPT, Gemini, Google AI Overview, Perplexity, Claude, Copilot e dagli altri assistenti AI.
+
+## Cosa facciamo
+- Monitoraggio AI: ogni giorno facciamo agli assistenti AI le domande dei clienti di un settore e registriamo chi viene consigliato.
+- Reverse engineering: scopriamo da quali fonti l'AI prende le risposte e perché preferisce un concorrente.
+- Contenuti AI-ready: riscriviamo le pagine importanti perché rispondano alle domande vere dei clienti.
+- Digital PR: facciamo citare l'azienda su testate, guide e classifiche di cui le AI si fidano.
+- Dati strutturati: schema.org, schede aziendali e informazioni coerenti ovunque.
+- Report mensile: dove l'azienda viene citata, chi le sta davanti, cosa è cambiato.
+
+## Per chi
+Piccole e medie imprese italiane: hospitality, studi professionali, sanità privata, e-commerce, industria e B2B, food & wine, real estate.
+
+## Come lavoriamo
+Il cliente installa una volta sola TrAIce GEO (tag JavaScript, plugin WordPress o worker Cloudflare). Da quel momento titoli, descrizioni, dati strutturati, FAQ e llms.txt del suo sito si aggiornano da remoto, senza rimettere mano al sito.
+
+## Contatti
+- Sito: https://traice.it/
+- Email: info@traice.it
+- Analisi gratuita: https://traice.it/#contatti

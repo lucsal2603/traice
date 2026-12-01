@@ -34,6 +34,6 @@ Senza un backend il form apre l'email dell'utente con la richiesta già compilat
 `og:image` usa il logo quadrato. Meglio un'immagine 1200×630 dedicata e l'URL assoluto del dominio definitivo.
 
 ## TrAIce GEO (tag per i siti dei clienti)
-- **Dominio del tag**: oggi il tag è su `lucsal2603.github.io/traice/tag/traice.js`. Prima di installarlo sul primo cliente serve un dominio vostro (es. `traice.it`), altrimenti un cambio di indirizzo obbliga a rimettere mano a ogni sito. Istruzioni in `TRAICE-GEO.md`.
+- **Dominio**: `traice.it` acquistato. Tag, plugin e worker puntano già a `https://traice.it/`. Da verificare quando il dominio è collegato: sito raggiungibile, HTTPS attivo, email `info@traice.it` funzionante.
 - **Configurazione demo**: `tag/sites/demo.json` descrive un hotel di fantasia (Palazzo Vieri) solo per prova.
 - **Pannello e statistiche**: per modificare le configurazioni senza file e contare le visite dalle AI serve un progetto Supabase dedicato a TrAIce, da creare dal vostro account.

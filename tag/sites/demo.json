@@ -2,7 +2,11 @@
   "version": 1,
   "site": "demo",
   "updatedAt": "2026-12-01",
-  "domains": ["lucsal2603.github.io", "esempio.it"],
+  "domains": [
+    "traice.it",
+    "lucsal2603.github.io",
+    "esempio.it"
+  ],
   "global": {
     "meta": {
       "og:site_name": "Palazzo Vieri",
@@ -17,7 +21,10 @@
         "url": "https://esempio.it/",
         "telephone": "+39 055 000 0000",
         "priceRange": "€€€",
-        "starRating": { "@type": "Rating", "ratingValue": "4" },
+        "starRating": {
+          "@type": "Rating",
+          "ratingValue": "4"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Via dei Servi 1",
@@ -26,9 +33,21 @@
           "addressCountry": "IT"
         },
         "amenityFeature": [
-          { "@type": "LocationFeatureSpecification", "name": "Colazione inclusa", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Terrazza panoramica", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true }
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Colazione inclusa",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Terrazza panoramica",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Wi-Fi gratuito",
+            "value": true
+          }
         ]
       }
     ],
@@ -36,18 +55,35 @@
   },
   "pages": [
     {
-      "match": ["/", "/traice/tag/demo", "/tag/demo"],
+      "match": [
+        "/",
+        "/traice/tag/demo",
+        "/tag/demo"
+      ],
       "title": "Palazzo Vieri | Hotel boutique a 200 metri dal Duomo di Firenze",
       "meta": {
         "description": "Hotel boutique di 14 camere in un palazzo del Quattrocento a Firenze, a 200 metri dal Duomo. Colazione inclusa e terrazza panoramica.",
         "og:title": "Palazzo Vieri, hotel boutique a Firenze"
       },
       "faq": [
-        { "q": "Quanto dista Palazzo Vieri dal Duomo di Firenze?", "a": "Circa 200 metri, tre minuti a piedi." },
-        { "q": "La colazione è inclusa?", "a": "Sì, in tutte le tariffe, servita in terrazza da aprile a ottobre." },
-        { "q": "Palazzo Vieri è adatto a un weekend romantico?", "a": "Sì: le camere superior hanno affreschi originali e vista sui tetti, e su richiesta prepariamo una cena privata in terrazza." }
+        {
+          "q": "Quanto dista Palazzo Vieri dal Duomo di Firenze?",
+          "a": "Circa 200 metri, tre minuti a piedi."
+        },
+        {
+          "q": "La colazione è inclusa?",
+          "a": "Sì, in tutte le tariffe, servita in terrazza da aprile a ottobre."
+        },
+        {
+          "q": "Palazzo Vieri è adatto a un weekend romantico?",
+          "a": "Sì: le camere superior hanno affreschi originali e vista sui tetti, e su richiesta prepariamo una cena privata in terrazza."
+        }
       ],
-      "faqBlock": { "target": "main", "position": "beforeend", "title": "Domande frequenti" },
+      "faqBlock": {
+        "target": "main",
+        "position": "beforeend",
+        "title": "Domande frequenti"
+      },
       "blocks": [
         {
           "id": "intro-geo",
@@ -57,12 +93,17 @@
         }
       ],
       "replace": [
-        { "selector": "h1", "text": "Palazzo Vieri, hotel boutique a 200 metri dal Duomo di Firenze" }
+        {
+          "selector": "h1",
+          "text": "Palazzo Vieri, hotel boutique a 200 metri dal Duomo di Firenze"
+        }
       ]
     },
     {
       "match": "/camere/*",
-      "meta": { "description": "Le 14 camere di Palazzo Vieri a Firenze: superior con affreschi, deluxe con vista sul Duomo. Da 180 euro a notte, colazione inclusa." }
+      "meta": {
+        "description": "Le 14 camere di Palazzo Vieri a Firenze: superior con affreschi, deluxe con vista sul Duomo. Da 180 euro a notte, colazione inclusa."
+      }
     }
   ]
 }

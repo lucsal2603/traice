@@ -11,7 +11,7 @@
    Se la configurazione non si carica, il sito passa invariato. */
 import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, metaAttr, escapeHtml, normalizePath } from '../../../tag/src/core.mjs';
 
-const DEFAULT_CONFIG_URL = 'https://lucsal2603.github.io/traice/tag/sites/{site}.json';
+const DEFAULT_CONFIG_URL = 'https://traice.it/tag/sites/{site}.json';
 const POSITIONS = { beforebegin: 'before', afterbegin: 'prepend', beforeend: 'append', afterend: 'after' };
 
 async function loadConfig(env) {

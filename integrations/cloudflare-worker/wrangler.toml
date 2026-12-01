@@ -12,4 +12,4 @@ routes = [
 
 [vars]
 TRAICE_SITE = "hotel-demo"
-# TRAICE_CONFIG_URL = "https://TUO-DOMINIO/tag/sites/{site}.json"
+# TRAICE_CONFIG_URL = "https://traice.it/tag/sites/{site}.json"

@@ -36,7 +36,7 @@ Le modifiche valgono per tutti: visitatori e robot vedono la stessa pagina. Non 
 Il cliente incolla questa riga prima di `</head>`:
 
 ```html
-<script src="https://lucsal2603.github.io/traice/tag/traice.js" data-site="ID-CLIENTE" async></script>
+<script src="https://traice.it/tag/traice.js" data-site="ID-CLIENTE" async></script>
 ```
 
 ### 2. Plugin WordPress
@@ -107,10 +107,7 @@ Il tag riconosce le visite che arrivano da ChatGPT, Perplexity, Gemini, Copilot,
 
 ## Prima di installarlo sui siti dei clienti
 
-**Il tag deve stare su un dominio vostro, per sempre.** L'indirizzo del tag finisce nel codice dei clienti: se un giorno cambia, va cambiato a mano su ogni sito. Prima del primo cliente:
-
-1. Comprate il dominio (es. `traice.it`) e collegatelo a GitHub Pages da *Settings → Pages → Custom domain* di questo repository.
-2. Sostituite `https://lucsal2603.github.io/traice/` con il nuovo indirizzo nel tag, nel plugin (`traice-geo.php`), nel worker (`src/index.mjs`) e in questa guida, poi `npm run build`.
+**Il tag sta su un dominio vostro: `traice.it`.** L'indirizzo del tag finisce nel codice dei clienti, quindi non deve più cambiare. Tag, plugin e worker puntano già a `https://traice.it/`. Prima del primo cliente controllate che `https://traice.it/tag/traice.js` si apra correttamente (dominio collegato e HTTPS attivo).
 
 ## Prossimo passo: il pannello
 
