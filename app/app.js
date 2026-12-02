@@ -1,8 +1,8 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
-import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202v';
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202w';
 import { renderGeo } from './geo.js';
-import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202v';
+import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202w';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);

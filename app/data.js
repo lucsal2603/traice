@@ -2,13 +2,13 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202v';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202w';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD', logo: 'openai.svg' },
   { id: 'perplexity', label: 'Perplexity', color: '#14804F', logo: 'perplexity-color.svg' },
   { id: 'gemini', label: 'Gemini', color: '#C46A00', logo: 'gemini-color.svg' },
-  { id: 'grok', label: 'Grok', color: '#0A0B0B', logo: 'grok.svg' },
+  { id: 'grok', label: 'Grok', color: '#A8A39A', logo: 'grok.svg' },
   { id: 'claude', label: 'Claude', color: '#B4472F', logo: 'claude-color.svg' },
   { id: 'copilot', label: 'Copilot', color: '#7A3FC4', logo: 'copilot-color.svg' },
   { id: 'deepseek', label: 'DeepSeek', color: '#1F8FB4', logo: 'deepseek-color.svg' },

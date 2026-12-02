@@ -434,3 +434,51 @@ select.lstatus--non-interessata { border-color: var(--line); color: var(--soft);
 .zempty > * { margin: 0; }
 .zempty h4 { margin-top: 10px; }
 @media (max-width: 560px) { .zones-stage { scroll-margin-top: 170px; } }
+
+/* ================= Tema scuro (2/12/2026, richiesta di Luca: «fallo nero, tema scuro il tutto») =================
+   Le variabili si scambiano: --ink diventa il colore chiaro del testo, --cream il fondo nero.
+   --white resta sempre chiaro: è il testo sopra il blu e dentro i pannelli neri. */
+:root {
+  --ink: #F1EDE4; --cream: #0B0C0E; --paper: #16181C; --paper-2: #23262B; --line: #2C3036;
+  --soft: #9A958B; --blue: #2F63FF; --blue-soft: rgba(47, 99, 255, .2);
+  --up: #3FBF7F; --down: #FF6A55; --warn: #E7AE3C;
+  --white: #F6F2EA; --surface: #121418; --surface-2: #1B1E23;
+  color-scheme: dark;
+}
+.top { background: rgba(11, 12, 14, .88); border-bottom-color: var(--line); }
+input::placeholder, textarea::placeholder { color: #6F6A61; }
+select { background-image: linear-gradient(var(--blue), var(--blue)), linear-gradient(var(--ink), var(--ink)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F1EDE4' stroke-width='2'/%3E%3C/svg%3E"); }
+select option, select.status option { color: var(--ink); background: var(--surface-2); }
+select.lstatus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F1EDE4' stroke-width='2'/%3E%3C/svg%3E"); }
+select.lstatus--ha-risposto, select.lstatus--interessata { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232F63FF' stroke-width='2'/%3E%3C/svg%3E"); }
+select.lstatus--analisi-fatta, select.lstatus--cliente { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F6F2EA' stroke-width='2'/%3E%3C/svg%3E"); }
+
+/* testo chiaro sopra il blu */
+::selection { color: var(--white); }
+.mode, .kpi--main, .kpi--main p, .kpi--main .delta, .kpi--main .delta.up, .kpi--main .delta.down,
+.status--attivo, .status-wrap--attivo::after, .visits__contacts, select.lstatus--analisi-fatta, select.lstatus--cliente,
+.zone-tag, .lpill--analisi-fatta, .lpill--cliente, .zempty .btn,
+.head-actions .btn:not(.btn--ghost), .login .btn, dialog .btn[value="salva"], .geo-actions .btn:first-child { color: var(--white); }
+@media (hover: hover) { .zmap [data-map-zone]:hover text { fill: var(--white); } }
+.zmap--one .is-on text, .zsheet__map .zmap--one .is-on text { fill: var(--white); }
+
+/* pannelli neri dentro la pagina nera: un gradino più chiari, con il bordo */
+.snippet, .geo-out pre { background: var(--surface-2); border: 1px solid var(--line); }
+.snippet .btn { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+dialog { background: var(--surface); border-color: var(--line); box-shadow: 10px 10px 0 var(--blue); }
+dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.faq-item { background: var(--surface-2); }
+.zone-sheet { background: var(--surface); color: var(--white); border: 1px solid var(--line); }
+.zsheet__close { border-color: var(--white); color: var(--white); }
+@media (hover: hover) { .zsheet__close:hover { background: var(--white); color: #0B0C0E; } }
+.zcard { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.zcard__sector, .zcard__addr { color: var(--soft); }
+.zone, .chip { background: transparent; }
+.zone--empty { border-color: var(--line); }
+.zone--empty .zone__n { color: #34383F; }
+.zmap path { fill: var(--surface-2); }
+.zmap text { fill: var(--soft); }
+.zmap--one path { fill: transparent; }
+
+/* i loghi neri delle AI (ChatGPT e Grok) diventano chiari */
+img.ai-logo[src$="openai.svg"], img.ai-logo[src$="grok.svg"] { filter: invert(1); }
