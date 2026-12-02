@@ -12,14 +12,20 @@ function fakeDb(seed = {}) {
     const table = u.pathname.split('/').pop();
     const method = init.method;
     calls.push({ method, table, search: u.search, headers: init.headers });
-    const q = Object.fromEntries([...u.searchParams].filter(([k]) => k !== 'select'));
-    const match = (row) => Object.entries(q).every(([k, v]) => {
+    const q = [...u.searchParams].filter(([k]) => k !== 'select' && k !== 'order');
+    const ms = (v) => Date.parse(v);
+    const match = (row) => q.every(([k, v]) => {
       if (v.startsWith('eq.')) return String(row[k]) === decodeURIComponent(v.slice(3));
       if (v.startsWith('in.(')) return v.slice(4, -1).split(',').includes(row[k]);
+      if (v.startsWith('gte.')) return ms(row[k]) >= ms(v.slice(4));
+      if (v.startsWith('lt.')) return ms(row[k]) < ms(v.slice(3));
       return true;
     });
     let out = null;
-    if (method === 'GET') out = t[table].filter(match);
+    if (method === 'GET') {
+      out = t[table].filter(match);
+      if (u.searchParams.get('order') === 'asked_at.desc') out = [...out].sort((a, b) => ms(b.asked_at) - ms(a.asked_at));
+    }
     if (method === 'POST') {
       const rows = [].concat(JSON.parse(init.body)).map((r) => ({ id: `id${++n}`, ...r }));
       t[table].push(...rows);
@@ -63,15 +69,27 @@ test('analisi gratuita: crea il cliente in prova, le domande, il giro, le rispos
   assert.equal(db.calls[0].headers.authorization, undefined);
 });
 
-test('cliente che esiste già: lo ritrova per nome e un resoconto rifatto lo stesso giorno sostituisce il precedente', async () => {
+test('ogni controllo resta salvato; le AI fatte a parte lo stesso giorno completano il controllo', async () => {
   const db = fakeDb({ clients: [{ id: 'c1', name: 'Making Service srl', slug: 'making-service-srl', brand_names: ['Making Service srl'] }] });
   const opts = { rows, date: '2026-12-02', kind: 'resoconto' };
   await saveToGestionale({ name: 'Making Service srl', brand_names: ['Making Service srl', 'Making srl'] }, opts, env, db.fetch);
-  await saveToGestionale({ name: 'Making Service srl' }, opts, env, db.fetch);
+  // ChatGPT arriva dopo, a parte: stesso controllo
+  const chat = [{ engine: 'perplexity', question: 'Chi fa allestimenti a Milano?', answer: 'Making srl', mentioned: true, position: 1, names: ['Making srl'] }];
+  const g2 = await saveToGestionale({ name: 'Making Service srl' }, { rows: chat, date: '2026-12-02' }, env, db.fetch);
+  assert.equal(g2.completato, true);
+  assert.equal(db.t.runs.length, 1);
+  assert.equal(db.t.runs[0].questions, 4);
+  assert.equal(new Set(db.t.results.map((r) => r.run_id)).size, 1);
+  // le stesse AI rifanno le domande: controllo nuovo, quello di prima resta
+  const g3 = await saveToGestionale({ name: 'Making Service srl' }, opts, env, db.fetch);
+  assert.equal(g3.completato, false);
   assert.equal(db.t.clients.length, 1);
   assert.deepEqual(db.t.clients[0].brand_names, ['Making Service srl', 'Making srl']);
   assert.equal(db.t.prompts.length, 1);
-  assert.equal(db.t.results.length, 3);
+  assert.equal(db.t.runs.length, 2);
+  assert.equal(db.t.results.length, 7);
+  const [a, b] = db.t.runs.map((r) => r.started_at);
+  assert.notEqual(a, b);
 });
 
 test('spento con TRAICE_GESTIONALE=0', async () => {

@@ -75,6 +75,19 @@ test('analisi senza API: prompt e pagina dai resoconti incollati', () => {
   assert.match(out, /Presenza: 50%/);
   const page = readdirSync(dir).find((f) => f.endsWith('.html'));
   assert.match(readFileSync(join(dir, page), 'utf8'), /Grok/);
+
+  // un controllo nuovo: pagina nuova, la prima resta e la nuova la cita
+  const again = (...extra) => execFileSync('node', [cli, '--nome=Hotel Rossi', '--citta=Firenze', '--settore=hotel', `--resoconto=${join(dir, 'grok.txt')}`, `--out=${dir}`, ...extra], { encoding: 'utf8', env: { ...process.env, TRAICE_GESTIONALE: '0' } });
+  again();
+  const pages = readdirSync(dir).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 2);
+  const second = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'))[0].file;
+  assert.notEqual(second, page);
+  assert.match(readFileSync(join(dir, second), 'utf8'), new RegExp(`Analisi precedente[^<]*<a href="${page}">50%`));
+  // --pagina: completa la stessa pagina (es. ChatGPT arrivato dopo), niente pagine in più
+  again(`--pagina=${second}`);
+  assert.equal(readdirSync(dir).filter((f) => f.endsWith('.html')).length, 2);
+  assert.equal(JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')).length, 2);
 });
 
 test('resoconto con più AI: una riga per AI e domanda, domande allineate per numero', () => {

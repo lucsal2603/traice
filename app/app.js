@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202q';
+import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202r';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -166,11 +166,63 @@ function renderOverview() {
 }
 
 /* ---------------- Scheda cliente ---------------- */
+/* Controlli a confronto: ogni controllo (un giro di domande alle AI) resta salvato; qui si mettono uno accanto all'altro */
+function groupControls(rows) {
+  const m = new Map();
+  for (const r of rows) {
+    const k = r.run_id || dayKey(r.asked_at);
+    let g = m.get(k);
+    if (!g) m.set(k, (g = { key: k, at: r.asked_at, rows: [] }));
+    if (r.asked_at < g.at) g.at = r.asked_at;
+    g.rows.push(r);
+  }
+  const share = (rs) => { const ok = rs.filter((r) => !r.error); return ok.length ? (100 * ok.filter((r) => r.mentioned).length) / ok.length : null; };
+  return [...m.values()].sort((a, b) => a.at.localeCompare(b.at)).map((g) => ({ ...g, pct: share(g.rows), byEngine: (id) => { const rs = g.rows.filter((r) => r.engine === id); return rs.length ? share(rs) : undefined; } }));
+}
+const hourOf = (iso) => new Date(iso).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+function controlsPanel(ctrl, EN, prompts) {
+  if (!ctrl.length) return '';
+  const shown = ctrl.slice(-8).reverse();
+  const days = ctrl.reduce((m, g) => m.set(dayKey(g.at), (m.get(dayKey(g.at)) || 0) + 1), new Map());
+  const label = (g) => `${esc(longDate(dayKey(g.at)))}${days.get(dayKey(g.at)) > 1 ? `, ore ${hourOf(g.at)}` : ''}`;
+  const prev = (g) => ctrl[ctrl.indexOf(g) - 1];
+  const rowsHtml = shown.map((g) => {
+    const p = prev(g);
+    return `<tr><td>${label(g)}</td>${EN.map((e) => { const v = g.byEngine(e.id); return `<td class="num">${v === undefined ? '<span class="muted">non fatta</span>' : pct(v)}</td>`; }).join('')}<td class="num"><strong>${pct(g.pct)}</strong></td><td>${p && g.pct != null && p.pct != null ? deltaHtml(g.pct - p.pct) : '<span class="muted small">primo controllo</span>'}</td></tr>`;
+  }).join('');
+  // cosa è cambiato fra gli ultimi due controlli, domanda per domanda e AI per AI
+  let changes = '';
+  if (ctrl.length > 1) {
+    const [a, b] = ctrl.slice(-2);
+    const idx = (g) => new Map(g.rows.filter((r) => !r.error).map((r) => [`${r.prompt_id}|${r.engine}`, r]));
+    const A = idx(a); const B = idx(b);
+    const text = new Map(prompts.map((p) => [p.id, p.text]));
+    const name = (k) => { const [pid, eid] = k.split('|'); return `${esc(EN.find((e) => e.id === eid)?.label || ENGINES.find((e) => e.id === eid)?.label || eid)}: ${esc(text.get(pid) || 'domanda tolta')}`; };
+    const gained = []; const lost = []; const moved = [];
+    for (const [k, r] of B) {
+      const o = A.get(k);
+      if (!o) continue;
+      if (r.mentioned && !o.mentioned) gained.push(`${name(k)} <b>${r.position ? `${r.position}°` : 'citato'}</b>`);
+      else if (!r.mentioned && o.mentioned) lost.push(name(k));
+      else if (r.mentioned && o.mentioned && r.position && o.position && r.position !== o.position) moved.push(`${name(k)} <b>da ${o.position}° a ${r.position}°</b>`);
+    }
+    const list = (t, xs, cls) => (xs.length ? `<div class="changes__col changes__col--${cls}"><h3>${t} <span class="muted">${xs.length}</span></h3><ul>${xs.slice(0, 8).map((x) => `<li>${x}</li>`).join('')}${xs.length > 8 ? `<li class="muted">e altre ${xs.length - 8}</li>` : ''}</ul></div>` : '');
+    const body = list('Ora vi nominano', gained, 'up') + list('Non vi nominano più', lost, 'down') + list('Cambiata la posizione', moved, 'move');
+    changes = `<h3 class="changes__title">Cosa è cambiato dal controllo del ${label(a)}</h3>${body ? `<div class="changes">${body}</div>` : '<p class="muted small">Nessuna differenza sulle domande e le AI presenti in tutti e due i controlli.</p>'}`;
+  }
+  return `<section class="panel">
+      <div class="panel-head"><h2>Controlli a confronto</h2><p class="muted small">${ctrl.length} ${ctrl.length === 1 ? 'controllo salvato' : 'controlli salvati'}${ctrl.length > 8 ? ', qui gli ultimi 8' : ''}</p></div>
+      <div class="table-wrap"><table class="table table--ctrl"><thead><tr><th>Controllo</th>${EN.map((e) => `<th class="num"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th class="num">Totale</th><th>Rispetto al precedente</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+      <p class="foot muted">Ogni controllo resta salvato: quota di risposte in cui il cliente viene nominato, AI per AI.</p>
+      ${changes}
+    </section>`;
+}
+
 async function renderClient(slug) {
   const c = state.clients.find((x) => x.slug === slug);
   if (!c) { main().innerHTML = '<p class="muted">Cliente non trovato. <a href="#/">Torna alla panoramica</a></p>'; return; }
   main().innerHTML = '<p class="muted">Caricamento...</p>';
-  const [detail, answers, allVisits] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10), store.aiVisits(c.slug, new Date(Date.now() - 30 * 86400000).toISOString())]);
+  const [detail, answers, allVisits, ctrlRows] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10), store.aiVisits(c.slug, new Date(Date.now() - 30 * 86400000).toISOString()), store.controls(c.id)]);
   const VLABEL = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', copilot: 'Copilot', claude: 'Claude', deepseek: 'DeepSeek', grok: 'Grok', mistral: 'Mistral', meta: 'Meta AI', apple: 'Apple', bytedance: 'ByteDance', commoncrawl: 'Common Crawl', duckduckgo: 'DuckDuckGo', you: 'You.com', cohere: 'Cohere', ai2: 'AI2', amazon: 'Amazon' };
   // persone arrivate da una risposta AI (tag) e robot delle AI che leggono il sito (worker)
   const bots = allVisits.filter((v) => ['utente', 'ricerca', 'addestramento'].includes(v.kind));
@@ -284,6 +336,8 @@ async function renderClient(slug) {
         <button class="btn btn--ghost" type="submit">Aggiungi domanda</button>
       </form>
     </section>
+
+    ${controlsPanel(groupControls(ctrlRows), enginesIn(ctrlRows), detail.prompts)}
 
     <div class="grid2">
       <section class="panel">

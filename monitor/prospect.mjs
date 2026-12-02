@@ -41,7 +41,7 @@ function options(argv, env) {
     const m = a.match(/^--([a-z]+)(?:=(.*))?$/);
     if (m) o[m[1]] = m[2] === undefined ? true : m[2];
   }
-  for (const k of ['nome', 'citta', 'settore', 'servizio', 'sito', 'alias', 'concorrenti', 'domande']) {
+  for (const k of ['nome', 'citta', 'settore', 'servizio', 'sito', 'alias', 'concorrenti', 'domande', 'pagina']) {
     const v = env[`PROSPECT_${k.toUpperCase()}`];
     if (o[k] === undefined && v) o[k] = v;
   }
@@ -164,7 +164,7 @@ h2{font-size:22px;font-weight:750;margin:40px 0 12px;letter-spacing:-.01em}
 </style></head><body><main class="w">
 <header class="top"><div class="logo">Tr<span>AI</span>ce</div><p>Analisi gratuita di visibilità sulle AI</p></header>
 <h1>${esc(p.nome)}</h1>
-<p class="sub">${esc([SECTORS[p.settore]?.label !== 'Altro' ? SECTORS[p.settore]?.label : p.servizio, p.citta].filter(Boolean).join(', '))}. Analisi del ${esc(date)}.</p>
+<p class="sub">${esc([SECTORS[p.settore]?.label !== 'Altro' ? SECTORS[p.settore]?.label : p.servizio, p.citta].filter(Boolean).join(', '))}. Analisi del ${esc(date)}.${p.precedente ? ` Analisi precedente del ${esc(new Date(p.precedente.data).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }))}: <a href="${esc(p.precedente.file)}">${p.precedente.presenza}%</a>, oggi ${pct(sum.presence)}.` : ''}</p>
 
 <section class="hero"><strong>${pct(sum.presence)}</strong><div><p>${verdict}</p><small>Quota di risposte in cui ${esc(p.nome)} viene nominato, su ${sum.answers} risposte di ${engines.map((e) => label(e)).join(', ')} a ${questions.length} domande che i clienti fanno davvero.</small></div></section>
 
@@ -280,10 +280,14 @@ async function publish(p, rows, engines, questions, env) {
   if (!sum.answers) throw new Error('Nessuna risposta valida dagli assistenti: controlla le chiavi API');
   const outDir = p.out || 'analisi';
   mkdirSync(outDir, { recursive: true });
-  const file = `${slugify(p.nome)}-${randomBytes(3).toString('hex')}.html`;
-  writeFileSync(`${outDir}/${file}`, renderPage(p, rows, sum, engines, questions));
   const indexPath = `${outDir}/index.json`;
-  const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
+  let index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
+  // --pagina=<file>: completa un'analisi già fatta (es. ChatGPT arrivato dopo), stessa pagina e stesso link.
+  // Altrimenti è un controllo nuovo: pagina nuova, la precedente resta online e la nuova la cita per il confronto.
+  const file = p.pagina && /^[a-z0-9-]+\.html$/.test(String(p.pagina)) ? String(p.pagina) : `${slugify(p.nome)}-${randomBytes(3).toString('hex')}.html`;
+  index = index.filter((x) => x.file !== file);
+  const prev = index.find((x) => normalize(x.nome) === normalize(p.nome) && !x.demo);
+  writeFileSync(`${outDir}/${file}`, renderPage({ ...p, precedente: prev || null }, rows, sum, engines, questions));
   index.unshift({ file, nome: p.nome, citta: p.citta, settore: p.settore, data: new Date().toISOString().slice(0, 10), presenza: Math.round(sum.presence), risposte: sum.answers, demo: !!p.demo });
   writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 

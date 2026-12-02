@@ -2,6 +2,7 @@
    Ogni analisi gratuita e ogni resoconto dei clienti (incollato a mano o arrivato da Grok) finisce nel database
    del gestionale: il cliente (creato se manca, stato "prova"), le domande, un giro con tutte le risposte
    di ogni AI (citato o no, posizione, chi c'era al posto suo, fonti) e una riga negli interventi con il link.
+   Ogni controllo resta salvato accanto ai precedenti: il gestionale li mette a confronto.
 
    La chiave: SUPABASE_SERVICE_ROLE_KEY se c'è. Nelle sessioni di Claude la chiave segreta la aggiunge la rete
    (segreto dell'ambiente per qpqiiqpkfgqnlagehfvc.supabase.co), quindi qui basta un segnaposto.
@@ -115,22 +116,39 @@ export async function saveToGestionale(cliente, opts, env = process.env, fetchIm
     for (const p of added) promptIds.set(p.text, p.id);
   }
 
-  // 3. il giro: un resoconto rifatto nello stesso giorno sostituisce le risposte di prima delle stesse AI
+  // 3. il controllo (un giro): ogni controllo resta salvato, così si possono confrontare.
+  //    Se quel giorno c'è già un controllo e le AI che arrivano adesso non c'erano (es. ChatGPT fatto a parte),
+  //    si completa quello; se invece rispondono di nuovo AI già controllate, è un controllo nuovo e il vecchio resta.
   const date = /^\d{4}-\d{2}-\d{2}$/.test(opts.date || '') ? opts.date : new Date().toISOString().slice(0, 10);
-  const askedAt = `${date}T12:00:00+01:00`;
-  const engines = [...new Set(opts.rows.map((r) => r.engine).filter((e) => ENGINE_IDS.includes(e)))];
-  if (engines.length) await call('DELETE', `results?client_id=eq.${client.id}&asked_at=eq.${encodeURIComponent(askedAt)}&engine=in.(${engines.join(',')})`);
   const rowsAll = opts.rows.filter((r) => ENGINE_IDS.includes(r.engine));
+  const engines = [...new Set(rowsAll.map((r) => r.engine))];
+  const next = new Date(Date.parse(`${date}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  const sameDay = await call('GET', `results?select=run_id,engine,asked_at&client_id=eq.${client.id}&asked_at=gte.${date}T00:00:00Z&asked_at=lt.${next}T00:00:00Z&order=asked_at.desc`);
+  const lastRun = sameDay.length ? sameDay[0].run_id : null;
+  const lastEngines = new Set(sameDay.filter((r) => r.run_id === lastRun).map((r) => r.engine));
+  const completes = lastRun && !engines.some((e) => lastEngines.has(e));
   const errors = rowsAll.filter((r) => r.error).length;
-  const runBody = { started_at: askedAt, finished_at: askedAt, status: errors ? 'errori' : 'completato', questions: rowsAll.length, errors, kind: opts.kind || 'resoconto', note: opts.note || null };
   let run;
-  try {
-    [run] = await call('POST', 'runs', runBody, 'return=representation');
-  } catch (e) {
-    // database senza la migrazione 002 (colonne kind e note): il giro si salva lo stesso
-    if (!/kind|note|column/i.test(e.message)) throw e;
-    const { kind, note, ...rest } = runBody;
-    [run] = await call('POST', 'runs', rest, 'return=representation');
+  let askedAt;
+  if (completes) {
+    askedAt = sameDay[0].asked_at;
+    [run] = await call('GET', `runs?select=id,questions,errors&id=eq.${lastRun}`);
+    if (run) await call('PATCH', `runs?id=eq.${run.id}`, { questions: (run.questions || 0) + rowsAll.length, errors: (run.errors || 0) + errors });
+  }
+  if (!run) {
+    // l'ora vera se il controllo è di oggi, altrimenti mezzogiorno di quel giorno (più un minuto per ogni controllo già fatto)
+    askedAt = date === new Date().toISOString().slice(0, 10)
+      ? new Date().toISOString()
+      : new Date(Date.parse(`${date}T11:00:00Z`) + 60000 * new Set(sameDay.map((r) => r.run_id)).size).toISOString();
+    const runBody = { started_at: askedAt, finished_at: askedAt, status: errors ? 'errori' : 'completato', questions: rowsAll.length, errors, kind: opts.kind || 'resoconto', note: opts.note || null };
+    try {
+      [run] = await call('POST', 'runs', runBody, 'return=representation');
+    } catch (e) {
+      // database senza la migrazione 002 (colonne kind e note): il giro si salva lo stesso
+      if (!/kind|note|column/i.test(e.message)) throw e;
+      const { kind, note, ...rest } = runBody;
+      [run] = await call('POST', 'runs', rest, 'return=representation');
+    }
   }
   const results = resultRows(rowsAll, { clientId: client.id, runId: run.id, promptIds, brand, askedAt });
   for (let i = 0; i < results.length; i += 200) await call('POST', 'results', results.slice(i, i + 200), 'return=minimal');
@@ -139,5 +157,5 @@ export async function saveToGestionale(cliente, opts, env = process.env, fetchIm
   if (opts.intervention) {
     await call('POST', 'interventions', { client_id: client.id, done_on: date, kind: opts.intervention.kind || 'analisi', description: opts.intervention.description, author: 'Claude' }, 'return=minimal');
   }
-  return { client, created, results: results.length };
+  return { client, created, results: results.length, completato: !!completes };
 }

@@ -2,7 +2,7 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202q';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202r';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD' },
@@ -143,6 +143,7 @@ function demoStore() {
       };
     },
     async aiVisits(site, sinceIso) { return d.visits.filter((v) => v.site === site && v.visited_at >= sinceIso); },
+    async controls(clientId) { return d.results.filter((r) => r.client_id === clientId).map((r) => ({ ...r, run_id: r.run_id || null })); },
     async latestAnswers(clientId, limit = 12) {
       return d.results.filter((r) => r.client_id === clientId).sort((a, b) => b.asked_at.localeCompare(a.asked_at)).slice(0, limit);
     },
@@ -185,6 +186,15 @@ async function supabaseStore() {
       return { prompts: must(prompts), competitors: must(competitors), interventions: must(interventions) };
     },
     async aiVisits(site, sinceIso) { return must(await sb.from('ai_visits').select('source,kind,path,visited_at').eq('site', site).gte('visited_at', sinceIso).limit(5000)); },
+    async controls(clientId) {
+      // tutti i controlli del cliente, da sempre, senza il testo delle risposte: servono per i confronti
+      const out = [];
+      for (let from = 0; ; from += 1000) {
+        const page = must(await sb.from('results').select('run_id,prompt_id,engine,asked_at,mentioned,position,error').eq('client_id', clientId).order('asked_at').range(from, from + 999));
+        out.push(...page);
+        if (page.length < 1000) return out;
+      }
+    },
     async latestAnswers(clientId, limit = 12) {
       return must(await sb.from('results').select('*').eq('client_id', clientId).is('error', null).order('asked_at', { ascending: false }).limit(limit));
     },

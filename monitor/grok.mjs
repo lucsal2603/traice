@@ -256,13 +256,14 @@ export function analyzeReport(report, scheda) {
 export function saveImport(dir, analysis) {
   const sdir = join(dir, 'storico');
   mkdirSync(sdir, { recursive: true });
-  const file = `${analysis.data}-${analysis.fonte}.json`;
+  // ogni controllo resta: un secondo resoconto della stessa AI nello stesso giorno va in un file a parte (-2, -3...)
+  let file = `${analysis.data}-${analysis.fonte}.json`;
+  for (let k = 2; existsSync(join(sdir, file)); k++) file = `${analysis.data}-${analysis.fonte}-${k}.json`;
   writeFileSync(join(sdir, file), JSON.stringify(analysis, null, 2) + '\n');
   const idxPath = join(sdir, 'index.json');
   const idx = existsSync(idxPath) ? JSON.parse(readFileSync(idxPath, 'utf8')) : [];
   const row = { data: analysis.data, fonte: analysis.fonte, presenza: analysis.presenza, posizione_media: analysis.posizione_media, domande: analysis.risposte.length, file };
-  const others = idx.filter((x) => !(x.data === row.data && x.fonte === row.fonte));
-  const next = [...others, row].sort((a, b) => a.data.localeCompare(b.data));
+  const next = [...idx, row].sort((a, b) => a.data.localeCompare(b.data));
   writeFileSync(idxPath, JSON.stringify(next, null, 2) + '\n');
   return next;
 }
