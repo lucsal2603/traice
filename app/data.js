@@ -2,23 +2,28 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202r';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202s';
 
 export const ENGINES = [
-  { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD' },
-  { id: 'perplexity', label: 'Perplexity', color: '#14804F' },
-  { id: 'gemini', label: 'Gemini', color: '#C46A00' },
-  { id: 'grok', label: 'Grok', color: '#0A0B0B' },
-  { id: 'claude', label: 'Claude', color: '#B4472F' },
-  { id: 'copilot', label: 'Copilot', color: '#7A3FC4' },
-  { id: 'deepseek', label: 'DeepSeek', color: '#1F8FB4' },
-  { id: 'mistral', label: 'Mistral', color: '#C99700' },
+  { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD', logo: 'openai.svg' },
+  { id: 'perplexity', label: 'Perplexity', color: '#14804F', logo: 'perplexity-color.svg' },
+  { id: 'gemini', label: 'Gemini', color: '#C46A00', logo: 'gemini-color.svg' },
+  { id: 'grok', label: 'Grok', color: '#0A0B0B', logo: 'grok.svg' },
+  { id: 'claude', label: 'Claude', color: '#B4472F', logo: 'claude-color.svg' },
+  { id: 'copilot', label: 'Copilot', color: '#7A3FC4', logo: 'copilot-color.svg' },
+  { id: 'deepseek', label: 'DeepSeek', color: '#1F8FB4', logo: 'deepseek-color.svg' },
+  { id: 'mistral', label: 'Mistral', color: '#C99700', logo: 'mistral-color.svg' },
 ];
 
-/** Gli assistenti che compaiono davvero nei risultati (così un cliente seguito a mano non ha colonne vuote). */
-export function enginesIn(rows) {
-  const used = ENGINES.filter((e) => rows.some((r) => r.engine === e.id));
-  return used.length ? used : ENGINES.slice(0, 3);
+/** Tutte le AI, sempre: dove non c'è risposta il gestionale mette un trattino, così si vede cosa manca. */
+export function enginesIn() {
+  return ENGINES;
+}
+
+/** Il logo dell'AI (al posto del pallino colorato). */
+export function aiLogo(e, size = 16) {
+  if (!e) return '';
+  return `<img class="ai-logo" src="/assets/img/ai/${e.logo}" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
 
 export const isDemo = !(SUPABASE_URL && SUPABASE_ANON_KEY);

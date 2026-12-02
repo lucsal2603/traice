@@ -1,6 +1,6 @@
 /* TrAIce: report mensile per cliente.
    report.html?cliente=<slug>&mese=AAAA-MM. "Scarica PDF" usa la stampa del browser. */
-import { openStore, enginesIn, isDemo } from './data.js?v=20261202r';
+import { openStore, enginesIn, aiLogo, isDemo } from './data.js?v=20261202s';
 import { esc, pct, dayKey, shortDate, longDate, monthLabel, fmtPos, presence, monthRows, prevMonth, rollingSeries, nameShares, topSources, promptPresence } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -116,7 +116,7 @@ async function render() {
       </div>
       <table class="r-table">
         <thead><tr><th>Assistente</th><th class="num">Presenza</th><th class="num">Mese prima</th><th class="num">Variazione</th></tr></thead>
-        <tbody>${byEngine.map(({ e, now, before }) => `<tr><td><i class="sw" style="background:${e.color}"></i>${e.label}</td><td class="num"><b>${pct(now.pct)}</b></td><td class="num">${pct(before.pct)}</td><td class="num">${now.pct != null && before.pct != null ? `${Math.round(now.pct - before.pct) > 0 ? '+' : ''}${Math.round(now.pct - before.pct)} punti` : 'n.d.'}</td></tr>`).join('')}</tbody>
+        <tbody>${byEngine.map(({ e, now, before }) => `<tr><td><span class="ai-name">${aiLogo(e)}${e.label}</span></td><td class="num"><b>${now.pct == null ? '–' : pct(now.pct)}</b></td><td class="num">${before.pct == null ? '–' : pct(before.pct)}</td><td class="num">${now.pct != null && before.pct != null ? `${Math.round(now.pct - before.pct) > 0 ? '+' : ''}${Math.round(now.pct - before.pct)} punti` : '–'}</td></tr>`).join('')}</tbody>
       </table>
     </section>
 

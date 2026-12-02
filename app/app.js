@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202r';
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202s';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -188,7 +188,7 @@ function controlsPanel(ctrl, EN, prompts) {
   const prev = (g) => ctrl[ctrl.indexOf(g) - 1];
   const rowsHtml = shown.map((g) => {
     const p = prev(g);
-    return `<tr><td>${label(g)}</td>${EN.map((e) => { const v = g.byEngine(e.id); return `<td class="num">${v === undefined ? '<span class="muted">non fatta</span>' : pct(v)}</td>`; }).join('')}<td class="num"><strong>${pct(g.pct)}</strong></td><td>${p && g.pct != null && p.pct != null ? deltaHtml(g.pct - p.pct) : '<span class="muted small">primo controllo</span>'}</td></tr>`;
+    return `<tr><td>${label(g)}</td>${EN.map((e) => { const v = g.byEngine(e.id); return `<td class="num">${v === undefined || v === null ? '<span class="muted" title="Nessuna risposta">–</span>' : pct(v)}</td>`; }).join('')}<td class="num"><strong>${pct(g.pct)}</strong></td><td>${p && g.pct != null && p.pct != null ? deltaHtml(g.pct - p.pct) : '<span class="muted small">primo controllo</span>'}</td></tr>`;
   }).join('');
   // cosa è cambiato fra gli ultimi due controlli, domanda per domanda e AI per AI
   let changes = '';
@@ -212,7 +212,7 @@ function controlsPanel(ctrl, EN, prompts) {
   }
   return `<section class="panel">
       <div class="panel-head"><h2>Controlli a confronto</h2><p class="muted small">${ctrl.length} ${ctrl.length === 1 ? 'controllo salvato' : 'controlli salvati'}${ctrl.length > 8 ? ', qui gli ultimi 8' : ''}</p></div>
-      <div class="table-wrap"><table class="table table--ctrl"><thead><tr><th>Controllo</th>${EN.map((e) => `<th class="num"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th class="num">Totale</th><th>Rispetto al precedente</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+      <div class="table-wrap"><table class="table table--ctrl"><thead><tr><th>Controllo</th>${EN.map((e) => `<th class="num"><span class="ai-name">${aiLogo(e)}${e.label}</span></th>`).join('')}<th class="num">Totale</th><th>Rispetto al precedente</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
       <p class="foot muted">Ogni controllo resta salvato: quota di risposte in cui il cliente viene nominato, AI per AI.</p>
       ${changes}
     </section>`;
@@ -259,7 +259,7 @@ async function renderClient(slug) {
   }
   const cell = (pid, eid) => {
     const r = latest.get(`${pid}|${eid}`);
-    if (!r) return '<td class="res res--none">n.d.</td>';
+    if (!r) return '<td class="res res--none" title="Nessuna risposta">–</td>';
     if (r.error) return '<td class="res res--err" title="Errore nella richiesta">errore</td>';
     return r.mentioned ? `<td class="res res--yes"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg>${r.position}°</td>` : '<td class="res res--no">assente</td>';
   };
@@ -281,12 +281,12 @@ async function renderClient(slug) {
 
     <section class="kpis">
       <div class="kpi kpi--main"><p>Presenza nelle risposte, 7 giorni</p><strong>${pct(t.pct)}</strong>${deltaHtml(t.delta)}</div>
-      ${perEngine.map(({ e, t: et }) => `<div class="kpi"><p><i class="sw" style="background:${e.color}"></i>${e.label}</p><strong>${pct(et.pct)}</strong>${deltaHtml(et.delta)}</div>`).join('')}
+      ${perEngine.map(({ e, t: et }) => `<div class="kpi"><p>${aiLogo(e, 18)}${e.label}</p>${et.pct == null ? '<strong class="none">–</strong><span class="delta muted">nessuna risposta</span>' : `<strong>${pct(et.pct)}</strong>${deltaHtml(et.delta)}`}</div>`).join('')}
     </section>
 
     <section class="panel">
       <div class="panel-head"><h2>Andamento della presenza</h2>
-        <p class="legend">${EN.map((e) => `<span><i style="background:${e.color}"></i>${e.label}</span>`).join('')}</p></div>
+        <p class="legend">${EN.map((e) => `<span><i style="background:${e.color}"></i>${aiLogo(e, 14)}${e.label}</span>`).join('')}</p></div>
       <p class="muted small">Quota di risposte in cui ${esc(c.name)} viene nominato, media su 7 giorni.</p>
       <div class="chart" id="chart"></div>
     </section>
@@ -311,14 +311,14 @@ async function renderClient(slug) {
     <section class="panel">
       <div class="panel-head"><h2>Visite arrivate dalle AI, 30 giorni</h2><p class="muted small">${vNow} negli ultimi 7 giorni${vPrev ? `, ${vPrev} nei 7 precedenti` : ''}</p></div>
       ${vCount.length ? `<div class="visits"><p class="visits__total"><strong>${visits.length.toLocaleString('it-IT')}</strong><span class="muted">visite da persone che hanno cliccato un link in una risposta AI</span>${contacts.length ? `<span class="visits__contacts"><b>${contacts.length}</b> contatti all'azienda da queste persone (${Object.entries(cKinds).map(([w, k]) => `${k} ${esc(w)}`).join(', ')})</span>` : ''}</p>
-      <ul class="bars">${vCount.map(([src, k]) => `<li><span class="bars__name">${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * k) / vMax).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('')}</ul></div>`
+      <ul class="bars">${vCount.map(([src, k]) => `<li><span class="bars__name">${aiLogo(ENG[src])}${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * k) / vMax).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('')}</ul></div>`
       : '<p class="muted small">Nessuna visita registrata. Le visite si contano quando il tag è installato e la configurazione GEO ha il campo "beacon" (l\'editor GEO lo aggiunge da solo quando Supabase è collegato).</p>'}
     </section>
 
     <section class="panel">
       <div class="panel-head"><h2>Robot delle AI sul sito, 30 giorni</h2><p class="muted small">${bots.length.toLocaleString('it-IT')} pagine lette</p></div>
       ${bCount.length ? `<div class="visits"><div class="visits__total"><p class="muted small">Le pagine che leggono di più</p><ul class="bots-paths">${bPaths.map(([pth, k]) => `<li><code>${esc(pth)}</code><b>${k}</b></li>`).join('')}</ul></div>
-      <ul class="bars">${bCount.map(([src, o]) => `<li><span class="bars__name" title="${o.utente} per una domanda in corso, ${o.ricerca} per la ricerca, ${o.addestramento} per l'addestramento">${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * o.tot) / bMax).toFixed(1)}%"></span></span><span class="bars__val">${o.tot}</span></li>`).join('')}</ul></div>
+      <ul class="bars">${bCount.map(([src, o]) => `<li><span class="bars__name" title="${o.utente} per una domanda in corso, ${o.ricerca} per la ricerca, ${o.addestramento} per l'addestramento">${aiLogo(ENG[src])}${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * o.tot) / bMax).toFixed(1)}%"></span></span><span class="bars__val">${o.tot}</span></li>`).join('')}</ul></div>
       <p class="foot muted">"Per una domanda in corso": l'AI ha aperto la pagina mentre rispondeva a qualcuno, il segnale migliore. Passa il mouse su un nome per il dettaglio.</p>`
       : '<p class="muted small">Nessun robot registrato. I robot delle AI non eseguono JavaScript: li conta il worker Cloudflare (o il plugin), non il tag.</p>'}
     </section>
@@ -326,7 +326,7 @@ async function renderClient(slug) {
     <section class="panel">
       <h2>Domande monitorate</h2>
       <div class="table-wrap"><table class="table table--prompts">
-        <thead><tr><th>Domanda</th>${EN.map((e) => `<th class="res-h"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th>Attiva</th></tr></thead>
+        <thead><tr><th>Domanda</th>${EN.map((e) => `<th class="res-h"><span class="ai-name">${aiLogo(e)}${e.label}</span></th>`).join('')}<th>Attiva</th></tr></thead>
         <tbody>${detail.prompts.map((p) => `<tr class="${p.active ? '' : 'off'}"><td>${esc(p.text)}</td>${EN.map((e) => cell(p.id, e.id)).join('')}<td><input type="checkbox" aria-label="Domanda attiva" data-toggle="${esc(p.id)}" ${p.active ? 'checked' : ''}></td></tr>`).join('') || '<tr><td colspan="${EN.length + 2}" class="muted">Nessuna domanda: aggiungi quelle che i clienti fanno davvero.</td></tr>'}</tbody>
       </table></div>
       <p class="foot muted">Ultimo esito per ogni assistente: posizione in cui viene nominato il cliente, oppure assente.</p>
@@ -355,7 +355,7 @@ async function renderClient(slug) {
       <section class="panel">
         <h2>Ultime risposte</h2>
         <p class="muted small">Cosa hanno risposto davvero gli assistenti.</p>
-        <div class="answers">${answers.map((r) => `<details><summary><i class="sw" style="background:${ENG[r.engine]?.color}"></i>${esc(ENG[r.engine]?.label || r.engine)}, ${esc(longDate(dayKey(r.asked_at)))}<span class="${r.mentioned ? 'yes' : 'no'}">${r.mentioned ? `citato ${r.position}°` : 'assente'}</span></summary><pre>${esc(r.answer || '')}</pre></details>`).join('') || '<p class="muted">Ancora nessuna risposta.</p>'}</div>
+        <div class="answers">${answers.map((r) => `<details><summary>${aiLogo(ENG[r.engine])}${esc(ENG[r.engine]?.label || r.engine)}, ${esc(longDate(dayKey(r.asked_at)))}<span class="${r.mentioned ? 'yes' : 'no'}">${r.mentioned ? `citato ${r.position}°` : 'assente'}</span></summary><pre>${esc(r.answer || '')}</pre></details>`).join('') || '<p class="muted">Ancora nessuna risposta.</p>'}</div>
       </section>
     </div>
 

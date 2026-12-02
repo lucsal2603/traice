@@ -82,3 +82,8 @@ h1, h2, p { margin: 0; }
   .paper { width: auto; margin: 0; padding: 20px 16px; }
   .hero-kpis, .two { grid-template-columns: 1fr; }
 }
+
+/* loghi delle AI al posto dei pallini colorati */
+.ai-logo { display: inline-block; width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; margin-right: 6px; flex: none; }
+.ai-name { display: inline-flex; align-items: center; white-space: nowrap; }
+.ai-name .ai-logo { vertical-align: 0; }

@@ -84,7 +84,7 @@ a.btn:hover { text-decoration: none; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 56px); }
 .grid2 .panel { margin-bottom: 18px; }
 .foot { font-size: 13px; margin-top: 12px; }
-.legend { display: flex; gap: 16px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
 
@@ -281,3 +281,12 @@ dialog h2 { font-size: 44px; font-weight: 850; font-stretch: 62%; text-transform
 .changes__col--up li { border-left-color: #14804F; }
 .changes__col--down li { border-left-color: #B4472F; }
 .table--ctrl th .sw { margin-right: 6px; vertical-align: 1px; }
+
+/* loghi delle AI al posto dei pallini colorati */
+.ai-logo { display: inline-block; width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; margin-right: 6px; flex: none; }
+.ai-name { display: inline-flex; align-items: center; white-space: nowrap; }
+.ai-name .ai-logo { vertical-align: 0; }
+.kpi p .ai-logo { width: 18px; height: 18px; vertical-align: -4px; }
+.kpi strong.none { color: var(--soft); }
+.legend .ai-logo { width: 14px; height: 14px; margin: 0 5px 0 2px; }
+.res--none { color: var(--soft); text-align: center; }
