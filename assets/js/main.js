@@ -40,32 +40,33 @@
         else window.scrollTo({ top: id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY + offset, behavior: 'auto' });
       };
       if (reduced || a.classList.contains('skip')) { jump(); if (a.classList.contains('skip')) target.focus({ preventScroll: true }); return; }
-      const r = a.getBoundingClientRect();
-      const from = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-      threadJump(from, jump, target.closest('.footer') ? 'var(--cream)' : null);
+      threadJump(jump, target.closest('.footer') ? 'var(--cream)' : null);
     });
   });
 
-  /* Passaggio tra le sezioni: dal tasto nasce un filo che fa un nodo al centro; il filo si ingrossa fino a
-     coprire lo schermo, sotto si salta alla sezione, poi torna sottile e ripercorre la strada al contrario. */
+  /* Passaggio tra le sezioni: un filo attraversa lo schermo da un bordo all'altro facendo un nodo; il filo si
+     ingrossa fino a coprire lo schermo, sotto si salta alla sezione, poi torna sottile e ripercorre la strada al contrario. */
   let jumping = false;
-  function threadJump(from, jump, color) {
+  function threadJump(jump, color) {
     if (jumping) return;
     jumping = true;
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const K = { x: W * 0.5, y: H * 0.5 };
-    const r = Math.max(46, Math.min(W, H) * 0.1);
-    // punto di passaggio: il filo esce dal tasto e arriva al nodo con una curva morbida
-    const side = from.x < K.x ? 1 : -1;
-    const M = { x: from.x + (K.x - from.x) * 0.3 - side * W * 0.12, y: from.y + (K.y - from.y) * 0.62 };
-    const a0 = Math.atan2(M.y - K.y, M.x - K.x);
-    const pts = [from, M];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const r = Math.max(42, Math.min(W, H) * rnd(0.1, 0.13));
+    const out = 60; // i capi del filo stanno appena fuori dallo schermo
+    const dir = Math.random() < 0.5 ? -1 : 1; // -1: da destra a sinistra, 1: da sinistra a destra
+    const L = { x: W * rnd(0.36, 0.64), y: H * rnd(0.38, 0.62) }; // dove fa il nodo
+    const S = { x: dir < 0 ? W + out : -out, y: H * rnd(0.22, 0.78) };
+    const E = { x: dir < 0 ? -out : W + out, y: H * rnd(0.22, 0.78) };
+    const pts = [S, { x: (S.x + L.x) / 2, y: (S.y + L.y) / 2 + rnd(-0.12, 0.12) * H }];
+    // il nodo: un giro completo che si incrocia, come una "l" in corsivo
+    const a0 = dir < 0 ? 0.35 : Math.PI - 0.35;
     for (let i = 0; i <= 8; i++) {
-      const t = a0 + side * (i / 7) * Math.PI * 2;
-      pts.push({ x: K.x + r * Math.cos(t), y: K.y + r * Math.sin(t) });
+      const t = a0 + dir * (i / 8) * Math.PI * 2;
+      pts.push({ x: L.x + r * Math.cos(t), y: L.y + r * 0.9 * Math.sin(t) });
     }
-    pts.push({ x: K.x - Math.cos(a0) * r * 2.4 + side * r * 0.6, y: K.y - Math.sin(a0) * r * 2.4 });
+    pts.push({ x: (L.x + E.x) / 2, y: (L.y + E.y) / 2 + rnd(-0.12, 0.12) * H }, E);
     let d = `M ${pts[0].x} ${pts[0].y}`;
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[i - 1] || pts[i]; const p1 = pts[i]; const p2 = pts[i + 1]; const p3 = pts[i + 2] || p2;
@@ -84,11 +85,11 @@
     const cover = Math.hypot(W, H) * 2.2; // abbastanza spesso da coprire tutto lo schermo
     gsap.set(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len });
     gsap.timeline({ onComplete: () => { svg.remove(); jumping = false; } })
-      .to(path, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.inOut' })
+      .to(path, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' })
       .to(path, { strokeWidth: cover, duration: 0.6, ease: 'power3.in' })
       .add(jump)
       .to(path, { strokeWidth: sw, duration: 0.6, ease: 'power3.out' }, '+=0.08')
-      .to(path, { strokeDashoffset: len, duration: 0.7, ease: 'power2.inOut' }, '-=0.08');
+      .to(path, { strokeDashoffset: len, duration: 0.85, ease: 'power2.inOut' }, '-=0.08');
   }
 
   /* ---------------- Navigazione ---------------- */
