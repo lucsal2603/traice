@@ -86,7 +86,7 @@ Regole:
 - una voce in "risposte" per ogni domanda, nello stesso ordine;${dateRule}
 - in "nomi" metti le attività o aziende che nomineresti, nell'ordine in cui le consiglieresti (al massimo 8); se non ne consiglieresti nessuna, lista vuota;
 - in "fonti" metti i siti da cui prendi le informazioni (solo il dominio);
-- non aggiungere testo prima o dopo il blocco JSON.`;
+- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.`;
 }
 
 export const NOMI_AI = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot', deepseek: 'DeepSeek', mistral: 'Mistral Le Chat' };
@@ -141,7 +141,7 @@ Regole:
 - in "risposte" una voce per ogni domanda, nello stesso ordine;${date ? '' : '\n- in "data" metti la data di oggi nel formato AAAA-MM-GG;'}
 - in "nomi" le attività o aziende nominate nella risposta, nell'ordine in cui compaiono (al massimo 8); se non ne nomina nessuna, lista vuota;
 - in "fonti" i siti citati nella risposta (solo il dominio);
-- non aggiungere testo prima o dopo il blocco JSON.`;
+- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.`;
 }
 
 /* ---------- 2-3. Importazione del resoconto ---------- */
