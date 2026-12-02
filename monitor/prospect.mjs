@@ -179,11 +179,11 @@ ${absent ? `<h2>Un esempio di risposta</h2><div class="quote"><small>${esc(ENGIN
 <ol class="next">
 <li><strong>Dare alle AI le informazioni giuste.</strong> Dati strutturati, FAQ e una scheda pensata per i modelli linguistici sul sito, perché l'AI capisca chi siete, dove siete e per cosa scegliervi.</li>
 <li><strong>Essere presenti dove le AI si informano.</strong> Guide, portali e testate che gli assistenti usano come fonte nel vostro settore.</li>
-<li><strong>Misurare ogni mese.</strong> Le stesse domande, ogni giorno, per vedere quanto cresce la vostra presenza rispetto ai concorrenti.</li>
+<li><strong>Misurare ogni settimana.</strong> Le stesse domande a tutti gli assistenti, per vedere quanto cresce la vostra presenza rispetto ai concorrenti.</li>
 </ol>
 
 <section class="cta"><h2>Vuoi comparire in queste risposte?</h2><p>Scrivici a <a href="mailto:info@traice.it">info@traice.it</a> o visita <a href="https://traice.it">traice.it</a>: ti spieghiamo in 20 minuti come lavoriamo.</p></section>
-<p class="foot">Metodo: ogni domanda è stata fatta una volta a ciascun assistente tramite le sue API ufficiali, con la ricerca web attiva dove disponibile. Le risposte delle AI cambiano da un giorno all'altro: questa analisi è una fotografia, non una misura definitiva.${p.demo ? ' Analisi di esempio con risposte simulate.' : ''}</p>
+<p class="foot">Metodo: ogni domanda è stata fatta una volta a ciascun assistente, come la farebbe un cliente, con la ricerca web attiva dove disponibile. Le risposte delle AI cambiano da un giorno all'altro: questa analisi è una fotografia, non una misura definitiva.${p.demo ? ' Analisi di esempio con risposte simulate.' : ''}</p>
 </main></body></html>`;
 }
 

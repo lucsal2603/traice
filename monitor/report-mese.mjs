@@ -5,10 +5,10 @@
    Scrive clienti/<id>/report/<AAAA-MM>.html, pronta da stampare in PDF (A4). */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadClient } from './grok.mjs';
+import { loadClient, NOMI_AI } from './grok.mjs';
 import { normalize } from './analyze.mjs';
 
-const LABEL = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot' };
+const LABEL = { ...NOMI_AI, mistral: 'Mistral' };
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const prevMonth = (m) => { const [y, mo] = m.split('-').map(Number); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, '0')}`; };
@@ -53,10 +53,24 @@ export function monthData(dir, month) {
   const altri = tally((f) => f.altri.map((a) => ({ k: a.nome, n: a.volte })));
   const fontiWeb = tally((f) => f.fonti.map((a) => ({ k: a.dominio, n: a.volte })));
   const last = files[files.length - 1];
+  // un controllo = una data (con una o più AI): media, prima e ultima settimana per ogni AI
+  const date = [...new Set(cur.map((x) => x.data))].sort();
+  const settimane = date.map((g) => { const r = cur.filter((x) => x.data === g); return { data: g, presenza: avg(r.map((x) => x.presenza)), ai: r.length }; });
+  const assistenti = fonti.map((f) => {
+    const r = cur.filter((x) => x.fonte === f).sort((a, b) => a.data.localeCompare(b.data));
+    return { fonte: f, prima: r[0].presenza, ultima: r[r.length - 1].presenza, media: avg(r.map((x) => x.presenza)), volte: r.length };
+  }).sort((a, b) => b.ultima - a.ultima || b.media - a.media);
+  // l'ultimo controllo, domanda per domanda: quante AI ti nominano
+  const ultimaData = date[date.length - 1];
+  const ultimi = cur.map((x, i) => ({ x, f: files[i] })).filter((o) => o.x.data === ultimaData);
+  const domande = ultimi.length ? ultimi[0].f.risposte.map((r, i) => {
+    const chi = ultimi.filter((o) => o.f.risposte[i] && o.f.risposte[i].citato).map((o) => LABEL[o.x.fonte] || o.x.fonte);
+    return { domanda: r.domanda, chi, su: ultimi.length };
+  }) : [];
   const regPath = join(dir, 'registro.md');
   const registro = existsSync(regPath) ? parseRegistro(readFileSync(regPath, 'utf8')).filter((r) => r.data.startsWith(month)) : [];
   return {
-    month, cur, perFonte, altri, fontiWeb, registro, last,
+    month, cur, perFonte, altri, fontiWeb, registro, last, settimane, assistenti, domande, ultimaData,
     presenza: avg(cur.map((x) => x.presenza)),
     presenzaPrima: avg(prev.map((x) => x.presenza)),
     risposte: files.reduce((a, f) => a + f.risposte.length, 0),
@@ -65,8 +79,12 @@ export function monthData(dir, month) {
 
 export function renderReport(scheda, d) {
   const delta = (a, b) => (a == null || b == null ? '' : a === b ? 'come il mese prima' : `${a > b ? '+' : ''}${a - b} punti sul mese prima`);
-  const bars = d.cur.map((x) => `<div class="bar"><span style="height:${Math.max(2, x.presenza)}%"></span><b>${x.presenza}%</b><small>${esc(shortDate(x.data))}<br>${esc(LABEL[x.fonte] || x.fonte)}</small></div>`).join('');
-  const qs = d.last ? d.last.risposte : [];
+  const top = Math.max(40, ...d.settimane.map((x) => x.presenza)); // scala del grafico: almeno 40%, così i valori bassi si vedono
+  const bars = d.settimane.map((x) => `<div class="bar"><span style="height:${Math.max(2, Math.round((x.presenza / top) * 100))}%"></span><b>${x.presenza}%</b><small>${esc(shortDate(x.data))}<br>${x.ai} AI</small></div>`).join('');
+  const first = d.settimane[0];
+  const lastW = d.settimane[d.settimane.length - 1];
+  const nominano = d.domande.length ? new Set(d.domande.flatMap((q) => q.chi)).size : 0;
+  const multi = d.settimane.length > 1;
   const fuori = [...new Set(d.registro.flatMap((r) => r.fuori))];
   return `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Report ${esc(monthName(d.month))}: ${esc(scheda.nome)}</title><meta name="robots" content="noindex">
@@ -94,10 +112,11 @@ ul{margin:0;padding-left:5mm}li{margin-bottom:1.5mm}
 </style></head><body><div class="wrap">
 <header><span class="logo">Tr<span>AI</span>ce</span><span class="muted">Report mensile GEO · ${esc(monthName(d.month))}</span></header>
 <h1>${esc(scheda.nome)}</h1>
-<p class="muted">Come ti hanno nominato le intelligenze artificiali a ${esc(monthName(d.month))}: ${d.cur.length} ${d.cur.length === 1 ? 'controllo' : 'controlli'}, ${d.risposte} risposte a domande che fanno i tuoi clienti.</p>
+<p class="muted">Come ti hanno nominato le intelligenze artificiali a ${esc(monthName(d.month))}: ${d.settimane.length} ${d.settimane.length === 1 ? 'controllo' : 'controlli'} su ${d.assistenti.length} ${d.assistenti.length === 1 ? 'assistente' : 'assistenti'}, ${d.risposte} risposte a domande che fanno i tuoi clienti.</p>
 <div class="kpis">
   <div class="kpi dark"><span>Presenza media</span><b>${d.presenza ?? '-'}%</b><span>${esc(delta(d.presenza, d.presenzaPrima) || 'delle risposte ti nomina')}</span></div>
-  ${d.perFonte.slice(0, 2).map((f) => `<div class="kpi"><span>${esc(LABEL[f.fonte] || f.fonte)}</span><b>${f.presenza}%</b><span>${esc(delta(f.presenza, f.prima) || `${f.volte} ${f.volte === 1 ? 'controllo' : 'controlli'}`)}</span></div>`).join('')}
+  <div class="kpi"><span>${multi ? 'Ultimo controllo' : 'Controllo del mese'}</span><b>${lastW ? lastW.presenza : '-'}%</b><span>${multi ? esc(`${lastW.presenza >= first.presenza ? '+' : ''}${lastW.presenza - first.presenza} punti dal primo (${shortDate(first.data)})`) : 'delle risposte ti nomina'}</span></div>
+  <div class="kpi"><span>AI che ti nominano</span><b>${nominano} su ${d.domande.length ? d.domande[0].su : 0}</b><span>nell'ultimo controllo</span></div>
 </div>
 <h2>Andamento</h2>
 <div class="chart">${bars || '<p class="muted">Nessun controllo questo mese.</p>'}</div>
@@ -106,8 +125,10 @@ ul{margin:0;padding-left:5mm}li{margin-bottom:1.5mm}
   <div><h2>Chi consigliano al posto tuo</h2><table><thead><tr><th>Nome</th><th class="n">Volte</th></tr></thead><tbody>${d.altri.map((a) => `<tr><td>${esc(a.nome)}</td><td class="n">${a.n}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Nessuno</td></tr>'}</tbody></table></div>
   <div><h2>Da dove prendono le risposte</h2><table><thead><tr><th>Sito</th><th class="n">Volte</th></tr></thead><tbody>${d.fontiWeb.map((a) => `<tr><td>${esc(a.nome)}</td><td class="n">${a.n}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Nessuna fonte indicata</td></tr>'}</tbody></table></div>
 </div>
-<h2>Le domande dell'ultimo controllo</h2>
-<table><thead><tr><th>Domanda</th><th>Ti nomina?</th></tr></thead><tbody>${qs.map((r) => `<tr><td>${esc(r.domanda)}</td><td>${r.citato ? `<span class="yes">Sì</span>${r.posizione ? `, ${r.posizione}° nome` : ''}` : '<span class="no">No</span>'}</td></tr>`).join('')}</tbody></table>
+<h2>Assistente per assistente</h2>
+<table><thead><tr><th>Assistente</th>${multi ? '<th class="n">Primo controllo</th><th class="n">Ultimo controllo</th>' : ''}<th class="n">Media del mese</th></tr></thead><tbody>${d.assistenti.map((a) => `<tr><td>${esc(LABEL[a.fonte] || a.fonte)}</td>${multi ? `<td class="n">${a.prima}%</td><td class="n"><strong>${a.ultima}%</strong></td>` : ''}<td class="n">${a.media}%</td></tr>`).join('')}</tbody></table>
+<h2>Le domande dell'ultimo controllo${d.ultimaData ? ` (${esc(shortDate(d.ultimaData))})` : ''}</h2>
+<table><thead><tr><th>Domanda</th><th>Chi ti nomina</th></tr></thead><tbody>${d.domande.map((q) => `<tr><td>${esc(q.domanda)}</td><td>${q.chi.length ? `<span class="yes">${q.chi.length} su ${q.su}</span> <span class="muted">${esc(q.chi.join(', '))}</span>` : '<span class="no">Nessuna AI</span>'}</td></tr>`).join('')}</tbody></table>
 <h2>Cosa abbiamo fatto</h2>
 ${d.registro.length ? `<ul>${d.registro.map((r) => `<li><strong>${esc(shortDate(r.data))}</strong>: ${esc(r.perche)}${r.campi ? ` <span class="muted">(${esc(r.campi.replace(/_/g, ' '))})</span>` : ''}</li>`).join('')}</ul>` : '<p class="muted">Questo mese nessuna modifica al sito: abbiamo misurato e lasciato lavorare quelle precedenti.</p>'}
 ${fuori.length ? `<h2>Prossimi passi</h2><ul>${fuori.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
@@ -124,7 +145,7 @@ async function main() {
   mkdirSync(join(dir, 'report'), { recursive: true });
   const out = join(dir, 'report', `${month}.html`);
   writeFileSync(out, renderReport(scheda, d));
-  console.log(`Report ${monthName(month)}: ${out} (presenza media ${d.presenza ?? '-'}%, ${d.cur.length} controlli)`);
+  console.log(`Report ${monthName(month)}: ${out} (presenza media ${d.presenza ?? '-'}%, ${d.settimane.length} controlli su ${d.assistenti.length} AI)`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
