@@ -10,7 +10,7 @@ const sql = readFileSync(new URL('../supabase/migrations/001_gestionale.sql', im
 test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   const db = new PGlite();
   await db.exec(`
-    create role authenticated; create role anon;
+    create role authenticated; create role anon; create role service_role;
     create schema auth;
     create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
     grant usage on schema auth to authenticated;

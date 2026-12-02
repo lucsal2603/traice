@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202j';
+import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202k';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -78,7 +78,7 @@ function toast(msg) {
   t.textContent = msg;
   t.hidden = false;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => { t.hidden = true; }, 3200);
+  toast.timer = setTimeout(() => { t.hidden = true; }, /^Non salvat|^Errore/.test(msg) ? 12000 : 3200);
 }
 const demoNote = () => isDemo && toast('Modalità demo: la modifica resta finché non ricarichi la pagina.');
 
