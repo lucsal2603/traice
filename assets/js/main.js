@@ -87,8 +87,8 @@
   /* ---------------- Bottoni elastici ---------------- */
   if (!reduced) {
     $$('[data-elastic]').forEach((btn) => {
-      btn.addEventListener('mouseenter', () => gsap.to(btn, { '--wdth': 120, duration: 0.9, ease: 'elastic.out(1, 0.32)', overwrite: true }));
-      btn.addEventListener('mouseleave', () => gsap.to(btn, { '--wdth': 100, duration: 0.8, ease: 'elastic.out(1, 0.4)', overwrite: true }));
+      btn.addEventListener('mouseenter', () => gsap.to(btn, { '--wdth': 120, duration: 0.9, ease: 'elastic.out(1, 0.32)', overwrite: 'auto' }));
+      btn.addEventListener('mouseleave', () => gsap.to(btn, { '--wdth': 100, duration: 0.8, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' }));
     });
   }
 
@@ -427,8 +427,8 @@
           const out = await res.json().catch(() => ({}));
           // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
           if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-          form.reset();
-          msg.textContent = 'Richiesta inviata. Ti scriviamo entro 48 ore con la tua analisi.';
+          msg.textContent = '';
+          playSent(form, data.email);
         } catch (err) {
           msg.textContent = 'Invio non riuscito. Riprova tra poco o scrivici a info@traice.it.';
         } finally {
@@ -441,6 +441,84 @@
       window.location.href = `mailto:info@traice.it?subject=${encodeURIComponent('Richiesta analisi gratuita TrAIce')}&body=${encodeURIComponent(body)}`;
       msg.textContent = 'Stiamo aprendo la tua email con la richiesta già compilata.';
     });
+  }
+
+  /* Richiesta inviata: il filo attraversa il modulo, fa un nodo e da lì si apre la conferma */
+  function playSent(form, email) {
+    const old = form.querySelector('.form-done');
+    if (old) old.remove();
+    const w = form.offsetWidth;
+    const h = form.offsetHeight;
+    const cx = w * 0.52;
+    const cy = h * 0.5;
+    const r = Math.min(w, h) * 0.17;
+    const ns = 'http://www.w3.org/2000/svg';
+    // filo: entra da sinistra, gira in un nodo corsivo al centro, esce a destra
+    const d = [
+      `M ${-40} ${h * 0.74}`,
+      `C ${w * 0.18} ${h * 0.8} ${w * 0.32} ${cy + r * 1.1} ${cx - r * 0.2} ${cy + r * 0.35}`,
+      `C ${cx + r * 0.9} ${cy - r * 0.2} ${cx + r * 1.15} ${cy - r * 1.7} ${cx + r * 0.05} ${cy - r * 1.75}`,
+      `C ${cx - r * 1.05} ${cy - r * 1.8} ${cx - r * 1.2} ${cy - r * 0.2} ${cx - r * 0.1} ${cy + r * 0.25}`,
+      `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.78} ${h * 0.3} ${w + 40} ${h * 0.22}`,
+    ].join(' ');
+    const knot = { x: cx, y: cy - r * 0.7 };
+    const R = Math.hypot(Math.max(knot.x, w - knot.x), Math.max(knot.y, h - knot.y)) + 10;
+
+    const box = document.createElement('div');
+    box.className = 'form-done';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'form-done__thread');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    const panel = document.createElement('div');
+    panel.className = 'form-done__panel';
+    panel.setAttribute('role', 'status');
+    panel.innerHTML = '<p class="form-done__eyebrow">Richiesta ricevuta</p><p class="form-done__title">Ci siamo.</p><p class="form-done__text"></p><button class="btn form-done__again" type="button"><span class="btn__label">Invia un\'altra richiesta</span></button>';
+    const text = panel.querySelector('.form-done__text');
+    text.append('Entro 48 ore ti scriviamo');
+    if (email) { const b = document.createElement('b'); b.textContent = email; text.append(' a ', b); }
+    text.append(' con la tua analisi gratuita: cosa dicono di te ChatGPT, Gemini e Perplexity, e chi consigliano al posto tuo.');
+    box.append(svg, panel);
+    form.appendChild(box);
+    const parts = [...form.children].filter((el) => el !== box);
+    const again = panel.querySelector('.form-done__again');
+
+    const close = () => {
+      const done = () => {
+        box.remove();
+        form.reset();
+        gsap.set(parts, { clearProps: 'opacity' });
+        const first = form.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
+        if (first) first.focus();
+      };
+      if (reduced) return done();
+      gsap.timeline({ onComplete: done })
+        .to(panel.children, { opacity: 0, y: -10, duration: 0.25, stagger: 0.04 })
+        .to(panel, { clipPath: `circle(0px at ${knot.x}px ${knot.y}px)`, duration: 0.6, ease: 'power3.inOut' }, '-=0.05')
+        .to(parts, { opacity: 1, duration: 0.3 }, '-=0.2');
+    };
+    again.addEventListener('click', close);
+
+    if (reduced) {
+      gsap.set(parts, { opacity: 0 });
+      gsap.set(svg, { opacity: 0 });
+      again.focus({ preventScroll: true });
+      return;
+    }
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.set(panel, { clipPath: `circle(0px at ${knot.x}px ${knot.y}px)` });
+    gsap.set(panel.children, { opacity: 0, y: 18 });
+    gsap.timeline({ onComplete: () => again.focus({ preventScroll: true }) })
+      .to(parts, { opacity: 0.18, duration: 0.35, ease: 'power1.out' })
+      .to(path, { strokeDashoffset: 0, duration: 1.25, ease: 'power2.inOut' }, '-=0.1')
+      .to(panel, { clipPath: `circle(${R}px at ${knot.x}px ${knot.y}px)`, duration: 0.85, ease: 'power3.inOut' }, '-=0.45')
+      .to(svg, { opacity: 0, duration: 0.25 }, '-=0.55')
+      .set(parts, { opacity: 0 })
+      .to(panel.children, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' }, '-=0.3');
   }
 
   /* Settori: su telefono le card scorrono in orizzontale (carosello nativo) */
