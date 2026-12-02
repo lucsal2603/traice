@@ -26,7 +26,11 @@ export function gestionale(env = process.env, fetchImpl = globalThis.fetch) {
   const call = async (method, path, body, prefer) => {
     const res = await fetchImpl(`${url}/rest/v1/${path}`, { method, headers: { ...headers, ...(prefer ? { prefer } : {}) }, body: body ? JSON.stringify(body) : undefined });
     const text = await res.text();
-    if (!res.ok) throw new Error(`gestionale ${method} ${path.split('?')[0]}: ${res.status} ${text.slice(0, 300)}`);
+    if (!res.ok) {
+      // il fetch di Node non passa dal proxy della sessione (che aggiunge la chiave) se non glielo si chiede
+      const hint = res.status === 401 && key === 'proxy-injected' && !process.env.NODE_USE_ENV_PROXY ? ' (rilancia il comando con NODE_USE_ENV_PROXY=1 davanti)' : '';
+      throw new Error(`gestionale ${method} ${path.split('?')[0]}: ${res.status} ${text.slice(0, 300)}${hint}`);
+    }
     return text ? JSON.parse(text) : null;
   };
   return { call };

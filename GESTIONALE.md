@@ -79,7 +79,7 @@ Ogni analisi gratuita (`monitor/prospect.mjs --resoconto`) e ogni resoconto di u
 - un giro (`runs.kind` = `analisi` o `resoconto`) con la risposta di ogni AI: citato o no, posizione, chi c'era al posto suo, fonti;
 - una riga negli Interventi con la presenza e, per le analisi, il link della pagina.
 
-Un resoconto rifatto nello stesso giorno sostituisce le risposte di prima delle stesse AI. La chiave segreta di Supabase la mette la rete della sessione di Claude (segreto dell'ambiente per `qpqiiqpkfgqnlagehfvc.supabase.co`, header `apikey`); altrove `SUPABASE_SERVICE_ROLE_KEY`. `TRAICE_GESTIONALE=0` lo spegne (i test lo usano). Il database deve avere la migrazione `supabase/migrations/002_tutte_le_ai.sql` (risultati di tutte e 8 le AI). Il gestionale mostra per ogni cliente solo le AI che hanno risposte.
+Un resoconto rifatto nello stesso giorno sostituisce le risposte di prima delle stesse AI. La chiave segreta di Supabase la mette la rete della sessione di Claude (segreto dell'ambiente per `qpqiiqpkfgqnlagehfvc.supabase.co`, header `apikey`); altrove `SUPABASE_SERVICE_ROLE_KEY`. Nelle sessioni di Claude i comandi si lanciano con `NODE_USE_ENV_PROXY=1` davanti (es. `NODE_USE_ENV_PROXY=1 node monitor/grok.mjs importa animorio r.txt`): senza, il fetch di Node non passa dalla rete che aggiunge la chiave e il database risponde 401. `TRAICE_GESTIONALE=0` lo spegne (i test lo usano). Il database deve avere la migrazione `supabase/migrations/002_tutte_le_ai.sql` (risultati di tutte e 8 le AI). Il gestionale mostra per ogni cliente solo le AI che hanno risposte.
 
 ## Uso quotidiano
 
