@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Sito TrAIce e sistema TrAIce GEO (tag, worker Cloudflare, plugin WordPress)",
   "scripts": {
-    "build": "esbuild tag/src/browser.mjs --bundle --minify --format=iife --target=es2018 --outfile=tag/traice.js && esbuild integrations/cloudflare-worker/src/index.mjs --bundle --format=esm --target=es2022 --outfile=integrations/cloudflare-worker/dist/worker.js",
+    "build": "esbuild tag/src/browser.mjs --bundle --minify --format=iife --target=es2018 --outfile=tag/traice.js && esbuild integrations/cloudflare-worker/src/index.mjs --bundle --format=esm --target=es2022 --outfile=integrations/cloudflare-worker/dist/worker.js && esbuild supabase/functions/ai-visit/index.ts --bundle --format=esm --platform=neutral --target=es2022 \"--banner:js=// File unico da incollare nell editor di Supabase (Edge Functions, Deploy a new function, Via editor), nome ai-visit. Generato da index.ts e validate.js con npm run build: non modificarlo a mano.\" --outfile=supabase/functions/ai-visit/da-incollare.ts",
     "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {

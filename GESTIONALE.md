@@ -16,7 +16,7 @@ Finché Supabase non è collegato, il gestionale si apre in **modalità demo** c
 ## Come metterlo in funzione (una volta sola)
 
 ### 1. Supabase (database e accessi)
-1. Su [supabase.com](https://supabase.com) create un progetto chiamato `traice`, regione **Frankfurt (eu-central-1)**: i dati restano in Europa.
+1. Su [supabase.com](https://supabase.com), con un **account solo di TrAIce** (per esempio info@traice.it, mai l'account di un cliente), create un progetto chiamato `traice`, regione **Frankfurt (eu-central-1)**: i dati restano in Europa.
 2. *SQL Editor > New query*: incollate tutto il file `supabase/migrations/001_gestionale.sql` e premete **Run**.
 3. Sempre nell'SQL Editor, autorizzate voi due (con le vostre email vere):
    ```sql
@@ -43,11 +43,14 @@ I modelli predefiniti sono `gpt-5-mini`, `sonar` e `gemini-2.5-flash`. I nomi de
 ### 3. Visite dalle AI (funzione Supabase)
 Il tag riconosce le visite che arrivano dagli assistenti AI e le manda a una piccola funzione su Supabase, che le salva.
 
-1. Installate la Supabase CLI e collegatela al progetto (`supabase login`, poi `supabase link`).
-2. Pubblicate la funzione: `supabase functions deploy ai-visit --no-verify-jwt`
-3. Dal momento in cui `app/config.js` è compilato, l'editor GEO aggiunge da solo a ogni configurazione il campo `beacon` con l'indirizzo della funzione. Basta riscaricare e ricaricare su GitHub la configurazione di ogni cliente.
+1. In Supabase: *Edge Functions > Deploy a new function > Via editor*, nome `ai-visit`.
+2. Cancellate il codice di esempio e incollate tutto il file `supabase/functions/ai-visit/da-incollare.ts`, poi **Deploy**.
+3. Nelle impostazioni della funzione disattivate **Verify JWT** (il tag la chiama dai siti dei clienti, senza accesso).
+4. Dal momento in cui `app/config.js` è compilato, tag e worker mandano le visite alla funzione.
 
-La funzione accetta solo dati validi e solo per siti che esistono tra i clienti; non salva dati personali dei visitatori (solo sito, assistente, pagina e ora).
+(In alternativa, con la Supabase CLI: `supabase functions deploy ai-visit --no-verify-jwt`.)
+
+La funzione accetta solo dati validi e solo per siti che esistono tra i clienti; non salva dati personali dei visitatori (solo sito, assistente, tipo, pagina e ora).
 
 ### 4. Monitoraggio automatico (GitHub Actions)
 Nel repository: *Settings > Secrets and variables > Actions > New repository secret*, e aggiungete:
