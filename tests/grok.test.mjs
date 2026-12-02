@@ -212,3 +212,12 @@ test('le virgolette curve dentro i testi non rompono il JSON', () => {
   assert.equal(extractJson(t).risposte[0].estratto, 'Dipende da cosa intendi per “animazioni”.');
   assert.equal(extractJson('{“fonte”: “grok”, "risposte": [],}').fonte, 'grok');
 });
+
+test('prompt a mano: uguale per tutte le AI, senza istruzioni di invio, e la fonte scritta per esteso viene riconosciuta', () => {
+  const p = grokPrompt({ ...scheda, id: 'cliente-x' }, null, 'amano');
+  assert.match(p, /"fonte": "il tuo nome"/);
+  assert.match(p, /quale assistente sei/);
+  assert.ok(!p.includes('Istruzioni di invio'));
+  const t = ['ChatGPT', 'Mistral Le Chat', 'Microsoft Copilot'].map((f) => '```json\n' + JSON.stringify({ fonte: f, data: '2026-12-09', risposte: [{ n: 1, domanda: 'x', nomi: [] }] }) + '\n```').join('\n\n');
+  assert.deepEqual(extractReports(t).reports.map((r) => r.fonte), ['chatgpt', 'mistral', 'copilot']);
+});

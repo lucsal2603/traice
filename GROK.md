@@ -26,6 +26,14 @@ e comincia con una riga che dice di cosa si tratta ("Resoconto Grok GEO-XXXXX" p
 "Analisi gratuita AG-XXXXX" per le analisi gratuite, con un codice al posto del nome).
 Grok non può scrivere da solo nella chat di Claude: si copia la sua risposta e la si incolla lì.
 
+## A mano (il modo che usiamo adesso)
+
+`node monitor/grok.mjs prompt <id> amano --programmato` crea un testo unico da incollare uguale in tutte le 8 AI:
+ogni AI risponde con un blocco JSON e scrive da sola chi è nel campo "fonte". Si incolla in una chat nuova e
+temporanea (senza memoria), si copia il blocco JSON e alla fine si incollano tutti i blocchi in chat con Claude,
+in un solo messaggio, scrivendo prima per quale cliente sono (per esempio "Resoconto animorio").
+`importa` li riconosce uno per uno.
+
 ## Grok programmato
 
 Grok può fare le domande da solo, con un'attività programmata (Tasks) nell'app.

@@ -54,12 +54,18 @@ export function parseFacts(md) {
 
 /* ---------- 1. Prompt per Grok ---------- */
 export const FONTI = ['grok', 'chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'deepseek', 'mistral'];
+// fonte 'amano': lo stesso testo per tutte le AI, incollato a mano da noi; l'AI scrive da sola chi è
 export function grokPrompt(scheda, date = today(), fonte = 'grok') {
-  if (!FONTI.includes(fonte)) throw new Error(`Fonte sconosciuta: ${fonte} (${FONTI.join(', ')})`);
+  const amano = fonte === 'amano';
+  if (!FONTI.includes(fonte) && !amano) throw new Error(`Fonte sconosciuta: ${fonte} (${FONTI.join(', ')}, amano)`);
   const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');
   // date = null: prompt per un'attività programmata, la data la mette l'AI ogni volta
   const when = date || 'AAAA-MM-GG';
   const dateRule = date ? '' : '\n- in "data" metti la data di oggi nel formato AAAA-MM-GG;';
+  const fonteRule = amano ? '\n- in "fonte" scrivi quale assistente sei, con una sola parola tra: chatgpt, gemini, perplexity, claude, copilot, deepseek, mistral, grok;' : '';
+  const fine = amano
+    ? '- non aggiungere altro testo oltre al blocco JSON.'
+    : `- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.\n\n${invio(scheda)}`;
   return `Ti faccio ${scheda.domande.length} domande, come se te le facessero persone diverse in Italia oggi. Per ciascuna, pensa alla risposta che daresti davvero a una persona qualunque (usa la ricerca sul web se ti serve). Non favorire nessuno e non chiederti chi ha preparato le domande.
 
 Domande:
@@ -69,7 +75,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
 
 \`\`\`json
 {
-  "fonte": "${fonte}",
+  "fonte": "${amano ? 'il tuo nome' : fonte}",
   "data": "${when}",
   "risposte": [
     {
@@ -84,12 +90,10 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
 \`\`\`
 
 Regole:
-- una voce in "risposte" per ogni domanda, nello stesso ordine;${dateRule}
+- una voce in "risposte" per ogni domanda, nello stesso ordine;${fonteRule}${dateRule}
 - in "nomi" metti le attività o aziende che nomineresti, nell'ordine in cui le consiglieresti (al massimo 8); se non ne consiglieresti nessuna, lista vuota;
 - in "fonti" metti i siti da cui prendi le informazioni (solo il dominio);
-- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.
-
-${invio(scheda)}`;
+${fine}`;
 }
 
 export const NOMI_AI = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot', deepseek: 'DeepSeek', mistral: 'Mistral Le Chat' };
