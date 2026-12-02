@@ -511,3 +511,7 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
 .form .form-done__again { background: var(--ink); color: var(--cream); margin-top: 6px; }
 .form .form-done__again::before { background: var(--blue); }
 @media (hover: hover) { .form .form-done__again:hover { color: var(--cream); } }
+
+/* Passaggio tra le sezioni con il filo */
+.jump { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; overflow: visible; }
+.jump path { fill: none; stroke: var(--blue); stroke-width: var(--ribbon); stroke-linecap: round; stroke-linejoin: round; }

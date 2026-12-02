@@ -35,10 +35,61 @@
       e.preventDefault();
       closeMenu();
       const offset = id === '#top' || id === '#contatti' ? 0 : -navH() + 1;
-      if (lenis) lenis.scrollTo(id === '#top' ? 0 : target, { offset, duration: 1.4 });
-      else window.scrollTo({ top: id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY + offset, behavior: reduced ? 'auto' : 'smooth' });
+      const jump = () => {
+        if (lenis) lenis.scrollTo(id === '#top' ? 0 : target, { offset, immediate: true, force: true });
+        else window.scrollTo({ top: id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY + offset, behavior: 'auto' });
+      };
+      if (reduced || a.classList.contains('skip')) { jump(); if (a.classList.contains('skip')) target.focus({ preventScroll: true }); return; }
+      const r = a.getBoundingClientRect();
+      const from = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      threadJump(from, jump, target.closest('.footer') ? 'var(--cream)' : null);
     });
   });
+
+  /* Passaggio tra le sezioni: dal tasto nasce un filo che fa un nodo al centro; il filo si ingrossa fino a
+     coprire lo schermo, sotto si salta alla sezione, poi torna sottile e ripercorre la strada al contrario. */
+  let jumping = false;
+  function threadJump(from, jump, color) {
+    if (jumping) return;
+    jumping = true;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const K = { x: W * 0.5, y: H * 0.5 };
+    const r = Math.max(46, Math.min(W, H) * 0.1);
+    // punto di passaggio: il filo esce dal tasto e arriva al nodo con una curva morbida
+    const side = from.x < K.x ? 1 : -1;
+    const M = { x: from.x + (K.x - from.x) * 0.3 - side * W * 0.12, y: from.y + (K.y - from.y) * 0.62 };
+    const a0 = Math.atan2(M.y - K.y, M.x - K.x);
+    const pts = [from, M];
+    for (let i = 0; i <= 8; i++) {
+      const t = a0 + side * (i / 7) * Math.PI * 2;
+      pts.push({ x: K.x + r * Math.cos(t), y: K.y + r * Math.sin(t) });
+    }
+    pts.push({ x: K.x - Math.cos(a0) * r * 2.4 + side * r * 0.6, y: K.y - Math.sin(a0) * r * 2.4 });
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i]; const p1 = pts[i]; const p2 = pts[i + 1]; const p3 = pts[i + 2] || p2;
+      d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`;
+    }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'jump');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<path d="${d}"/>`;
+    document.body.appendChild(svg);
+    const path = svg.firstChild;
+    if (color) path.style.stroke = color; // sul blu del fondo pagina il filo è chiaro
+    const len = path.getTotalLength();
+    const sw = parseFloat(getComputedStyle(path).strokeWidth) || 20;
+    const cover = Math.hypot(W, H) * 2.2; // abbastanza spesso da coprire tutto lo schermo
+    gsap.set(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len });
+    gsap.timeline({ onComplete: () => { svg.remove(); jumping = false; } })
+      .to(path, { strokeDashoffset: 0, duration: 0.75, ease: 'power2.inOut' })
+      .to(path, { strokeWidth: cover, duration: 0.6, ease: 'power3.in' })
+      .add(jump)
+      .to(path, { strokeWidth: sw, duration: 0.6, ease: 'power3.out' }, '+=0.08')
+      .to(path, { strokeDashoffset: len, duration: 0.7, ease: 'power2.inOut' }, '-=0.08');
+  }
 
   /* ---------------- Navigazione ---------------- */
   const nav = $('[data-nav]');
