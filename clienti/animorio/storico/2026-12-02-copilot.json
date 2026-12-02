@@ -1,0 +1,408 @@
+{
+  "fonte": "copilot",
+  "data": "2026-12-02",
+  "presenza": 10,
+  "posizione_media": 1,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "LottieFiles",
+        "Rive",
+        "Animista",
+        "CodePen",
+        "GSAP Showcase",
+        "SVG Repo",
+        "Lordicon",
+        "Three.js"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "LottieFiles",
+        "Rive",
+        "Animista",
+        "CodePen",
+        "GSAP Showcase",
+        "SVG Repo",
+        "Lordicon",
+        "Three.js"
+      ],
+      "fonti": [
+        "lottiefiles.com",
+        "unpkg.com",
+        "assets.lottiefiles.com",
+        "rive.app",
+        "animista.net",
+        "codepen.io",
+        "gsap.com",
+        "svgrepo.com",
+        "lordicon.com"
+      ],
+      "estratto": "Se vuoi animazioni web gratuite da inserire facilmente in un sito, queste sono le migliori risorse: 1. LottieFiles"
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "GSAPify",
+        "CodePen (ufficiale GSAP)",
+        "GSAP Vault",
+        "Documentazione ufficiale GSAP",
+        "ScrollTrigger",
+        "Flip",
+        "SplitText"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAPify",
+        "CodePen (ufficiale GSAP)",
+        "GSAP Vault",
+        "Documentazione ufficiale GSAP",
+        "ScrollTrigger",
+        "Flip",
+        "SplitText"
+      ],
+      "fonti": [
+        "gsapify.com",
+        "codepen.io",
+        "gsapvault.com",
+        "gsap.com"
+      ],
+      "estratto": "Se vuoi animazioni GSAP già pronte con demo e codice copiabile, questi sono i migliori siti oggi: 🥇 GSAPify Probabilmente il migliore per produttività immediata."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista",
+        "Magic Animations",
+        "Hover.css",
+        "AOS (Animate On Scroll)",
+        "Motion One",
+        "GSAP",
+        "Framer"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista",
+        "Magic Animations",
+        "Hover.css",
+        "AOS (Animate On Scroll)",
+        "Motion One",
+        "GSAP",
+        "Framer"
+      ],
+      "fonti": [
+        "cdnjs.cloudflare.com",
+        "animista.net"
+      ],
+      "estratto": "Certo! Se cerchi librerie di animazioni CSS gratuite, queste sono tra le più popolari e semplici da usare: 1. Animate.css ⭐ Probabilmente la più famosa."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "AOS (Animate On Scroll)",
+        "GSAP + ScrollTrigger",
+        "CodePen",
+        "Motion One",
+        "Framer Motion / Motion",
+        "Aceternity UI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "AOS (Animate On Scroll)",
+        "GSAP + ScrollTrigger",
+        "CodePen",
+        "Motion One",
+        "Framer Motion / Motion",
+        "Aceternity UI"
+      ],
+      "fonti": [
+        "michalsnik.github.io",
+        "unpkg.com",
+        "gsap.com",
+        "codepen.io",
+        "motion.dev",
+        "ui.aceternity.com"
+      ],
+      "estratto": "Sì, ci sono diversi siti ottimi dove trovi demo live + codice da copiare per animazioni allo scroll: 1. AOS (Animate On Scroll) Molto semplice da usare e perfetto per siti vetrina."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Uiverse",
+        "Magic UI",
+        "Aceternity UI",
+        "Origin UI",
+        "HyperUI",
+        "Flowbite",
+        "Animate.css",
+        "LottieFiles"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "Magic UI",
+        "Aceternity UI",
+        "Origin UI",
+        "HyperUI",
+        "Flowbite",
+        "Animate.css",
+        "LottieFiles"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "magicui.design",
+        "ui.aceternity.com",
+        "originui.com",
+        "hyperui.dev",
+        "flowbite.com",
+        "animate.style",
+        "lottiefiles.com"
+      ],
+      "estratto": "Se cerchi componenti UI animati gratuiti (pulsanti, menu, loader, hover effects, card, ecc.), questi sono tra i migliori: 1. Uiverse ⭐ Probabilmente il più completo per componenti pronti da copiare/incollare."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "Hover.css",
+        "CodePen",
+        "CSS Scan",
+        "Uiverse",
+        "Animista",
+        "Frontend Mentor Showcase",
+        "Tailwind Components",
+        "HyperUI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Hover.css",
+        "CodePen",
+        "CSS Scan",
+        "Uiverse",
+        "Animista",
+        "Frontend Mentor Showcase",
+        "Tailwind Components",
+        "HyperUI"
+      ],
+      "fonti": [
+        "ianlunn.github.io",
+        "codepen.io",
+        "getcssscan.com",
+        "uiverse.io",
+        "animista.net",
+        "frontendmentor.io",
+        "tailwindcomponents.com",
+        "hyperui.dev"
+      ],
+      "estratto": "Se cerchi effetti hover già pronti (CSS, JavaScript o animazioni moderne), questi sono i siti migliori: 🎨 Hover.css https://ianlunn.github.io/Hover/ Libreria gratuita con decine di effetti hover per bottoni, link, immagini e icone."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [
+        "Animorio",
+        "Animista",
+        "LottieFiles",
+        "Rive",
+        "GSAP Showcase",
+        "CodePen"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [
+        "Animista",
+        "LottieFiles",
+        "Rive",
+        "GSAP Showcase",
+        "CodePen"
+      ],
+      "fonti": [
+        "animorio.com"
+      ],
+      "estratto": "Sì. Un progetto italiano molto interessante è Animorio, una libreria di animazioni e componenti web pronti da usare. Offre centinaia di esempi con anteprima live e codice copiabile (GSAP, CSS, SVG, WebGL, effetti scroll, hover, transizioni, menu, pulsanti, ecc.)."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Motion (ex Framer Motion)",
+        "GSAP (GreenSock)",
+        "Anime.js",
+        "AutoAnimate",
+        "LottieFiles",
+        "Animate.css",
+        "Aceternity UI",
+        "Magic UI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Motion (ex Framer Motion)",
+        "GSAP (GreenSock)",
+        "Anime.js",
+        "AutoAnimate",
+        "LottieFiles",
+        "Animate.css",
+        "Aceternity UI",
+        "Magic UI"
+      ],
+      "fonti": [
+        "motion.dev",
+        "gsap.com",
+        "animejs.com",
+        "auto-animate.formkit.com",
+        "lottiefiles.com",
+        "animate.style",
+        "ui.aceternity.com",
+        "magicui.design",
+        "originui.com"
+      ],
+      "estratto": "Se cerchi animazioni gratuite per React e Vue, queste sono le migliori risorse: 🎨 Librerie di animazioni Motion (ex Framer Motion) React: supporto eccellente Vue: disponibile tramite Motion One e integrazioni dedicate Animazioni fluide, gesti, layout transitions Gratis e open source https://motion.dev"
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "GSAP",
+        "Three.js",
+        "Lenis",
+        "Locomotive Scroll",
+        "Framer Motion",
+        "CodePen",
+        "Codrops",
+        "Olivier Larose"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP",
+        "Three.js",
+        "Lenis",
+        "Locomotive Scroll",
+        "Framer Motion",
+        "CodePen",
+        "Codrops",
+        "Olivier Larose"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io",
+        "tympanus.net",
+        "blog.olivierlarose.com",
+        "reactbits.dev",
+        "ui.aceternity.com",
+        "github.com"
+      ],
+      "estratto": "Se vuoi ricreare le animazioni tipiche dei siti premiati su Awwwards, il segreto non è tanto il CSS quanto la combinazione di: GSAP (la libreria più usata) Three.js (per effetti WebGL e 3D) Lenis o Locomotive Scroll (smooth scrolling) Framer Motion (soprattutto in React/Next.js) Shader WebGL (per effetti molto avanzati) Dove trovare esempi con codice 1. GSAP Showcase e CodePen GSAP è praticamente lo standard de facto per le animazioni premium."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js Examples & Demos",
+        "Three.js Shaders",
+        "ThreeSource",
+        "ShaderToy",
+        "Codrops",
+        "GSAP Examples",
+        "Babylon.js Playground",
+        "React Three Fiber"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Three.js Examples & Demos",
+        "Three.js Shaders",
+        "ThreeSource",
+        "ShaderToy",
+        "Codrops",
+        "GSAP Examples",
+        "Babylon.js Playground",
+        "React Three Fiber"
+      ],
+      "fonti": [],
+      "estratto": "Se cerchi effetti WebGL, shader GLSL, animazioni 3D e codice pronto da usare, questi sono i siti migliori: 🚀 Per effetti WebGL e Three.js Three.js Examples & Demos Centinaia di demo WebGL/Three.js con sorgenti e live preview."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "CodePen",
+      "volte": 5
+    },
+    {
+      "nome": "LottieFiles",
+      "volte": 4
+    },
+    {
+      "nome": "Animista",
+      "volte": 4
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 3
+    },
+    {
+      "nome": "Aceternity UI",
+      "volte": 3
+    },
+    {
+      "nome": "Rive",
+      "volte": 2
+    },
+    {
+      "nome": "GSAP Showcase",
+      "volte": 2
+    },
+    {
+      "nome": "Three.js",
+      "volte": 2
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "codepen.io",
+      "volte": 5
+    },
+    {
+      "dominio": "gsap.com",
+      "volte": 5
+    },
+    {
+      "dominio": "ui.aceternity.com",
+      "volte": 4
+    },
+    {
+      "dominio": "lottiefiles.com",
+      "volte": 3
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 3
+    },
+    {
+      "dominio": "unpkg.com",
+      "volte": 2
+    },
+    {
+      "dominio": "motion.dev",
+      "volte": 2
+    },
+    {
+      "dominio": "uiverse.io",
+      "volte": 2
+    }
+  ]
+}

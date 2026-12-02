@@ -10,7 +10,7 @@ Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiav
 2. **Grok.** Incolli il prompt in Grok (con la ricerca web attiva). Grok risponde con un blocco JSON:
    per ogni domanda, i nomi che consiglierebbe in ordine, le fonti e le prime righe della risposta.
 3. **Chat.** Incolli in chat con Claude la risposta di Grok, scrivendo prima per quale cliente è
-   (per esempio: "Resoconto Grok per traice").
+   (per esempio: "Resoconto Grok GEO-7F6FD": il codice del cliente, che si trova con `node monitor/grok.mjs codice`).
 4. **Claude** fa il resto:
    - `importa`: salva il resoconto nello storico e calcola presenza, posizione, chi viene consigliato
      al posto del cliente e le fonti più usate;
@@ -22,7 +22,7 @@ Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiav
    (recensioni, articoli, schede su portali): quelle cose il tag non le può fare.
 
 Ogni prompt finisce con le **istruzioni di invio**: il messaggio di Grok è per Claude, nella chat di TrAIce,
-e comincia con una riga che dice di cosa si tratta ("Resoconto Grok per <id>" per i clienti,
+e comincia con una riga che dice di cosa si tratta ("Resoconto Grok GEO-XXXXX" per i clienti,
 "Analisi gratuita AG-XXXXX" per le analisi gratuite, con un codice al posto del nome).
 Grok non può scrivere da solo nella chat di Claude: si copia la sua risposta e la si incolla lì.
 
@@ -39,7 +39,7 @@ Se la memoria di Grok è attiva e sa che lavoriamo per quel cliente, va disattiv
 
 `node monitor/grok.mjs prompt <id> tutte --programmato` crea il prompt per l'attività di Grok che fa le domande
 a Grok stesso e alle altre 7 AI sui loro siti (ChatGPT, Gemini, Perplexity, Claude, Copilot, DeepSeek, Mistral),
-in chat temporanee. Grok manda un solo messaggio "Resoconto Grok per <id>" con un JSON che contiene un resoconto per AI.
+in chat temporanee. Grok manda un solo messaggio "Resoconto Grok GEO-XXXXX" (il codice del cliente) con un JSON che contiene un resoconto per AI.
 `importa` li salva tutti, uno per AI. Le AI che Grok non è riuscito a raggiungere sono segnalate come "non raggiunta":
 nessuna risposta inventata.
 

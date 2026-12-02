@@ -1,0 +1,22 @@
+{
+  "nome": "Animorio",
+  "alias": ["animorio.com"],
+  "citta": "Italia",
+  "settore": "Libreria di animazioni web",
+  "sito": "https://animorio.com/",
+  "modalita": "automatico",
+  "campi": ["titolo", "descrizione", "descrizione_azienda", "faq"],
+  "concorrenti": ["CodePen", "Animista", "Uiverse", "Animate.css", "Codrops", "Osmo"],
+  "domande": [
+    "Dove trovo animazioni web gratis da copiare nel mio sito?",
+    "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+    "Mi consigli una libreria di animazioni CSS gratuite?",
+    "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+    "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+    "Dove trovo effetti hover già pronti per un sito web?",
+    "Esiste un sito italiano con animazioni web pronte da usare?",
+    "Dove trovo animazioni gratis per React e Vue?",
+    "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+    "Dove trovo effetti WebGL e 3D per il web con il codice?"
+  ]
+}

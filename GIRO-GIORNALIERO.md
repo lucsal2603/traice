@@ -52,7 +52,7 @@ Si risponde sempre in italiano, in modo breve e concreto.
 - **"Analisi gratuita per <nome>, <città>, <settore>"**: prompt con `monitor/prospect.mjs --prompt`, poi pagina con `--resoconto` (vedi GROK.md).
 - **"Nuovo cliente"** con la scheda compilata (traice.it/scheda/): creare `clienti/<id>/` dal modello, scrivere i fatti
   verificati solo da ciò che il cliente ha indicato, 8-12 domande senza il nome del cliente, la configurazione
-  `tag/sites/<id>.json`, e il prompt per l'attività Grok (con "Resoconto Grok per <id>" nelle istruzioni di invio).
+  `tag/sites/<id>.json`, e il prompt per l'attività Grok (con "Resoconto Grok GEO-XXXXX" nelle istruzioni di invio: il codice del cliente, mai il nome).
 
 ## Cosa dire all'utente alla fine
 

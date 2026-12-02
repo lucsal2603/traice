@@ -1,0 +1,34 @@
+[
+  {
+    "data": "2026-12-02",
+    "fonte": "grok",
+    "presenza": 10,
+    "posizione_media": 1,
+    "domande": 10,
+    "file": "2026-12-02-grok.json"
+  },
+  {
+    "data": "2026-12-02",
+    "fonte": "gemini",
+    "presenza": 0,
+    "posizione_media": null,
+    "domande": 10,
+    "file": "2026-12-02-gemini.json"
+  },
+  {
+    "data": "2026-12-02",
+    "fonte": "claude",
+    "presenza": 0,
+    "posizione_media": null,
+    "domande": 10,
+    "file": "2026-12-02-claude.json"
+  },
+  {
+    "data": "2026-12-02",
+    "fonte": "copilot",
+    "presenza": 10,
+    "posizione_media": 1,
+    "domande": 10,
+    "file": "2026-12-02-copilot.json"
+  }
+]

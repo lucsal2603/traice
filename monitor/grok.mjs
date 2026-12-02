@@ -18,7 +18,8 @@
      storico/      resoconti importati (un file per giorno) e index.json
      registro.md   ogni modifica fatta, con il motivo
      stato.json    quando è stata cambiata l'ultima volta ogni parte */
-import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { normalize, firstMention } from './analyze.mjs';
 import { resolve } from '../tag/src/core.mjs';
@@ -94,9 +95,12 @@ ${invio(scheda)}`;
 export const NOMI_AI = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot', deepseek: 'DeepSeek', mistral: 'Mistral Le Chat' };
 export const SITI_AI = { chatgpt: 'chatgpt.com', gemini: 'gemini.google.com', perplexity: 'perplexity.ai', claude: 'claude.ai', copilot: 'copilot.microsoft.com', deepseek: 'chat.deepseek.com', mistral: 'chat.mistral.ai' };
 
+/** Codice neutro del cliente: nel prompt non deve comparire il nome, nemmeno nella riga di invio. */
+export const codiceCliente = (id) => `GEO-${createHash('sha1').update(String(id)).digest('hex').slice(0, 5).toUpperCase()}`;
+
 /** Dove va il messaggio di Grok: sempre a Claude, nella chat di TrAIce, con una prima riga che dice di cosa si tratta. */
 export function invio(scheda) {
-  const titolo = scheda.invio || `Resoconto Grok per ${scheda.id || '<id>'}`;
+  const titolo = scheda.invio || `Resoconto Grok ${scheda.id ? codiceCliente(scheda.id) : '<codice>'}`;
   return `Istruzioni di invio: il messaggio che scrivi è per Claude, nella chat di TrAIce (è Claude che lo legge e fa il resto). Scrivi come prima riga "${titolo}" e subito sotto il blocco JSON, così è pronto da incollare in quella chat. Se hai un modo per mandarlo tu direttamente a quella chat, mandalo lì.`;
 }
 
@@ -429,6 +433,14 @@ export function summaryText(scheda, analysis, history) {
 async function main() {
   const [cmd, id, file] = process.argv.slice(2);
   const root = process.cwd();
+  if (cmd === 'codice') {
+    // node monitor/grok.mjs codice GEO-XXXXX -> quale cliente è
+    const ids = readdirSync(join(root, 'clienti')).filter((d) => !d.startsWith('_'));
+    const hit = ids.find((x) => codiceCliente(x) === String(id).toUpperCase());
+    console.log(hit || 'nessun cliente con questo codice');
+    if (!id) console.log(ids.map((x) => `${codiceCliente(x)} ${x}`).join('\n'));
+    return;
+  }
   if (!cmd || !id) {
     console.log('Uso: node monitor/grok.mjs <prompt|importa|stato|controlla|applica> <id-cliente> [file | per prompt: tutte, grok, chatgpt, gemini, perplexity, claude, copilot, deepseek, mistral]');
     return;
