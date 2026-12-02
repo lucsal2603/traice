@@ -257,6 +257,11 @@ export function editableFields(stato, date = today()) {
 }
 
 /** Controlla le modifiche proposte. Restituisce { ok, errors, changes } con solo i campi validi. */
+/** Testo senza indirizzi web ed email, per controllare numeri e primati. */
+function normalizeClaims(t) {
+  return String(t || '').replace(/https?:\/\/\S+/g, ' ').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, ' ').replace(/\bwww\.\S+/g, ' ');
+}
+
 export function checkChanges(changes, fatti, stato, date = today(), campi = FIELDS) {
   const errors = [];
   const out = {};
@@ -271,6 +276,19 @@ export function checkChanges(changes, fatti, stato, date = today(), campi = FIEL
     if (bad.length) { errors.push(`${where}: fatti inesistenti ${bad.join(', ')}`); return false; }
     return true;
   };
+  // numeri e superlativi: si possono scrivere solo se stanno nei fatti
+  const NUM = /(?<![\p{L}\d])\d+(?:[.,]\d+)*(?![\p{L}\d])/gu;
+  const factText = normalizeClaims(Object.values(fatti).join(' '));
+  const factNums = new Set(factText.match(NUM) || []);
+  const claims = (s, where) => {
+    const plain = normalizeClaims(s);
+    const nums = plain.match(NUM) || [];
+    const bad = [...new Set(nums.filter((n) => !factNums.has(n)))];
+    if (bad.length) { errors.push(`${where}: numeri che non stanno nei fatti (${bad.join(', ')})`); return false; }
+    const sup = plain.match(/\b(il|la|lo|i|le|gli) miglior[ei]?\b|\bnumero (1|uno)\b|\bn\. ?1\b|\bleader\b|\bgarantit[oaie]\b|\bgarantiamo\b/i);
+    if (sup && !factText.toLowerCase().includes(sup[0].toLowerCase())) { errors.push(`${where}: "${sup[0]}" è una promessa o un primato non verificato`); return false; }
+    return true;
+  };
   const text = (f, max) => {
     const v = changes[f];
     if (v === undefined || v === null) return;
@@ -279,7 +297,9 @@ export function checkChanges(changes, fatti, stato, date = today(), campi = FIEL
     if (!s) { errors.push(`${f}: testo vuoto`); return; }
     if (s.length > max) { errors.push(`${f}: troppo lungo (${s.length}/${max} caratteri)`); return; }
     if (/<[a-z/!]/i.test(s)) { errors.push(`${f}: niente HTML`); return; }
-    if (['in_breve', 'descrizione_azienda'].includes(f) && !needFacts(v.fatti, f)) return;
+    // in_breve e descrizione_azienda devono sempre citare i fatti; titolo e descrizione, se li citano, devono esistere
+    if ((['in_breve', 'descrizione_azienda'].includes(f) || v.fatti !== undefined) && !needFacts(v.fatti, f)) return;
+    if (!claims(s, f)) return;
     out[f] = s;
   };
   text('titolo', LIMITS.titolo);
@@ -287,9 +307,13 @@ export function checkChanges(changes, fatti, stato, date = today(), campi = FIEL
   text('in_breve', LIMITS.in_breve);
   text('descrizione_azienda', LIMITS.descrizione_azienda);
   if (changes.llms !== undefined && changes.llms !== null) {
+    const v = changes.llms;
+    const s = String(typeof v === 'object' ? v.testo ?? '' : v).trim();
     if (can.llms !== 'si') errors.push(`llms: modificabile ${can.llms}`);
-    else if (String(changes.llms).length > LIMITS.llms) errors.push('llms: troppo lungo');
-    else out.llms = String(changes.llms).trim();
+    else if (!s) errors.push('llms: testo vuoto');
+    else if (s.length > LIMITS.llms) errors.push('llms: troppo lungo');
+    else if (typeof v === 'object' && v.fatti !== undefined && !needFacts(v.fatti, 'llms')) { /* errore già segnato */ }
+    else if (claims(s, 'llms')) out.llms = s;
   }
   if (changes.faq !== undefined && changes.faq !== null) {
     if (can.faq !== 'si') errors.push(`faq: modificabile ${can.faq}`);
@@ -301,6 +325,7 @@ export function checkChanges(changes, fatti, stato, date = today(), campi = FIEL
         if (!q || !a) { errors.push(`faq ${i + 1}: domanda o risposta vuota`); return; }
         if (q.length > LIMITS.faq_q || a.length > LIMITS.faq_a) { errors.push(`faq ${i + 1}: troppo lunga`); return; }
         if (!needFacts(x.fatti, `faq ${i + 1}`)) return;
+        if (!claims(`${q} ${a}`, `faq ${i + 1}`)) return;
         faq.push({ q, a });
       });
       if (faq.length && faq.length === changes.faq.length) out.faq = faq;

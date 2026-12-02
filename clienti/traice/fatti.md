@@ -11,3 +11,4 @@ Solo cose vere e confermate. Nelle modifiche GEO si può scrivere solo ciò che 
 - [F7] Non serve rifare il sito: si interviene su contenuti, informazioni e dati strutturati senza toccare la grafica.
 - [F8] Offre un'analisi gratuita: mostra quanto un'azienda viene nominata dalle AI e chi viene consigliato al suo posto.
 - [F9] Contatti: sito https://traice.it/, email info@traice.it.
+- [F10] Risponde alle richieste di analisi gratuita entro 48 ore.

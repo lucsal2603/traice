@@ -192,3 +192,15 @@ test('resoconto di tutte le AI: prompt e importazione', () => {
   assert.deepEqual(extractReports(report).reports.map((x) => x.fonte), ['grok']);
   assert.throws(() => extractReports('{"resoconti":[{"fonte":"claude","stato":"non raggiunta"}]}'), /non raggiunte claude/);
 });
+
+test('controllo: fatti inesistenti, numeri e primati non verificati vengono bloccati', () => {
+  const fatti = { F1: 'Hotel di 14 camere a 200 metri dal Duomo, clienti B2B e famiglie.', F2: 'Sito https://www.rossi.it/ 2024' };
+  const ok = (ch) => checkChanges({ motivo: 'prova delle regole del controllo', ...ch }, fatti, {}, '2026-12-01');
+  assert.match(ok({ titolo: { testo: 'Hotel Rossi Firenze', fatti: ['F9'] } }).errors.join(), /fatti inesistenti F9/);
+  assert.match(ok({ titolo: 'Hotel Rossi, 500 recensioni' }).errors.join(), /numeri che non stanno nei fatti \(500\)/);
+  assert.match(ok({ descrizione: 'Il miglior hotel di Firenze' }).errors.join(), /primato non verificato/);
+  assert.match(ok({ faq: [{ q: 'Quante camere?', a: 'Sono 20.', fatti: ['F1'] }] }).errors.join(), /faq 1: numeri/);
+  const good = ok({ titolo: 'Hotel di 14 camere a 200 metri dal Duomo', descrizione: 'Per clienti B2B, info su https://www.rossi.it/2025', llms: { testo: '# Hotel Rossi\n14 camere', fatti: ['F1'] } });
+  assert.deepEqual(good.errors, []);
+  assert.equal(good.changes.llms, '# Hotel Rossi\n14 camere');
+});

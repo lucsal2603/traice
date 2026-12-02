@@ -65,7 +65,8 @@ in `GIRO-GIORNALIERO.md`.
 ## Le regole che lo strumento fa rispettare
 
 - Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).
-  Niente premi, numeri o promesse inventate.
+  Niente premi, numeri o promesse inventate: lo strumento blocca i fatti che non esistono, i numeri che non stanno nei fatti
+  e i primati come "il migliore", "numero 1", "leader", "garantito".
 - Ogni parte (titolo, descrizione, FAQ...) si cambia al massimo una volta ogni 7 giorni:
   alle AI serve tempo per rileggere il sito, e cambiare tutto ogni giorno non fa capire cosa funziona.
 - Lunghezze massime: titolo 70 caratteri, descrizione 170, FAQ al massimo 8.
