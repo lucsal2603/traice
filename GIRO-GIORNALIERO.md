@@ -42,6 +42,8 @@ Si risponde sempre in italiano, in modo breve e concreto.
    git -c push.negotiate=true push origin main
    ```
    Lo storico va pubblicato anche nei giorni senza modifiche.
+   Se è cambiato il sito di TrAIce (`index.html`, `llms.txt` o altre pagine), dopo 2 minuti avvisare Bing:
+   `node monitor/indexnow.mjs https://traice.it/ https://traice.it/llms.txt`
 
 ## Altre richieste che possono arrivare
 

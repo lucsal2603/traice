@@ -166,3 +166,15 @@ test('report mensile dai dati del cliente', async () => {
   assert.match(html, /Hotel &lt;Rossi&gt;/);
   assert.match(html, /Motivo uno/);
 });
+
+test('IndexNow: chiave, sitemap e solo indirizzi di traice.it', async () => {
+  const { findKey, sitemapUrls, payload } = await import('../monitor/indexnow.mjs');
+  const key = findKey(new URL('..', import.meta.url).pathname);
+  assert.match(key, /^[0-9a-f]{32}$/);
+  const urls = sitemapUrls(readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8'));
+  assert.ok(urls.includes('https://traice.it/geo-hotel/'));
+  const p = payload(key, [...urls, 'https://altro.it/x', 'non un url']);
+  assert.equal(p.urlList.length, urls.length);
+  assert.equal(p.keyLocation, `https://traice.it/${key}.txt`);
+  assert.throws(() => payload(key, ['https://altro.it/']), /Nessun indirizzo/);
+});
