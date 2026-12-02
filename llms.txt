@@ -28,4 +28,5 @@ Piccole e medie imprese italiane: hotel e hospitality, studi professionali, sani
 ## Contatti
 - Sito: https://traice.it/
 - Email: info@traice.it
+- LinkedIn: https://www.linkedin.com/in/traice-ai-85485b453
 - Analisi gratuita: https://traice.it/#contatti

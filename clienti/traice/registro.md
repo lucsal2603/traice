@@ -17,3 +17,7 @@
 
 - Sito: dove erano citate solo 3 AI (ChatGPT, Gemini, Perplexity) ora sono citate tutte quelle con cui lavoriamo (ChatGPT, Gemini, Perplexity, Grok, Claude, Copilot, DeepSeek, Mistral, Google AI Overview). Descrizione, FAQ, numeri in home, pagine di settore, llms.txt.
 - Modifica chiesta da noi, non da un resoconto: non conta per la pausa di 7 giorni.
+
+## 2026-12-02 — richiesta di Luca
+
+- Aggiunto il profilo LinkedIn di TrAIce al sito (dati strutturati "sameAs", link nel fondo pagina, llms.txt).
