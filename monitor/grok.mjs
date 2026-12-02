@@ -86,11 +86,19 @@ Regole:
 - una voce in "risposte" per ogni domanda, nello stesso ordine;${dateRule}
 - in "nomi" metti le attività o aziende che nomineresti, nell'ordine in cui le consiglieresti (al massimo 8); se non ne consiglieresti nessuna, lista vuota;
 - in "fonti" metti i siti da cui prendi le informazioni (solo il dominio);
-- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.`;
+- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.
+
+${invio(scheda)}`;
 }
 
 export const NOMI_AI = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot', deepseek: 'DeepSeek', mistral: 'Mistral Le Chat' };
 export const SITI_AI = { chatgpt: 'chatgpt.com', gemini: 'gemini.google.com', perplexity: 'perplexity.ai', claude: 'claude.ai', copilot: 'copilot.microsoft.com', deepseek: 'chat.deepseek.com', mistral: 'chat.mistral.ai' };
+
+/** Dove va il messaggio di Grok: sempre a Claude, nella chat di TrAIce, con una prima riga che dice di cosa si tratta. */
+export function invio(scheda) {
+  const titolo = scheda.invio || `Resoconto Grok per ${scheda.id || '<id>'}`;
+  return `Istruzioni di invio: il messaggio che scrivi è per Claude, nella chat di TrAIce (è Claude che lo legge e fa il resto). Scrivi come prima riga "${titolo}" e subito sotto il blocco JSON, così è pronto da incollare in quella chat. Se hai un modo per mandarlo tu direttamente a quella chat, mandalo lì.`;
+}
 
 /** Prompt per Grok che fa le domande a tutte le AI (Grok risponde per sé, le altre le interroga sui loro siti). */
 export function allAiPrompt(scheda, date = today()) {
@@ -141,7 +149,9 @@ Regole:
 - in "risposte" una voce per ogni domanda, nello stesso ordine;${date ? '' : '\n- in "data" metti la data di oggi nel formato AAAA-MM-GG;'}
 - in "nomi" le attività o aziende nominate nella risposta, nell'ordine in cui compaiono (al massimo 8); se non ne nomina nessuna, lista vuota;
 - in "fonti" i siti citati nella risposta (solo il dominio);
-- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.`;
+- non aggiungere altro testo oltre al blocco JSON, salvo le istruzioni di invio che seguono.
+
+${invio(scheda)}`;
 }
 
 /* ---------- 2-3. Importazione del resoconto ---------- */
@@ -424,8 +434,8 @@ async function main() {
   const histPath = join(dir, 'storico', 'index.json');
   const history = existsSync(histPath) ? JSON.parse(readFileSync(histPath, 'utf8')) : [];
 
-  if (cmd === 'prompt' && file === 'tutte') { console.log(allAiPrompt(scheda, process.argv.includes('--programmato') ? null : today())); return; }
-  if (cmd === 'prompt') { console.log(grokPrompt(scheda, process.argv.includes('--programmato') ? null : today(), file && !file.startsWith('--') ? file : 'grok')); return; }
+  if (cmd === 'prompt' && file === 'tutte') { console.log(allAiPrompt({ ...scheda, id }, process.argv.includes('--programmato') ? null : today())); return; }
+  if (cmd === 'prompt') { console.log(grokPrompt({ ...scheda, id }, process.argv.includes('--programmato') ? null : today(), file && !file.startsWith('--') ? file : 'grok')); return; }
 
   if (cmd === 'importa') {
     if (!file) throw new Error('Indica il file con il resoconto di Grok');

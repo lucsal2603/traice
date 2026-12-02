@@ -14,7 +14,7 @@
      node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --prompt [--fonte=chatgpt]   prompt da incollare nell'AI
      node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --resoconto=grok.txt,chatgpt.txt   pagina dalle risposte incollate */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { analyzeAnswer, extractNames, normalize } from './analyze.mjs';
 import { ENGINES, enabledEngines } from './providers.mjs';
 import { grokPrompt, allAiPrompt, extractReports, NOMI_AI } from './grok.mjs';
@@ -51,6 +51,9 @@ const list = (s) => String(s || '').split(/[,|]/).map((x) => x.trim()).filter(Bo
 const slugify = (s) => normalize(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'analisi';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const pct = (v) => `${Math.round(v)}%`;
+
+/** Codice neutro per riconoscere il resoconto di un'analisi senza scrivere il nome dell'attività. */
+export const codiceAnalisi = (nome) => `AG-${createHash('sha1').update(normalize(nome)).digest('hex').slice(0, 5).toUpperCase()}`;
 
 export function questionsFor(sector, city, service) {
   const s = SECTORS[sector] || SECTORS.altro;
@@ -201,7 +204,12 @@ async function main() {
 
   // Senza API, passo 1: il prompt da incollare in Grok. Non contiene il nome dell'attività.
   // Di base Grok fa le domande a tutte e 8 le AI; con --fonte=chatgpt (ecc.) il prompt è per una sola AI.
-  if (p.prompt) { console.log(p.fonte ? grokPrompt({ domande: questions }, null, p.fonte) : allAiPrompt({ domande: questions }, null)); return; }
+  // La prima riga del messaggio di Grok usa un codice, non il nome: Grok non deve sapere per chi è l'analisi.
+  if (p.prompt) {
+    const scheda = { domande: questions, invio: `Analisi gratuita ${codiceAnalisi(p.nome)}` };
+    console.log(p.fonte ? grokPrompt(scheda, null, p.fonte) : allAiPrompt(scheda, null));
+    return;
+  }
   // Senza API, passo 2: le risposte incollate (uno o più file, separati da virgola)
   if (p.resoconto) {
     const rows = rowsFromReports(String(p.resoconto).split(',').map((f) => readFileSync(f.trim(), 'utf8')), brand, known, p.domande ? questions : []);

@@ -21,6 +21,11 @@ Come lavoriamo ogni giorno (o ogni settimana) sulla GEO dei clienti, senza chiav
 5. Ti dice in poche righe com'è andata e cosa resta da fare **fuori dal sito**
    (recensioni, articoli, schede su portali): quelle cose il tag non le può fare.
 
+Ogni prompt finisce con le **istruzioni di invio**: il messaggio di Grok è per Claude, nella chat di TrAIce,
+e comincia con una riga che dice di cosa si tratta ("Resoconto Grok per <id>" per i clienti,
+"Analisi gratuita AG-XXXXX" per le analisi gratuite, con un codice al posto del nome).
+Grok non può scrivere da solo nella chat di Claude: si copia la sua risposta e la si incolla lì.
+
 ## Grok programmato
 
 Grok può fare le domande da solo, con un'attività programmata (Tasks) nell'app.

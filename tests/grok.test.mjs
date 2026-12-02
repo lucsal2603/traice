@@ -23,6 +23,7 @@ test('il prompt contiene le domande ma non il nome del cliente', () => {
   assert.match(p, /1\. Hotel a Firenze\?/);
   assert.ok(!p.includes('Rossi'));
   assert.match(p, /"data": "2026-12-01"/);
+  assert.match(grokPrompt({ ...scheda, id: 'cliente-x' }, null), /per Claude, nella chat di TrAIce[\s\S]*"Resoconto Grok per cliente-x"/);
   assert.match(grokPrompt(scheda, '2026-12-01', 'chatgpt'), /"fonte": "chatgpt"/);
   assert.throws(() => grokPrompt(scheda, '2026-12-01', 'altro'), /Fonte sconosciuta/);
   const prog = grokPrompt(scheda, null);
