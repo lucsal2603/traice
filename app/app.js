@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, isDemo, DAYS } from './data.js';
+import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202f';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -289,7 +289,6 @@ async function renderClient(slug) {
 }
 
 /* ---------------- Analisi gratuite ---------------- */
-const WORKFLOW_URL = 'https://github.com/lucsal2603/traice/actions/workflows/analisi.yml';
 async function renderProspects() {
   main().innerHTML = '<p class="muted">Caricamento...</p>';
   let list = [];
@@ -301,16 +300,16 @@ async function renderProspects() {
   main().innerHTML = `
     <header class="page-head">
       <div><h1>Analisi gratuite</h1><p class="muted">Per i potenziali clienti: quanto li nominano le AI e chi consigliano al posto loro. Si manda il link della pagina.</p></div>
-      <a class="btn" href="${WORKFLOW_URL}" target="_blank" rel="noopener">Nuova analisi</a>
+
     </header>
     <section class="panel">
       <h2>Come si fa</h2>
       <ol class="steps">
-        <li>Premi <strong>Nuova analisi</strong>: si apre GitHub. Premi <strong>Run workflow</strong> e compila nome, città e settore del potenziale cliente.</li>
-        <li>Dopo 2-3 minuti, nel riepilogo dell'esecuzione trovi il link della pagina. Compare anche qui sotto.</li>
-        <li>Prima di mandarla, aprila e controlla che i nomi trovati abbiano senso.</li>
+        <li>Scrivi a Claude <strong>"analisi gratuita per"</strong> con nome, città e settore del potenziale cliente: prepara le domande per Grok.</li>
+        <li>Grok le fa a tutte e 8 le AI (ChatGPT, Gemini, Perplexity, Grok, Claude, Copilot, DeepSeek, Mistral) e manda il resoconto in chat.</li>
+        <li>Claude pubblica la pagina, che compare qui sotto. Prima di mandarla, aprila e controlla che i nomi trovati abbiano senso.</li>
       </ol>
-      <p class="foot muted">Servono le chiavi API degli assistenti nei Secrets di GitHub (vedi GESTIONALE.md). Ogni analisi fa 10 domande a ciascun assistente attivo.</p>
+      <p class="foot muted">Non servono chiavi API: le risposte arrivano dal resoconto di Grok.</p>
     </section>
     <section class="panel">
       <h2>Analisi fatte</h2>
@@ -380,6 +379,12 @@ async function loadData() {
 
 function route() {
   window.scrollTo(0, 0);
+  const onAnalisi = location.hash.startsWith('#/analisi');
+  document.querySelectorAll('.topnav a').forEach((a) => {
+    const on = a.getAttribute('href') === '#/analisi' ? onAnalisi : !onAnalisi;
+    a.classList.toggle('is-on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   if (location.hash.startsWith('#/analisi')) { renderProspects(); return; }
   const g = location.hash.match(/^#\/cliente\/([a-z0-9-]+)\/geo$/);
   if (g) {

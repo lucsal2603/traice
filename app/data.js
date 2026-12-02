@@ -5,9 +5,9 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const ENGINES = [
-  { id: 'chatgpt', label: 'ChatGPT', color: '#5C8BFF' },
-  { id: 'perplexity', label: 'Perplexity', color: '#33A584' },
-  { id: 'gemini', label: 'Gemini', color: '#D4892A' },
+  { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD' },
+  { id: 'perplexity', label: 'Perplexity', color: '#14804F' },
+  { id: 'gemini', label: 'Gemini', color: '#C46A00' },
 ];
 
 export const isDemo = !(SUPABASE_URL && SUPABASE_ANON_KEY);
