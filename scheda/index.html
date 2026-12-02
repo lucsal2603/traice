@@ -6,210 +6,155 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Scheda cliente | TrAIce</title>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0A0B0B">
-  <style>
-    @font-face { font-family: Archivo; src: url(../assets/fonts/archivo-latin.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-    @font-face { font-family: Archivo; src: url(../assets/fonts/archivo-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-024F, U+20AC; }
-    :root { --bg: #0A0B0B; --bg-2: #141517; --bg-3: #1E1F22; --cream: #F4EFE6; --soft: #A8A59E; --blue: #0046FD; --blue-hi: #3D6BFF; --line: #2A2C30; --err: #FF6B5E; }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--cream); font: 16px/1.55 Archivo, system-ui, sans-serif; }
-    a { color: var(--blue-hi); }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
-    .logo { font-weight: 800; font-size: 24px; letter-spacing: -.02em; color: var(--cream); text-decoration: none; }
-    .logo span { color: var(--blue-hi); }
-    h1 { font-size: clamp(40px, 8vw, 72px); line-height: .95; font-weight: 800; font-stretch: 75%; text-transform: uppercase; margin: 48px 0 18px; letter-spacing: -.01em; }
-    h1 em { font-style: normal; color: var(--blue-hi); }
-    .lead { font-size: 18px; color: var(--soft); max-width: 640px; margin: 0 0 8px; }
-    fieldset { border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px 10px; margin: 28px 0 0; background: var(--bg-2); }
-    legend { font-weight: 800; font-stretch: 85%; text-transform: uppercase; font-size: 20px; padding: 0 10px; margin-left: -10px; }
-    .hint { color: var(--soft); font-size: 14px; margin: -4px 0 18px; }
-    .field { margin-bottom: 18px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-    label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
-    label small { font-weight: 400; color: var(--soft); }
-    input[type=text], input[type=email], input[type=tel], input[type=url], textarea, select {
-      width: 100%; background: var(--bg-3); color: var(--cream); border: 1px solid var(--line); border-radius: 10px;
-      padding: 12px 14px; font: inherit; font-size: 16px; }
-    textarea { min-height: 96px; resize: vertical; }
-    input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue-hi); outline-offset: 1px; border-color: transparent; }
-    [aria-invalid=true] { border-color: var(--err); }
-    .choice { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin-bottom: 10px; }
-    .choice input { margin-top: 5px; accent-color: var(--blue); width: 18px; height: 18px; flex: none; }
-    .faq-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-bottom: 10px; }
-    .hp { position: absolute; left: -9999px; }
-    .send { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-    button { background: var(--cream); color: var(--bg); border: 0; border-radius: 999px; padding: 16px 30px; font: 700 17px Archivo, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
-    button:hover { background: var(--blue); color: var(--cream); }
-    button:disabled { opacity: .6; cursor: wait; }
-    .msg { min-height: 1.5em; font-weight: 600; }
-    .msg.ok { color: #7FD8A8; } .msg.err { color: var(--err); }
-    .note { color: var(--soft); font-size: 13px; }
-    .done { display: none; }
-    body.is-done form { display: none; }
-    body.is-done .done { display: block; }
-    @media (max-width: 640px) { .row, .faq-row { grid-template-columns: 1fr; } fieldset { padding: 22px 16px 6px; } }
-  </style>
+  <meta name="theme-color" content="#FAF6EE">
+  <link rel="stylesheet" href="scheda.css?v=20261202a">
 </head>
 <body>
-  <main class="wrap">
+  <header class="top">
     <a class="logo" href="https://traice.it/">Tr<span>AI</span>ce</a>
-    <h1>La tua <em>scheda</em></h1>
-    <p class="lead">Queste informazioni ci servono per far conoscere bene la tua azienda alle intelligenze artificiali. Scriviamo solo cose vere: usiamo quello che ci indichi qui e niente di inventato.</p>
-    <p class="lead">Bastano 10-15 minuti. Se una domanda non fa per te, lasciala vuota.</p>
+    <p class="top__save" data-save aria-live="polite">Scheda cliente</p>
+  </header>
 
-    <form id="scheda" data-endpoint="https://formsubmit.co/ajax/info@traice.it" novalidate>
-      <input type="hidden" name="_subject" value="Scheda cliente TrAIce compilata">
-      <input type="hidden" name="_template" value="table">
-      <div class="hp" aria-hidden="true"><label for="hp">Non compilare</label><input id="hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+  <section class="intro">
+    <h1 class="intro__title"><span>Raccontaci</span> <span>la tua azienda.</span></h1>
+    <div class="intro__side">
+      <p>Le intelligenze artificiali consigliano chi conoscono bene. Qui ci dici chi siete, cosa fate e per chi: noi lo trasformiamo nelle informazioni che leggono ChatGPT, Gemini e le altre.</p>
+      <p class="intro__small">Sei capitoli, circa 15 minuti. Scriviamo solo cose vere: se una domanda non fa per te, lasciala vuota. Quello che scrivi resta salvato su questo dispositivo, puoi fermarti e riprendere quando vuoi.</p>
+    </div>
+  </section>
 
-      <fieldset>
-        <legend>L'azienda</legend>
-        <div class="field"><label for="azienda">Nome dell'azienda, come lo scrivono i clienti</label><input id="azienda" name="azienda" type="text" required></div>
-        <div class="field"><label for="altri_nomi">Altri nomi con cui vi cercano o vi citano <small>(sigle, nome vecchio, nome del titolare)</small></label><input id="altri_nomi" name="altri_nomi" type="text"></div>
-        <div class="row">
-          <div class="field"><label for="sito">Sito web</label><input id="sito" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required></div>
-          <div class="field"><label for="settore">Settore</label>
-            <select id="settore" name="settore" required>
-              <option value="">Scegli</option><option>Hotel e ospitalità</option><option>Ristorazione</option><option>Studio legale</option><option>Commercialista o consulenza</option><option>Sanità privata o studio medico</option><option>Studio dentistico</option><option>Cantina o food &amp; wine</option><option>Immobiliare</option><option>E-commerce</option><option>Industria e B2B</option><option>Altro</option>
-            </select></div>
+  <form id="scheda" class="book" data-endpoint="https://formsubmit.co/ajax/info@traice.it" novalidate>
+    <input type="hidden" name="_subject" value="Scheda cliente TrAIce compilata">
+    <input type="hidden" name="_template" value="table">
+    <div class="hp" aria-hidden="true"><label for="hp">Non compilare</label><input id="hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+
+    <nav class="rail" aria-label="Capitoli della scheda">
+      <svg class="rail__thread" aria-hidden="true"><path class="rail__bg"/><path class="rail__fill"/></svg>
+      <ol class="rail__list" data-rail></ol>
+    </nav>
+
+    <div class="pages">
+      <!-- 01 -->
+      <fieldset class="page" data-title="L'azienda">
+        <legend class="page__head"><span class="page__n">01</span><span class="page__t">L'azienda</span></legend>
+        <div class="q"><label for="azienda">Come si chiama la vostra azienda?</label><p class="q__hint">Scritto come lo scrivono i clienti.</p><input id="azienda" name="azienda" type="text" required></div>
+        <div class="q"><label for="altri_nomi">Vi cercano o vi citano anche con altri nomi?</label><p class="q__hint">Sigle, un nome vecchio, il nome del titolare.</p><input id="altri_nomi" name="altri_nomi" type="text"></div>
+        <div class="q"><span class="q__label" id="l-settore">In che settore lavorate?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="l-settore">
+            <label class="chip"><input type="radio" name="settore" value="Hotel e ospitalità" required><span>Hotel e ospitalità</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Ristorazione"><span>Ristorazione</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Studio legale"><span>Studio legale</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Commercialista o consulenza"><span>Commercialista o consulenza</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Sanità privata o studio medico"><span>Sanità privata</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Studio dentistico"><span>Studio dentistico</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Cantina o food &amp; wine"><span>Food &amp; wine</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Immobiliare"><span>Immobiliare</span></label>
+            <label class="chip"><input type="radio" name="settore" value="E-commerce"><span>E-commerce</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Industria e B2B"><span>Industria e B2B</span></label>
+            <label class="chip"><input type="radio" name="settore" value="Altro"><span>Altro</span></label>
+          </div>
         </div>
-        <div class="row">
-          <div class="field"><label for="citta">Città o zona in cui lavorate</label><input id="citta" name="citta" type="text" required></div>
-          <div class="field"><label for="indirizzo">Indirizzo <small>(se avete una sede aperta al pubblico)</small></label><input id="indirizzo" name="indirizzo" type="text"></div>
+        <div class="two">
+          <div class="q"><label for="sito">Il vostro sito</label><input id="sito" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required></div>
+          <div class="q"><label for="citta">Città o zona in cui lavorate</label><input id="citta" name="citta" type="text" required></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="telefono_pubblico">Telefono pubblico</label><input id="telefono_pubblico" name="telefono_pubblico" type="tel"></div>
-          <div class="field"><label for="email_pubblica">Email pubblica</label><input id="email_pubblica" name="email_pubblica" type="email"></div>
+        <div class="q"><label for="indirizzo">Indirizzo</label><p class="q__hint">Solo se avete una sede aperta al pubblico.</p><input id="indirizzo" name="indirizzo" type="text" autocomplete="street-address"></div>
+        <div class="two">
+          <div class="q"><label for="telefono_pubblico">Telefono per i clienti</label><input id="telefono_pubblico" name="telefono_pubblico" type="tel"></div>
+          <div class="q"><label for="email_pubblica">Email per i clienti</label><input id="email_pubblica" name="email_pubblica" type="email"></div>
         </div>
-        <div class="field"><label for="orari">Orari di apertura</label><input id="orari" name="orari" type="text" placeholder="Es. lun-ven 9-18, sabato 9-13"></div>
+        <div class="q"><label for="orari">Orari di apertura</label><input id="orari" name="orari" type="text" placeholder="lun-ven 9-18, sabato 9-13"></div>
       </fieldset>
 
-      <fieldset>
-        <legend>Cosa fate</legend>
-        <p class="hint">Scrivi come lo diresti a un cliente al telefono. Più è concreto, meglio è.</p>
-        <div class="field"><label for="cosa_fate">Cosa fate, in 2-3 frasi</label><textarea id="cosa_fate" name="cosa_fate" required></textarea></div>
-        <div class="field"><label for="servizi">Prodotti o servizi principali <small>(uno per riga, con il prezzo se è pubblico)</small></label><textarea id="servizi" name="servizi"></textarea></div>
-        <div class="field"><label for="clienti_ideali">Per chi siete la scelta giusta <small>(es. coppie, famiglie, aziende, privati, startup)</small></label><textarea id="clienti_ideali" name="clienti_ideali"></textarea></div>
-        <div class="field"><label for="differenze">Cosa vi distingue dai concorrenti <small>(fino a 5 punti, uno per riga)</small></label><textarea id="differenze" name="differenze"></textarea></div>
-        <div class="field"><label for="numeri">Fatti e numeri verificabili <small>(anni di attività, camere, clienti seguiti, premi, certificazioni, con il link se c'è)</small></label><textarea id="numeri" name="numeri"></textarea></div>
-        <div class="field"><label for="lingue">Lingue parlate con i clienti</label><input id="lingue" name="lingue" type="text"></div>
+      <!-- 02 -->
+      <fieldset class="page" data-title="Cosa fate" hidden>
+        <legend class="page__head"><span class="page__n">02</span><span class="page__t">Cosa fate</span></legend>
+        <p class="page__lead">Scrivi come lo diresti a un cliente al telefono. Più è concreto, meglio funziona.</p>
+        <div class="q"><label for="cosa_fate">Cosa fate, in due o tre frasi?</label><textarea id="cosa_fate" name="cosa_fate" rows="1" required></textarea></div>
+        <div class="q"><label for="servizi">I prodotti o servizi principali</label><p class="q__hint">Uno per riga, con il prezzo se è pubblico.</p><textarea id="servizi" name="servizi" rows="1"></textarea></div>
+        <div class="q"><label for="clienti_ideali">Per chi siete la scelta giusta?</label><p class="q__hint">Coppie, famiglie, aziende, privati, startup...</p><textarea id="clienti_ideali" name="clienti_ideali" rows="1"></textarea></div>
+        <div class="q"><label for="differenze">Cosa vi distingue dai concorrenti?</label><p class="q__hint">Fino a cinque punti, uno per riga.</p><textarea id="differenze" name="differenze" rows="1"></textarea></div>
+        <div class="q"><label for="numeri">Fatti e numeri che si possono verificare</label><p class="q__hint">Anni di attività, camere, clienti seguiti, premi, certificazioni. Con il link, se c'è.</p><textarea id="numeri" name="numeri" rows="1"></textarea></div>
+        <div class="q"><label for="lingue">In che lingue parlate con i clienti?</label><input id="lingue" name="lingue" type="text"></div>
       </fieldset>
 
-      <fieldset>
-        <legend>Le domande dei clienti</legend>
-        <p class="hint">Le domande che vi fanno più spesso, con la risposta che date di solito. Diventano le FAQ che leggono le AI.</p>
-        <div class="faq-row"><input type="text" name="domanda_1" placeholder="Domanda 1" aria-label="Domanda 1"><input type="text" name="risposta_1" placeholder="Risposta" aria-label="Risposta 1"></div>
-        <div class="faq-row"><input type="text" name="domanda_2" placeholder="Domanda 2" aria-label="Domanda 2"><input type="text" name="risposta_2" placeholder="Risposta" aria-label="Risposta 2"></div>
-        <div class="faq-row"><input type="text" name="domanda_3" placeholder="Domanda 3" aria-label="Domanda 3"><input type="text" name="risposta_3" placeholder="Risposta" aria-label="Risposta 3"></div>
-        <div class="faq-row"><input type="text" name="domanda_4" placeholder="Domanda 4" aria-label="Domanda 4"><input type="text" name="risposta_4" placeholder="Risposta" aria-label="Risposta 4"></div>
-        <div class="faq-row"><input type="text" name="domanda_5" placeholder="Domanda 5" aria-label="Domanda 5"><input type="text" name="risposta_5" placeholder="Risposta" aria-label="Risposta 5"></div>
-        <div class="field"><label for="ricerche">Cosa scrivono i clienti quando vi cercano? <small>(es. "hotel romantico centro Firenze", "commercialista per partita IVA a Bari")</small></label><textarea id="ricerche" name="ricerche"></textarea></div>
+      <!-- 03 -->
+      <fieldset class="page" data-title="Le domande dei clienti" hidden>
+        <legend class="page__head"><span class="page__n">03</span><span class="page__t">Le domande dei clienti</span></legend>
+        <p class="page__lead">Le domande che vi fanno più spesso, con la risposta che date di solito. Diventano le risposte che leggono le AI.</p>
+        <ol class="faq">
+          <li class="faq__item"><input type="text" name="domanda_1" placeholder="Una domanda che vi fanno spesso" aria-label="Domanda 1"><textarea name="risposta_1" rows="1" placeholder="La vostra risposta" aria-label="Risposta 1"></textarea></li>
+          <li class="faq__item"><input type="text" name="domanda_2" placeholder="Un'altra domanda" aria-label="Domanda 2"><textarea name="risposta_2" rows="1" placeholder="La vostra risposta" aria-label="Risposta 2"></textarea></li>
+          <li class="faq__item"><input type="text" name="domanda_3" placeholder="Un'altra domanda" aria-label="Domanda 3"><textarea name="risposta_3" rows="1" placeholder="La vostra risposta" aria-label="Risposta 3"></textarea></li>
+          <li class="faq__item"><input type="text" name="domanda_4" placeholder="Un'altra domanda" aria-label="Domanda 4"><textarea name="risposta_4" rows="1" placeholder="La vostra risposta" aria-label="Risposta 4"></textarea></li>
+          <li class="faq__item"><input type="text" name="domanda_5" placeholder="Un'altra domanda" aria-label="Domanda 5"><textarea name="risposta_5" rows="1" placeholder="La vostra risposta" aria-label="Risposta 5"></textarea></li>
+        </ol>
+        <div class="q"><label for="ricerche">Cosa scrivono i clienti quando vi cercano?</label><p class="q__hint">Per esempio "hotel romantico centro Firenze" o "commercialista per partita IVA a Bari".</p><textarea id="ricerche" name="ricerche" rows="1"></textarea></div>
       </fieldset>
 
-      <fieldset>
-        <legend>Concorrenti e presenza online</legend>
-        <div class="field"><label for="concorrenti">I vostri concorrenti principali <small>(3-5 nomi, con il sito se lo sapete)</small></label><textarea id="concorrenti" name="concorrenti"></textarea></div>
-        <div class="field"><label for="profili">Dove siete già presenti online <small>(link: scheda Google, TripAdvisor, Booking, LinkedIn, Instagram, portali di settore, articoli che parlano di voi)</small></label><textarea id="profili" name="profili"></textarea></div>
+      <!-- 04 -->
+      <fieldset class="page" data-title="Concorrenti e presenza online" hidden>
+        <legend class="page__head"><span class="page__n">04</span><span class="page__t">Concorrenti e presenza online</span></legend>
+        <div class="q"><label for="concorrenti">Chi sono i vostri concorrenti principali?</label><p class="q__hint">Da tre a cinque nomi, con il sito se lo sapete.</p><textarea id="concorrenti" name="concorrenti" rows="1"></textarea></div>
+        <div class="q"><label for="profili">Dove siete già presenti online?</label><p class="q__hint">I link: scheda Google, TripAdvisor, Booking, LinkedIn, Instagram, portali di settore, articoli che parlano di voi.</p><textarea id="profili" name="profili" rows="1"></textarea></div>
       </fieldset>
 
-      <fieldset>
-        <legend>Il sito</legend>
-        <div class="row">
-          <div class="field"><label for="piattaforma">Con cosa è fatto il sito</label>
-            <select id="piattaforma" name="piattaforma"><option value="">Non lo so</option><option>WordPress</option><option>Wix</option><option>Shopify</option><option>Squarespace</option><option>Fatto su misura</option><option>Altro</option></select></div>
-          <div class="field"><label for="gestore_sito">Chi lo gestisce <small>(nome e contatto di chi può installare una riga di codice)</small></label><input id="gestore_sito" name="gestore_sito" type="text"></div>
+      <!-- 05 -->
+      <fieldset class="page" data-title="Il sito" hidden>
+        <legend class="page__head"><span class="page__n">05</span><span class="page__t">Il sito</span></legend>
+        <p class="page__lead">Installiamo una sola volta il nostro strumento, una riga di codice o un plugin. La grafica del sito non cambia.</p>
+        <div class="q"><span class="q__label" id="l-piattaforma">Con cosa è fatto il sito?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="l-piattaforma">
+            <label class="chip"><input type="radio" name="piattaforma" value="WordPress"><span>WordPress</span></label>
+            <label class="chip"><input type="radio" name="piattaforma" value="Wix"><span>Wix</span></label>
+            <label class="chip"><input type="radio" name="piattaforma" value="Shopify"><span>Shopify</span></label>
+            <label class="chip"><input type="radio" name="piattaforma" value="Squarespace"><span>Squarespace</span></label>
+            <label class="chip"><input type="radio" name="piattaforma" value="Fatto su misura"><span>Fatto su misura</span></label>
+            <label class="chip"><input type="radio" name="piattaforma" value="Non lo so"><span>Non lo so</span></label>
+          </div>
         </div>
-        <p class="hint">Installiamo una sola volta il nostro tag (una riga di codice o un plugin). Non tocca la grafica.</p>
-        <div class="field">
-          <label>Le modifiche ai testi del sito</label>
-          <label class="choice"><input type="radio" name="approvazione" value="Fatele voi, poi ce le mostrate nel report" checked> Fatele voi, poi le vediamo nel report mensile</label>
-          <label class="choice"><input type="radio" name="approvazione" value="Vogliamo approvarle prima"> Vogliamo approvarle prima</label>
+        <div class="q"><label for="gestore_sito">Chi può installare una riga di codice sul sito?</label><p class="q__hint">Nome e contatto: voi, un'agenzia, un tecnico.</p><input id="gestore_sito" name="gestore_sito" type="text"></div>
+        <div class="q"><span class="q__label" id="l-approvazione">Le modifiche ai testi del sito</span>
+          <div class="chips chips--big" role="radiogroup" aria-labelledby="l-approvazione">
+            <label class="chip"><input type="radio" name="approvazione" value="Fatele voi, poi ce le mostrate nel report" checked><span>Fatele voi, le vediamo nel report</span></label>
+            <label class="chip"><input type="radio" name="approvazione" value="Vogliamo approvarle prima"><span>Vogliamo approvarle prima</span></label>
+          </div>
         </div>
-        <div class="field"><label for="da_evitare">C'è qualcosa da non scrivere o da evitare?</label><textarea id="da_evitare" name="da_evitare"></textarea></div>
+        <div class="q"><label for="da_evitare">C'è qualcosa da non scrivere o da evitare?</label><textarea id="da_evitare" name="da_evitare" rows="1"></textarea></div>
       </fieldset>
 
-      <fieldset>
-        <legend>Referente</legend>
-        <div class="row">
-          <div class="field"><label for="referente">Nome e cognome</label><input id="referente" name="referente" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="ruolo">Ruolo</label><input id="ruolo" name="ruolo" type="text"></div>
+      <!-- 06 -->
+      <fieldset class="page" data-title="Chi ci scrive" hidden>
+        <legend class="page__head"><span class="page__n">06</span><span class="page__t">Chi ci scrive</span></legend>
+        <p class="page__lead">La persona che sentiamo per questa scheda. Questi dati servono solo per contattarvi.</p>
+        <div class="two">
+          <div class="q"><label for="referente">Nome e cognome</label><input id="referente" name="referente" type="text" autocomplete="name" required></div>
+          <div class="q"><label for="ruolo">Ruolo in azienda</label><input id="ruolo" name="ruolo" type="text" autocomplete="organization-title"></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="two">
+          <div class="q"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="q"><label for="telefono">Telefono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
         </div>
-        <label class="choice"><input type="checkbox" name="consenso" value="Sì" required> Confermo che le informazioni indicate sono vere e che TrAIce può usarle sul nostro sito, nei dati strutturati e nelle schede online. I dati del referente servono solo per contattarci.</label>
+        <label class="check"><input type="checkbox" name="consenso" value="Sì" required><span class="check__box" aria-hidden="true"></span><span>Confermo che le informazioni indicate sono vere e che TrAIce può usarle sul nostro sito, nei dati strutturati e nelle schede online.</span></label>
       </fieldset>
 
-      <div class="send">
-        <button type="submit">Invia la scheda</button>
-        <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        <p class="note">Hai dubbi? Scrivici a <a href="mailto:info@traice.it">info@traice.it</a>.</p>
+      <div class="nav">
+        <button class="btn btn--ghost" type="button" data-prev>Indietro</button>
+        <button class="btn" type="button" data-next>Avanti</button>
+        <button class="btn btn--blue" type="submit" data-send hidden>Invia la scheda</button>
       </div>
-    </form>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="help">Dubbi? Scrivici a <a href="mailto:info@traice.it">info@traice.it</a>.</p>
+    </div>
+  </form>
 
-    <section class="done" aria-live="polite">
-      <h1>Grazie, <em>ricevuta</em></h1>
-      <p class="lead">Abbiamo la tua scheda. La trasformiamo nelle informazioni che leggono le AI e ti scriviamo se ci manca qualcosa.</p>
-      <p class="lead"><a href="https://traice.it/">Torna a traice.it</a></p>
-    </section>
-  </main>
-  <script>
-    (function () {
-      var form = document.getElementById('scheda');
-      var msg = document.getElementById('msg');
-      var KEY = 'traice-scheda';
-      // salva la bozza mentre si scrive, così non si perde niente se si chiude la pagina
-      try {
-        var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-        Object.keys(saved).forEach(function (k) {
-          var el = form.elements[k];
-          if (!el || k.charAt(0) === '_') return;
-          if (el.length && el[0] && el[0].type === 'radio') { Array.prototype.forEach.call(el, function (r) { r.checked = r.value === saved[k]; }); }
-          else if (el.type === 'checkbox') el.checked = !!saved[k];
-          else el.value = saved[k];
-        });
-      } catch (e) {}
-      form.addEventListener('input', function () {
-        var d = {};
-        new FormData(form).forEach(function (v, k) { if (k.charAt(0) !== '_') d[k] = v; });
-        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
-      });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var first = null;
-        Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (el) {
-          var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
-          if (ok && el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
-          el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-          if (!ok && !first) first = el;
-        });
-        if (first) {
-          msg.className = 'msg err';
-          msg.textContent = first.type === 'checkbox' ? 'Serve la conferma in fondo alla pagina.' : 'Manca qualcosa: completa i campi evidenziati.';
-          first.focus();
-          return;
-        }
-        var data = {};
-        new FormData(form).forEach(function (v, k) { if (String(v).trim() !== '' || k.charAt(0) === '_') data[k] = v; });
-        var btn = form.querySelector('button');
-        btn.disabled = true; btn.textContent = 'Invio in corso...';
-        msg.className = 'msg'; msg.textContent = '';
-        fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (o) { if (!r.ok || String(o.success) !== 'true') throw new Error(o.message || r.status); }); })
-          .then(function () {
-            try { localStorage.removeItem(KEY); } catch (e) {}
-            document.body.classList.add('is-done');
-            window.scrollTo(0, 0);
-          })
-          .catch(function () {
-            msg.className = 'msg err';
-            msg.textContent = 'Invio non riuscito. Riprova tra poco: quello che hai scritto resta salvato in questa pagina.';
-          })
-          .finally(function () { btn.disabled = false; btn.textContent = 'Invia la scheda'; });
-      });
-    })();
-  </script>
+  <section class="done" hidden>
+    <svg class="done__thread" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 200 C 180 210 330 150 470 150 C 560 150 640 120 640 70 C 640 20 560 18 548 66 C 532 128 640 168 760 160 C 900 150 1040 100 1240 120"/></svg>
+    <h2 class="done__title" tabindex="-1">Ricevuta.</h2>
+    <p class="done__text">Grazie. Trasformiamo la scheda nelle informazioni che leggono le AI e ti scriviamo se ci manca qualcosa.</p>
+    <a class="btn" href="https://traice.it/">Torna a traice.it</a>
+  </section>
+
+  <script src="scheda.js?v=20261202a"></script>
 </body>
 </html>
