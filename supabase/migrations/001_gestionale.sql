@@ -138,5 +138,13 @@ end $$;
 drop policy if exists team_read on team_members;
 create policy team_read on team_members for select to authenticated using (is_team_member());
 
+-- Permessi sulle tabelle: i progetti Supabase nuovi non li danno più in automatico.
+-- Chi è entrato (authenticated) può lavorare sulle tabelle, ma le regole qui sopra lasciano passare solo il team.
+-- La funzione ai-visit usa service_role. Gli anonimi (anon) non ricevono nulla.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on function is_team_member() to authenticated, service_role;
+
 -- Primo accesso: sostituite con le vostre email, poi eseguite
 -- insert into team_members (email, name) values ('tua@email.it', 'Nome'), ('seba@email.it', 'Seba');
