@@ -453,13 +453,13 @@
     const cy = h * 0.5;
     const r = Math.min(w, h) * 0.17;
     const ns = 'http://www.w3.org/2000/svg';
-    // filo: entra da sinistra, gira in un nodo corsivo al centro, esce a destra
+    // filo: nasce dentro il modulo in basso a sinistra, gira in un nodo corsivo al centro, finisce in alto a destra
     const d = [
-      `M ${-40} ${h * 0.74}`,
+      `M ${w * 0.1} ${h * 0.78}`,
       `C ${w * 0.18} ${h * 0.8} ${w * 0.32} ${cy + r * 1.1} ${cx - r * 0.2} ${cy + r * 0.35}`,
       `C ${cx + r * 0.9} ${cy - r * 0.2} ${cx + r * 1.15} ${cy - r * 1.7} ${cx + r * 0.05} ${cy - r * 1.75}`,
       `C ${cx - r * 1.05} ${cy - r * 1.8} ${cx - r * 1.2} ${cy - r * 0.2} ${cx - r * 0.1} ${cy + r * 0.25}`,
-      `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.78} ${h * 0.3} ${w + 40} ${h * 0.22}`,
+      `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.8} ${h * 0.3} ${w * 0.9} ${h * 0.2}`,
     ].join(' ');
     const knot = { x: cx, y: cy - r * 0.7 };
     const R = Math.hypot(Math.max(knot.x, w - knot.x), Math.max(knot.y, h - knot.y)) + 10;
@@ -476,11 +476,11 @@
     const panel = document.createElement('div');
     panel.className = 'form-done__panel';
     panel.setAttribute('role', 'status');
-    panel.innerHTML = '<p class="form-done__eyebrow">Richiesta ricevuta</p><p class="form-done__title">Ci siamo.</p><p class="form-done__text"></p><button class="btn form-done__again" type="button"><span class="btn__label">Invia un\'altra richiesta</span></button>';
+    panel.innerHTML = '<p class="form-done__title">Ricevuta.</p><p class="form-done__text"></p><button class="btn form-done__again" type="button"><span class="btn__label">Invia un\'altra richiesta</span></button>';
     const text = panel.querySelector('.form-done__text');
-    text.append('Entro 48 ore ti scriviamo');
+    text.append('Ti scriviamo entro 48 ore');
     if (email) { const b = document.createElement('b'); b.textContent = email; text.append(' a ', b); }
-    text.append(' con la tua analisi gratuita: cosa dicono di te ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI, e chi consigliano al posto tuo.');
+    text.append('.');
     box.append(svg, panel);
     form.appendChild(box);
     const parts = [...form.children].filter((el) => el !== box);
