@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202p';
+import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202q';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -82,6 +82,27 @@ function toast(msg) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { t.hidden = true; }, /^Non salvat|^Errore/.test(msg) ? 12000 : 3200);
 }
+/* Stato del cliente: l'etichetta è un menu, si clicca e si sceglie (prova, attivo, pausa, chiuso) */
+const STATI = ['prova', 'attivo', 'pausa', 'chiuso'];
+const statusPicker = (c) => `<span class="status-wrap status-wrap--${esc(c.status)}"><select class="status status--${esc(c.status)}" data-status="${esc(c.id)}" aria-label="Stato di ${esc(c.name)}">${STATI.map((x) => `<option value="${x}"${x === c.status ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></span>`;
+function bindStatus(root) {
+  root.querySelectorAll('[data-status]').forEach((sel) => {
+    sel.addEventListener('click', (e) => e.stopPropagation());
+    sel.addEventListener('keydown', (e) => e.stopPropagation());
+    sel.addEventListener('change', async () => {
+      const c = state.clients.find((x) => x.id === sel.dataset.status);
+      const before = c ? c.status : null;
+      const set = (v) => { sel.value = v; sel.className = `status status--${v}`; sel.parentElement.className = `status-wrap status-wrap--${v}`; };
+      const next = sel.value;
+      set(next);
+      try {
+        await store.setClientStatus(sel.dataset.status, next);
+        if (c) c.status = next;
+        if (isDemo) demoNote(); else toast(`Stato: ${next}.`);
+      } catch (err) { if (before) set(before); toast(`Non salvato: ${err.message}`); }
+    });
+  });
+}
 const demoNote = () => isDemo && toast('Modalità demo: la modifica resta finché non ricarichi la pagina.');
 
 function deltaHtml(d) {
@@ -129,7 +150,7 @@ function renderOverview() {
             <td>${deltaHtml(t.delta)}</td>
             <td class="num">${fmtPos(t.avgPos)}</td>
             <td>${sparkline(s)}</td>
-            <td><span class="status status--${esc(c.status)}">${esc(c.status)}</span></td>
+            <td>${statusPicker(c)}</td>
           </tr>`).join('') || '<tr><td colspan="7" class="muted">Nessun cliente. Aggiungi il primo con "Nuovo cliente".</td></tr>'}
         </tbody>
       </table></div>
@@ -141,6 +162,7 @@ function renderOverview() {
     tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   });
   $('[data-new-client]').addEventListener('click', openNewClient);
+  bindStatus(main());
 }
 
 /* ---------------- Scheda cliente ---------------- */
@@ -196,7 +218,7 @@ async function renderClient(slug) {
     <a class="back" href="#/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Panoramica</a>
     <header class="page-head">
       <div>
-        <h1>${esc(c.name)} <span class="status status--${esc(c.status)}">${esc(c.status)}</span></h1>
+        <h1>${esc(c.name)} ${statusPicker(c)}</h1>
         <p class="muted">${esc([c.sector, c.city].filter(Boolean).join(', '))}${c.website ? `, <a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\//, ''))}</a>` : ''}${c.monthly_fee ? `, canone ${eur(c.monthly_fee)} al mese` : ''}</p>
       </div>
       <div class="head-actions">
@@ -291,6 +313,7 @@ async function renderClient(slug) {
 
   const series = EN.map((e) => ({ label: e.label, color: e.color, points: dailySeries(rs.filter((r) => r.engine === e.id), DAYS) }));
   lineChart($('#chart'), series);
+  bindStatus(main());
 
   $('[data-copy]').addEventListener('click', async (ev) => {
     try { await navigator.clipboard.writeText(snippet); ev.target.textContent = 'Copiato'; } catch (e) { ev.target.textContent = 'Seleziona e copia'; }

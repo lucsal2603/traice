@@ -2,7 +2,7 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202p';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202q';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD' },
@@ -149,6 +149,7 @@ function demoStore() {
     async addClient(c) { const row = { id: id(), status: 'prova', brand_names: [c.name], ...c }; d.clients.push(row); return row; },
     async addPrompt(client_id, text) { const row = { id: id(), client_id, text, active: true }; d.prompts.push(row); return row; },
     async setPromptActive(pid, active) { const p = d.prompts.find((x) => x.id === pid); if (p) p.active = active; },
+    async setClientStatus(cid, status) { const c = d.clients.find((x) => x.id === cid); if (c) c.status = status; },
     async addCompetitor(client_id, name, aliases) { const row = { id: id(), client_id, name, aliases }; d.competitors.push(row); return row; },
     async addIntervention(row) { const r = { id: id(), ...row }; d.interventions.push(r); return r; },
   };
@@ -190,6 +191,7 @@ async function supabaseStore() {
     async addClient(c) { return must(await sb.from('clients').insert(c).select().single()); },
     async addPrompt(client_id, text) { return must(await sb.from('prompts').insert({ client_id, text }).select().single()); },
     async setPromptActive(pid, active) { must(await sb.from('prompts').update({ active }).eq('id', pid)); },
+    async setClientStatus(cid, status) { must(await sb.from('clients').update({ status }).eq('id', cid)); },
     async addCompetitor(client_id, name, aliases) { return must(await sb.from('competitors').insert({ client_id, name, aliases }).select().single()); },
     async addIntervention(row) { return must(await sb.from('interventions').insert(row).select().single()); },
   };

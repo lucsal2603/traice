@@ -3,7 +3,7 @@
    senza scrivere JSON a mano. Se il file esiste già lo carica e conserva
    le parti che l'editor non gestisce (altre pagine, sostituzioni, ecc.). */
 import { esc, dayKey } from './calc.js';
-import { SUPABASE_URL } from './config.js?v=20261202p';
+import { SUPABASE_URL } from './config.js?v=20261202q';
 
 // Tipo schema.org consigliato per ogni settore
 const TYPES = [
