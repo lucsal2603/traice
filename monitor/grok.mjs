@@ -172,7 +172,10 @@ export function extractJson(text) {
     }
   }
   for (const c of candidates) {
-    try { return JSON.parse(c.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); } catch (e) { /* prova il prossimo */ }
+    // prima così com'è (le virgolette curve dentro i testi sono valide), poi con le correzioni per i JSON scritti male
+    for (const fix of [(x) => x, (x) => x.replace(/,\s*([}\]])/g, '$1'), (x) => x.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')]) {
+      try { return JSON.parse(fix(c)); } catch (e) { /* prova il prossimo */ }
+    }
   }
   throw new Error('Nel resoconto non trovo un blocco JSON valido: chiedi a Grok di rispondere solo con il blocco JSON del formato richiesto.');
 }

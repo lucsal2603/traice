@@ -205,3 +205,9 @@ test('controllo: fatti inesistenti, numeri e primati non verificati vengono bloc
   assert.deepEqual(good.errors, []);
   assert.equal(good.changes.llms, '# Hotel Rossi\n14 camere');
 });
+
+test('le virgolette curve dentro i testi non rompono il JSON', () => {
+  const t = '{"fonte":"claude","risposte":[{"n":1,"domanda":"x","nomi":["A"],"estratto":"Dipende da cosa intendi per “animazioni”."}]}';
+  assert.equal(extractJson(t).risposte[0].estratto, 'Dipende da cosa intendi per “animazioni”.');
+  assert.equal(extractJson('{“fonte”: “grok”, "risposte": [],}').fonte, 'grok');
+});

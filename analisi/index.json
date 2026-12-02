@@ -1,5 +1,15 @@
 [
   {
+    "file": "animorio-7207e8.html",
+    "nome": "Animorio",
+    "citta": "Italia",
+    "settore": "altro",
+    "data": "2026-12-02",
+    "presenza": 5,
+    "risposte": 40,
+    "demo": false
+  },
+  {
     "file": "hotel-di-esempio-a9dd5f.html",
     "nome": "Hotel di Esempio",
     "citta": "Firenze",
