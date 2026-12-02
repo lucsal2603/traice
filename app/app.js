@@ -106,7 +106,7 @@ function renderOverview() {
 
   main().innerHTML = `
     <header class="page-head">
-      <div><h1>Panoramica</h1><p class="muted">Presenza dei clienti nelle risposte di ChatGPT, Perplexity e Gemini.</p></div>
+      <div><h1>Panoramica</h1><p class="muted">Presenza dei clienti nelle risposte di ChatGPT, Gemini, Perplexity, Grok, Claude e delle altre AI.</p></div>
       <button class="btn" type="button" data-new-client>Nuovo cliente</button>
     </header>
     <section class="kpis">

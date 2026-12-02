@@ -32,10 +32,10 @@ Se la memoria di Grok è attiva e sa che lavoriamo per quel cliente, va disattiv
 
 ## Le altre AI
 
-Lo stesso prompt funziona con ChatGPT, Gemini, Perplexity, Claude e Copilot: `node monitor/grok.mjs prompt <id> chatgpt`
+Lo stesso prompt funziona con ChatGPT, Gemini, Perplexity, Claude, Copilot, DeepSeek e Mistral: `node monitor/grok.mjs prompt <id> chatgpt`
 (cambia solo il campo "fonte"). Ogni resoconto finisce nello storico con il nome dell'AI.
 Usare una **chat temporanea** o un account senza memoria: un'AI che sa che lavoriamo per quel cliente risponde in modo diverso.
-Le AI da controllare ogni settimana sono ChatGPT, Gemini e Perplexity (le più usate in Italia), più Grok.
+Le AI da controllare ogni settimana sono tutte quelle che indichiamo sul sito: ChatGPT, Gemini, Perplexity, Grok, Claude, Copilot, DeepSeek e Mistral. Le più importanti in Italia sono ChatGPT, Gemini e Perplexity: se c'è poco tempo, si parte da quelle.
 Con molti clienti conviene passare al monitoraggio automatico via API (`monitor/run.mjs`, vedi GESTIONALE.md).
 
 ## Domande fatte direttamente da Claude (via API)

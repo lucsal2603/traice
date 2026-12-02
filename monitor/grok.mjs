@@ -52,7 +52,7 @@ export function parseFacts(md) {
 }
 
 /* ---------- 1. Prompt per Grok ---------- */
-export const FONTI = ['grok', 'chatgpt', 'gemini', 'perplexity', 'claude', 'copilot'];
+export const FONTI = ['grok', 'chatgpt', 'gemini', 'perplexity', 'claude', 'copilot', 'deepseek', 'mistral'];
 export function grokPrompt(scheda, date = today(), fonte = 'grok') {
   if (!FONTI.includes(fonte)) throw new Error(`Fonte sconosciuta: ${fonte} (${FONTI.join(', ')})`);
   const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');

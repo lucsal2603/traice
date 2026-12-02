@@ -12,3 +12,8 @@
 - Creare pagine dedicate per hotel e per studi professionali: per queste domande Grok cita solo specialisti di settore
 - Pagina aziendale LinkedIn e profilo su Google con lo stesso nome, descrizione e sito
 - Pubblicare un primo caso reale con numeri prima/dopo, appena c'è un cliente
+
+## 2026-12-02 — richiesta di Luca
+
+- Sito: dove erano citate solo 3 AI (ChatGPT, Gemini, Perplexity) ora sono citate tutte quelle con cui lavoriamo (ChatGPT, Gemini, Perplexity, Grok, Claude, Copilot, DeepSeek, Mistral, Google AI Overview). Descrizione, FAQ, numeri in home, pagine di settore, llms.txt.
+- Modifica chiesta da noi, non da un resoconto: non conta per la pausa di 7 giorni.

@@ -480,7 +480,7 @@
     const text = panel.querySelector('.form-done__text');
     text.append('Entro 48 ore ti scriviamo');
     if (email) { const b = document.createElement('b'); b.textContent = email; text.append(' a ', b); }
-    text.append(' con la tua analisi gratuita: cosa dicono di te ChatGPT, Gemini e Perplexity, e chi consigliano al posto tuo.');
+    text.append(' con la tua analisi gratuita: cosa dicono di te ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI, e chi consigliano al posto tuo.');
     box.append(svg, panel);
     form.appendChild(box);
     const parts = [...form.children].filter((el) => el !== box);
