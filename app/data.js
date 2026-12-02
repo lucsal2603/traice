@@ -2,7 +2,7 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202t';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202u';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD', logo: 'openai.svg' },
@@ -137,7 +137,10 @@ function buildDemo() {
     L('Studio Dentistico Arcobaleno', 'dentisti', 'Torino', 'contattata', 8),
     L('Clinica Dentale Sorriso Blu', 'dentisti', 'Bologna', 'interessata', 12, { replied_on: day(10).toISOString().slice(0, 10) }),
     L('Odontoiatria Ferraro', 'dentisti', 'Verona', 'da contattare', null),
-    L('Avvocati Lunardi Lavoro', 'legali', 'Milano', 'contattata', 2),
+    L('Avvocati Lunardi Lavoro', 'legali', 'Milano', 'contattata', 2, { address: 'Via Fatebenefratelli 10', zone: 1 }),
+    L('Studio Dentistico Isola', 'dentisti', 'Milano', 'ha risposto', 7, { address: 'Via Borsieri 12', zone: 9, replied_on: day(5).toISOString().slice(0, 10) }),
+    L('Navigli Dimore Immobiliare', 'immobiliare', 'Milano', 'contattata', 3, { address: 'Ripa di Porta Ticinese 55', zone: 6 }),
+    L('Clinica Estetica San Babila', 'estetica', 'Milano', 'da contattare', null, { address: 'Corso Venezia 8', zone: 1 }),
     L('Studio Legale Brenna Famiglia', 'legali', 'Padova', 'non interessata', 15, { replied_on: day(13).toISOString().slice(0, 10) }),
     L('Aurea Medicina Estetica', 'estetica', 'Roma', 'ha risposto', 6, { replied_on: day(4).toISOString().slice(0, 10) }),
     L('Villa Charme Immobiliare', 'immobiliare', 'Como', 'contattata', 9),

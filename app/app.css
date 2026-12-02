@@ -325,3 +325,21 @@ select.lstatus--non-interessata { border-color: var(--line); color: var(--soft);
   .filters { grid-template-columns: 1fr; }
   .lead-dialog { padding: 22px 18px 20px; }
 }
+
+/* zone di Milano */
+.zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.zone { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; text-align: left; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; cursor: pointer; transition: background .2s, color .2s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.zone__n { grid-row: 1 / span 3; font-size: 44px; font-weight: 850; font-stretch: 62%; line-height: .9; color: var(--blue); font-variant-numeric: tabular-nums; }
+.zone__name { font-weight: 800; font-size: 15px; }
+.zone__area { font-size: 13px; color: var(--soft); }
+.zone__nums { font-size: 13px; margin-top: 6px; }
+.zone__nums b { font-size: 15px; }
+.zone--empty { border-color: var(--line); }
+.zone--empty .zone__n { color: var(--line); }
+.zone.is-on { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.zone.is-on .zone__n, .zone.is-on .zone__area { color: var(--cream); }
+@media (hover: hover) { .zone:hover { transform: rotate(-1deg); } }
+.zone-tag { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 6px 2px 12px; font-size: 14px; font-stretch: 100%; text-transform: none; vertical-align: middle; border-radius: 999px; background: var(--blue); color: var(--cream); }
+.zone-tag button { border: 0; background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
+@media (max-width: 860px) { .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .zones { grid-template-columns: 1fr; } }

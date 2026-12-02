@@ -90,6 +90,7 @@ La pagina **Contatti** del gestionale (`#/contatti`) è il CRM: tutte le aziende
 - **Da richiamare:** contattate da almeno 5 giorni, senza risposta e senza richiamo.
 - **Diventa cliente** (nella scheda dell'azienda) crea il cliente in prova, con settore, città e sito, e lo collega: da lì si lavora nella parte Clienti.
 - Una sola riga per sito e per email: il database rifiuta i doppioni, così nessuna azienda riceve due volte la prima email.
+- **Zone di Milano** (dal 2/12/2026, richiesta di Luca): le aziende di Milano città stanno nel loro Municipio, da 1 a 9, preso dall'indirizzo. Nove riquadri con aziende, contattate e risposte per zona; un clic filtra la tabella. Chi è di Milano ma non ha ancora la zona si vede con il pulsante "di Milano senza zona". Migrazione `004_zone_milano.sql`.
 
 La chat che manda le email usa il comando `monitor/contatti.mjs` (sempre con `NODE_USE_ENV_PROXY=1` davanti):
 
@@ -98,6 +99,8 @@ node monitor/contatti.mjs cerca info@studio.it               # c'è già? prima 
 node monitor/contatti.mjs inviata --email=info@studio.it --oggetto="..." --nome="Studio X" --settore=dentisti --citta=Torino --sito=https://studio.it
 node monitor/contatti.mjs risposta --email=info@studio.it --testo="..." --stato=interessata
 node monitor/contatti.mjs riepilogo                          # i numeri per settore
+node monitor/contatti.mjs zona --email=info@studio.it --zona=9 --indirizzo="Via Borsieri 12"   # il Municipio di Milano
+node monitor/contatti.mjs zone                               # i numeri per Municipio e chi non ha ancora la zona
 ```
 
 Il database va aggiornato una volta con `supabase/migrations/003_contatti.sql` (SQL Editor > New query > incolla > Run). I dati delle aziende stanno solo nel database, mai nel repository (è pubblico).
@@ -122,7 +125,7 @@ Il database va aggiornato una volta con `supabase/migrations/003_contatti.sql` (
 - `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
 - `monitor/`: il programma di monitoraggio (`run.mjs`), le analisi gratuite (`prospect.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
 - `analisi/`: le pagine delle analisi gratuite e il loro elenco (`index.json`)
-- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI) e `003_contatti.sql` (i contatti)
+- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI), `003_contatti.sql` (i contatti) e `004_zone_milano.sql` (le zone di Milano)
 - `app/leads.js` e `monitor/contatti.mjs`: i contatti (settori, stati, numeri) e il comando per segnarli
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
 - `.github/workflows/analisi.yml`: l'analisi gratuita, avviata a mano con i campi da compilare

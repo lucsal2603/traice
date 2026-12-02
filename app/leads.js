@@ -68,3 +68,26 @@ export function sectorStats(leads) {
     .filter((r) => r.id !== 'altro' || r.total);
   return { rows, total: row('tutti', 'Totale', leads) };
 }
+
+/** Le zone di Milano: i 9 Municipi, con i quartieri principali (per riconoscerli dall'indirizzo). */
+export const MILANO_ZONES = [
+  { id: 1, label: 'Municipio 1', area: 'Centro storico', quartieri: ['Duomo', 'Brera', 'Castello', 'Magenta', 'San Vittore', "Sant'Ambrogio", 'Guastalla', 'Porta Vigentina', 'Porta Ticinese', 'Conca del Naviglio', 'Quadrilatero della moda', 'Cordusio', 'San Babila', 'Missori'] },
+  { id: 2, label: 'Municipio 2', area: 'Stazione Centrale, Gorla, Turro, Greco, Crescenzago', quartieri: ['Stazione Centrale', 'Gorla', 'Turro', 'Greco', 'Crescenzago', 'Precotto', 'Villaggio dei Giornalisti', 'NoLo', 'Loreto', 'Padova', 'Adriano', 'Maggiolina', 'Mirabello'] },
+  { id: 3, label: 'Municipio 3', area: 'Città Studi, Lambrate, Porta Venezia', quartieri: ['Città Studi', 'Lambrate', 'Porta Venezia', 'Casoretto', 'Rubattino', 'Ortica', 'Cimiano', 'Feltre', 'Buenos Aires', 'Piola', 'Dateo'] },
+  { id: 4, label: 'Municipio 4', area: 'Porta Vittoria, Forlanini, Corvetto, Rogoredo', quartieri: ['Porta Vittoria', 'Forlanini', 'Monluè', 'Rogoredo', 'Santa Giulia', 'Corvetto', 'Calvairate', 'Ponte Lambro', 'Taliedo', 'Morsenchio', 'XXII Marzo', 'Lodi'] },
+  { id: 5, label: 'Municipio 5', area: 'Vigentino, Chiaravalle, Gratosoglio', quartieri: ['Vigentino', 'Chiaravalle', 'Gratosoglio', 'Ripamonti', 'Stadera', 'Le Terrazze', 'Morivione', 'Vaiano Valle', 'Macconago', 'Fondazione Prada', 'Quintosole'] },
+  { id: 6, label: 'Municipio 6', area: 'Barona, Lorenteggio, Navigli', quartieri: ['Barona', 'Lorenteggio', 'Giambellino', 'Navigli', 'Porta Genova', 'Tortona', 'San Cristoforo', 'Ronchetto sul Naviglio', 'Moncucco', 'Solari', 'Arcobaleno'] },
+  { id: 7, label: 'Municipio 7', area: 'Baggio, De Angeli, San Siro', quartieri: ['Baggio', 'De Angeli', 'San Siro', 'Quarto Cagnino', 'Quinto Romano', 'Figino', 'Forze Armate', 'Primaticcio', 'Muggiano', 'Bande Nere', 'Selinunte', 'Wagner'] },
+  { id: 8, label: 'Municipio 8', area: 'Fiera, Gallaratese, Quarto Oggiaro', quartieri: ['Fiera', 'CityLife', 'Portello', 'Gallaratese', 'QT8', 'Quarto Oggiaro', 'Villapizzone', 'Sempione', 'Certosa', 'Musocco', 'Trenno', 'Lampugnano', 'Paolo Sarpi', 'Chinatown'] },
+  { id: 9, label: 'Municipio 9', area: 'Porta Garibaldi, Niguarda, Bovisa', quartieri: ['Porta Garibaldi', 'Porta Nuova', 'Isola', 'Niguarda', 'Bovisa', 'Affori', 'Comasina', 'Bruzzano', 'Dergano', 'Bicocca', 'Prato Centenaro', "Ca' Granda", 'Fulvio Testi'] },
+];
+
+/** È Milano città? (le zone valgono solo lì, non per l'hinterland) */
+export const isMilano = (city) => /^milano$/i.test(String(city || '').trim());
+
+/** I numeri per zona di Milano, più le aziende di Milano ancora senza zona. */
+export function zoneStats(leads) {
+  const mi = leads.filter((l) => isMilano(l.city) || l.zone);
+  const row = (z, list) => ({ ...z, total: list.length, contacted: list.filter((l) => l.contacted_on).length, replies: list.filter((l) => l.replied_on || ['ha risposto', 'interessata', 'analisi fatta', 'cliente', 'non interessata'].includes(l.status)).length, clients: list.filter((l) => l.status === 'cliente').length });
+  return { rows: MILANO_ZONES.map((z) => row(z, mi.filter((l) => Number(l.zone) === z.id))), unzoned: mi.filter((l) => !l.zone), total: mi.length };
+}

@@ -7,7 +7,8 @@ import { PGlite } from '@electric-sql/pglite';
 const sql = readFileSync(new URL('../supabase/migrations/001_gestionale.sql', import.meta.url), 'utf8')
   .replace('create extension if not exists pgcrypto;', '')
   + readFileSync(new URL('../supabase/migrations/002_tutte_le_ai.sql', import.meta.url), 'utf8')
-  + readFileSync(new URL('../supabase/migrations/003_contatti.sql', import.meta.url), 'utf8');
+  + readFileSync(new URL('../supabase/migrations/003_contatti.sql', import.meta.url), 'utf8')
+  + readFileSync(new URL('../supabase/migrations/004_zone_milano.sql', import.meta.url), 'utf8');
 
 test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   const db = new PGlite();
@@ -49,6 +50,8 @@ test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   await assert.rejects(db.query(`insert into leads (name, email) values ('Doppione', 'INFO@studiobianchi.it')`));
   await assert.rejects(db.query(`insert into leads (name, sector) values ('X', 'pizzerie')`));
   await assert.rejects(db.query(`insert into leads (name, status) values ('X', 'boh')`));
+  await assert.rejects(db.query(`insert into leads (name, zone) values ('X', 10)`));
+  await db.query(`update leads set zone = 9, address = 'Via Borsieri 12' where id = $1`, [l.rows[0].id]);
   await db.query(`insert into lead_events (lead_id, kind, description) values ($1, 'email', 'Prima email')`, [l.rows[0].id]);
   await db.exec(`set role authenticated; set test.jwt = '{"email":"estraneo@gmail.com"}';`);
   assert.equal((await db.query('select count(*)::int as n from leads')).rows[0].n, 0);

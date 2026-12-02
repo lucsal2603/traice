@@ -71,3 +71,27 @@ test('la chat delle email: cerca, segna inviata, mai due email alla stessa azien
   await assert.rejects(c.note({ email: 'nessuno@altro.it', testo: 'x' }), /Nessuna azienda/);
   assert.equal(db.t.lead_events.length, 2);
 });
+
+test('zone di Milano: il Municipio dall\'indirizzo, solo per Milano città', async () => {
+  const { zoneOf } = await import('../monitor/contatti.mjs');
+  const { zoneStats, MILANO_ZONES } = await import('../app/leads.js');
+  assert.equal(MILANO_ZONES.length, 9);
+  assert.equal(zoneOf('9', 'Milano'), 9);
+  assert.equal(zoneOf('Municipio 3', 'milano'), 3);
+  assert.equal(zoneOf(undefined, 'Milano'), null);
+  assert.throws(() => zoneOf('12', 'Milano'), /da 1 a 9/);
+  assert.throws(() => zoneOf('2', 'Torino'), /solo per Milano/);
+  const db = fakeDb();
+  const c = crm(env, db.fetch);
+  await c.sent({ email: 'info@dentistaisola.it', oggetto: 'x', nome: 'Dentista Isola', settore: 'dentisti', citta: 'Milano', indirizzo: 'Via Borsieri 12', zona: '9' });
+  assert.equal(db.t.leads[0].zone, 9);
+  assert.equal(db.t.leads[0].address, 'Via Borsieri 12');
+  await c.add({ nome: 'Studio Senza Zona', citta: 'Milano', email: 'info@senzazona.it' });
+  await c.setZone({ email: 'info@senzazona.it', zona: '1', indirizzo: 'Via Manzoni 1' });
+  assert.equal(db.t.leads[1].zone, 1);
+  const z = zoneStats([...db.t.leads, { city: 'Milano', status: 'da contattare' }, { city: 'Torino', status: 'contattata' }]);
+  assert.equal(z.rows[8].total, 1);
+  assert.equal(z.rows[8].contacted, 1);
+  assert.equal(z.unzoned.length, 1);
+  assert.equal(z.total, 3);
+});

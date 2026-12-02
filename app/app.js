@@ -1,8 +1,8 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
-import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202t';
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202u';
 import { renderGeo } from './geo.js';
-import { SECTORS, SECTOR, STATUSES, domainOf, followupDue, sectorStats } from './leads.js?v=20261202t';
+import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202u';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -437,7 +437,7 @@ const slugOf = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const lstatusCls = (st) => `lstatus lstatus--${slugOf(st)}`;
 const leadStatusPicker = (l) => `<select class="${lstatusCls(l.status)}" data-lstatus="${esc(l.id)}" aria-label="Stato di ${esc(l.name)}">${STATUSES.map((x) => `<option value="${x}"${x === l.status ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select>`;
-let leadsView = { sector: 'tutti', status: '', q: '' };
+let leadsView = { sector: 'tutti', status: '', q: '', zone: '' };
 
 /** Cambia lo stato di un'azienda e lo segna nel diario (con le date di prima email e risposta, se mancano). */
 async function setLeadStatus(lead, next) {
@@ -461,7 +461,9 @@ async function renderLeads() {
   const due = leads.filter((l) => followupDue(l));
   const v = leadsView;
   const q = v.q.trim().toLowerCase();
+  const zs = zoneStats(leads);
   const shown = leads.filter((l) => (v.sector === 'tutti' || l.sector === v.sector)
+    && (!v.zone || (v.zone === 'senza' ? (isMilano(l.city) && !l.zone) : Number(l.zone) === Number(v.zone)))
     && (!v.status || (v.status === 'richiamo' ? followupDue(l) : l.status === v.status))
     && (!q || [l.name, l.city, l.email, l.domain].some((x) => String(x || '').toLowerCase().includes(q))));
   const count = (id) => leads.filter((l) => l.sector === id).length;
@@ -487,7 +489,15 @@ async function renderLeads() {
       <p class="foot muted">Tasso di risposta: quante delle aziende contattate hanno risposto, anche con un no. Dice su quale settore conviene insistere.</p>
     </section>
     <section class="panel">
-      <div class="panel-head"><h2>Aziende</h2>${due.length ? `<button class="btn btn--ghost btn--small" type="button" data-due>${due.length} da richiamare</button>` : ''}</div>
+      <div class="panel-head"><h2>Zone di Milano</h2>${zs.unzoned.length ? `<button class="btn btn--ghost btn--small" type="button" data-zone="senza">${zs.unzoned.length} di Milano senza zona</button>` : ''}</div>
+      <div class="zones">${zs.rows.map((z) => `<button type="button" class="zone${String(v.zone) === String(z.id) ? ' is-on' : ''}${z.total ? '' : ' zone--empty'}" data-zone="${z.id}">
+        <span class="zone__n">${z.id}</span><span class="zone__name">${esc(z.label)}</span><span class="zone__area">${esc(z.area)}</span>
+        <span class="zone__nums"><b>${z.total}</b> aziende · ${z.contacted} contattate · ${z.replies} risposte${z.clients ? ` · <strong>${z.clients} clienti</strong>` : ''}</span>
+      </button>`).join('')}</div>
+      <p class="foot muted">Le aziende di Milano città, raggruppate per Municipio (dall'indirizzo). Clicca una zona per vedere le sue aziende qui sotto.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Aziende${v.zone ? ` <span class="zone-tag">${v.zone === 'senza' ? 'Milano senza zona' : `Municipio ${esc(v.zone)}`}<button type="button" data-zone-off aria-label="Togli il filtro della zona">×</button></span>` : ''}</h2>${due.length ? `<button class="btn btn--ghost btn--small" type="button" data-due>${due.length} da richiamare</button>` : ''}</div>
       <div class="chips" role="group" aria-label="Settore">${chips.map((c) => `<button type="button" class="chip${v.sector === c.id ? ' is-on' : ''}" data-chip="${c.id}">${esc(c.label)}<b>${c.id === 'tutti' ? leads.length : count(c.id)}</b></button>`).join('')}</div>
       <div class="filters">
         <label>Stato<select data-filter-status><option value="">Tutti gli stati</option>${STATUSES.map((x) => `<option value="${x}"${v.status === x ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}<option value="richiamo"${v.status === 'richiamo' ? ' selected' : ''}>Da richiamare</option></select></label>
@@ -497,7 +507,7 @@ async function renderLeads() {
         <thead><tr><th>Azienda</th><th>Settore</th><th>Email</th><th>Prima email</th><th>Stato</th></tr></thead>
         <tbody>${shown.map((l) => `
           <tr data-lead="${esc(l.id)}" tabindex="0">
-            <td><a href="#/contatti">${esc(l.name)}</a><small>${esc(l.city || '')}${l.domain ? ` · ${esc(l.domain)}` : ''}</small></td>
+            <td><a href="#/contatti">${esc(l.name)}</a><small>${esc(l.city || '')}${l.zone ? ` · Municipio ${esc(l.zone)}` : ''}${l.domain ? ` · ${esc(l.domain)}` : ''}</small></td>
             <td>${esc(SECTOR[l.sector]?.label || l.sector)}</td>
             <td class="mail">${esc(l.email || '')}</td>
             <td>${l.contacted_on ? esc(longDate(l.contacted_on)) : '<span class="muted">–</span>'}${followupDue(l) ? '<small class="due">da richiamare</small>' : ''}</td>
@@ -513,11 +523,14 @@ async function renderLeads() {
     const go = (e) => { if (e) e.preventDefault(); leadsView.sector = tr.dataset.sector; rerender(); };
     tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(e); });
   });
+  main().querySelectorAll('[data-zone]').forEach((b) => b.addEventListener('click', () => { leadsView.zone = String(leadsView.zone) === b.dataset.zone ? '' : b.dataset.zone; rerender(); }));
+  const zoneOff = $('[data-zone-off]');
+  if (zoneOff) zoneOff.addEventListener('click', () => { leadsView.zone = ''; rerender(); });
   $('[data-filter-status]').addEventListener('change', (e) => { leadsView.status = e.target.value; rerender(); });
   const qi = $('[data-filter-q]');
   qi.addEventListener('input', () => { leadsView.q = qi.value; clearTimeout(renderLeads.t); renderLeads.t = setTimeout(async () => { await renderLeads(); const n = $('[data-filter-q]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
   const dueBtn = $('[data-due]');
-  if (dueBtn) dueBtn.addEventListener('click', () => { leadsView = { sector: 'tutti', status: 'richiamo', q: '' }; rerender(); });
+  if (dueBtn) dueBtn.addEventListener('click', () => { leadsView = { sector: 'tutti', status: 'richiamo', q: '', zone: '' }; rerender(); });
   $('[data-new-lead]').addEventListener('click', () => openLead(null));
   main().querySelectorAll('tr[data-lead]').forEach((tr) => {
     const open = (e) => { if (e) e.preventDefault(); openLead(leads.find((l) => l.id === tr.dataset.lead)); };
@@ -560,6 +573,10 @@ async function openLead(lead) {
         <label>Email<input name="email" type="email" value="${esc(l.email || '')}"></label>
         <label>Telefono<input name="phone" value="${esc(l.phone || '')}"></label>
       </div>
+      <div class="row">
+        <label>Indirizzo<input name="address" placeholder="Via, numero" value="${esc(l.address || '')}"></label>
+        <label>Zona di Milano<select name="zone"><option value="">Fuori Milano o non so</option>${MILANO_ZONES.map((z) => `<option value="${z.id}"${Number(l.zone) === z.id ? ' selected' : ''}>${esc(z.label)}, ${esc(z.area)}</option>`).join('')}</select></label>
+      </div>
       <label>Note<textarea name="notes" rows="3">${esc(l.notes || '')}</textarea></label>
       ${lead ? `<p class="small muted">Stato: <strong>${esc(lead.status)}</strong>${lead.contacted_on ? ` · prima email ${esc(longDate(lead.contacted_on))}` : ''}${lead.subject ? ` · oggetto «${esc(lead.subject)}»` : ''}${lead.replied_on ? ` · risposta ${esc(longDate(lead.replied_on))}` : ''}</p>` : ''}
       <div class="actions">
@@ -579,7 +596,7 @@ async function openLead(lead) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const row = { name: d.name.trim(), sector: d.sector, city: d.city.trim() || null, website: d.website.trim() || null, email: d.email.trim().toLowerCase() || null, phone: d.phone.trim() || null, notes: d.notes.trim() || null };
+    const row = { name: d.name.trim(), sector: d.sector, city: d.city.trim() || null, website: d.website.trim() || null, email: d.email.trim().toLowerCase() || null, phone: d.phone.trim() || null, notes: d.notes.trim() || null, address: d.address.trim() || null, zone: d.zone ? Number(d.zone) : null };
     row.domain = domainOf(row.website) || domainOf(row.email);
     try {
       if (lead) await store.updateLead(lead.id, row);

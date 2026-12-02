@@ -1,6 +1,6 @@
 /* TrAIce: report mensile per cliente.
    report.html?cliente=<slug>&mese=AAAA-MM. "Scarica PDF" usa la stampa del browser. */
-import { openStore, enginesIn, aiLogo, isDemo } from './data.js?v=20261202t';
+import { openStore, enginesIn, aiLogo, isDemo } from './data.js?v=20261202u';
 import { esc, pct, dayKey, shortDate, longDate, monthLabel, fmtPos, presence, monthRows, prevMonth, rollingSeries, nameShares, topSources, promptPresence } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);

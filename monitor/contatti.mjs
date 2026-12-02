@@ -4,20 +4,32 @@
    NODE_USE_ENV_PROXY=1 node monitor/contatti.mjs <comando> [opzioni]
 
      cerca <email | sito | dominio | nome>      c'è già? (prima di scrivere a un'azienda)
-     aggiungi --nome= --settore= --citta= --sito= --email= [--telefono=] [--note=]
-     inviata --email= --oggetto= [--nome= --settore= --citta= --sito=]   prima email mandata (aggiunge l'azienda se manca)
+     aggiungi --nome= --settore= --citta= --sito= --email= [--telefono=] [--indirizzo=] [--zona=1-9] [--note=]
+     inviata --email= --oggetto= [--nome= --settore= --citta= --sito= --indirizzo= --zona=]   prima email mandata (aggiunge l'azienda se manca)
+     zona --email= --zona=1-9 [--indirizzo=]     il Municipio di Milano (solo Milano città)
      richiamo --email= [--testo=]               richiamo mandato
      risposta --email= --testo= [--stato=ha risposto|interessata|non interessata]
      stato --email= --stato=                    cambia stato (da contattare, contattata, ha risposto, interessata, analisi fatta, non interessata)
      nota --email= --testo=
      lista [--settore=] [--stato=] [--richiamo]
      riepilogo                                  i numeri per settore
+     zone                                       i numeri per Municipio di Milano, e chi di Milano non ha ancora la zona
+     quartieri                                  i quartieri principali di ogni Municipio
 
    Al posto di --email si può dare --sito (o il dominio). Settori: dentisti, legali, estetica, immobiliare, industria, hotel. */
 import { gestionale } from './gestionale.mjs';
-import { SECTOR, STATUSES, domainOf, sectorOf, followupDue, sectorStats } from '../app/leads.js';
+import { SECTOR, STATUSES, MILANO_ZONES, domainOf, sectorOf, followupDue, sectorStats, zoneStats, isMilano } from '../app/leads.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
+
+/** Il Municipio (1-9) da --zona: vale solo per Milano città. */
+export function zoneOf(z, city) {
+  if (z === undefined || z === null || z === '' || z === true) return null;
+  const n = Number(String(z).replace(/[^0-9]/g, ''));
+  if (!(n >= 1 && n <= 9)) throw new Error('--zona: il numero del Municipio di Milano, da 1 a 9');
+  if (city && !isMilano(city)) throw new Error(`--zona vale solo per Milano città, non per ${city}`);
+  return n;
+}
 const enc = encodeURIComponent;
 
 export function crm(env = process.env, fetchImpl = globalThis.fetch) {
@@ -56,6 +68,7 @@ export function crm(env = process.env, fetchImpl = globalThis.fetch) {
       name: String(o.nome).trim(), sector: sectorOf(o.settore), city: o.citta || null,
       website: o.sito ? (/^https?:\/\//.test(o.sito) ? o.sito : `https://${o.sito}`) : null,
       domain, email, phone: o.telefono || null, notes: o.note || null, added_by: author,
+      ...(o.indirizzo ? { address: o.indirizzo } : {}), ...(zoneOf(o.zona, o.citta) ? { zone: zoneOf(o.zona, o.citta) } : {}),
     }, 'return=representation');
     return { lead, created: true };
   }
@@ -72,6 +85,9 @@ export function crm(env = process.env, fetchImpl = globalThis.fetch) {
     if (!lead) lead = (await add(o)).lead;
     if (lead.contacted_on) throw new Error(`A ${lead.name} abbiamo già scritto il ${lead.contacted_on}: niente seconda email`);
     const patch = { status: 'contattata', contacted_on: today(), subject: o.oggetto || null };
+    const z = zoneOf(o.zona, lead.city || o.citta);
+    if (z && !lead.zone) patch.zone = z;
+    if (o.indirizzo && !lead.address) patch.address = o.indirizzo;
     if (o.email && !lead.email) patch.email = String(o.email).toLowerCase();
     await call('PATCH', `leads?id=eq.${lead.id}`, patch);
     await event(lead, 'email', `Prima email mandata a ${patch.email || lead.email || '?'}${o.oggetto ? `, oggetto «${o.oggetto}»` : ''}`);
@@ -110,8 +126,18 @@ export function crm(env = process.env, fetchImpl = globalThis.fetch) {
     return lead;
   }
 
+  async function setZone(o) {
+    const lead = await must(o);
+    const patch = { zone: zoneOf(o.zona, lead.city) };
+    if (!patch.zone) throw new Error('Manca --zona (1-9)');
+    if (o.indirizzo) patch.address = o.indirizzo;
+    await call('PATCH', `leads?id=eq.${lead.id}`, patch);
+    await event(lead, 'nota', `Zona: Municipio ${patch.zone}${o.indirizzo ? ` (${o.indirizzo})` : ''}`);
+    return { ...lead, ...patch };
+  }
+
   const list = () => call('GET', 'leads?select=*&order=created_at.desc');
-  return { find, add, sent, followup, reply, setStatus, note, list };
+  return { find, add, sent, followup, reply, setStatus, note, setZone, list };
 }
 
 /* ---------- riga di comando ---------- */
@@ -124,7 +150,7 @@ function parse(argv) {
   return o;
 }
 
-const line = (l) => `${l.name} | ${SECTOR[l.sector]?.label || l.sector} | ${l.city || '-'} | ${l.email || '-'} | ${l.status}${l.contacted_on ? ` (email ${l.contacted_on})` : ''}${followupDue(l) ? ' | DA RICHIAMARE' : ''}`;
+const line = (l) => `${l.name} | ${SECTOR[l.sector]?.label || l.sector} | ${l.city || '-'}${l.zone ? ` (Municipio ${l.zone})` : isMilano(l.city) ? ' (SENZA ZONA)' : ''} | ${l.email || '-'} | ${l.status}${l.contacted_on ? ` (email ${l.contacted_on})` : ''}${followupDue(l) ? ' | DA RICHIAMARE' : ''}`;
 
 async function cli() {
   const o = parse(process.argv.slice(2));
@@ -141,6 +167,14 @@ async function cli() {
     case 'richiamo': { const l = await c.followup(o); console.log(`Richiamo segnato: ${l.name}`); break; }
     case 'risposta': { const l = await c.reply(o); console.log(`Risposta segnata: ${line(l)}`); break; }
     case 'stato': { const l = await c.setStatus(o); console.log(`Stato: ${line(l)}`); break; }
+    case 'zona': { const l = await c.setZone(o); console.log(`Zona: ${line(l)}`); break; }
+    case 'zone': {
+      const z = zoneStats(await c.list());
+      for (const r of z.rows) console.log(`${r.label} (${r.area})`.padEnd(64), `aziende ${r.total}  contattate ${r.contacted}  risposte ${r.replies}  clienti ${r.clients}`);
+      if (z.unzoned.length) console.log(`\nDi Milano SENZA ZONA (da sistemare con "zona"): ${z.unzoned.map((l) => l.name).join(', ')}`);
+      break;
+    }
+    case 'quartieri': for (const r of MILANO_ZONES) console.log(`${r.label}: ${r.quartieri.join(', ')}`); break;
     case 'nota': { const l = await c.note(o); console.log(`Nota aggiunta a ${l.name}`); break; }
     case 'lista': {
       const all = (await c.list()).filter((l) => (!o.settore || l.sector === sectorOf(o.settore)) && (!o.stato || l.status === o.stato) && (!o.richiamo || followupDue(l)));
@@ -153,7 +187,7 @@ async function cli() {
       break;
     }
     default:
-      console.log('Comandi: cerca, aggiungi, inviata, richiamo, risposta, stato, nota, lista, riepilogo (vedi in cima a monitor/contatti.mjs)');
+      console.log('Comandi: cerca, aggiungi, inviata, zona, richiamo, risposta, stato, nota, lista, riepilogo, zone, quartieri (vedi in cima a monitor/contatti.mjs)');
   }
 }
 
