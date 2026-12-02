@@ -496,23 +496,18 @@
       }
       const data = Object.fromEntries(new FormData(form));
       if (form.dataset.endpoint) {
-        const btn = form.querySelector('button[type="submit"]');
-        const label = btn.querySelector('.btn__label');
-        const original = label.textContent;
-        btn.disabled = true;
-        label.textContent = 'Invio in corso...';
+        // La conferma parte subito, l'invio continua in background (FormSubmit ci mette qualche secondo).
+        // keepalive: la richiesta arriva anche se la persona chiude la pagina. Se fallisce, il modulo torna con i dati.
+        msg.textContent = '';
+        const sent = playSent(form, data.email);
         try {
-          const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          const res = await fetch(form.dataset.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
           const out = await res.json().catch(() => ({}));
           // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
           if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-          msg.textContent = '';
-          playSent(form, data.email);
         } catch (err) {
+          sent.undo();
           msg.textContent = 'Invio non riuscito. Riprova tra poco o scrivici a info@traice.it.';
-        } finally {
-          btn.disabled = false;
-          label.textContent = original;
         }
         return;
       }
@@ -588,17 +583,25 @@
         .to(parts, { opacity: 1, duration: 0.4, ease: 'power1.out' }, '-=0.3');
     };
     again.addEventListener('click', close);
+    let tl = null;
+    // invio fallito: via la conferma, il modulo torna com'era con i dati scritti
+    const undo = () => {
+      if (tl) tl.kill();
+      gsap.killTweensOf([path, panel, ...panel.children, ...parts]);
+      box.remove();
+      gsap.set(parts, { clearProps: 'opacity' });
+    };
 
     if (reduced) {
       gsap.set(parts, { opacity: 0 });
       gsap.set(svg, { opacity: 0 });
       again.focus({ preventScroll: true });
-      return;
+      return { undo };
     }
     gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
     gsap.set(panel, { opacity: 0 });
     gsap.set(panel.children, { opacity: 0, y: 18 });
-    gsap.timeline({ onComplete: () => again.focus({ preventScroll: true }) })
+    tl = gsap.timeline({ onComplete: () => again.focus({ preventScroll: true }) })
       .to(parts, { opacity: 0.18, duration: 0.35, ease: 'power1.out' })
       .to(path, { strokeDashoffset: 0, duration: 1.25, ease: 'power2.inOut' }, '-=0.1')
       // il filo si ingrossa fino a riempire il modulo
@@ -607,6 +610,7 @@
       .set(svg, { opacity: 0 })
       .set(parts, { opacity: 0 })
       .to(panel.children, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
+    return { undo };
   }
 
   /* Settori: su telefono le card scorrono in orizzontale (carosello nativo) */
