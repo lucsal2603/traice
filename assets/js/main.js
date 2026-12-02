@@ -514,8 +514,6 @@
       `C ${cx - r * 1.05} ${cy - r * 1.8} ${cx - r * 1.2} ${cy - r * 0.2} ${cx - r * 0.1} ${cy + r * 0.25}`,
       `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.8} ${h * 0.3} ${w + sw0} ${h * 0.22}`,
     ].join(' ');
-    const knot = { x: cx, y: cy - r * 0.7 };
-    const R = Math.hypot(Math.max(knot.x, w - knot.x), Math.max(knot.y, h - knot.y)) + 10;
 
     const box = document.createElement('div');
     box.className = 'form-done';
@@ -539,6 +537,11 @@
     const parts = [...form.children].filter((el) => el !== box);
     const again = panel.querySelector('.form-done__again');
 
+    const len = path.getTotalLength();
+    const sw = parseFloat(getComputedStyle(path).strokeWidth) || 20;
+    const cover = Math.hypot(w, h) * 2.2; // abbastanza spesso da riempire tutto il modulo
+
+    // "Invia un'altra richiesta": tutto al contrario. Il filo torna sottile e ripercorre la strada all'indietro.
     const close = () => {
       const done = () => {
         box.remove();
@@ -549,9 +552,13 @@
       };
       if (reduced) return done();
       gsap.timeline({ onComplete: done })
-        .to(panel.children, { opacity: 0, y: -10, duration: 0.25, stagger: 0.04 })
-        .to(panel, { clipPath: `circle(0px at ${knot.x}px ${knot.y}px)`, duration: 0.6, ease: 'power3.inOut' }, '-=0.05')
-        .to(parts, { opacity: 1, duration: 0.3 }, '-=0.2');
+        .to(panel.children, { opacity: 0, y: -10, duration: 0.25, stagger: 0.04, ease: 'power2.in' })
+        .set(svg, { opacity: 1 })
+        .set(panel, { opacity: 0 })
+        .set(parts, { opacity: 0.18 })
+        .to(path, { strokeWidth: sw, duration: 0.7, ease: 'power3.inOut' })
+        .to(path, { strokeDashoffset: len, duration: 1.1, ease: 'power2.inOut' }, '-=0.1')
+        .to(parts, { opacity: 1, duration: 0.4, ease: 'power1.out' }, '-=0.3');
     };
     again.addEventListener('click', close);
 
@@ -561,17 +568,18 @@
       again.focus({ preventScroll: true });
       return;
     }
-    const len = path.getTotalLength();
     gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-    gsap.set(panel, { clipPath: `circle(0px at ${knot.x}px ${knot.y}px)` });
+    gsap.set(panel, { opacity: 0 });
     gsap.set(panel.children, { opacity: 0, y: 18 });
     gsap.timeline({ onComplete: () => again.focus({ preventScroll: true }) })
       .to(parts, { opacity: 0.18, duration: 0.35, ease: 'power1.out' })
       .to(path, { strokeDashoffset: 0, duration: 1.25, ease: 'power2.inOut' }, '-=0.1')
-      .to(panel, { clipPath: `circle(${R}px at ${knot.x}px ${knot.y}px)`, duration: 0.85, ease: 'power3.inOut' }, '-=0.45')
-      .to(svg, { opacity: 0, duration: 0.25 }, '-=0.55')
+      // il filo si ingrossa fino a riempire il modulo
+      .to(path, { strokeWidth: cover, duration: 0.75, ease: 'power3.in' }, '-=0.1')
+      .set(panel, { opacity: 1 })
+      .set(svg, { opacity: 0 })
       .set(parts, { opacity: 0 })
-      .to(panel.children, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' }, '-=0.3');
+      .to(panel.children, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
   }
 
   /* Settori: su telefono le card scorrono in orizzontale (carosello nativo) */
