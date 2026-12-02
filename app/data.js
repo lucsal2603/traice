@@ -2,7 +2,7 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202w';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202x';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD', logo: 'openai.svg' },

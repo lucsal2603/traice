@@ -1,8 +1,8 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
-import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202w';
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202x';
 import { renderGeo } from './geo.js';
-import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202w';
+import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202x';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -492,7 +492,6 @@ async function renderLeads() {
       <div class="panel-head"><h2>Zone di Milano</h2>${zs.unzoned.length ? `<button class="btn btn--ghost btn--small" type="button" data-zone="senza">${zs.unzoned.length} di Milano senza zona</button>` : ''}</div>
       <div class="zones-stage" data-zones-stage>
         <div class="zones-layout" data-zones-layout>
-          <figure class="zones-map">${zoneMap(null, zs.rows, true)}<figcaption>Milano, i nove Municipi</figcaption></figure>
           <div class="zones">${zs.rows.map((z) => `<button type="button" class="zone${z.total ? '' : ' zone--empty'}" data-zone="${z.id}" aria-haspopup="true">
             <span class="zone__n">${z.id}</span><span class="zone__name">${esc(z.label)}</span><span class="zone__area">${esc(z.area)}</span>
             <span class="zone__nums"><b>${z.total}</b> ${z.total === 1 ? 'azienda' : 'aziende'} · ${z.contacted} contattate · ${z.replies} risposte${z.clients ? ` · <strong>${z.clients} clienti</strong>` : ''}</span>
@@ -500,7 +499,7 @@ async function renderLeads() {
         </div>
         <div class="zone-sheet" data-zone-sheet hidden></div>
       </div>
-      <p class="foot muted">Le aziende di Milano città, raggruppate per Municipio (dall'indirizzo). Clicca una zona, sulla mappa o nei riquadri, per aprirla.</p>
+      <p class="foot muted">Le aziende di Milano città, raggruppate per Municipio (dall'indirizzo). Clicca una zona per aprirla.</p>
     </section>
     <section class="panel">
       <div class="panel-head"><h2>Aziende${v.zone ? ` <span class="zone-tag">${v.zone === 'senza' ? 'Milano senza zona' : `Municipio ${esc(v.zone)}`}<button type="button" data-zone-off aria-label="Togli il filtro della zona">×</button></span>` : ''}</h2>${due.length ? `<button class="btn btn--ghost btn--small" type="button" data-due>${due.length} da richiamare</button>` : ''}</div>
@@ -534,11 +533,6 @@ async function renderLeads() {
     const card = main().querySelector(`.zone[data-zone="${b.dataset.zone}"]`);
     openZone(Number(b.dataset.zone), card, leads);
   }));
-  main().querySelectorAll('[data-map-zone]').forEach((g) => {
-    const go = () => openZone(Number(g.dataset.mapZone), main().querySelector(`.zone[data-zone="${g.dataset.mapZone}"]`), leads);
-    g.addEventListener('click', go);
-    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
   if (leadsView.openZone) openZone(leadsView.openZone, null, leads, { instant: true });
   const zoneOff = $('[data-zone-off]');
   if (zoneOff) zoneOff.addEventListener('click', () => { leadsView.zone = ''; rerender(); });
@@ -570,31 +564,7 @@ async function renderLeads() {
   });
 }
 
-/* ---------------- Zone di Milano: la mappa e la zona aperta ---------------- */
-/* Mappa schematica dei Municipi: l'1 al centro, gli altri otto intorno come sono davvero
-   (il 9 a nord, poi in senso orario 2 nord-est, 3 est, 4 sud-est, 5 sud, 6 sud-ovest, 7 ovest, 8 nord-ovest). */
-const ZONE_ANGLE = { 9: 0, 2: 45, 3: 90, 4: 135, 5: 180, 6: 225, 7: 270, 8: 315 };
-const polar = (r, deg) => { const a = ((deg - 90) * Math.PI) / 180; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
-function sectorPath(id, gap = 2.2) {
-  if (id === 1) return 'M100,64a36,36 0 1,1 -0.01,0z';
-  const c = ZONE_ANGLE[id]; const a0 = c - 22.5 + gap; const a1 = c + 22.5 - gap; const r0 = 41; const r1 = 94;
-  const f = (n) => n.toFixed(2);
-  const [x0, y0] = polar(r1, a0); const [x1, y1] = polar(r1, a1); const [x2, y2] = polar(r0, a1); const [x3, y3] = polar(r0, a0);
-  return `M${f(x0)},${f(y0)}A${r1},${r1} 0 0,1 ${f(x1)},${f(y1)}L${f(x2)},${f(y2)}A${r0},${r0} 0 0,0 ${f(x3)},${f(y3)}Z`;
-}
-function zoneMap(selected, rows, interactive) {
-  const byId = Object.fromEntries((rows || []).map((r) => [r.id, r]));
-  return `<svg class="zmap${selected ? ' zmap--one' : ''}" viewBox="0 0 200 200" role="img" aria-label="Mappa dei Municipi di Milano${selected ? `, Municipio ${selected}` : ''}">
-    <circle class="zmap__ring" cx="100" cy="100" r="98"/>
-    ${MILANO_ZONES.map((z) => {
-      const [lx, ly] = z.id === 1 ? [100, 100] : polar(67.5, ZONE_ANGLE[z.id]);
-      const n = byId[z.id]?.total || 0;
-      const cls = `zmap__z${z.id === selected ? ' is-on' : ''}${n ? ' has' : ''}`;
-      return `<g class="${cls}" data-z="${z.id}"${interactive ? ` data-map-zone="${z.id}" tabindex="0" role="button" aria-label="${esc(z.label)}: ${n} ${n === 1 ? 'azienda' : 'aziende'}"` : ''}><path d="${sectorPath(z.id)}"/><text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}">${z.id}</text></g>`;
-    }).join('')}
-  </svg>`;
-}
-
+/* ---------------- Zone di Milano: la zona aperta ---------------- */
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOut = 'cubic-bezier(.16, 1, .3, 1)';
 const easeInOut = 'cubic-bezier(.76, 0, .24, 1)';
@@ -621,7 +591,6 @@ function openZone(id, card, leads, { instant = false } = {}) {
     </div>
     <div class="zsheet__body">
       <aside class="zsheet__side">
-        <div class="zsheet__map" data-rise>${zoneMap(id, rows, false)}</div>
         <dl class="zsheet__stats" data-rise>
           <div><dt>Aziende</dt><dd data-count="${stats.total}">0</dd></div>
           <div><dt>Contattate</dt><dd data-count="${stats.contacted}">0</dd></div>
@@ -690,8 +659,6 @@ function openZone(id, card, leads, { instant = false } = {}) {
   sheet.querySelectorAll('[data-rise]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 340 + i * 55, easing: easeOut, fill: 'backwards' }));
   const n = $('.zsheet__n', sheet);
   n.animate([{ transform: 'translateY(40%) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: 260, easing: 'cubic-bezier(.3, 1.5, .5, 1)', fill: 'backwards' });
-  const on = $('.zmap__z.is-on path', sheet);
-  if (on) on.animate([{ fill: 'transparent' }, { fill: 'transparent', offset: 0.4 }, {}], { duration: 900, delay: 400, easing: easeOut, fill: 'backwards' });
   const pin = $('.zempty__pin', sheet);
   if (pin) {
     pin.animate([{ transform: 'translateY(-70px)', opacity: 0 }, { transform: 'translateY(4px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 900, delay: 520, easing: 'cubic-bezier(.3, 1.4, .5, 1)', fill: 'backwards' });

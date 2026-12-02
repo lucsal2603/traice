@@ -346,24 +346,8 @@ select.lstatus--non-interessata { border-color: var(--line); color: var(--soft);
 
 /* zone: mappa, riquadri e zona aperta */
 .zones-stage { position: relative; }
-.zones-layout { display: grid; grid-template-columns: minmax(200px, 270px) 1fr; gap: 22px; align-items: start; transform-origin: 50% 30%; }
+.zones-layout { transform-origin: 50% 30%; }
 .zones-layout.is-under { position: absolute; inset: 0 0 auto 0; pointer-events: none; }
-.zones-map { margin: 0; }
-.zones-map figcaption { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--soft); text-align: center; }
-.zmap { display: block; width: 100%; height: auto; overflow: visible; }
-.zmap__ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
-.zmap path { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; transition: fill .3s; }
-.zmap text { font-size: 17px; font-weight: 850; font-stretch: 62%; text-anchor: middle; fill: var(--soft); pointer-events: none; transition: fill .3s; }
-.zmap .has path { fill: var(--blue-soft); }
-.zmap .has text { fill: var(--blue); }
-.zmap [data-map-zone] { cursor: pointer; outline: none; }
-.zmap [data-map-zone] path { transition: fill .3s, transform .5s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center; }
-@media (hover: hover) { .zmap [data-map-zone]:hover path { fill: var(--blue); transform: scale(1.04); } .zmap [data-map-zone]:hover text { fill: var(--cream); } }
-.zmap [data-map-zone]:focus-visible path { stroke: var(--blue); stroke-width: 3; }
-.zmap--one path { fill: transparent; stroke: var(--line); }
-.zmap--one text { fill: var(--line); }
-.zmap--one .is-on path { fill: var(--blue); stroke: var(--blue); }
-.zmap--one .is-on text { fill: var(--cream); }
 
 .zone-sheet { position: relative; background: var(--ink); color: var(--cream); border-radius: 26px; padding: clamp(20px, 3vw, 34px); overflow: hidden; }
 .zone-sheet::before { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 70, 253, .55), transparent 70%); pointer-events: none; }
@@ -378,12 +362,7 @@ select.lstatus--non-interessata { border-color: var(--line); color: var(--soft);
 @media (hover: hover) { .zsheet__close:hover { background: var(--cream); color: var(--ink); transform: rotate(90deg); } }
 .zsheet__close:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .zsheet__body { position: relative; display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: clamp(20px, 3vw, 40px); margin-top: clamp(22px, 3vw, 34px); }
-.zsheet__map .zmap--one path { stroke: rgba(250, 246, 238, .22); }
-.zsheet__map .zmap--one text { fill: rgba(250, 246, 238, .3); }
-.zsheet__map .zmap--one .is-on path { fill: var(--blue); stroke: var(--blue); }
-.zsheet__map .zmap--one .is-on text { fill: var(--cream); }
-.zsheet__map .zmap__ring { stroke: rgba(250, 246, 238, .2); }
-.zsheet__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(250, 246, 238, .2); }
+.zsheet__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
 .zsheet__stats dt { font-size: 12px; font-weight: 700; color: rgba(250, 246, 238, .6); }
 .zsheet__stats dd { margin: 0; font-size: 38px; font-weight: 850; font-stretch: 62%; line-height: 1; font-variant-numeric: tabular-nums; }
 .zsheet__quartieri { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
@@ -416,19 +395,13 @@ select.lstatus--non-interessata { border-color: var(--line); color: var(--soft);
 .zempty p { max-width: 46ch; font-size: 15.5px; color: rgba(250, 246, 238, .75); }
 .zempty .btn { margin-top: 8px; background: var(--blue); border-color: var(--blue); color: var(--cream); }
 @media (max-width: 860px) {
-  .zones-layout { grid-template-columns: 1fr; }
-  .zones-map { width: min(260px, 70%); margin: 0 auto; }
   .zsheet__body { grid-template-columns: 1fr; }
-  .zsheet__map { width: min(220px, 60%); margin: 0 auto; }
 }
 @media (max-width: 560px) {
   .zsheet__title { flex-direction: column; align-items: flex-start; gap: 8px; }
   .zsheet__n { font-size: 96px; }
 }
 .zones-stage { scroll-margin-top: 96px; }
-.zsheet__map .zmap--one .has path { fill: rgba(61, 107, 255, .28); }
-.zsheet__map .zmap--one .has text { fill: rgba(250, 246, 238, .8); }
-.zsheet__map .zmap--one .is-on path { fill: var(--blue); }
 .zempty { align-content: center; min-height: 100%; }
 .zempty__pin circle { fill: var(--blue); stroke: none; }
 .zempty > * { margin: 0; }
@@ -459,8 +432,6 @@ select.lstatus--analisi-fatta, select.lstatus--cliente { background-image: url("
 .status--attivo, .status-wrap--attivo::after, .visits__contacts, select.lstatus--analisi-fatta, select.lstatus--cliente,
 .zone-tag, .lpill--analisi-fatta, .lpill--cliente, .zempty .btn,
 .head-actions .btn:not(.btn--ghost), .login .btn, dialog .btn[value="salva"], .geo-actions .btn:first-child { color: var(--white); }
-@media (hover: hover) { .zmap [data-map-zone]:hover text { fill: var(--white); } }
-.zmap--one .is-on text, .zsheet__map .zmap--one .is-on text { fill: var(--white); }
 
 /* pannelli neri dentro la pagina nera: un gradino più chiari, con il bordo */
 .snippet, .geo-out pre { background: var(--surface-2); border: 1px solid var(--line); }
@@ -476,9 +447,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .zone, .chip { background: transparent; }
 .zone--empty { border-color: var(--line); }
 .zone--empty .zone__n { color: #34383F; }
-.zmap path { fill: var(--surface-2); }
-.zmap text { fill: var(--soft); }
-.zmap--one path { fill: transparent; }
 
 /* i loghi neri delle AI (ChatGPT e Grok) diventano chiari */
 img.ai-logo[src$="openai.svg"], img.ai-logo[src$="grok.svg"] { filter: invert(1); }
