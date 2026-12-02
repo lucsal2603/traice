@@ -373,7 +373,9 @@
         .fromTo(nxt, { yPercent: 105, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 0.9, ease: 'expo.out' }, 0.55)
         .to(rot, { width: widthOf(nxt), duration: 0.9, ease: 'expo.inOut' }, 0.25);
     };
-    setInterval(next, 2400);
+    // Il ritmo segue le animazioni: quando la scheda è in secondo piano si ferma, invece di accumulare cambi
+    const loop = () => { if (!document.hidden) next(); gsap.delayedCall(2.4, loop); };
+    gsap.delayedCall(2.4, loop);
     window.addEventListener('resize', () => gsap.set(rot, { width: widthOf(items[i]) }));
   }
 
