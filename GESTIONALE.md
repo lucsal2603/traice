@@ -81,6 +81,27 @@ Ogni analisi gratuita (`monitor/prospect.mjs --resoconto`) e ogni resoconto di u
 
 **Ogni controllo resta salvato** (Luca, 2/12/2026: «ogni volta che facciamo un controllo, il controllo di prima si salvi così da poter fare dei paragoni»): niente si sovrascrive. Se nello stesso giorno arrivano AI che quel controllo non aveva (es. ChatGPT fatto a parte), lo completano; se rispondono di nuovo AI già controllate, è un controllo nuovo e il precedente resta. Nella scheda del cliente il riquadro «Controlli a confronto» mette gli ultimi 8 uno accanto all'altro (AI per AI, totale, punti rispetto al precedente) e dice cosa è cambiato fra gli ultimi due: domande in cui ora vi nominano, in cui non vi nominano più, posizioni cambiate. Anche lo storico dei clienti (`clienti/<id>/storico/`) tiene tutto: un secondo resoconto della stessa AI nello stesso giorno va in `<data>-<ai>-2.json`. Per le analisi gratuite ogni controllo nuovo fa una pagina nuova che cita la precedente; per completare la stessa pagina (stesso link) si usa `--pagina=<file>.html`. La chiave segreta di Supabase la mette la rete della sessione di Claude (segreto dell'ambiente per `qpqiiqpkfgqnlagehfvc.supabase.co`, header `apikey`); altrove `SUPABASE_SERVICE_ROLE_KEY`. Nelle sessioni di Claude i comandi si lanciano con `NODE_USE_ENV_PROXY=1` davanti (es. `NODE_USE_ENV_PROXY=1 node monitor/grok.mjs importa animorio r.txt`): senza, il fetch di Node non passa dalla rete che aggiunge la chiave e il database risponde 401. `TRAICE_GESTIONALE=0` lo spegne (i test lo usano). Il database deve avere la migrazione `supabase/migrations/002_tutte_le_ai.sql` (risultati di tutte e 8 le AI). Il gestionale mostra per ogni cliente solo le AI che hanno risposte.
 
+## Contatti: le aziende a cui scriviamo (dal 2/12/2026)
+
+La pagina **Contatti** del gestionale (`#/contatti`) è il CRM: tutte le aziende a cui scriviamo, divise nei sei settori su cui lavoriamo (cliniche dentistiche, studi legali specializzati, cliniche estetiche, agenzie immobiliari premium, aziende industriali B2B, hotel boutique e resort; "Altro" per i primi contatti fuori da questi).
+
+- **Gli stati, in fila:** da contattare, contattata, ha risposto, interessata, analisi fatta, cliente, non interessata. Si cambiano con un clic dalla tabella; ogni cambio va nel diario dell'azienda.
+- **Per settore:** quante aziende, contattate, risposte, tasso di risposta, interessate, clienti. Dice su quale settore insistere.
+- **Da richiamare:** contattate da almeno 5 giorni, senza risposta e senza richiamo.
+- **Diventa cliente** (nella scheda dell'azienda) crea il cliente in prova, con settore, città e sito, e lo collega: da lì si lavora nella parte Clienti.
+- Una sola riga per sito e per email: il database rifiuta i doppioni, così nessuna azienda riceve due volte la prima email.
+
+La chat che manda le email usa il comando `monitor/contatti.mjs` (sempre con `NODE_USE_ENV_PROXY=1` davanti):
+
+```
+node monitor/contatti.mjs cerca info@studio.it               # c'è già? prima di scrivere
+node monitor/contatti.mjs inviata --email=info@studio.it --oggetto="..." --nome="Studio X" --settore=dentisti --citta=Torino --sito=https://studio.it
+node monitor/contatti.mjs risposta --email=info@studio.it --testo="..." --stato=interessata
+node monitor/contatti.mjs riepilogo                          # i numeri per settore
+```
+
+Il database va aggiornato una volta con `supabase/migrations/003_contatti.sql` (SQL Editor > New query > incolla > Run). I dati delle aziende stanno solo nel database, mai nel repository (è pubblico).
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).
@@ -101,7 +122,8 @@ Ogni analisi gratuita (`monitor/prospect.mjs --resoconto`) e ogni resoconto di u
 - `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
 - `monitor/`: il programma di monitoraggio (`run.mjs`), le analisi gratuite (`prospect.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
 - `analisi/`: le pagine delle analisi gratuite e il loro elenco (`index.json`)
-- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso
+- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI) e `003_contatti.sql` (i contatti)
+- `app/leads.js` e `monitor/contatti.mjs`: i contatti (settori, stati, numeri) e il comando per segnarli
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
 - `.github/workflows/analisi.yml`: l'analisi gratuita, avviata a mano con i campi da compilare
 

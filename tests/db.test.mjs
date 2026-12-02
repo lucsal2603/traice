@@ -6,7 +6,8 @@ import { PGlite } from '@electric-sql/pglite';
 // Lo schema del gestionale gira in un PostgreSQL vero (PGlite), con un finto "auth" di Supabase
 const sql = readFileSync(new URL('../supabase/migrations/001_gestionale.sql', import.meta.url), 'utf8')
   .replace('create extension if not exists pgcrypto;', '')
-  + readFileSync(new URL('../supabase/migrations/002_tutte_le_ai.sql', import.meta.url), 'utf8');
+  + readFileSync(new URL('../supabase/migrations/002_tutte_le_ai.sql', import.meta.url), 'utf8')
+  + readFileSync(new URL('../supabase/migrations/003_contatti.sql', import.meta.url), 'utf8');
 
 test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   const db = new PGlite();
@@ -39,6 +40,21 @@ test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   assert.equal((await db.query('select count(*)::int as n from clients')).rows[0].n, 0);
   assert.equal((await db.query('select count(*)::int as n from results')).rows[0].n, 0);
   await assert.rejects(db.query(`insert into clients (name, slug) values ('Intruso', 'intruso')`));
+  await db.exec('reset role;');
+
+  // contatti: una sola riga per sito e per email (senza maiuscole), stati e settori controllati, diario, solo il team
+  const l = await db.query(`insert into leads (name, sector, domain, email) values ('Studio Bianchi', 'dentisti', 'studiobianchi.it', 'info@studiobianchi.it') returning id, status`);
+  assert.equal(l.rows[0].status, 'da contattare');
+  await assert.rejects(db.query(`insert into leads (name, domain) values ('Doppione', 'StudioBianchi.it')`));
+  await assert.rejects(db.query(`insert into leads (name, email) values ('Doppione', 'INFO@studiobianchi.it')`));
+  await assert.rejects(db.query(`insert into leads (name, sector) values ('X', 'pizzerie')`));
+  await assert.rejects(db.query(`insert into leads (name, status) values ('X', 'boh')`));
+  await db.query(`insert into lead_events (lead_id, kind, description) values ($1, 'email', 'Prima email')`, [l.rows[0].id]);
+  await db.exec(`set role authenticated; set test.jwt = '{"email":"estraneo@gmail.com"}';`);
+  assert.equal((await db.query('select count(*)::int as n from leads')).rows[0].n, 0);
+  await db.exec(`set test.jwt = '{"email":"socio@traice.it"}';`);
+  assert.equal((await db.query('select count(*)::int as n from lead_events')).rows[0].n, 1);
+  await db.query(`update leads set status = 'contattata' where id = $1`, [l.rows[0].id]);
   await db.exec('reset role;');
   await db.close();
 });

@@ -1,7 +1,8 @@
 /* TrAIce Gestionale: interfaccia.
-   Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202s';
+   Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202t';
 import { renderGeo } from './geo.js';
+import { SECTORS, SECTOR, STATUSES, domainOf, followupDue, sectorStats } from './leads.js?v=20261202t';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -430,6 +431,184 @@ async function renderProspects() {
   }));
 }
 
+/* ---------------- Contatti (CRM) ---------------- */
+const CLIENT_SECTOR = { dentisti: 'Sanità privata', estetica: 'Sanità privata', legali: 'Studi professionali', immobiliare: 'Real estate', industria: 'Industria e B2B', hotel: 'Hospitality', altro: 'Altro' };
+const slugOf = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+const todayIso = () => new Date().toISOString().slice(0, 10);
+const lstatusCls = (st) => `lstatus lstatus--${slugOf(st)}`;
+const leadStatusPicker = (l) => `<select class="${lstatusCls(l.status)}" data-lstatus="${esc(l.id)}" aria-label="Stato di ${esc(l.name)}">${STATUSES.map((x) => `<option value="${x}"${x === l.status ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select>`;
+let leadsView = { sector: 'tutti', status: '', q: '' };
+
+/** Cambia lo stato di un'azienda e lo segna nel diario (con le date di prima email e risposta, se mancano). */
+async function setLeadStatus(lead, next) {
+  const patch = { status: next };
+  if (next === 'contattata' && !lead.contacted_on) patch.contacted_on = todayIso();
+  if (['ha risposto', 'interessata', 'non interessata'].includes(next) && !lead.replied_on) patch.replied_on = todayIso();
+  await store.updateLead(lead.id, patch);
+  Object.assign(lead, patch);
+  await store.addLeadEvent({ lead_id: lead.id, kind: 'stato', description: `Stato: ${next}`, author: state.user?.email || null });
+}
+
+async function renderLeads() {
+  main().innerHTML = '<p class="muted">Caricamento dei contatti...</p>';
+  let leads;
+  try { leads = await store.leads(); } catch (err) {
+    main().innerHTML = `<section class="panel"><h2>Contatti non disponibili</h2><p class="muted">${esc(err.message)}. Se la tabella non c'è ancora, va eseguita nel database la migrazione supabase/migrations/003_contatti.sql.</p></section>`;
+    return;
+  }
+  state.leads = leads;
+  const { rows, total } = sectorStats(leads);
+  const due = leads.filter((l) => followupDue(l));
+  const v = leadsView;
+  const q = v.q.trim().toLowerCase();
+  const shown = leads.filter((l) => (v.sector === 'tutti' || l.sector === v.sector)
+    && (!v.status || (v.status === 'richiamo' ? followupDue(l) : l.status === v.status))
+    && (!q || [l.name, l.city, l.email, l.domain].some((x) => String(x || '').toLowerCase().includes(q))));
+  const count = (id) => leads.filter((l) => l.sector === id).length;
+  const chips = [{ id: 'tutti', label: 'Tutti' }, ...SECTORS.filter((s) => s.id !== 'altro' || count('altro'))];
+
+  main().innerHTML = `
+    <header class="page-head">
+      <div><h1>Contatti</h1><p class="muted">Le aziende a cui scriviamo, divise per settore: a chi abbiamo scritto, chi ha risposto, chi è diventato cliente.</p></div>
+      <button class="btn" type="button" data-new-lead>Nuova azienda</button>
+    </header>
+    <section class="kpis">
+      <div class="kpi"><p>Aziende in lista</p><strong>${total.total}</strong></div>
+      <div class="kpi"><p>Contattate</p><strong>${total.contacted}</strong></div>
+      <div class="kpi"><p>Hanno risposto</p><strong>${total.replies}</strong><span class="delta">${total.rate == null ? 'nessuna email ancora' : `${total.rate}% delle contattate`}</span></div>
+      <div class="kpi kpi--main"><p>Diventate clienti</p><strong>${total.clients}</strong><span class="delta">${total.interested} interessate in corso</span></div>
+    </section>
+    <section class="panel">
+      <h2>Per settore</h2>
+      <div class="table-wrap"><table class="table table--sectors">
+        <thead><tr><th>Settore</th><th class="num">Aziende</th><th class="num">Contattate</th><th class="num">Risposte</th><th class="num">Tasso di risposta</th><th class="num">Interessate</th><th class="num">Clienti</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr data-sector="${r.id}" tabindex="0"><td><a href="#/contatti">${esc(r.label)}</a></td><td class="num">${r.total}</td><td class="num">${r.contacted}</td><td class="num">${r.replies}</td><td class="num">${r.rate == null ? '<span class="muted">–</span>' : `<strong>${r.rate}%</strong>`}</td><td class="num">${r.interested}</td><td class="num">${r.clients ? `<strong class="blue">${r.clients}</strong>` : 0}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <p class="foot muted">Tasso di risposta: quante delle aziende contattate hanno risposto, anche con un no. Dice su quale settore conviene insistere.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Aziende</h2>${due.length ? `<button class="btn btn--ghost btn--small" type="button" data-due>${due.length} da richiamare</button>` : ''}</div>
+      <div class="chips" role="group" aria-label="Settore">${chips.map((c) => `<button type="button" class="chip${v.sector === c.id ? ' is-on' : ''}" data-chip="${c.id}">${esc(c.label)}<b>${c.id === 'tutti' ? leads.length : count(c.id)}</b></button>`).join('')}</div>
+      <div class="filters">
+        <label>Stato<select data-filter-status><option value="">Tutti gli stati</option>${STATUSES.map((x) => `<option value="${x}"${v.status === x ? ' selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}<option value="richiamo"${v.status === 'richiamo' ? ' selected' : ''}>Da richiamare</option></select></label>
+        <label>Cerca<input type="search" data-filter-q placeholder="Nome, città, email" value="${esc(v.q)}"></label>
+      </div>
+      <div class="table-wrap"><table class="table table--leads">
+        <thead><tr><th>Azienda</th><th>Settore</th><th>Email</th><th>Prima email</th><th>Stato</th></tr></thead>
+        <tbody>${shown.map((l) => `
+          <tr data-lead="${esc(l.id)}" tabindex="0">
+            <td><a href="#/contatti">${esc(l.name)}</a><small>${esc(l.city || '')}${l.domain ? ` · ${esc(l.domain)}` : ''}</small></td>
+            <td>${esc(SECTOR[l.sector]?.label || l.sector)}</td>
+            <td class="mail">${esc(l.email || '')}</td>
+            <td>${l.contacted_on ? esc(longDate(l.contacted_on)) : '<span class="muted">–</span>'}${followupDue(l) ? '<small class="due">da richiamare</small>' : ''}</td>
+            <td>${leadStatusPicker(l)}</td>
+          </tr>`).join('') || `<tr><td colspan="5" class="muted">${leads.length ? 'Nessuna azienda con questi filtri.' : 'Ancora nessuna azienda. Le aggiunge la chat delle email, o "Nuova azienda".'}</td></tr>`}
+        </tbody>
+      </table></div>
+    </section>`;
+
+  const rerender = () => renderLeads();
+  main().querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => { leadsView.sector = b.dataset.chip; rerender(); }));
+  main().querySelectorAll('tr[data-sector]').forEach((tr) => {
+    const go = (e) => { if (e) e.preventDefault(); leadsView.sector = tr.dataset.sector; rerender(); };
+    tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(e); });
+  });
+  $('[data-filter-status]').addEventListener('change', (e) => { leadsView.status = e.target.value; rerender(); });
+  const qi = $('[data-filter-q]');
+  qi.addEventListener('input', () => { leadsView.q = qi.value; clearTimeout(renderLeads.t); renderLeads.t = setTimeout(async () => { await renderLeads(); const n = $('[data-filter-q]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  const dueBtn = $('[data-due]');
+  if (dueBtn) dueBtn.addEventListener('click', () => { leadsView = { sector: 'tutti', status: 'richiamo', q: '' }; rerender(); });
+  $('[data-new-lead]').addEventListener('click', () => openLead(null));
+  main().querySelectorAll('tr[data-lead]').forEach((tr) => {
+    const open = (e) => { if (e) e.preventDefault(); openLead(leads.find((l) => l.id === tr.dataset.lead)); };
+    tr.addEventListener('click', (e) => { if (!e.target.closest('select')) open(e); });
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('select')) open(e); });
+  });
+  main().querySelectorAll('[data-lstatus]').forEach((sel) => {
+    sel.addEventListener('click', (e) => e.stopPropagation());
+    sel.addEventListener('keydown', (e) => e.stopPropagation());
+    sel.addEventListener('change', async () => {
+      const l = leads.find((x) => x.id === sel.dataset.lstatus);
+      const before = l.status;
+      sel.className = lstatusCls(sel.value);
+      try {
+        if (sel.value === 'cliente' && !l.client_id) { sel.value = before; sel.className = lstatusCls(before); openLead(l); toast('Per farla diventare cliente usa "Diventa cliente" nella scheda.'); return; }
+        await setLeadStatus(l, sel.value);
+        if (isDemo) demoNote(); else toast(`${l.name}: ${sel.value}.`);
+        rerender();
+      } catch (err) { sel.value = before; sel.className = lstatusCls(before); toast(`Non salvato: ${err.message}`); }
+    });
+  });
+}
+
+/** La scheda di un'azienda (o una nuova): dati, diario, nota, diventa cliente. */
+async function openLead(lead) {
+  let dlg = $('#lead-dialog');
+  if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'lead-dialog'; dlg.className = 'lead-dialog'; document.body.append(dlg); }
+  const l = lead || { name: '', sector: leadsView.sector !== 'tutti' ? leadsView.sector : 'dentisti', status: 'da contattare' };
+  const events = lead ? await store.leadEvents(lead.id).catch(() => []) : [];
+  dlg.innerHTML = `
+    <form class="stack-form" data-lead-form>
+      <div class="lead-head"><h2>${lead ? esc(lead.name) : 'Nuova azienda'}</h2><button class="btn btn--ghost btn--small" type="button" data-close>Chiudi</button></div>
+      <label>Nome dell'azienda<input name="name" required value="${esc(l.name || '')}"></label>
+      <div class="row">
+        <label>Settore<select name="sector">${SECTORS.map((x) => `<option value="${x.id}"${x.id === l.sector ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label>
+        <label>Città<input name="city" value="${esc(l.city || '')}"></label>
+      </div>
+      <div class="row">
+        <label>Sito<input name="website" type="url" placeholder="https://" value="${esc(l.website || '')}"></label>
+        <label>Email<input name="email" type="email" value="${esc(l.email || '')}"></label>
+        <label>Telefono<input name="phone" value="${esc(l.phone || '')}"></label>
+      </div>
+      <label>Note<textarea name="notes" rows="3">${esc(l.notes || '')}</textarea></label>
+      ${lead ? `<p class="small muted">Stato: <strong>${esc(lead.status)}</strong>${lead.contacted_on ? ` · prima email ${esc(longDate(lead.contacted_on))}` : ''}${lead.subject ? ` · oggetto «${esc(lead.subject)}»` : ''}${lead.replied_on ? ` · risposta ${esc(longDate(lead.replied_on))}` : ''}</p>` : ''}
+      <div class="actions">
+        ${lead && !lead.client_id ? '<button class="btn btn--ghost" type="button" data-convert>Diventa cliente</button>' : ''}
+        ${lead && lead.client_id ? '<button class="btn btn--ghost" type="button" data-to-client>Apri la scheda cliente</button>' : ''}
+        <button class="btn" value="salva">Salva</button>
+      </div>
+    </form>
+    ${lead ? `<section class="lead-diary">
+      <h3>Diario</h3>
+      <form class="inline-form" data-note><input name="text" placeholder="Aggiungi una nota (telefonata, risposta, appuntamento...)" required><button class="btn btn--small" type="submit">Aggiungi</button></form>
+      <ul class="timeline">${events.map((e) => `<li><time>${esc(longDate(e.at.slice(0, 10)))}</time><span class="kind">${esc(e.kind)}</span><p>${linkify(esc(e.description))}${e.author ? ` <span class="muted small">· ${esc(e.author)}</span>` : ''}</p></li>`).join('') || '<li class="muted">Ancora niente.</li>'}</ul>
+    </section>` : ''}`;
+  dlg.showModal();
+  $('[data-close]', dlg).onclick = () => dlg.close();
+  const form = $('[data-lead-form]', dlg);
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const row = { name: d.name.trim(), sector: d.sector, city: d.city.trim() || null, website: d.website.trim() || null, email: d.email.trim().toLowerCase() || null, phone: d.phone.trim() || null, notes: d.notes.trim() || null };
+    row.domain = domainOf(row.website) || domainOf(row.email);
+    try {
+      if (lead) await store.updateLead(lead.id, row);
+      else await store.addLead({ ...row, status: 'da contattare', added_by: state.user?.email || null });
+      dlg.close(); demoNote(); if (!isDemo) toast('Salvato.'); renderLeads();
+    } catch (err) { toast(`Non salvato: ${err.message}`); }
+  };
+  const note = $('[data-note]', dlg);
+  if (note) note.onsubmit = async (e) => {
+    e.preventDefault();
+    try { await store.addLeadEvent({ lead_id: lead.id, kind: 'nota', description: note.elements.text.value.trim(), author: state.user?.email || null }); openLead(lead); } catch (err) { toast(`Non salvato: ${err.message}`); }
+  };
+  const conv = $('[data-convert]', dlg);
+  if (conv) conv.onclick = async () => {
+    const base = slugOf(lead.name) || 'cliente';
+    const taken = new Set(state.clients.map((c) => c.slug));
+    let slug = base; for (let i = 2; taken.has(slug); i++) slug = `${base.slice(0, 60)}-${i}`;
+    try {
+      const c = await store.addClient({ name: lead.name, slug, website: lead.website || null, sector: CLIENT_SECTOR[lead.sector] || 'Altro', city: lead.city || null, status: 'prova', brand_names: [lead.name] });
+      await store.updateLead(lead.id, { status: 'cliente', client_id: c.id });
+      await store.addLeadEvent({ lead_id: lead.id, kind: 'stato', description: 'Diventata cliente (in prova)', author: state.user?.email || null });
+      state.clients = await store.clients();
+      dlg.close(); demoNote(); location.hash = `#/cliente/${slug}`;
+    } catch (err) { toast(`Non salvato: ${err.message}`); }
+  };
+  const toClient = $('[data-to-client]', dlg);
+  if (toClient) toClient.onclick = () => { const c = state.clients.find((x) => x.id === lead.client_id); dlg.close(); if (c) location.hash = `#/cliente/${c.slug}`; };
+}
+
 /* ---------------- Nuovo cliente ---------------- */
 function openNewClient() {
   const dlg = $('#new-client');
@@ -479,13 +658,16 @@ async function loadData() {
 
 function route() {
   window.scrollTo(0, 0);
-  const onAnalisi = location.hash.startsWith('#/analisi');
+  const page = location.hash.startsWith('#/analisi') ? '#/analisi' : location.hash.startsWith('#/contatti') ? '#/contatti' : '#/';
   document.querySelectorAll('.topnav a').forEach((a) => {
-    const on = a.getAttribute('href') === '#/analisi' ? onAnalisi : !onAnalisi;
+    const on = a.getAttribute('href') === page;
     a.classList.toggle('is-on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  if (location.hash.startsWith('#/analisi')) { renderProspects(); return; }
+  const open = $('#lead-dialog');
+  if (open && open.open) open.close();
+  if (page === '#/analisi') { renderProspects(); return; }
+  if (page === '#/contatti') { renderLeads(); return; }
   const g = location.hash.match(/^#\/cliente\/([a-z0-9-]+)\/geo$/);
   if (g) {
     const c = state.clients.find((x) => x.slug === g[1]);
