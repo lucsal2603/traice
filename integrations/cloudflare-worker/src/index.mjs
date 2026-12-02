@@ -4,13 +4,13 @@
    la pagina arrivi a chiunque: visitatori e robot delle AI vedono la stessa pagina,
    anche quelli che non eseguono JavaScript (ChatGPT, Perplexity, Claude).
    Serve anche /llms.txt se la configurazione lo prevede, e conta i robot delle AI che leggono il sito
-   (GPTBot, ClaudeBot, PerplexityBot...) se la configurazione ha il campo "beacon".
+   (GPTBot, ClaudeBot, PerplexityBot...) e li manda al database di TrAIce.
 
    Variabili d'ambiente:
      TRAICE_SITE        id del cliente, es. "hotel-demo"
      TRAICE_CONFIG_URL  (facoltativa) URL della configurazione; "{site}" viene sostituito
    Se la configurazione non si carica, il sito passa invariato. */
-import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, metaAttr, escapeHtml, normalizePath, aiBot, aiSource } from '../../../tag/src/core.mjs';
+import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, metaAttr, escapeHtml, normalizePath, aiBot, aiSource, beaconUrl } from '../../../tag/src/core.mjs';
 
 const DEFAULT_CONFIG_URL = 'https://traice.it/tag/sites/{site}.json';
 const POSITIONS = { beforebegin: 'before', afterbegin: 'prepend', beforeend: 'append', afterend: 'after' };
@@ -86,9 +86,10 @@ export default {
     // Robot delle AI (ChatGPT, Claude, Perplexity...): non eseguono JavaScript, quindi li conta il worker.
     // Si segnala ogni pagina che leggono, anche robots.txt e llms.txt; la risposta non aspetta l'invio.
     const beacon = (source, kind) => {
-      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon)) return;
+      const to = beaconUrl(cfg);
+      if (!to) return;
       const body = JSON.stringify({ site: env.TRAICE_SITE, source, kind, path: url.pathname, t: Date.now() });
-      const send = fetch(cfg.beacon, { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
+      const send = fetch(to, { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
       if (ctx && ctx.waitUntil) ctx.waitUntil(send);
     };
     const bot = aiBot(request.headers.get('user-agent'));

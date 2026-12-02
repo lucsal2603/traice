@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202h';
+import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202j';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 

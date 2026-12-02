@@ -1,5 +1,10 @@
 // tag/src/core.mjs
 var VERSION = "1.0.0";
+var DEFAULT_BEACON = "https://qpqiiqpkfgqnlagehfvc.supabase.co/functions/v1/ai-visit";
+function beaconUrl(cfg) {
+  if (!cfg || cfg.beacon === false) return null;
+  return typeof cfg.beacon === "string" && /^https:\/\//.test(cfg.beacon) ? cfg.beacon : DEFAULT_BEACON;
+}
 function normalizePath(p) {
   let path = String(p || "/").split("#")[0].split("?")[0];
   if (!path.startsWith("/")) path = "/" + path;
@@ -281,9 +286,10 @@ var index_default = {
     const cfg = await loadConfig(env);
     if (!cfg || !domainAllowed(cfg, url.hostname)) return fetch(request);
     const beacon = (source, kind) => {
-      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon)) return;
+      const to = beaconUrl(cfg);
+      if (!to) return;
       const body = JSON.stringify({ site: env.TRAICE_SITE, source, kind, path: url.pathname, t: Date.now() });
-      const send = fetch(cfg.beacon, { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {
+      const send = fetch(to, { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {
       });
       if (ctx && ctx.waitUntil) ctx.waitUntil(send);
     };

@@ -6,7 +6,7 @@
    (JSON-LD), blocchi di testo e FAQ. Ogni elemento inserito ha un id "data-traice":
    se il worker o il plugin WordPress l'hanno già messo nell'HTML, il tag lo aggiorna
    invece di duplicarlo. Se qualcosa va storto non tocca nulla: il sito resta com'era. */
-import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource, metaAttr, normalizePath } from './core.mjs';
+import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource, metaAttr, normalizePath, beaconUrl } from './core.mjs';
 
 (function () {
   const script = document.currentScript || document.querySelector('script[data-site][src*="traice"]');
@@ -108,8 +108,9 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
   const AI_KEY = 'traice:ai';
   function trackAiReferral(cfg) {
     const send = (kind, source, path) => {
-      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon) || !navigator.sendBeacon) return;
-      navigator.sendBeacon(cfg.beacon, JSON.stringify({ site, source, kind, path: path || location.pathname, t: Date.now() }));
+      const url = beaconUrl(cfg);
+      if (!url || !navigator.sendBeacon) return;
+      navigator.sendBeacon(url, JSON.stringify({ site, source, kind, path: path || location.pathname, t: Date.now() }));
     };
     let source = aiSource(document.referrer, location.href);
     if (source) {

@@ -4,6 +4,14 @@
 
 export const VERSION = '1.0.0';
 
+// Dove arrivano visite, contatti e robot delle AI: la funzione ai-visit del progetto Supabase di TrAIce.
+// Vale per tutti i siti senza configurarla; una configurazione può indicarne un'altra, o "beacon": false per spegnerla.
+export const DEFAULT_BEACON = 'https://qpqiiqpkfgqnlagehfvc.supabase.co/functions/v1/ai-visit';
+export function beaconUrl(cfg) {
+  if (!cfg || cfg.beacon === false) return null;
+  return typeof cfg.beacon === 'string' && /^https:\/\//.test(cfg.beacon) ? cfg.beacon : DEFAULT_BEACON;
+}
+
 /** Percorso normalizzato: sempre con "/" iniziale, senza "/" finale (tranne la home), senza query. */
 export function normalizePath(p) {
   let path = String(p || '/').split('#')[0].split('?')[0];
