@@ -98,7 +98,17 @@ function buildDemo() {
       for (let k = 0; k < n; k++) {
         let x = R(); let src = 'chatgpt';
         for (const [id, w] of mix) { if (x < w) { src = id; break; } x -= w; }
-        visits.push({ site: c.slug, source: src, path: '/', visited_at: day(off).toISOString() });
+        visits.push({ site: c.slug, source: src, kind: 'visita', path: '/', visited_at: day(off).toISOString() });
+        if (R() < 0.12) visits.push({ site: c.slug, source: src, kind: 'contatto', path: `/contatti#${['telefono', 'email', 'modulo', 'whatsapp'][Math.floor(R() * 4)]}`, visited_at: day(off).toISOString() });
+      }
+      // robot delle AI che leggono il sito (contati dal worker)
+      const botMix = [['chatgpt', 'utente', 0.3], ['chatgpt', 'ricerca', 0.15], ['claude', 'ricerca', 0.12], ['perplexity', 'utente', 0.12], ['chatgpt', 'addestramento', 0.1], ['claude', 'addestramento', 0.08], ['meta', 'addestramento', 0.07], ['mistral', 'utente', 0.06]];
+      const paths = ['/', '/llms.txt', '/camere', '/contatti', '/robots.txt', '/servizi'];
+      const nb = Math.round(R() * scale * 2.2 * (0.4 + t));
+      for (let k = 0; k < nb; k++) {
+        let x = R(); let b = botMix[0];
+        for (const m of botMix) { if (x < m[2]) { b = m; break; } x -= m[2]; }
+        visits.push({ site: c.slug, source: b[0], kind: b[1], path: paths[Math.floor(R() * paths.length)], visited_at: day(off).toISOString() });
       }
     }
   });
@@ -162,7 +172,7 @@ async function supabaseStore() {
       ]);
       return { prompts: must(prompts), competitors: must(competitors), interventions: must(interventions) };
     },
-    async aiVisits(site, sinceIso) { return must(await sb.from('ai_visits').select('source,path,visited_at').eq('site', site).gte('visited_at', sinceIso).limit(5000)); },
+    async aiVisits(site, sinceIso) { return must(await sb.from('ai_visits').select('source,kind,path,visited_at').eq('site', site).gte('visited_at', sinceIso).limit(5000)); },
     async latestAnswers(clientId, limit = 12) {
       return must(await sb.from('results').select('*').eq('client_id', clientId).is('error', null).order('asked_at', { ascending: false }).limit(limit));
     },

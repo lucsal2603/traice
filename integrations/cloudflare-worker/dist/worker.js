@@ -117,6 +117,86 @@ function sanitizeHtml(input) {
   while (open.length) out += `</${open.pop()}>`;
   return out;
 }
+var AI_HOSTS = [
+  ["chatgpt", ["chatgpt.com", "chat.openai.com"]],
+  ["perplexity", ["perplexity.ai"]],
+  ["gemini", ["gemini.google.com", "bard.google.com", "aistudio.google.com", "notebooklm.google.com"]],
+  ["copilot", ["copilot.microsoft.com", "copilot.cloud.microsoft", "m365.cloud.microsoft"]],
+  ["claude", ["claude.ai"]],
+  ["deepseek", ["chat.deepseek.com"]],
+  ["grok", ["grok.com", "x.ai"]],
+  ["mistral", ["chat.mistral.ai"]],
+  ["meta", ["meta.ai"]]
+];
+var AI_UTM = [
+  ["chatgpt", /chatgpt|openai/],
+  ["perplexity", /perplexity/],
+  ["gemini", /gemini|bard/],
+  ["copilot", /copilot/],
+  ["claude", /claude|anthropic/],
+  ["deepseek", /deepseek/],
+  ["grok", /grok|x\.ai/],
+  ["mistral", /mistral|le ?chat/],
+  ["meta", /meta\.ai/]
+];
+function hostOf(url) {
+  try {
+    return new URL(String(url)).hostname.toLowerCase().replace(/^www\./, "");
+  } catch (e) {
+    return "";
+  }
+}
+var onHost = (host, domains) => domains.some((d) => host === d || host.endsWith("." + d));
+function aiSource(referrer, href) {
+  const host = hostOf(referrer);
+  if (host) {
+    if (host === "bing.com" && /\/chat|copilot/i.test(String(referrer))) return "copilot";
+    if (host === "x.com" && /\/i\/grok/i.test(String(referrer))) return "grok";
+    const hit = AI_HOSTS.find(([, ds]) => onHost(host, ds));
+    if (hit) return hit[0];
+  }
+  let utm = "";
+  try {
+    utm = (new URL(String(href)).searchParams.get("utm_source") || "").toLowerCase();
+  } catch (e) {
+  }
+  if (!utm) return null;
+  const u = AI_UTM.find(([, re]) => re.test(utm));
+  return u ? u[0] : null;
+}
+var AI_BOTS = [
+  [/ChatGPT-User/i, "chatgpt", "utente"],
+  [/OAI-SearchBot/i, "chatgpt", "ricerca"],
+  [/GPTBot/i, "chatgpt", "addestramento"],
+  [/Claude-User/i, "claude", "utente"],
+  [/Claude-SearchBot/i, "claude", "ricerca"],
+  [/ClaudeBot|Claude-Web|anthropic-ai/i, "claude", "addestramento"],
+  [/Perplexity-User/i, "perplexity", "utente"],
+  [/PerplexityBot/i, "perplexity", "ricerca"],
+  [/Gemini-Deep-Research|Google-NotebookLM|GoogleAgent/i, "gemini", "utente"],
+  [/Google-CloudVertexBot/i, "gemini", "ricerca"],
+  [/MistralAI-User/i, "mistral", "utente"],
+  [/MistralAI/i, "mistral", "ricerca"],
+  [/DeepSeek/i, "deepseek", "ricerca"],
+  [/Grok|xAI-/i, "grok", "ricerca"],
+  [/Copilot/i, "copilot", "utente"],
+  [/meta-externalfetcher/i, "meta", "utente"],
+  [/meta-externalagent|FacebookBot/i, "meta", "addestramento"],
+  [/Applebot-Extended/i, "apple", "addestramento"],
+  [/Bytespider/i, "bytedance", "addestramento"],
+  [/CCBot/i, "commoncrawl", "addestramento"],
+  [/DuckAssistBot/i, "duckduckgo", "utente"],
+  [/YouBot/i, "you", "ricerca"],
+  [/cohere-ai|cohere-training/i, "cohere", "addestramento"],
+  [/AI2Bot/i, "ai2", "addestramento"],
+  [/Amazonbot/i, "amazon", "ricerca"]
+];
+function aiBot(userAgent) {
+  const ua = String(userAgent || "");
+  if (!ua) return null;
+  const hit = AI_BOTS.find(([re]) => re.test(ua));
+  return hit ? { source: hit[1], kind: hit[2] } : null;
+}
 function metaAttr(key) {
   return /^(og|article|product|profile|book):/.test(key) ? "property" : "name";
 }
@@ -200,6 +280,20 @@ var index_default = {
     if (request.method !== "GET" && request.method !== "HEAD") return fetch(request);
     const cfg = await loadConfig(env);
     if (!cfg || !domainAllowed(cfg, url.hostname)) return fetch(request);
+    const beacon = (source, kind) => {
+      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon)) return;
+      const body = JSON.stringify({ site: env.TRAICE_SITE, source, kind, path: url.pathname, t: Date.now() });
+      const send = fetch(cfg.beacon, { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {
+      });
+      if (ctx && ctx.waitUntil) ctx.waitUntil(send);
+    };
+    const bot = aiBot(request.headers.get("user-agent"));
+    if (bot) beacon(bot.source, bot.kind);
+    const isPage = request.headers.get("sec-fetch-dest") === "document" || /text\/html/.test(request.headers.get("accept") || "");
+    if (!bot && isPage) {
+      const from = aiSource(request.headers.get("referer"), request.url);
+      if (from) beacon(from, "visita");
+    }
     const llms = cfg.global && typeof cfg.global.llms === "string" ? cfg.global.llms : "";
     if (normalizePath(url.pathname) === "/llms.txt" && llms) {
       return new Response(llms, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=300", "x-traice-geo": VERSION } });

@@ -3,13 +3,14 @@
    titolo, meta, dati strutturati, blocchi e FAQ direttamente nell'HTML, prima che
    la pagina arrivi a chiunque: visitatori e robot delle AI vedono la stessa pagina,
    anche quelli che non eseguono JavaScript (ChatGPT, Perplexity, Claude).
-   Serve anche /llms.txt se la configurazione lo prevede.
+   Serve anche /llms.txt se la configurazione lo prevede, e conta i robot delle AI che leggono il sito
+   (GPTBot, ClaudeBot, PerplexityBot...) se la configurazione ha il campo "beacon".
 
    Variabili d'ambiente:
      TRAICE_SITE        id del cliente, es. "hotel-demo"
      TRAICE_CONFIG_URL  (facoltativa) URL della configurazione; "{site}" viene sostituito
    Se la configurazione non si carica, il sito passa invariato. */
-import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, metaAttr, escapeHtml, normalizePath } from '../../../tag/src/core.mjs';
+import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, metaAttr, escapeHtml, normalizePath, aiBot, aiSource } from '../../../tag/src/core.mjs';
 
 const DEFAULT_CONFIG_URL = 'https://traice.it/tag/sites/{site}.json';
 const POSITIONS = { beforebegin: 'before', afterbegin: 'prepend', beforeend: 'append', afterend: 'after' };
@@ -81,6 +82,24 @@ export default {
 
     const cfg = await loadConfig(env);
     if (!cfg || !domainAllowed(cfg, url.hostname)) return fetch(request);
+
+    // Robot delle AI (ChatGPT, Claude, Perplexity...): non eseguono JavaScript, quindi li conta il worker.
+    // Si segnala ogni pagina che leggono, anche robots.txt e llms.txt; la risposta non aspetta l'invio.
+    const beacon = (source, kind) => {
+      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon)) return;
+      const body = JSON.stringify({ site: env.TRAICE_SITE, source, kind, path: url.pathname, t: Date.now() });
+      const send = fetch(cfg.beacon, { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
+      if (ctx && ctx.waitUntil) ctx.waitUntil(send);
+    };
+    const bot = aiBot(request.headers.get('user-agent'));
+    if (bot) beacon(bot.source, bot.kind);
+    // Persone che arrivano da una risposta AI: le conta il server, quindi anche con JavaScript o blocco pubblicità attivi.
+    // Solo l'apertura di una pagina (non immagini e file); il tag nel browser vede il segno del worker e non le conta due volte.
+    const isPage = request.headers.get('sec-fetch-dest') === 'document' || /text\/html/.test(request.headers.get('accept') || '');
+    if (!bot && isPage) {
+      const from = aiSource(request.headers.get('referer'), request.url);
+      if (from) beacon(from, 'visita');
+    }
 
     const llms = cfg.global && typeof cfg.global.llms === 'string' ? cfg.global.llms : '';
     if (normalizePath(url.pathname) === '/llms.txt' && llms) {

@@ -1,6 +1,6 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202f';
+import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202h';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -146,8 +146,20 @@ async function renderClient(slug) {
   const c = state.clients.find((x) => x.slug === slug);
   if (!c) { main().innerHTML = '<p class="muted">Cliente non trovato. <a href="#/">Torna alla panoramica</a></p>'; return; }
   main().innerHTML = '<p class="muted">Caricamento...</p>';
-  const [detail, answers, visits] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10), store.aiVisits(c.slug, new Date(Date.now() - 30 * 86400000).toISOString())]);
-  const VLABEL = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', copilot: 'Copilot', claude: 'Claude', deepseek: 'DeepSeek', grok: 'Grok', mistral: 'Mistral' };
+  const [detail, answers, allVisits] = await Promise.all([store.clientDetail(c.id), store.latestAnswers(c.id, 10), store.aiVisits(c.slug, new Date(Date.now() - 30 * 86400000).toISOString())]);
+  const VLABEL = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', copilot: 'Copilot', claude: 'Claude', deepseek: 'DeepSeek', grok: 'Grok', mistral: 'Mistral', meta: 'Meta AI', apple: 'Apple', bytedance: 'ByteDance', commoncrawl: 'Common Crawl', duckduckgo: 'DuckDuckGo', you: 'You.com', cohere: 'Cohere', ai2: 'AI2', amazon: 'Amazon' };
+  // persone arrivate da una risposta AI (tag) e robot delle AI che leggono il sito (worker)
+  const bots = allVisits.filter((v) => ['utente', 'ricerca', 'addestramento'].includes(v.kind));
+  const visits = allVisits.filter((v) => !v.kind || v.kind === 'visita');
+  const contacts = allVisits.filter((v) => v.kind === 'contatto');
+  const cKinds = contacts.reduce((m, v) => { const w = (v.path || '').split('#')[1] || 'altro'; m[w] = (m[w] || 0) + 1; return m; }, {});
+  const bCount = [...bots.reduce((m, v) => {
+    const o = m.get(v.source) || { tot: 0, utente: 0, ricerca: 0, addestramento: 0 };
+    o.tot++; o[v.kind]++;
+    return m.set(v.source, o);
+  }, new Map())].sort((x, y) => y[1].tot - x[1].tot);
+  const bMax = bCount.length ? bCount[0][1].tot : 1;
+  const bPaths = [...bots.reduce((m, v) => m.set(v.path || '/', (m.get(v.path || '/') || 0) + 1), new Map())].sort((x, y) => y[1] - x[1]).slice(0, 6);
   const vCount = [...visits.reduce((m, v) => m.set(v.source, (m.get(v.source) || 0) + 1), new Map())].sort((x, y) => y[1] - x[1]);
   const vMax = vCount.length ? vCount[0][1] : 1;
   const vPrev = windowRows(visits.map((v) => ({ ...v, asked_at: v.visited_at })), 14, 7).length;
@@ -221,9 +233,17 @@ async function renderClient(slug) {
 
     <section class="panel">
       <div class="panel-head"><h2>Visite arrivate dalle AI, 30 giorni</h2><p class="muted small">${vNow} negli ultimi 7 giorni${vPrev ? `, ${vPrev} nei 7 precedenti` : ''}</p></div>
-      ${vCount.length ? `<div class="visits"><p class="visits__total"><strong>${visits.length.toLocaleString('it-IT')}</strong><span class="muted">visite da persone che hanno cliccato un link in una risposta AI</span></p>
+      ${vCount.length ? `<div class="visits"><p class="visits__total"><strong>${visits.length.toLocaleString('it-IT')}</strong><span class="muted">visite da persone che hanno cliccato un link in una risposta AI</span>${contacts.length ? `<span class="visits__contacts"><b>${contacts.length}</b> contatti all'azienda da queste persone (${Object.entries(cKinds).map(([w, k]) => `${k} ${esc(w)}`).join(', ')})</span>` : ''}</p>
       <ul class="bars">${vCount.map(([src, k]) => `<li><span class="bars__name">${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * k) / vMax).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('')}</ul></div>`
       : '<p class="muted small">Nessuna visita registrata. Le visite si contano quando il tag è installato e la configurazione GEO ha il campo "beacon" (l\'editor GEO lo aggiunge da solo quando Supabase è collegato).</p>'}
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Robot delle AI sul sito, 30 giorni</h2><p class="muted small">${bots.length.toLocaleString('it-IT')} pagine lette</p></div>
+      ${bCount.length ? `<div class="visits"><div class="visits__total"><p class="muted small">Le pagine che leggono di più</p><ul class="bots-paths">${bPaths.map(([pth, k]) => `<li><code>${esc(pth)}</code><b>${k}</b></li>`).join('')}</ul></div>
+      <ul class="bars">${bCount.map(([src, o]) => `<li><span class="bars__name" title="${o.utente} per una domanda in corso, ${o.ricerca} per la ricerca, ${o.addestramento} per l'addestramento">${esc(VLABEL[src] || src)}</span><span class="bars__track"><span style="width:${((100 * o.tot) / bMax).toFixed(1)}%"></span></span><span class="bars__val">${o.tot}</span></li>`).join('')}</ul></div>
+      <p class="foot muted">"Per una domanda in corso": l'AI ha aperto la pagina mentre rispondeva a qualcuno, il segnale migliore. Passa il mouse su un nome per il dettaglio.</p>`
+      : '<p class="muted small">Nessun robot registrato. I robot delle AI non eseguono JavaScript: li conta il worker Cloudflare (o il plugin), non il tag.</p>'}
     </section>
 
     <section class="panel">

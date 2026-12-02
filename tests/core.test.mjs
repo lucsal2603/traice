@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizePath, matchPath, domainAllowed, resolve, jsonForScript, sanitizeHtml, aiSource, metaAttr } from '../tag/src/core.mjs';
+import { normalizePath, matchPath, domainAllowed, resolve, jsonForScript, sanitizeHtml, aiSource, aiBot, metaAttr } from '../tag/src/core.mjs';
 
 const demo = JSON.parse(readFileSync(new URL('../tag/sites/demo.json', import.meta.url)));
 
@@ -79,6 +79,41 @@ test('aiSource riconosce gli assistenti', () => {
   assert.equal(aiSource('https://chatgpt.com/'), 'chatgpt');
   assert.equal(aiSource('https://www.perplexity.ai/search'), 'perplexity');
   assert.equal(aiSource('https://www.google.com/'), null);
+  // tutte le AI con cui lavoriamo
+  const casi = {
+    'https://chat.openai.com/c/1': 'chatgpt', 'https://gemini.google.com/app': 'gemini', 'https://copilot.microsoft.com/chats/x': 'copilot',
+    'https://www.bing.com/chat?q=x': 'copilot', 'https://claude.ai/chat/1': 'claude', 'https://chat.deepseek.com/': 'deepseek',
+    'https://grok.com/c/1': 'grok', 'https://x.com/i/grok?conversation=1': 'grok', 'https://chat.mistral.ai/chat/1': 'mistral', 'https://www.meta.ai/': 'meta',
+  };
+  for (const [ref, ai] of Object.entries(casi)) assert.equal(aiSource(ref), ai, ref);
+  // domini che somigliano ma non sono AI
+  assert.equal(aiSource('https://max.ai/'), null);
+  assert.equal(aiSource('https://x.com/qualcuno'), null);
+  assert.equal(aiSource('https://www.bing.com/search?q=x'), null);
+});
+
+test('aiSource senza referrer: riconosce utm_source (ChatGPT lo aggiunge ai link)', () => {
+  assert.equal(aiSource('', 'https://hotel.it/camere?utm_source=chatgpt.com'), 'chatgpt');
+  assert.equal(aiSource('', 'https://hotel.it/?utm_source=perplexity'), 'perplexity');
+  assert.equal(aiSource('', 'https://hotel.it/?utm_source=copilot.com'), 'copilot');
+  assert.equal(aiSource('', 'https://hotel.it/?utm_source=newsletter'), null);
+  assert.equal(aiSource('', 'https://hotel.it/'), null);
+  assert.equal(aiSource('https://www.google.com/', 'https://hotel.it/?utm_source=chatgpt.com'), 'chatgpt');
+});
+
+test('aiBot riconosce i robot delle AI dallo user agent', () => {
+  assert.deepEqual(aiBot('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot'), { source: 'chatgpt', kind: 'utente' });
+  assert.deepEqual(aiBot('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot'), { source: 'chatgpt', kind: 'addestramento' });
+  assert.deepEqual(aiBot('Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)'), { source: 'chatgpt', kind: 'ricerca' });
+  assert.deepEqual(aiBot('Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)'), { source: 'claude', kind: 'addestramento' });
+  assert.deepEqual(aiBot('Claude-User/1.0'), { source: 'claude', kind: 'utente' });
+  assert.deepEqual(aiBot('Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)'), { source: 'perplexity', kind: 'ricerca' });
+  assert.deepEqual(aiBot('Mozilla/5.0 (compatible; Perplexity-User/1.0)'), { source: 'perplexity', kind: 'utente' });
+  assert.deepEqual(aiBot('MistralAI-User/1.0'), { source: 'mistral', kind: 'utente' });
+  assert.deepEqual(aiBot('meta-externalagent/1.1'), { source: 'meta', kind: 'addestramento' });
+  assert.equal(aiBot('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'), null);
+  assert.equal(aiBot('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'), null);
+  assert.equal(aiBot(''), null);
 });
 
 test('metaAttr', () => {

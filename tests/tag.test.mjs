@@ -94,3 +94,33 @@ test('tag: non duplica ciò che il server ha già inserito', async () => {
   assert.match(s.introText, /In breve/);
   await page.close();
 });
+
+test('tag: persona arrivata da una AI, poi contatto (una volta per tipo)', async () => {
+  const page = await browser.newPage();
+  const beacons = [];
+  await page.route('**/tag/sites/demo.json', async (route) => {
+    const res = await route.fetch();
+    const cfg = await res.json();
+    await route.fulfill({ json: { ...cfg, beacon: 'https://beacon.test/v' } });
+  });
+  await page.route('https://beacon.test/**', async (route) => { beacons.push(JSON.parse(route.request().postData())); await route.fulfill({ status: 204 }); });
+  await page.goto(`${base}/tag/demo/?traice-debug&utm_source=chatgpt.com`);
+  await page.waitForFunction(() => window.TrAIce && window.TrAIce.aiReferral, null, { timeout: 5000 });
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML('beforeend', '<a id="tel" href="tel:+39055123">chiama</a><form id="f" onsubmit="return false"><button>invia</button></form>');
+  });
+  await page.click('#tel');
+  await page.click('#tel');
+  await page.click('#f button');
+  await page.waitForTimeout(300);
+  assert.deepEqual(beacons.map((b) => [b.source, b.kind, b.path.split('#')[1] || '']), [['chatgpt', 'visita', ''], ['chatgpt', 'contatto', 'telefono'], ['chatgpt', 'contatto', 'modulo']]);
+  // pagina successiva della stessa visita: niente nuova visita, ma i contatti contano ancora
+  beacons.length = 0;
+  await page.goto(`${base}/tag/demo/?traice-debug`);
+  await page.waitForFunction(() => window.TrAIce && window.TrAIce.aiReferral, null, { timeout: 5000 });
+  await page.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<a id="m" href="mailto:info@esempio.it">scrivi</a>'); });
+  await page.click('#m');
+  await page.waitForTimeout(300);
+  assert.deepEqual(beacons.map((b) => [b.kind, b.path.split('#')[1]]), [['contatto', 'email']]);
+  await page.close();
+});

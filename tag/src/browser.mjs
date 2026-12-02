@@ -103,15 +103,44 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
     return done;
   }
 
-  // Misura delle visite arrivate dagli assistenti AI (solo se la configurazione ha un endpoint)
+  // Persone arrivate da una risposta AI: la visita e, se poi contattano l'azienda, il contatto.
+  // Si ricorda solo il nome dell'AI, e solo per questa sessione del browser (nessun dato personale).
+  const AI_KEY = 'traice:ai';
   function trackAiReferral(cfg) {
-    const source = aiSource(document.referrer);
+    const send = (kind, source, path) => {
+      if (!cfg.beacon || !/^https:\/\//.test(cfg.beacon) || !navigator.sendBeacon) return;
+      navigator.sendBeacon(cfg.beacon, JSON.stringify({ site, source, kind, path: path || location.pathname, t: Date.now() }));
+    };
+    let source = aiSource(document.referrer, location.href);
+    if (source) {
+      try { sessionStorage.setItem(AI_KEY, source); } catch (e) { /* storage non disponibile */ }
+      // se c'è il worker Cloudflare la visita l'ha già contata il server
+      if (!document.querySelector('meta[name="traice-geo"][content^="worker"]')) send('visita', source);
+    } else {
+      try { source = sessionStorage.getItem(AI_KEY); } catch (e) { source = null; }
+    }
     if (!source) return;
     api.aiReferral = source;
     window.dispatchEvent(new CustomEvent('traice:ai-referral', { detail: { source, site } }));
-    if (cfg.beacon && /^https:\/\//.test(cfg.beacon) && navigator.sendBeacon) {
-      navigator.sendBeacon(cfg.beacon, JSON.stringify({ site, source, path: location.pathname, t: Date.now() }));
-    }
+
+    // contatti: telefono, email, WhatsApp, moduli. Uno per tipo per sessione, per non contare i doppi clic.
+    const sent = {};
+    const contact = (what) => {
+      if (sent[what]) return;
+      sent[what] = true;
+      log('contatto da', source, what);
+      window.dispatchEvent(new CustomEvent('traice:ai-contact', { detail: { source, site, what } }));
+      send('contatto', source, `${location.pathname}#${what}`);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (/^tel:/i.test(h)) contact('telefono');
+      else if (/^mailto:/i.test(h)) contact('email');
+      else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(h)) contact('whatsapp');
+    }, true);
+    document.addEventListener('submit', () => contact('modulo'), true);
   }
 
   function run() {

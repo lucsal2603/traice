@@ -89,11 +89,14 @@ create table if not exists interventions (
   created_at timestamptz not null default now()
 );
 
--- Visite arrivate dagli assistenti AI (inviate dal tag, campo "beacon")
+-- Visite dalle AI (campo "beacon" della configurazione GEO):
+-- kind 'visita' = persona arrivata da una risposta AI; 'contatto' = quella persona ha telefonato, scritto o compilato un modulo (tag);
+-- 'utente', 'ricerca', 'addestramento' = robot delle AI che leggono il sito (worker)
 create table if not exists ai_visits (
   id bigint generated always as identity primary key,
   site text not null,
   source text not null,
+  kind text not null default 'visita',
   path text,
   visited_at timestamptz not null default now()
 );

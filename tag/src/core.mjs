@@ -140,21 +140,76 @@ export function sanitizeHtml(input) {
   return out;
 }
 
-/** Riconosce le visite che arrivano da un assistente AI (dal referrer). */
-export function aiSource(referrer) {
-  const r = String(referrer || '').toLowerCase();
-  const map = [
-    ['chatgpt', /chatgpt\.com|chat\.openai\.com/],
-    ['perplexity', /perplexity\.ai/],
-    ['gemini', /gemini\.google\.com|bard\.google\.com/],
-    ['copilot', /copilot\.microsoft\.com|bing\.com\/chat/],
-    ['claude', /claude\.ai/],
-    ['deepseek', /chat\.deepseek\.com/],
-    ['grok', /grok\.com|x\.ai/],
-    ['mistral', /chat\.mistral\.ai/],
-  ];
-  const hit = map.find(([, re]) => re.test(r));
-  return hit ? hit[0] : null;
+/* ---------- Le AI che arrivano sul sito ---------- */
+
+// Persone che arrivano cliccando un link in una risposta AI: dominio del referrer.
+const AI_HOSTS = [
+  ['chatgpt', ['chatgpt.com', 'chat.openai.com']],
+  ['perplexity', ['perplexity.ai']],
+  ['gemini', ['gemini.google.com', 'bard.google.com', 'aistudio.google.com', 'notebooklm.google.com']],
+  ['copilot', ['copilot.microsoft.com', 'copilot.cloud.microsoft', 'm365.cloud.microsoft']],
+  ['claude', ['claude.ai']],
+  ['deepseek', ['chat.deepseek.com']],
+  ['grok', ['grok.com', 'x.ai']],
+  ['mistral', ['chat.mistral.ai']],
+  ['meta', ['meta.ai']],
+];
+// Alcune AI non passano il referrer ma aggiungono ?utm_source=... ai link (ChatGPT: utm_source=chatgpt.com).
+const AI_UTM = [
+  ['chatgpt', /chatgpt|openai/], ['perplexity', /perplexity/], ['gemini', /gemini|bard/], ['copilot', /copilot/],
+  ['claude', /claude|anthropic/], ['deepseek', /deepseek/], ['grok', /grok|x\.ai/], ['mistral', /mistral|le ?chat/], ['meta', /meta\.ai/],
+];
+
+function hostOf(url) {
+  try { return new URL(String(url)).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+}
+const onHost = (host, domains) => domains.some((d) => host === d || host.endsWith('.' + d));
+
+/** Da quale assistente AI arriva una persona: dal referrer, oppure dal parametro utm_source dell'indirizzo. */
+export function aiSource(referrer, href) {
+  const host = hostOf(referrer);
+  if (host) {
+    if (host === 'bing.com' && /\/chat|copilot/i.test(String(referrer))) return 'copilot';
+    if (host === 'x.com' && /\/i\/grok/i.test(String(referrer))) return 'grok';
+    const hit = AI_HOSTS.find(([, ds]) => onHost(host, ds));
+    if (hit) return hit[0];
+  }
+  let utm = '';
+  try { utm = (new URL(String(href)).searchParams.get('utm_source') || '').toLowerCase(); } catch (e) { /* nessun indirizzo */ }
+  if (!utm) return null;
+  const u = AI_UTM.find(([, re]) => re.test(utm));
+  return u ? u[0] : null;
+}
+
+// Robot delle AI, dallo user agent. Non eseguono JavaScript: li vede solo il server (worker Cloudflare).
+// tipo: "addestramento" = raccoglie testi per addestrare il modello; "ricerca" = indicizza per le risposte con ricerca;
+// "utente" = apre la pagina perché in quel momento una persona ha chiesto qualcosa all'AI.
+const AI_BOTS = [
+  [/ChatGPT-User/i, 'chatgpt', 'utente'], [/OAI-SearchBot/i, 'chatgpt', 'ricerca'], [/GPTBot/i, 'chatgpt', 'addestramento'],
+  [/Claude-User/i, 'claude', 'utente'], [/Claude-SearchBot/i, 'claude', 'ricerca'], [/ClaudeBot|Claude-Web|anthropic-ai/i, 'claude', 'addestramento'],
+  [/Perplexity-User/i, 'perplexity', 'utente'], [/PerplexityBot/i, 'perplexity', 'ricerca'],
+  [/Gemini-Deep-Research|Google-NotebookLM|GoogleAgent/i, 'gemini', 'utente'], [/Google-CloudVertexBot/i, 'gemini', 'ricerca'],
+  [/MistralAI-User/i, 'mistral', 'utente'], [/MistralAI/i, 'mistral', 'ricerca'],
+  [/DeepSeek/i, 'deepseek', 'ricerca'],
+  [/Grok|xAI-/i, 'grok', 'ricerca'],
+  [/Copilot/i, 'copilot', 'utente'],
+  [/meta-externalfetcher/i, 'meta', 'utente'], [/meta-externalagent|FacebookBot/i, 'meta', 'addestramento'],
+  [/Applebot-Extended/i, 'apple', 'addestramento'],
+  [/Bytespider/i, 'bytedance', 'addestramento'],
+  [/CCBot/i, 'commoncrawl', 'addestramento'],
+  [/DuckAssistBot/i, 'duckduckgo', 'utente'],
+  [/YouBot/i, 'you', 'ricerca'],
+  [/cohere-ai|cohere-training/i, 'cohere', 'addestramento'],
+  [/AI2Bot/i, 'ai2', 'addestramento'],
+  [/Amazonbot/i, 'amazon', 'ricerca'],
+];
+
+/** Robot di un'AI dallo user agent: { source, kind } oppure null. */
+export function aiBot(userAgent) {
+  const ua = String(userAgent || '');
+  if (!ua) return null;
+  const hit = AI_BOTS.find(([re]) => re.test(ua));
+  return hit ? { source: hit[1], kind: hit[2] } : null;
 }
 
 /** Nome dell'attributo di un meta tag: "og:*" e "article:*" usano property, il resto name. */

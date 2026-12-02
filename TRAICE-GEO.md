@@ -15,7 +15,7 @@ Per ogni sito, e anche pagina per pagina:
 | Blocchi di testo | Paragrafi "in breve" inseriti dove serve, con le informazioni che le AI citano |
 | Sostituzione di testi | Per esempio un titolo `h1` troppo generico ("Benvenuti") |
 | `/llms.txt` | Scheda in Markdown pensata apposta per i modelli linguistici |
-| Visite dalle AI | Il tag riconosce chi arriva da ChatGPT, Perplexity, Gemini e gli altri (vedi "Misurare") |
+| Visite dalle AI | Persone arrivate dalle AI, i loro contatti e i robot delle AI che leggono il sito (vedi "Misurare") |
 
 ## I tre modi di installarlo
 
@@ -97,7 +97,19 @@ In alternativa si può copiare `dist/worker.js` nell'editor dei Worker sul panne
 
 ## Misurare le visite dalle AI
 
-Il tag riconosce le visite che arrivano da ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek, Grok e Mistral. Lancia l'evento `traice:ai-referral` nella pagina, utile per Google Analytics. Se nella configurazione c'è `"beacon": "https://..."`, invia anche il dato a quell'indirizzo, che per ora non esiste: è il prossimo passo (vedi sotto).
+Tre numeri, tutti inviati all'indirizzo del campo `"beacon"` della configurazione (la funzione Supabase `ai-visit`, tabella `ai_visits`):
+
+1. **Persone arrivate da una risposta AI** (`kind: "visita"`): chi clicca un link dentro ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek, Grok, Mistral o Meta AI.
+   Si riconoscono dal referrer e, quando l'AI non lo passa, dal parametro `utm_source` che alcune aggiungono ai link (ChatGPT: `utm_source=chatgpt.com`).
+   Con il worker Cloudflare le conta il server, quindi anche con JavaScript o blocco pubblicità attivi; con il solo tag le conta il browser.
+2. **Contatti di quelle persone** (`kind: "contatto"`): nella stessa visita cliccano un numero di telefono, un'email, un link WhatsApp o inviano un modulo.
+   È il dato che vale di più per il cliente. Il tag ricorda solo il nome dell'AI e solo per la sessione del browser: nessun dato personale.
+3. **Robot delle AI che leggono il sito** (`kind: "utente" | "ricerca" | "addestramento"`): GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-User,
+   PerplexityBot, Perplexity-User, MistralAI-User, i robot di Meta, Apple, ByteDance, Common Crawl e altri. Non eseguono JavaScript: li conta solo il worker.
+   "utente" vuol dire che l'AI ha aperto la pagina mentre rispondeva a una persona: è il segnale più vicino a una citazione.
+
+Il tag lancia anche gli eventi `traice:ai-referral` e `traice:ai-contact` nella pagina, utili per Google Analytics.
+Cosa non si può vedere: le risposte di Google AI Overview (il referrer è google.com, come la ricerca normale) e chi torna sul sito giorni dopo scrivendo l'indirizzo a mano.
 
 ## Controllare che funzioni
 
