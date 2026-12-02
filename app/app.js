@@ -1,11 +1,13 @@
 /* TrAIce Gestionale: interfaccia.
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente. */
-import { openStore, ENGINES, isDemo, DAYS } from './data.js?v=20261202k';
+import { openStore, ENGINES, enginesIn, isDemo, DAYS } from './data.js?v=20261202p';
 import { renderGeo } from './geo.js';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const ENG = Object.fromEntries(ENGINES.map((e) => [e.id, e]));
+/* i link scritti negli interventi (es. la pagina dell'analisi gratuita) diventano cliccabili; il testo è già escapato */
+const linkify = (t) => t.replace(/https:\/\/[^\s<]+[^\s<.,;:)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 
 let store;
 let state = { clients: [], results: [], since: '' };
@@ -166,7 +168,8 @@ async function renderClient(slug) {
   const vNow = windowRows(visits.map((v) => ({ ...v, asked_at: v.visited_at })), 7, 0).length;
   const rs = state.results.filter((r) => r.client_id === c.id);
   const t = trend(rs);
-  const perEngine = ENGINES.map((e) => ({ e, t: trend(rs.filter((r) => r.engine === e.id)) }));
+  const EN = enginesIn(rs);
+  const perEngine = EN.map((e) => ({ e, t: trend(rs.filter((r) => r.engine === e.id)) }));
   const last30 = windowRows(rs, 30, 0).filter((r) => !r.error);
 
   // concorrenti e fonti, ultimi 30 giorni (stessi calcoli del report)
@@ -209,7 +212,7 @@ async function renderClient(slug) {
 
     <section class="panel">
       <div class="panel-head"><h2>Andamento della presenza</h2>
-        <p class="legend">${ENGINES.map((e) => `<span><i style="background:${e.color}"></i>${e.label}</span>`).join('')}</p></div>
+        <p class="legend">${EN.map((e) => `<span><i style="background:${e.color}"></i>${e.label}</span>`).join('')}</p></div>
       <p class="muted small">Quota di risposte in cui ${esc(c.name)} viene nominato, media su 7 giorni.</p>
       <div class="chart" id="chart"></div>
     </section>
@@ -249,8 +252,8 @@ async function renderClient(slug) {
     <section class="panel">
       <h2>Domande monitorate</h2>
       <div class="table-wrap"><table class="table table--prompts">
-        <thead><tr><th>Domanda</th>${ENGINES.map((e) => `<th class="res-h"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th>Attiva</th></tr></thead>
-        <tbody>${detail.prompts.map((p) => `<tr class="${p.active ? '' : 'off'}"><td>${esc(p.text)}</td>${ENGINES.map((e) => cell(p.id, e.id)).join('')}<td><input type="checkbox" aria-label="Domanda attiva" data-toggle="${esc(p.id)}" ${p.active ? 'checked' : ''}></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Nessuna domanda: aggiungi quelle che i clienti fanno davvero.</td></tr>'}</tbody>
+        <thead><tr><th>Domanda</th>${EN.map((e) => `<th class="res-h"><i class="sw" style="background:${e.color}"></i>${e.label}</th>`).join('')}<th>Attiva</th></tr></thead>
+        <tbody>${detail.prompts.map((p) => `<tr class="${p.active ? '' : 'off'}"><td>${esc(p.text)}</td>${EN.map((e) => cell(p.id, e.id)).join('')}<td><input type="checkbox" aria-label="Domanda attiva" data-toggle="${esc(p.id)}" ${p.active ? 'checked' : ''}></td></tr>`).join('') || '<tr><td colspan="${EN.length + 2}" class="muted">Nessuna domanda: aggiungi quelle che i clienti fanno davvero.</td></tr>'}</tbody>
       </table></div>
       <p class="foot muted">Ultimo esito per ogni assistente: posizione in cui viene nominato il cliente, oppure assente.</p>
       <form class="inline-form" data-form="prompt">
@@ -266,12 +269,12 @@ async function renderClient(slug) {
         <form class="stack-form" data-form="intervention">
           <div class="row">
             <label>Data<input type="date" name="done_on" value="${dayKey(Date.now())}" required></label>
-            <label>Tipo<select name="kind"><option>contenuti</option><option>dati strutturati</option><option>digital pr</option><option>tag</option><option>altro</option></select></label>
+            <label>Tipo<select name="kind"><option>contenuti</option><option>dati strutturati</option><option>digital pr</option><option>tag</option><option>analisi</option><option>altro</option></select></label>
           </div>
           <label>Cosa è stato fatto<input name="description" required placeholder="Es. Aggiunte le FAQ sulla pagina camere"></label>
           <button class="btn btn--ghost" type="submit">Registra intervento</button>
         </form>
-        <ol class="timeline">${detail.interventions.map((i) => `<li><time>${esc(longDate(i.done_on))}</time><span class="kind">${esc(i.kind)}</span><p>${esc(i.description)}${i.author ? ` <span class="muted">(${esc(i.author)})</span>` : ''}</p></li>`).join('') || '<li class="muted">Nessun intervento registrato.</li>'}</ol>
+        <ol class="timeline">${detail.interventions.map((i) => `<li><time>${esc(longDate(i.done_on))}</time><span class="kind">${esc(i.kind)}</span><p>${linkify(esc(i.description))}${i.author ? ` <span class="muted">(${esc(i.author)})</span>` : ''}</p></li>`).join('') || '<li class="muted">Nessun intervento registrato.</li>'}</ol>
       </section>
       <section class="panel">
         <h2>Ultime risposte</h2>
@@ -286,7 +289,7 @@ async function renderClient(slug) {
       <div class="snippet"><code>${esc(snippet)}</code><button class="btn btn--ghost" type="button" data-copy>Copia</button></div>
     </section>`;
 
-  const series = ENGINES.map((e) => ({ label: e.label, color: e.color, points: dailySeries(rs.filter((r) => r.engine === e.id), DAYS) }));
+  const series = EN.map((e) => ({ label: e.label, color: e.color, points: dailySeries(rs.filter((r) => r.engine === e.id), DAYS) }));
   lineChart($('#chart'), series);
 
   $('[data-copy]').addEventListener('click', async (ev) => {

@@ -71,6 +71,16 @@ Lo strumento per vendere: per un'attività che non è ancora cliente, fa 10 doma
 
 Usa le stesse chiavi API del monitoraggio (Secrets di GitHub). Prova senza chiavi: `node monitor/prospect.mjs --demo --nome="Hotel di Esempio" --citta=Firenze --settore=hotel`.
 
+## Tutto nel gestionale (regola di Luca del 2/12/2026: «metti tutto nel gestionale, sempre»)
+
+Ogni analisi gratuita (`monitor/prospect.mjs --resoconto`) e ogni resoconto di un cliente (`monitor/grok.mjs importa`) si salvano da soli anche nel database del gestionale (`monitor/gestionale.mjs`):
+- il cliente: ritrovato per id del sito o per nome; se manca viene creato con stato «prova» (i potenziali clienti delle analisi gratuite);
+- le domande che mancano;
+- un giro (`runs.kind` = `analisi` o `resoconto`) con la risposta di ogni AI: citato o no, posizione, chi c'era al posto suo, fonti;
+- una riga negli Interventi con la presenza e, per le analisi, il link della pagina.
+
+Un resoconto rifatto nello stesso giorno sostituisce le risposte di prima delle stesse AI. La chiave segreta di Supabase la mette la rete della sessione di Claude (segreto dell'ambiente per `qpqiiqpkfgqnlagehfvc.supabase.co`, header `apikey`); altrove `SUPABASE_SERVICE_ROLE_KEY`. `TRAICE_GESTIONALE=0` lo spegne (i test lo usano). Il database deve avere la migrazione `supabase/migrations/002_tutte_le_ai.sql` (risultati di tutte e 8 le AI). Il gestionale mostra per ogni cliente solo le AI che hanno risposte.
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).

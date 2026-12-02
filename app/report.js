@@ -1,6 +1,6 @@
 /* TrAIce: report mensile per cliente.
    report.html?cliente=<slug>&mese=AAAA-MM. "Scarica PDF" usa la stampa del browser. */
-import { openStore, ENGINES, isDemo } from './data.js';
+import { openStore, enginesIn, isDemo } from './data.js?v=20261202p';
 import { esc, pct, dayKey, shortDate, longDate, monthLabel, fmtPos, presence, monthRows, prevMonth, rollingSeries, nameShares, topSources, promptPresence } from './calc.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -70,6 +70,7 @@ async function render() {
   const since = new Date(`${pm}-01T00:00:00`).getTime() - 7 * 86400000;
   const [all, detail] = await Promise.all([store.results(new Date(since).toISOString()), store.clientDetail(c.id)]);
   const rs = all.filter((r) => r.client_id === c.id);
+  const ENGINES = enginesIn(rs);
   const cur = monthRows(rs, ym);
   const prev = monthRows(rs, pm);
   const P = presence(cur); const PP = presence(prev);
@@ -157,7 +158,7 @@ async function render() {
     </section>
 
     <footer class="r-foot">
-      <p>Dati raccolti da TrAIce interrogando ogni giorno ${ENGINES.map((e) => e.label).join(', ')} con le domande tipiche dei clienti. Le risposte delle AI cambiano da un giorno all'altro: conta l'andamento nel tempo più del singolo valore.</p>
+      <p>Dati raccolti da TrAIce interrogando ${ENGINES.map((e) => e.label).join(', ')} con le domande tipiche dei clienti. Le risposte delle AI cambiano da un giorno all'altro: conta l'andamento nel tempo più del singolo valore.</p>
       <p>traice.it${isDemo ? ' (report di esempio con dati simulati)' : ''}</p>
     </footer>`;
 }

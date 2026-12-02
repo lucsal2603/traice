@@ -71,7 +71,7 @@ test('analisi senza API: prompt e pagina dai resoconti incollati', () => {
     { n: 2, domanda: 'Dove dormire a Firenze per un weekend romantico?', nomi: ['Hotel Bianchi'], fonti: [], estratto: 'Per una coppia...' },
   ] };
   writeFileSync(join(dir, 'grok.txt'), 'ecco:\n```json\n' + JSON.stringify(rep) + '\n```');
-  const out = execFileSync('node', [cli, '--nome=Hotel Rossi', '--citta=Firenze', '--settore=hotel', `--resoconto=${join(dir, 'grok.txt')}`, `--out=${dir}`], { encoding: 'utf8' });
+  const out = execFileSync('node', [cli, '--nome=Hotel Rossi', '--citta=Firenze', '--settore=hotel', `--resoconto=${join(dir, 'grok.txt')}`, `--out=${dir}`], { encoding: 'utf8', env: { ...process.env, TRAICE_GESTIONALE: '0' } });
   assert.match(out, /Presenza: 50%/);
   const page = readdirSync(dir).find((f) => f.endsWith('.html'));
   assert.match(readFileSync(join(dir, page), 'utf8'), /Grok/);

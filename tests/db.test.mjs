@@ -5,7 +5,8 @@ import { PGlite } from '@electric-sql/pglite';
 
 // Lo schema del gestionale gira in un PostgreSQL vero (PGlite), con un finto "auth" di Supabase
 const sql = readFileSync(new URL('../supabase/migrations/001_gestionale.sql', import.meta.url), 'utf8')
-  .replace('create extension if not exists pgcrypto;', '');
+  .replace('create extension if not exists pgcrypto;', '')
+  + readFileSync(new URL('../supabase/migrations/002_tutte_le_ai.sql', import.meta.url), 'utf8');
 
 test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   const db = new PGlite();
@@ -22,11 +23,11 @@ test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   await db.exec(`insert into team_members (email, name) values ('socio@traice.it', 'Socio');`);
   const c = await db.query(`insert into clients (name, slug, brand_names) values ('Palazzo Vieri', 'palazzo-vieri', '{"Palazzo Vieri"}') returning id`);
   const id = c.rows[0].id;
-  await db.query(`insert into results (client_id, engine, mentioned, position, asked_at) values ($1, 'chatgpt', true, 1, now()), ($1, 'chatgpt', false, null, now()), ($1, 'gemini', true, 2, now())`, [id]);
+  await db.query(`insert into results (client_id, engine, mentioned, position, asked_at) values ($1, 'chatgpt', true, 1, now()), ($1, 'chatgpt', false, null, now()), ($1, 'gemini', true, 2, now()), ($1, 'grok', false, null, now()), ($1, 'claude', true, 3, now())`, [id]);
 
   // vista giornaliera
   const v = await db.query(`select engine, answers, mentions, presence_pct::float as pct from daily_presence order by engine`);
-  assert.deepEqual(v.rows.map((r) => [r.engine, r.answers, r.mentions, r.pct]), [['chatgpt', 2, 1, 50], ['gemini', 1, 1, 100]]);
+  assert.deepEqual(v.rows.map((r) => [r.engine, r.answers, r.mentions, r.pct]), [['chatgpt', 2, 1, 50], ['claude', 1, 1, 100], ['gemini', 1, 1, 100], ['grok', 1, 0, 0]]);
 
   // slug non valido rifiutato
   await assert.rejects(db.query(`insert into clients (name, slug) values ('X', 'Non Valido!')`));

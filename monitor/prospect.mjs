@@ -18,6 +18,7 @@ import { randomBytes, createHash } from 'node:crypto';
 import { analyzeAnswer, extractNames, normalize } from './analyze.mjs';
 import { ENGINES, enabledEngines } from './providers.mjs';
 import { grokPrompt, allAiPrompt, extractReports, NOMI_AI } from './grok.mjs';
+import { saveToGestionale } from './gestionale.mjs';
 
 const label = (e) => ENGINES[e]?.label || NOMI_AI[e] || e;
 
@@ -51,6 +52,9 @@ const list = (s) => String(s || '').split(/[,|]/).map((x) => x.trim()).filter(Bo
 const slugify = (s) => normalize(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'analisi';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const pct = (v) => `${Math.round(v)}%`;
+
+/* il settore come lo chiama il gestionale (menu "Settore" della scheda cliente) */
+const SETTORE_GESTIONALE = { hotel: 'Hospitality', ristorante: 'Food & wine', cantina: 'Food & wine', 'studio-legale': 'Studi professionali', commercialista: 'Studi professionali', clinica: 'Sanità privata', dentista: 'Sanità privata', immobiliare: 'Real estate', altro: 'Altro' };
 
 /** Codice neutro per riconoscere il resoconto di un'analisi senza scrivere il nome dell'attività. */
 export const codiceAnalisi = (nome) => `AG-${createHash('sha1').update(normalize(nome)).digest('hex').slice(0, 5).toUpperCase()}`;
@@ -271,7 +275,7 @@ export function rowsFromReports(texts, brand, known = [], domande = []) {
   return rows;
 }
 
-function publish(p, rows, engines, questions, env) {
+async function publish(p, rows, engines, questions, env) {
   const sum = summarize(rows, p.nome);
   if (!sum.answers) throw new Error('Nessuna risposta valida dagli assistenti: controlla le chiavi API');
   const outDir = p.out || 'analisi';
@@ -289,6 +293,21 @@ function publish(p, rows, engines, questions, env) {
   console.log(`Pagina: ${outDir}/${file}`);
   console.log(`Link (dopo la pubblicazione): ${url}`);
   if (env.GITHUB_STEP_SUMMARY) writeFileSync(env.GITHUB_STEP_SUMMARY, `## Analisi gratuita: ${p.nome}\n\nPresenza nelle risposte: **${pct(sum.presence)}**\n\nLink da mandare (attivo tra un paio di minuti): ${url}\n`, { flag: 'a' });
+
+  // tutto nel gestionale: cliente (in prova se è nuovo), domande, risposte di ogni AI e una riga negli interventi col link
+  if (!p.demo) {
+    const labels = engines.map((e) => ENGINES[e]?.label || NOMI_AI[e] || e).join(', ');
+    try {
+      const g = await saveToGestionale(
+        { name: p.nome, city: p.citta, sector: SETTORE_GESTIONALE[p.settore] || 'Altro', website: p.sito || null, brand_names: [p.nome, ...list(p.alias)] },
+        { rows, kind: 'analisi', note: url, intervention: { kind: 'analisi', description: `Analisi gratuita: presente nel ${pct(sum.presence)} di ${sum.answers} risposte (${labels}). Al posto suo: ${sum.rivals.slice(0, 4).map((r) => r.name).join(', ') || 'nessuno'}. Pagina: ${url}` } },
+        env,
+      );
+      if (g) console.log(`Gestionale: ${g.created ? 'cliente creato (in prova)' : 'cliente aggiornato'}, ${g.results} risposte salvate.`);
+    } catch (e) {
+      console.log(`Gestionale: non salvato (${e.message})`);
+    }
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

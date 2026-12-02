@@ -75,6 +75,10 @@ in `GIRO-GIORNALIERO.md`.
 - Report mensile: `node monitor/report-mese.mjs <id> [AAAA-MM]` crea `clienti/<id>/report/<mese>.html`
   (presenza, andamento, concorrenti, fonti, modifiche fatte, prossimi passi), da salvare in PDF.
 
+## Nel gestionale
+
+`importa` e le analisi gratuite salvano tutto anche nel gestionale (cliente, domande, risposte di ogni AI, una riga negli Interventi): vedi GESTIONALE.md, «Tutto nel gestionale».
+
 ## Le regole che lo strumento fa rispettare
 
 - Nei testi nuovi si scrive solo ciò che sta in `clienti/<id>/fatti.md`, citando il codice del fatto (F1, F2...).

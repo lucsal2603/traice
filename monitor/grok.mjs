@@ -459,12 +459,28 @@ async function main() {
   if (cmd === 'importa') {
     if (!file) throw new Error('Indica il file con il resoconto di Grok');
     const { reports, saltate } = extractReports(readFileSync(file, 'utf8'));
+    const done = [];
     for (const r of reports) {
       const analysis = analyzeReport(r, scheda);
       const hist = saveImport(dir, analysis);
+      done.push(analysis);
       console.log(summaryText(scheda, analysis, hist) + '\n');
     }
     if (saltate.length) console.log(`AI non raggiunte: ${saltate.join(', ')}`);
+    // tutto nel gestionale: le risposte di ogni AI e una riga negli interventi
+    if (done.length) {
+      const { saveToGestionale, rowsFromAnalysis } = await import('./gestionale.mjs');
+      const per = done.map((a) => `${NOMI_AI[a.fonte] || a.fonte} ${a.presenza}%`).join(', ');
+      try {
+        const g = await saveToGestionale(
+          { slug: id, name: scheda.nome, website: scheda.sito || null, brand_names: [scheda.nome, ...(scheda.alias || [])] },
+          { rows: done.flatMap(rowsFromAnalysis), date: done[0].data, kind: 'resoconto', intervention: { kind: 'analisi', description: `Resoconto delle AI: ${per}.${saltate.length ? ` Non raggiunte: ${saltate.map((x) => x.split(' ')[0]).join(', ')}.` : ''}` } },
+        );
+        if (g) console.log(`Gestionale: ${g.results} risposte salvate.`);
+      } catch (e) {
+        console.log(`Gestionale: non salvato (${e.message})`);
+      }
+    }
     return;
   }
 

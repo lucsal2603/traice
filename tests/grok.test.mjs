@@ -113,7 +113,7 @@ test('riga di comando: importa, controlla, applica, registro e attesa', () => {
   writeFileSync(join(root, 'clienti', 'rossi', 'fatti.md'), '- [F1] A 200 metri dal Duomo.\n');
   cpSync(new URL('../tag/sites/demo.json', import.meta.url).pathname, join(root, 'tag', 'sites', 'rossi.json'));
   writeFileSync(join(root, 'r.txt'), report);
-  const run = (...a) => execFileSync('node', [cli, ...a], { cwd: root, encoding: 'utf8' });
+  const run = (...a) => execFileSync('node', [cli, ...a], { cwd: root, encoding: 'utf8', env: { ...process.env, TRAICE_GESTIONALE: '0' } });
   const out = run('importa', 'rossi', 'r.txt');
   assert.match(out, /Presenza: 67%/);
   assert.match(out, /Hotel Bianchi \(2\)/);

@@ -2,13 +2,24 @@
    Due sorgenti con la stessa interfaccia:
    - Supabase, quando config.js è compilato;
    - demo, con clienti e risultati di esempio generati qui (niente viene salvato). */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202k';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=20261202p';
 
 export const ENGINES = [
   { id: 'chatgpt', label: 'ChatGPT', color: '#0046FD' },
   { id: 'perplexity', label: 'Perplexity', color: '#14804F' },
   { id: 'gemini', label: 'Gemini', color: '#C46A00' },
+  { id: 'grok', label: 'Grok', color: '#0A0B0B' },
+  { id: 'claude', label: 'Claude', color: '#B4472F' },
+  { id: 'copilot', label: 'Copilot', color: '#7A3FC4' },
+  { id: 'deepseek', label: 'DeepSeek', color: '#1F8FB4' },
+  { id: 'mistral', label: 'Mistral', color: '#C99700' },
 ];
+
+/** Gli assistenti che compaiono davvero nei risultati (così un cliente seguito a mano non ha colonne vuote). */
+export function enginesIn(rows) {
+  const used = ENGINES.filter((e) => rows.some((r) => r.engine === e.id));
+  return used.length ? used : ENGINES.slice(0, 3);
+}
 
 export const isDemo = !(SUPABASE_URL && SUPABASE_ANON_KEY);
 const DAYS = 60;
@@ -64,7 +75,7 @@ function buildDemo() {
       // crescita a gradini, come dopo ogni intervento
       const base = d.from + (d.to - d.from) * Math.min(1, Math.max(0, (t - 0.15) * 1.25));
       for (const p of ps) {
-        for (const e of ENGINES) {
+        for (const e of ENGINES.slice(0, 3)) {
           const named = comps.filter((x) => R() < x.p).map((x) => x.name);
           const mentioned = R() < Math.max(0.02, Math.min(0.95, base + engineBias[e.id]));
           const order = [...named];
