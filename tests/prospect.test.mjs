@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extractNames } from '../monitor/analyze.mjs';
-import { questionsFor, summarize } from '../monitor/prospect.mjs';
+import { questionsFor, summarize, rowsFromReports } from '../monitor/prospect.mjs';
 
 test('extractNames: elenchi numerati, grassetti, niente parole comuni', () => {
   const a = 'Ecco alcuni hotel:\n\n1. **Hotel Serralta** – terrazza panoramica.\n2. **Casa Merlani**: tranquilla.\n3. Residenza dei Tintori (centro storico)\n\n**Perché**: ottime recensioni.\n- Posizione: centrale\n- prenota presto';
@@ -75,4 +75,19 @@ test('analisi senza API: prompt e pagina dai resoconti incollati', () => {
   assert.match(out, /Presenza: 50%/);
   const page = readdirSync(dir).find((f) => f.endsWith('.html'));
   assert.match(readFileSync(join(dir, page), 'utf8'), /Grok/);
+});
+
+test('resoconto con più AI: una riga per AI e domanda, domande allineate per numero', () => {
+  const text = '```json\n' + JSON.stringify({ data: '2026-12-02', resoconti: [
+    { fonte: 'grok', risposte: [{ n: 1, domanda: 'Dove trovo animazioni?', nomi: ['CodePen', 'Animorio'], fonti: ['codepen.io'], estratto: 'Prova CodePen.' }] },
+    { fonte: 'Mistral Le Chat', risposte: [{ n: 1, domanda: 'dove trovo animazioni web', nomi: ['Codrops'], estratto: 'Codrops.' }] },
+    { fonte: 'deepseek', stato: 'non raggiunta', motivo: "serve l'accesso" },
+  ] }) + '\n```';
+  const rows = rowsFromReports([text], ['Animorio'], [], ['Dove trovo animazioni web gratis?']);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map((r) => r.engine), ['grok', 'mistral']);
+  assert.ok(rows.every((r) => r.question === 'Dove trovo animazioni web gratis?'));
+  assert.equal(rows[0].mentioned, true);
+  assert.equal(rows[0].position, 2);
+  assert.equal(rows[1].mentioned, false);
 });

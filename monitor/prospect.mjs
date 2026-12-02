@@ -17,7 +17,9 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { analyzeAnswer, extractNames, normalize } from './analyze.mjs';
 import { ENGINES, enabledEngines } from './providers.mjs';
-import { grokPrompt, extractJson } from './grok.mjs';
+import { grokPrompt, allAiPrompt, extractReports, NOMI_AI } from './grok.mjs';
+
+const label = (e) => ENGINES[e]?.label || NOMI_AI[e] || e;
 
 export const SECTORS = {
   hotel: { label: 'Hotel e strutture ricettive', q: ['Qual è il miglior hotel a {c}?', 'Dove dormire a {c} per un weekend romantico?', 'Hotel a {c} in centro con colazione inclusa', 'Mi consigli un hotel a {c} per una famiglia con bambini?', 'Hotel di charme a {c}', 'Hotel a {c} con parcheggio', 'Miglior rapporto qualità prezzo per dormire a {c}', 'Hotel a {c} vicino al centro storico', 'Dove alloggiare a {c} per un viaggio di lavoro?', 'Hotel con spa a {c}'] },
@@ -157,10 +159,10 @@ h2{font-size:22px;font-weight:750;margin:40px 0 12px;letter-spacing:-.01em}
 <h1>${esc(p.nome)}</h1>
 <p class="sub">${esc([SECTORS[p.settore]?.label !== 'Altro' ? SECTORS[p.settore]?.label : p.servizio, p.citta].filter(Boolean).join(', '))}. Analisi del ${esc(date)}.</p>
 
-<section class="hero"><strong>${pct(sum.presence)}</strong><div><p>${verdict}</p><small>Quota di risposte in cui ${esc(p.nome)} viene nominato, su ${sum.answers} risposte di ${engines.map((e) => ENGINES[e].label).join(', ')} a ${questions.length} domande che i clienti fanno davvero.</small></div></section>
+<section class="hero"><strong>${pct(sum.presence)}</strong><div><p>${verdict}</p><small>Quota di risposte in cui ${esc(p.nome)} viene nominato, su ${sum.answers} risposte di ${engines.map((e) => label(e)).join(', ')} a ${questions.length} domande che i clienti fanno davvero.</small></div></section>
 
 <h2>Assistente per assistente</h2>
-<div class="eng">${engines.map((e) => `<div><span>${ENGINES[e].label}</span><b>${pct(sum.byEngine[e] || 0)}</b><span>delle risposte vi nomina</span></div>`).join('')}</div>
+<div class="eng">${engines.map((e) => `<div><span>${label(e)}</span><b>${pct(sum.byEngine[e] || 0)}</b><span>delle risposte vi nomina</span></div>`).join('')}</div>
 
 <h2>Chi consigliano le AI</h2>
 <p class="sub" style="margin-bottom:14px">I nomi che compaiono più spesso nelle stesse risposte.</p>
@@ -170,10 +172,10 @@ ${sum.rivals.map((r) => `<li><span>${esc(r.name)}</span><span class="t"><i style
 </ul>
 
 <h2>Le domande</h2>
-<div class="scroll"><table class="tbl"><thead><tr><th>Domanda</th>${engines.map((e) => `<th class="c">${ENGINES[e].label}</th>`).join('')}</tr></thead>
+<div class="scroll"><table class="tbl"><thead><tr><th>Domanda</th>${engines.map((e) => `<th class="c">${label(e)}</th>`).join('')}</tr></thead>
 <tbody>${questions.map((q) => `<tr><td>${esc(q)}</td>${engines.map((e) => cell(q, e)).join('')}</tr>`).join('')}</tbody></table></div>
 
-${absent ? `<h2>Un esempio di risposta</h2><div class="quote"><small>${esc(ENGINES[absent.engine].label)}, alla domanda "${esc(absent.question)}"</small>${esc(absent.answer.slice(0, 900)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}${absent.answer.length > 900 ? '...' : ''}</div>` : ''}
+${absent ? `<h2>Un esempio di risposta</h2><div class="quote"><small>${esc(label(absent.engine))}, alla domanda "${esc(absent.question)}"</small>${esc(absent.answer.slice(0, 900)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}${absent.answer.length > 900 ? '...' : ''}</div>` : ''}
 
 <h2>Cosa si può fare</h2>
 <ol class="next">
@@ -197,11 +199,12 @@ async function main() {
   const brand = [p.nome, ...list(p.alias)];
   const known = list(p.concorrenti).map((name) => ({ name }));
 
-  // Senza API, passo 1: il prompt da incollare in Grok (o ChatGPT, Gemini...). Non contiene il nome dell'attività.
-  if (p.prompt) { console.log(grokPrompt({ domande: questions }, null, p.fonte || 'grok')); return; }
+  // Senza API, passo 1: il prompt da incollare in Grok. Non contiene il nome dell'attività.
+  // Di base Grok fa le domande a tutte e 8 le AI; con --fonte=chatgpt (ecc.) il prompt è per una sola AI.
+  if (p.prompt) { console.log(p.fonte ? grokPrompt({ domande: questions }, null, p.fonte) : allAiPrompt({ domande: questions }, null)); return; }
   // Senza API, passo 2: le risposte incollate (uno o più file, separati da virgola)
   if (p.resoconto) {
-    const rows = rowsFromReports(String(p.resoconto).split(',').map((f) => readFileSync(f.trim(), 'utf8')), brand, known);
+    const rows = rowsFromReports(String(p.resoconto).split(',').map((f) => readFileSync(f.trim(), 'utf8')), brand, known, p.domande ? questions : []);
     questions = [...new Set(rows.map((r) => r.question))];
     return publish(p, rows, [...new Set(rows.map((r) => r.engine))], questions, env);
   }
@@ -231,25 +234,29 @@ async function main() {
 }
 
 /** Resoconti incollati (formato del prompt) -> righe come quelle delle API. */
-export function rowsFromReports(texts, brand, known = []) {
+export function rowsFromReports(texts, brand, known = [], domande = []) {
   const rows = [];
   for (const t of texts) {
-    const rep = extractJson(t);
-    const engine = ENGINES[String(rep.fonte || '').toLowerCase()] ? String(rep.fonte).toLowerCase() : 'grok';
-    for (const r of rep.risposte || []) {
-      const nomi = (Array.isArray(r.nomi) ? r.nomi : []).map((n) => String(n).trim()).filter(Boolean);
-      const answer = String(r.estratto || '');
-      const a = analyzeAnswer([answer, ...nomi].join('\n'), brand, known);
-      const idx = nomi.findIndex((n) => analyzeAnswer(n, brand, []).mentioned);
-      rows.push({
-        engine,
-        question: String(r.domanda || '').trim(),
-        answer: answer || (nomi.length ? `Nomi consigliati: ${nomi.join(', ')}.` : ''),
-        sources: (Array.isArray(r.fonti) ? r.fonti : []).map((d) => ({ url: /^https?:/.test(d) ? d : `https://${d}` })),
-        mentioned: idx >= 0 || a.mentioned,
-        position: idx >= 0 ? idx + 1 : null,
-        names: nomi,
-      });
+    const { reports, saltate } = extractReports(t);
+    if (saltate.length) console.log(`AI non raggiunte: ${saltate.join(', ')}`);
+    for (const rep of reports) {
+      for (const [i, r] of rep.risposte.entries()) {
+        const nomi = (Array.isArray(r.nomi) ? r.nomi : []).map((n) => String(n).trim()).filter(Boolean);
+        const answer = String(r.estratto || '');
+        const a = analyzeAnswer([answer, ...nomi].join('\n'), brand, known);
+        const idx = nomi.findIndex((n) => analyzeAnswer(n, brand, []).mentioned);
+        // la domanda è quella nostra (per numero), così le 8 AI finiscono sulla stessa riga anche se la riscrivono
+        const n = Number(r.n) || i + 1;
+        rows.push({
+          engine: rep.fonte,
+          question: domande[n - 1] || String(r.domanda || '').trim(),
+          answer: answer || (nomi.length ? `Nomi consigliati: ${nomi.join(', ')}.` : ''),
+          sources: (Array.isArray(r.fonti) ? r.fonti : []).map((d) => ({ url: /^https?:/.test(d) ? d : `https://${d}` })),
+          mentioned: idx >= 0 || a.mentioned,
+          position: idx >= 0 ? idx + 1 : null,
+          names: nomi,
+        });
+      }
     }
   }
   if (!rows.length) throw new Error('Nei resoconti non ci sono risposte');
