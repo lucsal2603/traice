@@ -53,25 +53,24 @@
     const W = window.innerWidth;
     const H = window.innerHeight;
     const rnd = (a, b) => a + Math.random() * (b - a);
-    const r = Math.max(42, Math.min(W, H) * rnd(0.1, 0.13));
-    const out = 60; // i capi del filo stanno appena fuori dallo schermo
+    // stesso disegno delle linee della home: un arco lungo con un solo ricciolo ovale, da bordo a bordo
     const dir = Math.random() < 0.5 ? -1 : 1; // -1: da destra a sinistra, 1: da sinistra a destra
-    const L = { x: W * rnd(0.36, 0.64), y: H * rnd(0.38, 0.62) }; // dove fa il nodo
-    const S = { x: dir < 0 ? W + out : -out, y: H * rnd(0.22, 0.78) };
-    const E = { x: dir < 0 ? -out : W + out, y: H * rnd(0.22, 0.78) };
-    const pts = [S, { x: (S.x + L.x) / 2, y: (S.y + L.y) / 2 + rnd(-0.12, 0.12) * H }];
-    // il nodo: un giro completo che si incrocia, come una "l" in corsivo
-    const a0 = dir < 0 ? 0.35 : Math.PI - 0.35;
-    for (let i = 0; i <= 8; i++) {
-      const t = a0 + dir * (i / 8) * Math.PI * 2;
-      pts.push({ x: L.x + r * Math.cos(t), y: L.y + r * 0.9 * Math.sin(t) });
-    }
-    pts.push({ x: (L.x + E.x) / 2, y: (L.y + E.y) / 2 + rnd(-0.12, 0.12) * H }, E);
-    let d = `M ${pts[0].x} ${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i - 1] || pts[i]; const p1 = pts[i]; const p2 = pts[i + 1]; const p3 = pts[i + 2] || p2;
-      d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`;
-    }
+    const k = Math.min(W / 1440, H / 900);
+    const cl = W < 700 ? W * 0.24 : 240 * k; // larghezza del ricciolo
+    const tall = W < 700 ? 64 : 180 * k; // altezza del ricciolo
+    const cx = W * rnd(0.4, 0.6);
+    const cy = H * rnd(0.45, 0.62);
+    // i capi del filo uno in alto e uno in basso, così il filo fa un arco ampio come quelli della home
+    const up = Math.random() < 0.5;
+    const y0 = H * (up ? rnd(0.08, 0.28) : rnd(0.74, 0.94));
+    const y1 = H * (up ? rnd(0.74, 0.94) : rnd(0.08, 0.28));
+    const pen = new Pen(dir > 0 ? -60 : W + 60, y0);
+    const x0 = cx - dir * cl * 0.62; // dove parte il ricciolo
+    const xEnd = dir > 0 ? W + 60 : -60;
+    pen.curve(dir > 0 ? W * 0.12 : W * 0.88, y0, x0 - dir * cl * 0.9, cy, x0, cy)
+      .curl(dir > 0 ? -6 : 186, cl, tall, dir > 0 ? 1 : -1)
+      .curve(pen.x + dir * cl * 0.9, pen.y, xEnd - dir * W * 0.12, y1, xEnd, y1);
+    const d = pen.d;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'jump');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -85,11 +84,11 @@
     const cover = Math.hypot(W, H) * 2.2; // abbastanza spesso da coprire tutto lo schermo
     gsap.set(path, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len });
     gsap.timeline({ onComplete: () => { svg.remove(); jumping = false; } })
-      .to(path, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' })
-      .to(path, { strokeWidth: cover, duration: 0.6, ease: 'power3.in' })
+      .to(path, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut' })
+      .to(path, { strokeWidth: cover, duration: 0.7, ease: 'power3.in' })
       .add(jump)
-      .to(path, { strokeWidth: sw, duration: 0.6, ease: 'power3.out' }, '+=0.08')
-      .to(path, { strokeDashoffset: len, duration: 0.85, ease: 'power2.inOut' }, '-=0.08');
+      .to(path, { strokeWidth: sw, duration: 0.7, ease: 'power3.out' }, '+=0.1')
+      .to(path, { strokeDashoffset: len, duration: 1, ease: 'power2.inOut' }, '-=0.08');
   }
 
   /* ---------------- Navigazione ---------------- */
