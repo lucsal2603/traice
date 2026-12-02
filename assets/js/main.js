@@ -504,13 +504,14 @@
     const cy = h * 0.5;
     const r = Math.min(w, h) * 0.17;
     const ns = 'http://www.w3.org/2000/svg';
-    // filo: nasce dentro il modulo in basso a sinistra, gira in un nodo corsivo al centro, finisce in alto a destra
+    // filo: entra dal bordo sinistro, gira in un nodo corsivo al centro, esce dal bordo destro (fuori dal modulo è tagliato)
+    const sw0 = 40;
     const d = [
-      `M ${w * 0.1} ${h * 0.78}`,
+      `M ${-sw0} ${h * 0.74}`,
       `C ${w * 0.18} ${h * 0.8} ${w * 0.32} ${cy + r * 1.1} ${cx - r * 0.2} ${cy + r * 0.35}`,
       `C ${cx + r * 0.9} ${cy - r * 0.2} ${cx + r * 1.15} ${cy - r * 1.7} ${cx + r * 0.05} ${cy - r * 1.75}`,
       `C ${cx - r * 1.05} ${cy - r * 1.8} ${cx - r * 1.2} ${cy - r * 0.2} ${cx - r * 0.1} ${cy + r * 0.25}`,
-      `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.8} ${h * 0.3} ${w * 0.9} ${h * 0.2}`,
+      `C ${cx + r * 1.2} ${cy + r * 0.8} ${w * 0.8} ${h * 0.3} ${w + sw0} ${h * 0.22}`,
     ].join(' ');
     const knot = { x: cx, y: cy - r * 0.7 };
     const R = Math.hypot(Math.max(knot.x, w - knot.x), Math.max(knot.y, h - knot.y)) + 10;
