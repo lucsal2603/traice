@@ -89,6 +89,61 @@ Regole:
 - non aggiungere testo prima o dopo il blocco JSON.`;
 }
 
+export const NOMI_AI = { grok: 'Grok', chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity', claude: 'Claude', copilot: 'Copilot', deepseek: 'DeepSeek', mistral: 'Mistral Le Chat' };
+export const SITI_AI = { chatgpt: 'chatgpt.com', gemini: 'gemini.google.com', perplexity: 'perplexity.ai', claude: 'claude.ai', copilot: 'copilot.microsoft.com', deepseek: 'chat.deepseek.com', mistral: 'chat.mistral.ai' };
+
+/** Prompt per Grok che fa le domande a tutte le AI (Grok risponde per sé, le altre le interroga sui loro siti). */
+export function allAiPrompt(scheda, date = today()) {
+  const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');
+  const when = date || 'AAAA-MM-GG';
+  const altre = Object.entries(SITI_AI).map(([k, url]) => `- ${NOMI_AI[k]} (${url}), "fonte": "${k}"`).join('\n');
+  return `Devi fare le stesse ${scheda.domande.length} domande a 8 assistenti AI e riportare cosa rispondono, come se te le facessero persone diverse in Italia oggi.
+
+Domande:
+${qs}
+
+Gli assistenti:
+- tu stesso, Grok: rispondi come risponderesti a una persona qualunque (usa la ricerca sul web se ti serve), "fonte": "grok"
+${altre}
+
+Come fare con gli altri 7:
+- apri il loro sito, usa una chat nuova e temporanea (o senza accesso), senza memoria e senza istruzioni personalizzate;
+- incolla una domanda alla volta, esattamente come è scritta, in una chat nuova per ogni domanda;
+- non aggiungere niente alla domanda e non dire chi le ha preparate;
+- riporta quello che l'assistente ha risposto davvero, non quello che pensi tu.
+Se un assistente non è raggiungibile (accesso obbligatorio, blocco, errore), non inventare: segnalo come "non raggiunta".
+
+Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido, esattamente in questo formato:
+
+\`\`\`json
+{
+  "data": "${when}",
+  "resoconti": [
+    {
+      "fonte": "grok",
+      "risposte": [
+        {
+          "n": 1,
+          "domanda": "testo della domanda",
+          "nomi": ["primo nome consigliato", "secondo", "terzo"],
+          "fonti": ["sito1.it", "sito2.com"],
+          "estratto": "le prime due frasi della risposta"
+        }
+      ]
+    },
+    { "fonte": "deepseek", "stato": "non raggiunta", "motivo": "serve l'accesso" }
+  ]
+}
+\`\`\`
+
+Regole:
+- un elemento in "resoconti" per ognuno degli 8 assistenti, con la sua "fonte";
+- in "risposte" una voce per ogni domanda, nello stesso ordine;${date ? '' : '\n- in "data" metti la data di oggi nel formato AAAA-MM-GG;'}
+- in "nomi" le attività o aziende nominate nella risposta, nell'ordine in cui compaiono (al massimo 8); se non ne nomina nessuna, lista vuota;
+- in "fonti" i siti citati nella risposta (solo il dominio);
+- non aggiungere testo prima o dopo il blocco JSON.`;
+}
+
 /* ---------- 2-3. Importazione del resoconto ---------- */
 /** Trova il JSON nel testo incollato (dentro ```json ... ``` o il primo oggetto { ... } completo). */
 export function extractJson(text) {
@@ -110,6 +165,28 @@ export function extractJson(text) {
     try { return JSON.parse(c.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); } catch (e) { /* prova il prossimo */ }
   }
   throw new Error('Nel resoconto non trovo un blocco JSON valido: chiedi a Grok di rispondere solo con il blocco JSON del formato richiesto.');
+}
+
+/** Tutti i resoconti nel testo: un JSON con "resoconti" (più AI) o uno o più resoconti singoli. */
+export function extractReports(text) {
+  const s = String(text || '');
+  const blocks = [...s.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map((m) => m[1]);
+  const objs = [];
+  for (const b of blocks.length > 1 ? blocks : [s]) objs.push(extractJson(b.includes('{') ? b : s));
+  const out = [];
+  const saltate = [];
+  for (const o of objs) {
+    const list = Array.isArray(o.resoconti) ? o.resoconti : [o];
+    for (const r of list) {
+      const raw = String(r.fonte || 'grok').toLowerCase();
+      const fonte = FONTI.includes(raw) ? raw : FONTI.find((f) => raw.includes(f)) || (raw.includes('le chat') ? 'mistral' : null);
+      if (!fonte) { saltate.push(`${raw} (AI sconosciuta)`); continue; }
+      if (!Array.isArray(r.risposte) || !r.risposte.length) { saltate.push(`${fonte}${r.motivo ? ` (${r.motivo})` : ''}`); continue; }
+      out.push({ ...r, fonte, data: r.data || o.data });
+    }
+  }
+  if (!out.length) throw new Error(`Nel resoconto non ci sono risposte${saltate.length ? `: AI non raggiunte ${saltate.join(', ')}` : ''}`);
+  return { reports: out, saltate };
 }
 
 const cleanDomain = (d) => String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
@@ -297,7 +374,7 @@ function bakeStatic(root, st, cfg, ch) {
 
 /* ---------- Riepilogo per la chat ---------- */
 export function summaryText(scheda, analysis, history) {
-  const prev = history.filter((h) => h.data < analysis.data).slice(-1)[0];
+  const prev = history.filter((h) => h.data < analysis.data && (h.fonte || 'grok') === analysis.fonte).slice(-1)[0];
   const delta = prev ? ` (prima: ${prev.presenza}% il ${prev.data})` : '';
   const lines = [
     `${scheda.nome}, resoconto ${analysis.fonte} del ${analysis.data}`,
@@ -315,20 +392,25 @@ async function main() {
   const [cmd, id, file] = process.argv.slice(2);
   const root = process.cwd();
   if (!cmd || !id) {
-    console.log('Uso: node monitor/grok.mjs <prompt|importa|stato|controlla|applica> <id-cliente> [file | per prompt: grok, chatgpt, gemini, perplexity, claude, copilot]');
+    console.log('Uso: node monitor/grok.mjs <prompt|importa|stato|controlla|applica> <id-cliente> [file | per prompt: tutte, grok, chatgpt, gemini, perplexity, claude, copilot, deepseek, mistral]');
     return;
   }
   const { dir, scheda, fatti, stato } = loadClient(root, id);
   const histPath = join(dir, 'storico', 'index.json');
   const history = existsSync(histPath) ? JSON.parse(readFileSync(histPath, 'utf8')) : [];
 
+  if (cmd === 'prompt' && file === 'tutte') { console.log(allAiPrompt(scheda, process.argv.includes('--programmato') ? null : today())); return; }
   if (cmd === 'prompt') { console.log(grokPrompt(scheda, process.argv.includes('--programmato') ? null : today(), file && !file.startsWith('--') ? file : 'grok')); return; }
 
   if (cmd === 'importa') {
     if (!file) throw new Error('Indica il file con il resoconto di Grok');
-    const analysis = analyzeReport(extractJson(readFileSync(file, 'utf8')), scheda);
-    const hist = saveImport(dir, analysis);
-    console.log(summaryText(scheda, analysis, hist));
+    const { reports, saltate } = extractReports(readFileSync(file, 'utf8'));
+    for (const r of reports) {
+      const analysis = analyzeReport(r, scheda);
+      const hist = saveImport(dir, analysis);
+      console.log(summaryText(scheda, analysis, hist) + '\n');
+    }
+    if (saltate.length) console.log(`AI non raggiunte: ${saltate.join(', ')}`);
     return;
   }
 

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { extractJson, analyzeReport, parseFacts, checkChanges, applyToConfig, editableFields, grokPrompt, bakeHtml } from '../monitor/grok.mjs';
+import { extractJson, analyzeReport, parseFacts, checkChanges, applyToConfig, editableFields, grokPrompt, bakeHtml, allAiPrompt, extractReports } from '../monitor/grok.mjs';
 import { resolve } from '../tag/src/core.mjs';
 
 const scheda = { nome: 'Hotel Rossi', alias: ['Rossi Hotel'], domande: ['Hotel a Firenze?', 'Hotel romantico a Firenze?', 'Hotel vicino al Duomo?'] };
@@ -177,4 +177,18 @@ test('IndexNow: chiave, sitemap e solo indirizzi di traice.it', async () => {
   assert.equal(p.urlList.length, urls.length);
   assert.equal(p.keyLocation, `https://traice.it/${key}.txt`);
   assert.throws(() => payload(key, ['https://altro.it/']), /Nessun indirizzo/);
+});
+
+test('resoconto di tutte le AI: prompt e importazione', () => {
+  const p = allAiPrompt(scheda, null);
+  for (const s of ['chatgpt.com', 'gemini.google.com', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com', 'chat.deepseek.com', 'chat.mistral.ai', '"resoconti"', 'non raggiunta', 'AAAA-MM-GG']) assert.ok(p.includes(s), s);
+  assert.ok(!p.includes('Hotel Rossi'));
+  const r = (fonte) => ({ fonte, risposte: [{ n: 1, nomi: ['Hotel Rossi'], fonti: [] }] });
+  const text = '```json\n' + JSON.stringify({ data: '2026-12-02', resoconti: [r('grok'), r('ChatGPT'), r('Mistral (Le Chat)'), { fonte: 'deepseek', stato: 'non raggiunta', motivo: 'serve accesso' }, r('boh')] }) + '\n```';
+  const { reports, saltate } = extractReports(text);
+  assert.deepEqual(reports.map((x) => x.fonte), ['grok', 'chatgpt', 'mistral']);
+  assert.ok(reports.every((x) => x.data === '2026-12-02'));
+  assert.equal(saltate.length, 2);
+  assert.deepEqual(extractReports(report).reports.map((x) => x.fonte), ['grok']);
+  assert.throws(() => extractReports('{"resoconti":[{"fonte":"claude","stato":"non raggiunta"}]}'), /non raggiunte claude/);
 });

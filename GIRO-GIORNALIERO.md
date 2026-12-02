@@ -22,6 +22,7 @@ Si risponde sempre in italiano, in modo breve e concreto.
    (`node monitor/grok.mjs prompt <id> grok`, poi chatgpt, gemini, perplexity), farsi incollare le risposte e importarle
    con `node monitor/grok.mjs importa <id> <file>`.
    Se l'utente incolla un resoconto di Grok, importarlo allo stesso modo.
+   Un resoconto può contenere tutte le 8 AI insieme (`"resoconti": [...]`): `importa` le salva una per una.
 2. **Leggere i risultati**: il riepilogo stampato, e le risposte complete in `clienti/<id>/storico/<data>-<ai>-risposte.json`.
    Guardare: in quali domande il cliente manca, chi viene consigliato al suo posto e **perché** (cosa dicono di loro
    le risposte), quali siti vengono usati come fonte.

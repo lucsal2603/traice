@@ -30,6 +30,14 @@ ogni giorno anche senza motivo, e le modifiche si fanno al massimo una volta a s
 Un'attività per cliente; il nome dell'attività non deve contenere il nome del cliente.
 Se la memoria di Grok è attiva e sa che lavoriamo per quel cliente, va disattivata.
 
+## Grok che interroga tutte le 8 AI
+
+`node monitor/grok.mjs prompt <id> tutte --programmato` crea il prompt per l'attività di Grok che fa le domande
+a Grok stesso e alle altre 7 AI sui loro siti (ChatGPT, Gemini, Perplexity, Claude, Copilot, DeepSeek, Mistral),
+in chat temporanee. Grok manda un solo messaggio "Resoconto Grok per <id>" con un JSON che contiene un resoconto per AI.
+`importa` li salva tutti, uno per AI. Le AI che Grok non è riuscito a raggiungere sono segnalate come "non raggiunta":
+nessuna risposta inventata.
+
 ## Le altre AI
 
 Lo stesso prompt funziona con ChatGPT, Gemini, Perplexity, Claude, Copilot, DeepSeek e Mistral: `node monitor/grok.mjs prompt <id> chatgpt`
