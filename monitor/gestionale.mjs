@@ -136,10 +136,13 @@ export async function saveToGestionale(cliente, opts, env = process.env, fetchIm
     if (run) await call('PATCH', `runs?id=eq.${run.id}`, { questions: (run.questions || 0) + rowsAll.length, errors: (run.errors || 0) + errors });
   }
   if (!run) {
-    // l'ora vera se il controllo è di oggi, altrimenti mezzogiorno di quel giorno (più un minuto per ogni controllo già fatto)
-    askedAt = date === new Date().toISOString().slice(0, 10)
-      ? new Date().toISOString()
-      : new Date(Date.parse(`${date}T11:00:00Z`) + 60000 * new Set(sameDay.map((r) => r.run_id)).size).toISOString();
+    // l'ora vera se il controllo è di oggi, altrimenti mezzogiorno di quel giorno (più un minuto per ogni controllo già fatto);
+    // sempre almeno un secondo dopo il controllo più recente di quel giorno, così il nuovo è sempre l'ultimo e non ha mai la stessa ora
+    const base = date === new Date().toISOString().slice(0, 10)
+      ? Date.now()
+      : Date.parse(`${date}T11:00:00Z`) + 60000 * new Set(sameDay.map((r) => r.run_id)).size;
+    const latest = sameDay.length ? Date.parse(sameDay[0].asked_at) : 0;
+    askedAt = new Date(Math.max(base, latest + 1000)).toISOString();
     const runBody = { started_at: askedAt, finished_at: askedAt, status: errors ? 'errori' : 'completato', questions: rowsAll.length, errors, kind: opts.kind || 'resoconto', note: opts.note || null };
     try {
       [run] = await call('POST', 'runs', runBody, 'return=representation');
@@ -157,5 +160,5 @@ export async function saveToGestionale(cliente, opts, env = process.env, fetchIm
   if (opts.intervention) {
     await call('POST', 'interventions', { client_id: client.id, done_on: date, kind: opts.intervention.kind || 'analisi', description: opts.intervention.description, author: 'Claude' }, 'return=minimal');
   }
-  return { client, created, results: results.length, completato: !!completes };
+  return { client, created, results: results.length, completato: !!completes && run.id === lastRun };
 }
