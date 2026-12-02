@@ -211,6 +211,10 @@ html:not(.js) .rot__item:not(.is-active) { display: none; }
 .logos__list { display: flex; flex-shrink: 0; gap: clamp(36px, 4.5vw, 72px); padding-right: clamp(36px, 4.5vw, 72px); }
 .logos__list li { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 700; font-size: clamp(1.1rem, .9rem + .6vw, 1.5rem); letter-spacing: -.02em; }
 .logos__list img { width: 1.35em; height: 1.35em; }
+.logos__name { display: inline-grid; line-height: 1.1; }
+.logos__count { font-size: .55em; font-weight: 600; letter-spacing: 0; color: var(--blue-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.logos__count:empty { display: none; }
+.logos__note { text-align: center; font-size: .72rem; color: rgba(250, 246, 238, .4); margin: 14px auto 0; max-width: 70ch; padding-inline: var(--pad); }
 
 /* ---------- Fascia curva ---------- */
 

@@ -400,6 +400,32 @@
     gsap.fromTo('.band__svg', { rotate: -2, yPercent: 8 }, { rotate: 1.5, yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
+  /* ---------------- Domande di oggi alle AI (stima dai dati ufficiali) ----------------
+     Ritmo medio costante da mezzanotte, ora italiana: ChatGPT circa 2,5 miliardi al giorno (OpenAI, luglio 2025),
+     Perplexity 780 milioni al mese (maggio 2025), cioè circa 25 milioni al giorno. */
+  function startAiCounters() {
+    const els = $$('[data-ai-day]');
+    if (!els.length) return;
+    const note = $('[data-ai-note]');
+    if (note) note.hidden = false;
+    const fmt = new Intl.NumberFormat('it-IT');
+    const rome = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    const secondsToday = () => {
+      const p = {};
+      rome.formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
+      return Number(p.hour) * 3600 + Number(p.minute) * 60 + Number(p.second) + (Date.now() % 1000) / 1000;
+    };
+    const paint = () => {
+      const s = secondsToday();
+      // anche nella copia della striscia creata dal marquee
+      $$('[data-ai-day]').forEach((el) => { el.textContent = `${fmt.format(Math.floor((Number(el.dataset.aiDay) / 86400) * s))} domande oggi*`; });
+    };
+    paint();
+    // si aggiorna a intervalli casuali di pochi decimi di secondo; più piano se l'utente preferisce meno movimento
+    const tick = () => { paint(); setTimeout(tick, reduced ? 4000 : 150 + Math.random() * 450); };
+    setTimeout(tick, 300);
+  }
+
   /* ---------------- Marquee loghi ---------------- */
   function startMarquee() {
     const track = $('[data-marquee]');
@@ -634,6 +660,7 @@
   function init() {
     buildAllRibbons();
     startRotator();
+    startAiCounters();
     startMarquee();
     setupFaq();
     setupForm();
