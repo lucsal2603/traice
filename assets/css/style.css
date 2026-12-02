@@ -182,7 +182,8 @@ button, input { font: inherit; color: inherit; }
 .hero__inner { position: relative; z-index: 2; text-align: center; padding-inline: var(--pad); margin-block: auto; padding-top: clamp(24px, 4vh, 48px); }
 .hero__title {
   font-weight: 850; font-stretch: 62%; text-transform: uppercase;
-  font-size: clamp(4rem, 1.5rem + 9.6vw, 12rem);
+  /* sul telefono si rimpicciolisce quel tanto che basta perché "su Perplexity" stia in una riga */
+  font-size: min(clamp(4rem, 1.5rem + 9.6vw, 12rem), calc((100vw - 2 * var(--pad)) / 6.5));
   line-height: .86; letter-spacing: -.005em; color: var(--blue-hi);
 }
 .hero__line { display: block; overflow: clip; padding-bottom: .05em; }
@@ -373,7 +374,7 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
 
 /* ---------- Footer ---------- */
 
-.footer { position: relative; overflow: clip; background: var(--blue); color: var(--cream); padding: calc(var(--nav-h) + 40px) var(--pad) 0; }
+.footer { position: relative; overflow: clip; background: var(--blue); color: var(--cream); padding: calc(var(--nav-h) + 40px) var(--pad) clamp(28px, 5vw, 64px); }
 .footer__loops { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .footer__loops path { fill: none; stroke: rgba(250, 246, 238, .13); stroke-width: clamp(20px, 2.2vw, 34px); stroke-linecap: round; }
 .footer__top, .footer__mid, .footer__mark { position: relative; z-index: 1; }
@@ -411,7 +412,7 @@ img[src*="openai"], img[src*="grok"] { filter: invert(1); }
   display: flex; justify-content: center; overflow: clip;
   font-weight: 800; font-stretch: 108%;
   font-size: clamp(5rem, 26vw, 28rem); letter-spacing: -.06em; line-height: .76;
-  padding-top: .08em; margin-top: 20px;
+  padding: .08em 0 .04em; margin-top: 20px;
   user-select: none;
 }
 .footer__mark span { display: inline-block; }
