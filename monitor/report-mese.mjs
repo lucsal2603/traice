@@ -16,20 +16,33 @@ const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.lengt
 const monthName = (m) => { const [y, mo] = m.split('-').map(Number); return `${MESI[mo - 1]} ${y}`; };
 const shortDate = (d) => { const [, m, g] = d.split('-').map(Number); return `${g} ${MESI[m - 1].slice(0, 3)}`; };
 
-/** Voci del registro: "## AAAA-MM-GG" seguito dal testo. */
+/** Voci del registro: "## AAAA-MM-GG" (anche "## AAAA-MM-GG — titolo") seguito dal testo.
+    Campi in grassetto: **Perché:**, **Modificato…:** (sulla riga o come elenco sotto), **Da fare fuori dal sito:** (elenco). */
 export function parseRegistro(md) {
   const out = [];
+  // l'elenco "- …" che segue un campo, fino al campo dopo
+  const listAfter = (body, re) => {
+    const m = re.exec(body);
+    if (!m) return [];
+    const rest = body.slice(m.index + m[0].length).split(/(?:^|\n)\*\*/)[0];
+    return (rest.match(/^- .+$/gm) || []).map((x) => x.slice(2).trim());
+  };
   for (const block of String(md).split(/\n(?=## \d{4}-\d{2}-\d{2})/)) {
-    const m = block.match(/^## (\d{4}-\d{2}-\d{2})\n([\s\S]*)$/);
+    const m = block.match(/^## (\d{4}-\d{2}-\d{2})[ \t]*(?:[—–-][ \t]*(.*))?\n([\s\S]*)$/);
     if (!m) continue;
-    const body = m[2];
-    const perche = (body.match(/\*\*Perché:\*\* (.+)/) || [])[1] || '';
-    const campi = (body.match(/\*\*Modificato:\*\* (.+)/) || [])[1] || '';
-    const fuori = ((body.split('**Da fare fuori dal sito:**')[1] || '').match(/^- .+$/gm) || []).map((x) => x.slice(2));
-    out.push({ data: m[1], perche, campi, fuori });
+    const body = m[3];
+    const titolo = (m[2] || '').trim();
+    const perche = (body.match(/\*\*Perché:\*\*\s*(.+)/) || [])[1] || '';
+    const campi = (body.match(/\*\*Modificato:\*\*[ \t]*(.+)/) || [])[1] || '';
+    const modifiche = listAfter(body, /\*\*Modificato[^*\n]*:\*\*[^\n]*\n/);
+    const fuori = listAfter(body, /\*\*Da fare fuori dal sito:\*\*[^\n]*\n/);
+    out.push({ data: m[1], titolo, perche, campi, modifiche, fuori });
   }
   return out;
 }
+
+// per il cliente: senza i rimandi interni ai fatti ([F1, F2]) e senza codice
+const pulito = (t) => String(t).replace(/\s*\[F\d+(?:,\s*F\d+)*[^\]]*\]/g, '').replace(/`/g, '').trim();
 
 export function monthData(dir, month) {
   const idxPath = join(dir, 'storico', 'index.json');
@@ -130,7 +143,7 @@ ul{margin:0;padding-left:5mm}li{margin-bottom:1.5mm}
 <h2>Le domande dell'ultimo controllo${d.ultimaData ? ` (${esc(shortDate(d.ultimaData))})` : ''}</h2>
 <table><thead><tr><th>Domanda</th><th>Chi ti nomina</th></tr></thead><tbody>${d.domande.map((q) => `<tr><td>${esc(q.domanda)}</td><td>${q.chi.length ? `<span class="yes">${q.chi.length} su ${q.su}</span> <span class="muted">${esc(q.chi.join(', '))}</span>` : '<span class="no">Nessuna AI</span>'}</td></tr>`).join('')}</tbody></table>
 <h2>Cosa abbiamo fatto</h2>
-${d.registro.length ? `<ul>${d.registro.map((r) => `<li><strong>${esc(shortDate(r.data))}</strong>: ${esc(r.perche)}${r.campi ? ` <span class="muted">(${esc(r.campi.replace(/_/g, ' '))})</span>` : ''}</li>`).join('')}</ul>` : '<p class="muted">Questo mese nessuna modifica al sito: abbiamo misurato e lasciato lavorare quelle precedenti.</p>'}
+${d.registro.length ? `<ul>${d.registro.map((r) => `<li><strong>${esc(shortDate(r.data))}${r.titolo ? ` · ${esc(r.titolo.charAt(0).toUpperCase() + r.titolo.slice(1))}` : ''}</strong>: ${esc(pulito(r.perche))}${r.campi ? ` <span class="muted">(${esc(pulito(r.campi).replace(/_/g, ' '))})</span>` : ''}${r.modifiche.length ? `<ul>${r.modifiche.map((x) => `<li>${esc(pulito(x))}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>` : '<p class="muted">Questo mese nessuna modifica al sito: abbiamo misurato e lasciato lavorare quelle precedenti.</p>'}
 ${fuori.length ? `<h2>Prossimi passi</h2><ul>${fuori.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
 <p class="note">Le risposte delle AI cambiano anche da un giorno all'altro: conta l'andamento nei mesi, non il singolo controllo. Nessuno può garantire la posizione in una risposta; noi la misuriamo e lavoriamo per migliorarla.</p>
 </div></body></html>`;

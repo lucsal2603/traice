@@ -8,7 +8,7 @@ Consigliati al posto suo: CodePen, Animista, Uiverse, Animate.css, Codrops, GSAP
 **Da fare fuori dal sito:**
 - Sistemare https://animorio.com/sitemap.xml, che oggi non si apre (errore 404)
 - Pubblicare su CodePen qualche demo con il link alla scheda su Animorio (codepen.io è la fonte più usata da tutte le AI)
-- Proporre Animorio nelle liste "awesome" su GitHub dedicate ad animazioni, GSAP e componenti UI
+- Proporre Animorio nelle liste "awesome" su GitHub dedicate ad animazioni, GSAP e componenti UI (oggi chiuse alle proposte: si ricontrolla a gennaio)
 - Un articolo su dev.to e uno su html.it (Claude cita html.it come riferimento italiano)
 - Proporre a Codrops un articolo o una demo (tympanus.net è tra le fonti più citate)
 
