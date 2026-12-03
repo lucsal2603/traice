@@ -129,7 +129,10 @@ export function renderPage(p, rows, sum, engines, questions) {
   return `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Analisi gratuita: ${esc(p.nome)} e le AI</title>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <style>
 @font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
 :root{--ink:#0A0B0B;--soft:#5E5B54;--line:#E4DED2;--blue:#0046FD;--cream:#FAF6EE}
