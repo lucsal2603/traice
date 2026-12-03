@@ -38,6 +38,15 @@ test('riepilogo: presenza, assistenti e nomi consigliati al posto del cliente', 
   assert.deepEqual(s.rivals.map((r) => [r.name, Math.round(r.pct)]), [['Hotel A', 67], ['Hotel B', 67]]);
 });
 
+test('riepilogo: stesso posto con o senza "Agriturismo" davanti, alias del cliente esclusi', () => {
+  const rows = [
+    { engine: 'chatgpt', mentioned: false, position: null, names: ['Agriturismo Fenilnovo', 'Agriturismo Corte Barco Ristorante', 'Fenilnovo'] },
+    { engine: 'claude', mentioned: true, position: 2, names: ['Fenilnovo', 'Beatilla', 'Villa dei Mulini'] },
+  ];
+  const s = summarize(rows, 'Agriturismo Beatilla', ['Beatilla', 'Corte Barco']);
+  assert.deepEqual(s.rivals.map((r) => [r.name, Math.round(r.pct)]), [['Fenilnovo', 100], ['Villa dei Mulini', 50]]);
+});
+
 test('analisi demo: crea la pagina e l\'elenco', () => {
   const dir = mkdtempSync(join(tmpdir(), 'analisi-'));
   const out = execFileSync('node', [new URL('../monitor/prospect.mjs', import.meta.url).pathname, '--demo', '--nome=Studio Prova', '--citta=Torino', '--settore=commercialista', `--out=${dir}`], { encoding: 'utf8' });

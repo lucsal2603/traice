@@ -1,5 +1,15 @@
 [
   {
+    "file": "agriturismo-beatilla-5384bb.html",
+    "nome": "Agriturismo Beatilla",
+    "citta": "Mantova",
+    "settore": "hotel",
+    "data": "2026-12-03",
+    "presenza": 55,
+    "risposte": 42,
+    "demo": false
+  },
+  {
     "file": "making-service-srl-c71ef5.html",
     "nome": "Making Service srl",
     "citta": "Milano",

@@ -192,6 +192,14 @@ export function extractJson(text) {
 }
 
 /** Tutti i resoconti nel testo: un JSON con "resoconti" (più AI) o uno o più resoconti singoli. */
+// "[sito.it](https://sito.it)" o "https://www.sito.it/pagina" → "sito.it"
+const linkDomain = (d) => {
+  const t = String(d || '').trim();
+  const md = t.match(/^\[([^\]]*)\]\(([^)]*)\)$/);
+  const v = md ? (md[2] || md[1]) : t;
+  return v.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[/?#].*$/, '');
+};
+
 export function extractReports(text) {
   const s = String(text || '');
   const blocks = [...s.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map((m) => m[1]);
@@ -205,8 +213,14 @@ export function extractReports(text) {
       const raw = String(r.fonte || 'grok').toLowerCase();
       const fonte = FONTI.includes(raw) ? raw : FONTI.find((f) => raw.includes(f)) || (raw.includes('le chat') ? 'mistral' : null);
       if (!fonte) { saltate.push(`${raw} (AI sconosciuta)`); continue; }
-      if (!Array.isArray(r.risposte) || !r.risposte.length) { saltate.push(`${fonte}${r.motivo ? ` (${r.motivo})` : ''}`); continue; }
-      out.push({ ...r, fonte, data: r.data || o.data });
+      // risposte vuote (l'AI non ha risposto a quella domanda): non contano, né come "nominato" né come "non nominato"
+      const risposte = (Array.isArray(r.risposte) ? r.risposte : [])
+        .filter((x) => x && ((Array.isArray(x.nomi) && x.nomi.length) || String(x.estratto || '').trim()))
+        .map((x) => ({ ...x, fonti: (Array.isArray(x.fonti) ? x.fonti : []).map(linkDomain).filter(Boolean) }));
+      if (!risposte.length) { saltate.push(`${fonte}${r.motivo ? ` (${r.motivo})` : ''}`); continue; }
+      const vuote = (Array.isArray(r.risposte) ? r.risposte.length : 0) - risposte.length;
+      if (vuote > 0) saltate.push(`${fonte}: ${vuote} domande senza risposta`);
+      out.push({ ...r, risposte, fonte, data: r.data || o.data });
     }
   }
   if (!out.length) throw new Error(`Nel resoconto non ci sono risposte${saltate.length ? `: AI non raggiunte ${saltate.join(', ')}` : ''}`);

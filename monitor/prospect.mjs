@@ -76,7 +76,15 @@ function demoAsk(question, brand, rivals, seed) {
 }
 
 /* ---------- Calcoli ---------- */
-export function summarize(rows, brandName) {
+// Nome del concorrente senza la parola di categoria davanti: "Agriturismo Fenilnovo" e "Fenilnovo" sono lo stesso posto.
+const CATEGORIE = /^(?:(?:bio\s+)?agriturismo|hotel|albergo|relais|b&b|b and b|bed and breakfast|ristorante|trattoria|osteria|farm(?:house)?(?: court)?|studio(?: dentistico)?)\s+/;
+export const rivalKey = (n) => {
+  const k = normalize(n).trim();
+  const s = k.replace(CATEGORIE, '');
+  return s.length >= 3 ? s : k;
+};
+
+export function summarize(rows, brandName, alias = []) {
   const ok = rows.filter((r) => !r.error);
   const mentioned = ok.filter((r) => r.mentioned);
   const byEngine = {};
@@ -87,19 +95,24 @@ export function summarize(rows, brandName) {
   }
   // chi viene consigliato: quota di risposte in cui compare ogni nome (escluso il cliente)
   const counts = new Map();
-  const brandKey = normalize(brandName);
+  const brandKeys = [brandName, ...alias].map(rivalKey).filter(Boolean);
+  const words = (x) => ` ${x.replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const isBrand = (k) => brandKeys.some((b) => words(k).includes(words(b)) || words(b).includes(words(k)));
   for (const r of ok) {
     const seen = new Set();
     for (const n of r.names) {
-      const k = normalize(n);
-      if (seen.has(k) || k.includes(brandKey) || brandKey.includes(k)) continue;
+      const k = rivalKey(n);
+      if (!k || seen.has(k) || isBrand(k)) continue;
       seen.add(k);
-      const c = counts.get(k) || { name: n, n: 0 };
+      const c = counts.get(k) || { names: new Map(), n: 0 };
       c.n++;
+      c.names.set(n, (c.names.get(n) || 0) + 1);
       counts.set(k, c);
     }
   }
-  const rivals = [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 8).map((c) => ({ name: c.name, pct: (100 * c.n) / (ok.length || 1) }));
+  // per ogni posto il nome scritto più spesso dalle AI
+  const label = (c) => [...c.names.entries()].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
+  const rivals = [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 8).map((c) => ({ name: label(c), pct: (100 * c.n) / (ok.length || 1) }));
   const positions = mentioned.map((r) => r.position).filter(Boolean);
   return {
     answers: ok.length,
@@ -279,7 +292,7 @@ export function rowsFromReports(texts, brand, known = [], domande = []) {
 }
 
 async function publish(p, rows, engines, questions, env) {
-  const sum = summarize(rows, p.nome);
+  const sum = summarize(rows, p.nome, list(p.alias));
   if (!sum.answers) throw new Error('Nessuna risposta valida dagli assistenti: controlla le chiavi API');
   const outDir = p.out || 'analisi';
   mkdirSync(outDir, { recursive: true });

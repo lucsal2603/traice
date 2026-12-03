@@ -221,6 +221,6 @@ test('prompt a mano: uguale per tutte le AI, senza istruzioni di invio, e la fon
   assert.match(p, /"fonte": "il tuo nome"/);
   assert.match(p, /quale assistente sei/);
   assert.ok(!p.includes('Istruzioni di invio'));
-  const t = ['ChatGPT', 'Mistral Le Chat', 'Microsoft Copilot'].map((f) => '```json\n' + JSON.stringify({ fonte: f, data: '2026-12-09', risposte: [{ n: 1, domanda: 'x', nomi: [] }] }) + '\n```').join('\n\n');
+  const t = ['ChatGPT', 'Mistral Le Chat', 'Microsoft Copilot'].map((f) => '```json\n' + JSON.stringify({ fonte: f, data: '2026-12-09', risposte: [{ n: 1, domanda: 'x', nomi: [], estratto: 'Non saprei consigliare un nome preciso.' }] }) + '\n```').join('\n\n');
   assert.deepEqual(extractReports(t).reports.map((r) => r.fonte), ['chatgpt', 'mistral', 'copilot']);
 });
