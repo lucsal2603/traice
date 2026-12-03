@@ -11,7 +11,7 @@
    Le stesse opzioni si possono passare come variabili d'ambiente PROSPECT_NOME, PROSPECT_CITTA, ecc.
    Gli assistenti usati sono quelli di cui c'è la chiave API (vedi monitor/run.mjs).
    Senza chiavi API:
-     node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --prompt [--fonte=chatgpt]   prompt da incollare nell'AI
+     node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --prompt [--regista=grok | --fonte=chatgpt]   prompt da incollare nell'AI
      node monitor/prospect.mjs --nome=... --citta=... --settore=hotel --resoconto=grok.txt,chatgpt.txt   pagina dalle risposte incollate */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes, createHash } from 'node:crypto';
@@ -210,11 +210,11 @@ async function main() {
   const known = list(p.concorrenti).map((name) => ({ name }));
 
   // Senza API, passo 1: il prompt da incollare in Grok. Non contiene il nome dell'attività.
-  // Di base Grok fa le domande a tutte e 8 le AI; con --fonte=chatgpt (ecc.) il prompt è per una sola AI.
+  // Di base ChatGPT (modalità agente) fa le domande a tutte e 8 le AI (--regista=grok per Grok); con --fonte=chatgpt (ecc.) il prompt è per una sola AI.
   // La prima riga del messaggio di Grok usa un codice, non il nome: Grok non deve sapere per chi è l'analisi.
   if (p.prompt) {
     const scheda = { domande: questions, invio: `Analisi gratuita ${codiceAnalisi(p.nome)}` };
-    console.log(p.fonte ? grokPrompt(scheda, null, p.fonte) : allAiPrompt(scheda, null));
+    console.log(p.fonte ? grokPrompt(scheda, null, p.fonte) : allAiPrompt(scheda, null, p.regista || 'chatgpt'));
     return;
   }
   // Senza API, passo 2: le risposte incollate (uno o più file, separati da virgola)

@@ -108,18 +108,21 @@ export function invio(scheda) {
   return `Istruzioni di invio: il messaggio che scrivi è per Claude, nella chat di TrAIce (è Claude che lo legge e fa il resto). Scrivi come prima riga "${titolo}" e subito sotto il blocco JSON, così è pronto da incollare in quella chat. Se hai un modo per mandarlo tu direttamente a quella chat, mandalo lì.`;
 }
 
-/** Prompt per Grok che fa le domande a tutte le AI (Grok risponde per sé, le altre le interroga sui loro siti). */
-export function allAiPrompt(scheda, date = today()) {
+/** Prompt per l'AI "regista" che fa le domande a tutte le AI: risponde per sé e interroga le altre sui loro siti.
+    Di base è ChatGPT (con la modalità agente); con regista = 'grok' è Grok, come all'inizio. */
+export function allAiPrompt(scheda, date = today(), regista = 'chatgpt') {
+  const siti = { grok: 'grok.com', ...SITI_AI };
+  if (!siti[regista]) throw new Error(`Regista sconosciuto: ${regista} (${Object.keys(siti).join(', ')})`);
   const qs = scheda.domande.map((q, i) => `${i + 1}. ${q}`).join('\n');
   const when = date || 'AAAA-MM-GG';
-  const altre = Object.entries(SITI_AI).map(([k, url]) => `- ${NOMI_AI[k]} (${url}), "fonte": "${k}"`).join('\n');
+  const altre = Object.entries(siti).filter(([k]) => k !== regista).map(([k, url]) => `- ${NOMI_AI[k] || k} (${url}), "fonte": "${k}"`).join('\n');
   return `Devi fare le stesse ${scheda.domande.length} domande a 8 assistenti AI e riportare cosa rispondono, come se te le facessero persone diverse in Italia oggi.
 
 Domande:
 ${qs}
 
 Gli assistenti:
-- tu stesso, Grok: rispondi come risponderesti a una persona qualunque (usa la ricerca sul web se ti serve), "fonte": "grok"
+- tu stesso, ${NOMI_AI[regista] || regista}: rispondi come risponderesti a una persona qualunque (usa la ricerca sul web se ti serve), "fonte": "${regista}"
 ${altre}
 
 Come fare con gli altri 7:
@@ -136,7 +139,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
   "data": "${when}",
   "resoconti": [
     {
-      "fonte": "grok",
+      "fonte": "${regista}",
       "risposte": [
         {
           "n": 1,
@@ -454,7 +457,7 @@ async function main() {
   const histPath = join(dir, 'storico', 'index.json');
   const history = existsSync(histPath) ? JSON.parse(readFileSync(histPath, 'utf8')) : [];
 
-  if (cmd === 'prompt' && file === 'tutte') { console.log(allAiPrompt({ ...scheda, id }, process.argv.includes('--programmato') ? null : today())); return; }
+  if (cmd === 'prompt' && file === 'tutte') { const rg = (process.argv.find((a) => a.startsWith('--regista=')) || '--regista=chatgpt').split('=')[1]; console.log(allAiPrompt({ ...scheda, id }, process.argv.includes('--programmato') ? null : today(), rg)); return; }
   if (cmd === 'prompt') { console.log(grokPrompt({ ...scheda, id }, process.argv.includes('--programmato') ? null : today(), file && !file.startsWith('--') ? file : 'grok')); return; }
 
   if (cmd === 'importa') {

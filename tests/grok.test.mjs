@@ -182,7 +182,10 @@ test('IndexNow: chiave, sitemap e solo indirizzi di traice.it', async () => {
 });
 
 test('resoconto di tutte le AI: prompt e importazione', () => {
-  const p = allAiPrompt(scheda, null);
+  const pc = allAiPrompt(scheda, null);
+  assert.match(pc, /tu stesso, ChatGPT[\s\S]*\(grok\.com\), "fonte": "grok"/);
+  assert.ok(!pc.includes('(chatgpt.com)'));
+  const p = allAiPrompt(scheda, null, 'grok');
   for (const s of ['chatgpt.com', 'gemini.google.com', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com', 'chat.deepseek.com', 'chat.mistral.ai', '"resoconti"', 'non raggiunta', 'AAAA-MM-GG']) assert.ok(p.includes(s), s);
   assert.ok(!p.includes('Hotel Rossi'));
   const r = (fonte) => ({ fonte, risposte: [{ n: 1, nomi: ['Hotel Rossi'], fonti: [] }] });
