@@ -22,3 +22,14 @@ Consigliati al posto suo: CodePen, Animista, Uiverse, Animate.css, Codrops, GSAP
 - Giornale: descrizione con «siti premiati, anche su Awwwards» [F11; nel giornale c'è il sito del giorno di Awwwards di ToyFight].
 **Attenzione:** Animorio ha solo il tag JavaScript, quindi queste modifiche le vedono Google e Gemini, non i robot di ChatGPT, Claude e Perplexity che leggono solo l'HTML. Per arrivare anche a loro serve il worker Cloudflare (Animorio è già su Cloudflare).
 **Da controllare:** fra una settimana, le stesse 10 domande.
+
+## 2026-12-03 — acceso il worker Cloudflare
+**Perché:** le modifiche del tag le vedevano solo Google e Gemini. Col worker le stesse modifiche sono scritte direttamente nell'HTML, quindi le leggono anche i robot di ChatGPT, Claude e Perplexity, che non eseguono JavaScript.
+**Come è installato (account Cloudflare di Animorio, chiave «trAIce» creata dal cliente):**
+- Worker `traice-geo-animorio` (lo stesso `dist/worker.js` di tutti i clienti, `TRAICE_SITE = animorio`), indirizzo workers.dev spento.
+- Route `animorio.com/*` → `traice-geo-animorio`. Il sito resta il worker `animorio` sul dominio personalizzato `animorio.com`: il nostro gli sta davanti e lo chiama.
+- Esclusi i file (route senza worker): `/_astro/*`, `/anteprime/*`, `/copertine/*`, `/3d/*`, `/marchi/*`, `/animo/*`, `/demo/*`, `/api/*`. Così il worker gira solo sulle pagine (ogni pagina carica circa 60 file).
+- `www.animorio.com` non toccato: è una route del sito e la sua pagina canonica è `animorio.com`.
+**Costo:** nessuno in più. Il cliente ha Workers Paid con 10 milioni di richieste al mese incluse; il sito ne ha usate circa 640.000 negli ultimi 30 giorni, il nostro worker ne aggiunge solo una per pagina vista.
+**Prove:** prima dell'accensione, 153 risposte su 153 identiche al sito (`scripts/prova-worker.mjs animorio 100`); dopo, 12 pagine su PC e telefono con 0 errori, file e video come prima, ChatGPT-User riceve la nuova descrizione.
+**Per spegnerlo:** togliere la route `animorio.com/*` (pannello Cloudflare, Workers Routes di animorio.com), oppure `"enabled": false` in `tag/sites/animorio.json`.

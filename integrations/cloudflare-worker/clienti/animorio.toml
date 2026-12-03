@@ -8,9 +8,12 @@ main = "../dist/worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 
+# Acceso il 3/12/2026. Il sito è il worker "animorio" sul dominio personalizzato animorio.com.
+# www.animorio.com NON si tocca: è una route del sito e la sua pagina canonica è animorio.com.
+# I file sono esclusi con route senza worker, create a mano nel pannello (o via API), così il nostro gira solo sulle pagine:
+#   animorio.com/_astro/*  /anteprime/*  /copertine/*  /3d/*  /marchi/*  /animo/*  /demo/*  /api/*
 routes = [
-  { pattern = "animorio.com/*", zone_name = "animorio.com" },
-  { pattern = "www.animorio.com/*", zone_name = "animorio.com" }
+  { pattern = "animorio.com/*", zone_name = "animorio.com" }
 ]
 
 [vars]
