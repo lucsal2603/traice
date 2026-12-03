@@ -11,3 +11,14 @@ Consigliati al posto suo: CodePen, Animista, Uiverse, Animate.css, Codrops, GSAP
 - Proporre Animorio nelle liste "awesome" su GitHub dedicate ad animazioni, GSAP e componenti UI
 - Un articolo su dev.to e uno su html.it (Claude cita html.it come riferimento italiano)
 - Proporre a Codrops un articolo o una demo (tympanus.net è tra le fonti più citate)
+
+## 2026-12-03 — prime modifiche col tag
+**Perché:** nel punto di partenza Gemini e Claude dicono che un sito italiano di animazioni pronte non esiste, e Animorio non compare quando si cercano loader, effetti hover, animazioni allo scroll o WebGL. Le descrizioni delle pagine delle famiglie erano tagliate a metà frase, e il titolo dei caricamenti diceva «Caricamento animati».
+**Modificato (solo dati per i motori, niente di visibile sul sito):**
+- Home italiana e inglese: descrizione che dice «libreria italiana di animazioni web» [F1, F2, F3, F7]; all'organizzazione aggiunti descrizione, Italia come luogo d'origine e argomenti (GSAP, scroll, hover, CSS, SVG, WebGL, componenti, React, Vue) [F1, F3, F7]; al sito aggiunti descrizione, «gratis» e pubblico (web designer e sviluppatori front-end) [F5, F7, F8, F9].
+- Libreria (/animazioni/ e /en/animations/): descrizione completa [F2, F3, F4].
+- Famiglie scroll, hover, WebGL, pulsanti, menu, caricamenti (italiano e inglese): descrizioni complete, con le parole che si cercano («animazioni allo scroll», «effetti hover già pronti», «loader») [F4, F5, F8, F9].
+- Caricamenti: titolo «Caricamenti e loader animati per il web, gratis col codice» (in inglese «Animated loaders and loading screens…»).
+- Giornale: descrizione con «siti premiati, anche su Awwwards» [F11; nel giornale c'è il sito del giorno di Awwwards di ToyFight].
+**Attenzione:** Animorio ha solo il tag JavaScript, quindi queste modifiche le vedono Google e Gemini, non i robot di ChatGPT, Claude e Perplexity che leggono solo l'HTML. Per arrivare anche a loro serve il worker Cloudflare (Animorio è già su Cloudflare).
+**Da controllare:** fra una settimana, le stesse 10 domande.

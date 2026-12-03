@@ -1,11 +1,162 @@
 {
   "version": 1,
   "site": "animorio",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "domains": [
     "animorio.com",
     "www.animorio.com"
   ],
   "global": {},
-  "pages": []
+  "pages": [
+    {
+      "match": "/",
+      "meta": {
+        "description": "Animorio è la libreria italiana di animazioni web: più di mille animazioni e componenti gratis, con demo dal vivo e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue.",
+        "og:description": "Animorio è la libreria italiana di animazioni web: più di mille animazioni e componenti gratis, con demo dal vivo e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue."
+      },
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://animorio.com/#organizzazione",
+          "description": "Animorio è una libreria italiana di animazioni web e di componenti di interfaccia animati, con demo dal vivo, Playground per regolarli e codice da copiare in HTML, CSS, JavaScript (GSAP, SVG, WebGL), React e Vue.",
+          "foundingLocation": { "@type": "Country", "name": "Italia" },
+          "knowsAbout": ["animazioni web", "GSAP", "animazioni allo scroll", "effetti hover", "animazioni CSS", "SVG", "WebGL", "componenti UI animati", "React", "Vue"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://animorio.com/#sito",
+          "description": "Libreria italiana, in italiano e in inglese, di più di mille animazioni web e componenti animati gratis: scroll, testo, hover, transizioni, SVG, WebGL, 3D, pulsanti, menu, caricamenti, form, slider e card, ognuno con demo dal vivo e codice da copiare.",
+          "isAccessibleForFree": true,
+          "audience": { "@type": "Audience", "audienceType": "web designer e sviluppatori front-end" },
+          "keywords": "animazioni web, animazioni GSAP, animazioni CSS, animazioni allo scroll, effetti hover, componenti UI animati, loader, WebGL, React, Vue, libreria italiana"
+        }
+      ]
+    },
+    {
+      "match": "/en",
+      "meta": {
+        "description": "Animorio is an Italian library of web animations: more than a thousand free animations and UI components, with live demos and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue.",
+        "og:description": "Animorio is an Italian library of web animations: more than a thousand free animations and UI components, with live demos and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue."
+      },
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://animorio.com/#organizzazione",
+          "description": "Animorio is an Italian library of web animations and animated UI components, with live demos, a Playground to tune them and code to copy in HTML, CSS, JavaScript (GSAP, SVG, WebGL), React and Vue.",
+          "foundingLocation": { "@type": "Country", "name": "Italy" },
+          "knowsAbout": ["web animation", "GSAP", "scroll animations", "hover effects", "CSS animations", "SVG", "WebGL", "animated UI components", "React", "Vue"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://animorio.com/#sito",
+          "description": "An Italian library, in Italian and English, of more than a thousand free web animations and animated components: scroll, text, hover, transitions, SVG, WebGL, 3D, buttons, menus, loaders, forms, sliders and cards, each with a live demo and code to copy.",
+          "isAccessibleForFree": true,
+          "audience": { "@type": "Audience", "audienceType": "web designers and front-end developers" },
+          "keywords": "web animations, GSAP animations, CSS animations, scroll animations, hover effects, animated UI components, loaders, WebGL, React, Vue"
+        }
+      ]
+    },
+    {
+      "match": "/animazioni",
+      "meta": {
+        "description": "La libreria di Animorio: più di mille animazioni e componenti per il web, gratis, con anteprima dal vivo, Playground con le manopole e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue."
+      }
+    },
+    {
+      "match": "/en/animations",
+      "meta": {
+        "description": "The Animorio library: more than a thousand free web animations and UI components, with a live preview, a Playground with knobs and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/scroll",
+      "meta": {
+        "description": "Animazioni allo scroll con il codice da copiare: sezioni che si fermano, immagini che si aprono, titoli che si compongono mentre scendi. Tutte gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/scroll",
+      "meta": {
+        "description": "Scroll animations with code to copy: sections that pin, images that open, headlines that assemble as you scroll. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/hover",
+      "meta": {
+        "description": "Effetti hover già pronti con il codice da copiare: luci, deformazioni, magneti e rivelazioni quando il puntatore passa sopra un elemento. Tutti gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/hover",
+      "meta": {
+        "description": "Ready-made hover effects with code to copy: lights, distortions, magnets and reveals when the pointer passes over an element. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/webgl",
+      "meta": {
+        "description": "Effetti WebGL per il web con il codice da copiare: shader per liquidi, luce, vetro e distorsioni disegnati dalla scheda grafica. Tutti gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/webgl",
+      "meta": {
+        "description": "WebGL effects for the web with code to copy: shaders for liquids, light, glass and distortions drawn by the graphics card. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/pulsanti",
+      "meta": {
+        "description": "Pulsanti animati con il codice da copiare: invio, acquisto, iscrizione, mi piace, con gli stati di attesa e di conferma. Tutti gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/buttons",
+      "meta": {
+        "description": "Animated buttons with code to copy: send, buy, subscribe, like, with waiting and confirmation states. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/menu",
+      "meta": {
+        "description": "Menu animati con il codice da copiare: a tendina, a ventaglio, a schermo intero e contestuali, che si aprono e si chiudono. Tutti gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/menus",
+      "meta": {
+        "description": "Animated menus with code to copy: dropdown, fan, full-screen and context menus that open and close. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/animazioni/famiglie/caricamento",
+      "title": "Caricamenti e loader animati per il web, gratis col codice | Animorio",
+      "meta": {
+        "description": "Loader e caricamenti animati con il codice da copiare: scheletri, barre di avanzamento, tira per aggiornare. Tutti gratis, con anteprima dal vivo e Playground."
+      }
+    },
+    {
+      "match": "/en/animations/families/loading",
+      "title": "Animated loaders and loading screens for the web, free with code | Animorio",
+      "meta": {
+        "description": "Animated loaders and loading screens with code to copy: skeletons, progress bars, pull to refresh. All free, with a live preview and a Playground."
+      }
+    },
+    {
+      "match": "/giornale",
+      "meta": {
+        "description": "Com'è fatto: siti animati premiati, anche su Awwwards, smontati pezzo per pezzo, con le demo rifatte da zero e il codice da copiare."
+      }
+    },
+    {
+      "match": "/en/journal",
+      "meta": {
+        "description": "How it's made: award-winning animated websites, including Awwwards winners, taken apart piece by piece, with demos rebuilt from scratch and code to copy."
+      }
+    }
+  ]
 }
