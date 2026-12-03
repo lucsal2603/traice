@@ -8,7 +8,7 @@
    invece di duplicarlo. Se qualcosa va storto non tocca nulla: il sito resta com'era. */
 import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource, metaAttr, normalizePath, beaconUrl } from './core.mjs';
 
-(function () {
+(function () { try {
   const script = document.currentScript || document.querySelector('script[data-site][src*="traice"]');
   if (!script) return;
   const site = (script.getAttribute('data-site') || '').trim();
@@ -44,9 +44,11 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
 
   const head = () => document.head || document.getElementsByTagName('head')[0];
 
+  const esc = (v) => (window.CSS && CSS.escape ? CSS.escape(v) : String(v).replace(/["\\]/g, '\\$&'));
+
   function setMeta(key, value) {
     const attr = metaAttr(key);
-    let el = document.querySelector(`meta[${attr}="${CSS.escape(key)}"]`);
+    let el = document.querySelector(`meta[${attr}="${esc(key)}"]`);
     if (!el) {
       el = document.createElement('meta');
       el.setAttribute(attr, key);
@@ -70,7 +72,7 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
   const POSITIONS = new Set(['beforebegin', 'afterbegin', 'beforeend', 'afterend']);
   function setBlock(b) {
     const html = sanitizeHtml(b.html || '');
-    const existing = document.querySelector(`[data-traice-block="${CSS.escape(b.id)}"]`);
+    const existing = document.querySelector(`[data-traice-block="${esc(b.id)}"]`);
     if (existing) { existing.innerHTML = html; return true; }
     const target = document.querySelector(b.target);
     if (!target) { log('blocco non inserito, elemento non trovato:', b.target); return false; }
@@ -82,9 +84,13 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
     return true;
   }
 
+  // Ogni modifica è separata: un selettore sbagliato salta solo quella, le altre vanno, la pagina non si tocca.
+  const attempt = (fn) => { try { return fn() !== false; } catch (e) { log('modifica saltata:', e && e.message); return false; } };
+
   function apply(cfg) {
     if (!cfg || cfg.version !== 1) throw new Error('versione di configurazione non supportata');
     if (cfg.site && cfg.site !== site) throw new Error('la configurazione appartiene a un altro sito');
+    if (cfg.enabled === false) { log('spento dalla configurazione'); return null; }
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     if (!domainAllowed(cfg, location.hostname) && !(local && debug)) {
       log('dominio non autorizzato:', location.hostname);
@@ -92,13 +98,16 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
     }
     const r = resolve(cfg, normalizePath(location.pathname));
     const done = { title: false, meta: 0, jsonld: 0, blocks: 0, replace: 0 };
-    if (r.title) { document.title = r.title; done.title = true; }
-    for (const [k, v] of Object.entries(r.meta)) { setMeta(k, v); done.meta++; }
-    for (const j of r.jsonld) { setJsonLd(j.id, j.data); done.jsonld++; }
-    for (const b of r.blocks) if (setBlock(b)) done.blocks++;
+    if (r.title) done.title = attempt(() => { document.title = r.title; });
+    for (const [k, v] of Object.entries(r.meta)) if (attempt(() => setMeta(k, v))) done.meta++;
+    for (const j of r.jsonld) if (attempt(() => setJsonLd(j.id, j.data))) done.jsonld++;
+    for (const b of r.blocks) if (attempt(() => setBlock(b))) done.blocks++;
     for (const rep of r.replace) {
-      const el = document.querySelector(rep.selector);
-      if (el && typeof rep.text === 'string') { el.textContent = rep.text; done.replace++; }
+      if (attempt(() => {
+        const el = document.querySelector(rep.selector);
+        if (!el || typeof rep.text !== 'string') return false;
+        el.textContent = rep.text;
+      })) done.replace++;
     }
     return done;
   }
@@ -150,12 +159,16 @@ import { VERSION, resolve, domainAllowed, jsonForScript, sanitizeHtml, aiSource,
         api.config = cfg;
         api.applied = apply(cfg);
         log('applicato', api.applied);
-        trackAiReferral(cfg);
+        if (api.applied) attempt(() => trackAiReferral(cfg));
         window.dispatchEvent(new CustomEvent('traice:applied', { detail: api.applied }));
       })
       .catch((err) => { api.error = String(err && err.message || err); log('nessuna modifica:', api.error); });
   }
 
+  // il tag gira una volta sola anche se è incollato due volte nella pagina
+  if (api.started) return;
+  api.started = true;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();
+  } catch (e) { /* il tag non deve mai disturbare la pagina */ }
 })();

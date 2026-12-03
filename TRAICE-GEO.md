@@ -48,12 +48,33 @@ Il plugin inserisce titolo, meta, dati strutturati, FAQ e blocchi nell'HTML dell
 
 ### 3. Worker Cloudflare
 
-Nella cartella `integrations/cloudflare-worker`:
+Nella cartella `integrations/cloudflare-worker`, lo stesso `dist/worker.js` per tutti i clienti:
 
-1. In `wrangler.toml` imposta l'id del cliente (`TRAICE_SITE`) e il suo dominio nelle `routes`.
-2. Esegui `npx wrangler deploy` con l'account Cloudflare che gestisce il dominio del cliente.
+1. Copia `wrangler.toml`, imposta l'id del cliente (`TRAICE_SITE`) e il suo dominio nelle `routes`.
+2. Prova il worker davanti al sito vero del cliente, prima di accenderlo:
+   `NODE_USE_ENV_PROXY=1 node scripts/prova-worker.mjs ID-CLIENTE 100`.
+   Confronta pagine, file, video, redirect, 404 e HEAD con e senza worker: deve dire "0 diversi".
+3. Esegui `npx wrangler deploy` con l'account Cloudflare che gestisce il dominio del cliente.
+4. Controlla dal vivo: `curl -sI https://DOMINIO/ | grep x-traice-geo` e nel sorgente della pagina `<meta name="traice-geo">`.
 
-In alternativa si può copiare `dist/worker.js` nell'editor dei Worker sul pannello Cloudflare e aggiungere la variabile `TRAICE_SITE`.
+**Il sito non salta mai.** Il worker è costruito per lasciar passare il sito com'è appena qualcosa non va:
+
+| Cosa succede | Cosa fa il worker |
+|---|---|
+| traice.it non risponde, è lento o la configurazione è rotta | Usa l'ultima configurazione buona; se non ne ha mai avuta una, la pagina passa identica. Non aspetta mai più di 1,5 secondi, e solo la prima volta |
+| Un selettore della configurazione è sbagliato o non supportato | Salta solo quella modifica, il resto va |
+| Un errore qualunque mentre riscrive la pagina | La modifica si salta, la pagina arriva intera |
+| File (immagini, CSS, JS, video, font), 404, redirect, errori del sito, codifiche rare | Passano identici, intestazioni comprese |
+| Moduli inviati (POST) e altri metodi | Arrivano al sito come sono |
+| Dominio non in elenco o id del cliente sbagliato | Nessuna modifica |
+
+Tocca solo le pagine HTML con risposta 200; la configurazione e la pagina partono insieme, quindi non aggiunge attese. Cookie, cache e intestazioni del sito restano; sulle pagine cambiate toglie solo `ETag` e `Last-Modified`, che non valgono più.
+
+**Spegnerlo subito:** `"enabled": false` nel file del cliente (vale entro un minuto anche per il tag), oppure la variabile `TRAICE_OFF = "1"` nel worker, oppure si toglie la route dal pannello Cloudflare.
+
+**Se il sito del cliente è a sua volta un Worker:** se è collegato con un *dominio personalizzato* basta la route (la documentazione di Cloudflare prevede proprio un worker su route davanti a un dominio personalizzato). Se è collegato con una route, serve il collegamento diretto `ORIGIN` (vedi `wrangler.toml`).
+
+**Costo:** il worker gira a ogni richiesta del dominio (pagine e file). Col piano Workers Paid del cliente sono incluse 10 milioni di richieste al mese, poi circa 0,30 dollari per milione. Sul piano gratuito il limite è 100.000 al giorno: in quel caso, nelle impostazioni della route, si sceglie che oltre il limite il sito passi senza worker ("fail open") invece di dare errore.
 
 ## Aggiungere un cliente
 

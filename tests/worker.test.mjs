@@ -63,10 +63,10 @@ test('dominio non autorizzato: nessuna modifica', async () => {
   assert.equal(await res.text(), origin);
 });
 
-test('configurazione irraggiungibile: il sito passa invariato', async () => {
+test('configurazione irraggiungibile dopo una buona: si tiene l\'ultima buona', async () => {
   configStatus = 500;
   const res = await mf.dispatchFetch('https://esempio.it/');
-  assert.equal(await res.text(), origin);
+  assert.match(await res.text(), /Palazzo Vieri/);
   configStatus = 200;
 });
 

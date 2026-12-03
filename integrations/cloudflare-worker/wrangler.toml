@@ -1,9 +1,12 @@
-# TrAIce GEO — worker Cloudflare per un cliente
+# TrAIce GEO — worker Cloudflare per un cliente (modello: copialo per ogni cliente)
 # 1. Sostituisci "hotel-demo" con l'id del cliente e "esempio.it" con il suo dominio.
-# 2. npx wrangler deploy
+# 2. Prima di accenderlo: NODE_USE_ENV_PROXY=1 node scripts/prova-worker.mjs <id-cliente>   (deve dire 0 diversi)
+# 3. npx wrangler deploy
 name = "traice-geo-hotel-demo"
 main = "dist/worker.js"
 compatibility_date = "2026-11-01"
+# niente registri a pagamento, niente altro: solo il worker
+workers_dev = false
 
 routes = [
   { pattern = "esempio.it/*", zone_name = "esempio.it" },
@@ -13,3 +16,10 @@ routes = [
 [vars]
 TRAICE_SITE = "hotel-demo"
 # TRAICE_CONFIG_URL = "https://traice.it/tag/sites/{site}.json"
+# Interruttore d'emergenza: TRAICE_OFF = "1" lascia passare il sito com'è senza toccare nulla.
+
+# Solo se il sito del cliente è a sua volta un Worker collegato al dominio con una route (non con un
+# dominio personalizzato): il worker lo raggiunge con questo collegamento diretto.
+# [[services]]
+# binding = "ORIGIN"
+# service = "nome-del-worker-del-cliente"
