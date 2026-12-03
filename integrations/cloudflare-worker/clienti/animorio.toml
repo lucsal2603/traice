@@ -1,0 +1,21 @@
+# TrAIce GEO — worker davanti ad animorio.com
+# Da lanciare dalla cartella integrations/cloudflare-worker, con l'accesso all'account Cloudflare di Animorio:
+#   npx wrangler deploy --config clienti/animorio.toml
+# Vale se il worker di Animorio è collegato con un "dominio personalizzato" (Custom Domain).
+# Se invece è collegato con una route animorio.com/*, togli il commento a [[services]] e metti il suo nome.
+name = "traice-geo-animorio"
+main = "../dist/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "animorio.com/*", zone_name = "animorio.com" },
+  { pattern = "www.animorio.com/*", zone_name = "animorio.com" }
+]
+
+[vars]
+TRAICE_SITE = "animorio"
+
+# [[services]]
+# binding = "ORIGIN"
+# service = "NOME-DEL-WORKER-DI-ANIMORIO"
