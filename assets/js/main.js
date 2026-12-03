@@ -253,28 +253,21 @@
       const sg = Math.sign(dx) || 1;
       const gapMid = (a.bottom + b.top) / 2;
       const kind = kinds[k % kinds.length];
-      if (narrow) {
-        // Telefono: le voci sono quasi in colonna, quindi è il filo a fare strada.
-        // Tra una voce e l'altra corre fino a un lato dello schermo (alternando
-        // destra e sinistra) e torna indietro; nei tratti più lunghi fa un ricciolo.
-        const sx = clampX(k % 2 === 0 ? W * 0.84 : W * 0.16);
-        const hs = Math.sign(sx - a.x) || 1;
-        const gy = (a.bottom + b.top) / 2;
-        const gap = b.top - a.bottom;
-        if (kind === 'loop' && gap >= 120) {
-          // il ricciolo sta più verso il centro, così non si schiaccia contro il bordo
-          const lsx = k % 2 === 0 ? W * 0.64 : W * 0.36;
-          const lhs = Math.sign(lsx - a.x) || 1;
-          const len = Math.min(W * 0.22, 92);
-          const tall = Math.min(gap * 0.4, 90);
-          const px = clampX(lsx - lhs * len * 0.7);
-          pen.curve(a.x, a.y + (gy - a.y) * 0.8, px - lhs * Math.max(40, Math.abs(px - a.x) * 0.55), gy, px, gy)
-            .curl(lhs > 0 ? 0 : 180, len, tall, lhs > 0 ? 1 : -1);
-          pen.curve(pen.x + lhs * 30, gy + (b.y - gy) * 0.25, b.x, b.y - (b.y - gy) * 0.8, b.x, b.y);
-        } else {
-          pen.curve(a.x, a.y + (gy - a.y) * 0.8, sx - hs * W * 0.22, gy, sx, gy)
-            .curve(sx + hs * W * 0.1, gy + (b.y - gy) * 0.35, b.x, b.y - (b.y - gy) * 0.8, b.x, b.y);
-        }
+      // Telefono: le voci sono quasi in colonna, ma la linea fa gli stessi giri del computer
+      // (ricciolo, S, passaggio largo, ricciolo, S), sempre con curve morbide e mai a gomito.
+      const toward = (a.x + b.x) / 2 < W / 2 ? 1 : -1; // verso il lato con più spazio
+      const gy = (a.bottom + b.top) / 2;
+      if (narrow && kind === 's') {
+        // onda: si allarga di lato e torna nell'icona successiva
+        const mx = clampX((a.x + b.x) / 2 + toward * Math.min(W * 0.3, 120));
+        pen.curve(a.x, a.y + (gy - a.y) * 0.7, mx, gy - (gy - a.y) * 0.45, mx, gy)
+          .curve(mx, gy + (b.y - gy) * 0.45, b.x, b.y - (b.y - gy) * 0.7, b.x, b.y);
+      } else if (narrow && kind === 'wide') {
+        // S coricata: a metà strada passa in orizzontale, come sul computer
+        const mx = clampX((a.x + b.x) / 2);
+        const h = W * 0.22;
+        pen.curve(a.x, a.y + (gy - a.y) * 0.6, mx - toward * h, gy, mx, gy)
+          .curve(mx + toward * h, gy, b.x, b.y - (b.y - gy) * 0.6, b.x, b.y);
       } else if (kind === 's') {
         pen.curve(a.x, a.y + dy * 0.6, b.x, b.y - dy * 0.6, b.x, b.y);
       } else if (kind === 'wide') {
@@ -295,16 +288,22 @@
         if (gap < 150) {
           pen.curve(a.x, a.y + dy * 0.6, b.x, b.y - dy * 0.6, b.x, b.y);
         } else {
-          const th = Math.atan2(dy * 0.35, dx || 1);
+          const vdx = narrow && Math.abs(dx) < W * 0.35 ? toward * W * 0.5 : dx;
+          const th = Math.atan2(dy * 0.35, vdx || 1);
           const dir = [Math.cos(th), Math.sin(th)];
           const len = narrow ? Math.min(W * 0.24, 96) : Math.min(W * 0.12, 175);
           const tall = Math.min(gap * 0.42, narrow ? 96 : 150);
           const side = dir[0] >= 0 ? 1 : -1; // l'ovale sale sopra la linea
-          const my = a.bottom + gap * 0.62;
-          const mx = Math.min(W - pad - len * 1.3, Math.max(pad + len * 1.3, (a.x + b.x) / 2 - dir[0] * len * 0.62));
+          // sul telefono il ricciolo sta un po' più in alto e finisce sopra l'icona successiva,
+          // così la linea ci scende dentro senza tornare indietro di colpo
+          const my = a.bottom + gap * (narrow ? 0.5 : 0.62);
+          const mx = narrow
+            ? Math.min(W - pad - len * 1.3, Math.max(pad + len * 0.5, b.x - dir[0] * len * 1.1))
+            : Math.min(W - pad - len * 1.3, Math.max(pad + len * 1.3, (a.x + b.x) / 2 - dir[0] * len * 0.62));
           pen.curve(a.x, a.y + (my - a.y) * 0.75, mx - dir[0] * len * 0.9, my - dir[1] * len * 0.9, mx, my)
             .curl(th * 180 / Math.PI, len, tall, side);
-          pen.curve(pen.x + dir[0] * len * 0.8, pen.y + dir[1] * len * 0.8, b.x, b.y - (b.y - pen.y) * 0.8, b.x, b.y);
+          const out = narrow ? 0.45 : 0.8;
+          pen.curve(pen.x + dir[0] * len * out, pen.y + dir[1] * len * out, b.x, b.y - (b.y - pen.y) * 0.8, b.x, b.y);
         }
       }
     }
