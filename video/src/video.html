@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TrAIce video</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --cream:#FAF6EE; --sand:#F1EADF; --sand2:#EADFCC; --ink:#0A0B0B; --blue:#0046FD; --deep:#00238A; --pale:#C9D7FF; --muted:#5E5B54; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+body { font-family: "Archivo", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+.abs { position: absolute; }
+.bg { position: absolute; left: 50%; top: 50%; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; border-radius: 50%; transform: scale(0); }
+#bgBlue { background: var(--blue); }
+#bgCream { background: var(--cream); }
+#bgInk { background: var(--ink); }
+.ribbon { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+.ribbon path { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; }
+.sc { position: absolute; inset: 0; opacity: 0; }
+/* area sicura: x 80-920, y 250-1470 */
+.head { position: absolute; left: 80px; top: 290px; width: 840px; }
+.step { display: inline-flex; align-items: center; justify-content: center; width: 86px; height: 86px; border-radius: 50%; background: var(--blue); color: var(--cream); font-weight: 800; font-size: 38px; font-stretch: 90%; margin-bottom: 26px; }
+.display { font-weight: 850; font-stretch: 62%; text-transform: uppercase; line-height: .86; letter-spacing: -.005em; }
+.h1 { font-size: 168px; }
+.mask { overflow: hidden; padding-top: .14em; margin-top: -.14em; padding-bottom: .04em; }
+.mask > span { display: block; }
+.sticker { position: absolute; display: inline-block; white-space: nowrap; background: var(--blue); color: var(--cream); font-weight: 650; font-size: 40px; padding: .5em 1.05em; border-radius: 999px; transform: rotate(var(--r, -6deg)); }
+.sticker.cream { background: var(--cream); color: var(--ink); }
+.sticker.ink { background: var(--ink); color: var(--cream); }
+.card { position: absolute; background: #fff; border-radius: 36px; box-shadow: 0 2px 0 rgba(10,11,11,.04), 0 30px 60px -30px rgba(10,11,11,.18); }
+.bar { height: 22px; border-radius: 11px; background: var(--sand2); }
+.logo { font-weight: 800; font-stretch: 108%; letter-spacing: -.045em; line-height: 1; }
+.logo span { color: var(--blue); }
+/* scena 1: chat */
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 18px; background: #fff; border-radius: 999px; padding: 18px 34px 18px 22px; font-weight: 650; font-size: 40px; }
+.chip img { width: 52px; height: 52px; }
+.bub { position: absolute; font-size: 50px; line-height: 1.18; font-weight: 550; padding: 34px 44px; border-radius: 48px; }
+.bub.q { right: 160px; background: var(--blue); color: var(--cream); border-bottom-right-radius: 14px; max-width: 760px; }
+.bub.a { left: 80px; background: #fff; border-bottom-left-radius: 14px; width: 700px; }
+.dots { display: flex; gap: 16px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: var(--muted); opacity: .35; }
+.row { display: flex; align-items: center; gap: 24px; margin: 10px 0; }
+.num { font-weight: 800; font-size: 44px; color: var(--muted); width: 40px; }
+/* scena 2 */
+.search { position: absolute; left: 80px; top: 420px; width: 840px; height: 132px; background: #fff; border-radius: 999px; display: flex; align-items: center; gap: 26px; padding: 0 44px; font-size: 48px; font-weight: 500; }
+.search img { width: 56px; height: 56px; }
+.caret { display: inline-block; width: 4px; height: 54px; background: var(--blue); vertical-align: middle; margin-left: 4px; }
+.res { position: absolute; left: 80px; width: 840px; }
+.res .t { height: 26px; border-radius: 13px; background: var(--pale); margin-bottom: 14px; }
+.res .d { height: 18px; border-radius: 9px; background: var(--sand2); }
+.ai { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 24px 50px -24px rgba(10,11,11,.25); }
+.ai img { width: 76px; height: 76px; }
+/* scena 3 */
+.ans { position: absolute; left: 80px; width: 840px; height: 150px; border-radius: 40px; background: #fff; display: flex; align-items: center; gap: 34px; padding: 0 44px; }
+.ans .n { font-weight: 850; font-stretch: 62%; font-size: 92px; color: var(--muted); width: 60px; }
+.ans .bar { flex: 1; height: 28px; border-radius: 14px; }
+.ans .lab { position: absolute; left: 150px; font-weight: 800; font-size: 60px; font-stretch: 80%; text-transform: uppercase; opacity: 0; }
+/* scena 4 */
+.geo { position: absolute; left: 80px; top: 470px; font-weight: 850; font-stretch: 62%; font-size: 560px; line-height: .8; color: var(--cream); letter-spacing: -.01em; }
+.geo-sub { position: absolute; left: 86px; top: 1010px; width: 840px; font-weight: 750; font-stretch: 85%; font-size: 64px; line-height: 1.05; color: var(--pale); }
+/* scena 5 */
+.qcard { position: absolute; left: 80px; top: 690px; width: 840px; padding: 36px 44px; font-size: 46px; font-weight: 600; background: var(--blue); color: var(--cream); border-radius: 40px; text-align: center; }
+.mini { position: absolute; width: 180px; height: 120px; border-radius: 30px; background: #fff; display: grid; place-items: center; }
+.mini img { width: 62px; height: 62px; }
+.out { position: absolute; left: 80px; width: 840px; height: 150px; border-radius: 40px; background: var(--ink); color: var(--cream); display: flex; align-items: center; gap: 30px; padding: 0 44px; font-weight: 750; font-size: 50px; font-stretch: 88%; }
+.out .ic { width: 70px; height: 70px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; flex: none; }
+/* scena 6 */
+.win { position: absolute; left: 80px; top: 740px; width: 840px; height: 420px; background: #fff; border-radius: 40px; overflow: hidden; }
+.win .top { height: 84px; background: var(--sand); display: flex; align-items: center; gap: 14px; padding: 0 32px; }
+.win .top i { width: 20px; height: 20px; border-radius: 50%; background: var(--sand2); }
+.win .url { margin-left: 18px; flex: 1; height: 50px; border-radius: 25px; background: #fff; font-size: 30px; color: var(--muted); display: flex; align-items: center; padding: 0 26px; font-weight: 500; }
+.tag { position: absolute; display: inline-flex; align-items: center; gap: 18px; padding: 24px 34px; border-radius: 30px; font-weight: 700; font-size: 44px; background: var(--ink); color: var(--cream); }
+.tag code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 34px; color: var(--pale); font-weight: 500; }
+/* scena 7 */
+.days { position: absolute; left: 80px; top: 760px; width: 820px; display: flex; justify-content: space-between; }
+.day { width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 42px; color: var(--muted); position: relative; }
+.day b { position: absolute; inset: 0; border-radius: 50%; background: var(--blue); color: var(--cream); display: grid; place-items: center; transform: scale(0); }
+/* scena 8 */
+.slide { position: absolute; left: 80px; top: 680px; width: 840px; height: 472px; border-radius: 22px; background: var(--cream); overflow: hidden; box-shadow: 0 0 0 3px var(--sand2), 0 40px 80px -40px rgba(10,11,11,.35); }
+/* scena 9 */
+.slogan { position: absolute; left: 80px; top: 300px; width: 840px; }
+.slogan .display { font-size: 178px; }
+.band { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.band text { font-family: "Archivo"; font-weight: 850; font-stretch: 70%; font-size: 78px; fill: var(--cream); letter-spacing: .01em; }
+/* scena 10 */
+.end-logo .mask > span { color: var(--cream); }
+.end-logo .mask > span > span { color: var(--blue); }
+.end-logo { position: absolute; left: 76px; top: 600px; font-size: 236px; color: var(--cream); }
+.end-claim { position: absolute; left: 86px; top: 880px; width: 840px; white-space: nowrap; font-weight: 700; font-size: 41px; line-height: 1.1; color: var(--cream); font-stretch: 90%; }
+.cta { position: absolute; left: 80px; top: 1090px; display: inline-flex; align-items: center; height: 124px; padding: 0 56px; border-radius: 999px; background: var(--blue); color: var(--cream); font-weight: 700; font-size: 54px; }
+.url-end { position: absolute; left: 86px; top: 1270px; font-weight: 800; font-size: 92px; letter-spacing: -.02em; color: var(--cream); font-stretch: 95%; }
+/* sottotitoli */
+#subs { position: absolute; left: 80px; top: 1190px; width: 840px; height: 270px; display: flex; align-items: center; z-index: 50; }
+#subs .grp { position: absolute; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: 22px; row-gap: 6px; text-align: center; }
+#subs .w { display: inline-block; font-weight: 800; font-stretch: 88%; font-size: 84px; line-height: 1.12; letter-spacing: -.02em; padding: 0 12px; border-radius: 22px; color: var(--ink); opacity: 0; }
+#subs.on-blue .w { color: var(--cream); }
+#subs .w.key { color: var(--blue); }
+#subs.on-blue .w.key { color: var(--pale); }
+#subs .w.now { background: var(--blue); color: var(--cream); }
+#subs.on-blue .w.now { background: var(--cream); color: var(--blue); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgBlue"></div>
+  <div class="bg" id="bgCream"></div>
+  <div class="bg" id="bgInk"></div>
+  <svg class="ribbon" id="ribLayer" viewBox="0 0 1080 1920"><g id="ribPan"><path id="rib" stroke-width="30"/></g><path id="ribGeo" stroke-width="30" style="stroke:var(--cream)"/><path id="ribEnd" stroke-width="30"/></svg>
+
+  <!-- 1. la domanda -->
+  <section class="sc" id="s1">
+    <div class="chip" style="left:80px;top:300px"><img src="../../assets/img/ai/openai.svg" alt="">ChatGPT</div>
+    <div class="bub q" style="top:470px"><span id="qtext"></span><span class="caret" id="qcaret"></span></div>
+    <div class="bub a" style="top:740px" id="abub">
+      <div class="dots" id="adots"><i></i><i></i><i></i></div>
+      <div id="alist" style="display:none">
+        <div class="row"><span class="num">1</span><span class="bar" style="width:420px"></span></div>
+        <div class="row"><span class="num">2</span><span class="bar" style="width:340px"></span></div>
+        <div class="row"><span class="num">3</span><span class="bar" style="width:470px"></span></div>
+      </div>
+    </div>
+    <span class="sticker" id="s1st" style="--r:-7deg;left:530px;top:1010px">E tu ci sei?</span>
+  </section>
+
+  <!-- 2. dalla ricerca alle AI -->
+  <section class="sc" id="s2">
+    <div class="search" id="sbar"><img src="../../assets/img/ai/google-color.svg" alt=""><span id="stext"></span><span class="caret"></span></div>
+    <div id="sres"></div>
+    <div id="ring"></div>
+  </section>
+
+  <!-- 3. pochi nomi -->
+  <section class="sc" id="s3">
+    <div class="head"><div class="mask display h1"><span id="s3t1">Dieci link?</span></div></div>
+    <div class="head"><div class="mask display h1"><span id="s3t2" style="color:var(--blue)">Pochi nomi.</span></div></div>
+    <div id="links"></div>
+    <div id="names"></div>
+  </section>
+
+  <!-- 4. GEO -->
+  <section class="sc" id="s4">
+    <div class="geo" id="geo"><div class="mask"><span>GEO</span></div></div>
+    <div class="geo-sub" id="geosub">Generative<br>Engine<br>Optimization</div>
+  </section>
+
+  <!-- 5. analisi -->
+  <section class="sc" id="s5">
+    <div class="head"><div class="step">01</div><div class="mask display h1"><span>Analisi</span></div><div class="mask display h1"><span style="color:var(--blue)">gratuita</span></div></div>
+    <div class="qcard" id="q5">«Mi consigli un hotel a Milano?»</div>
+    <svg class="abs" id="q5lines" style="left:0;top:0;width:1080px;height:1920px;overflow:visible"></svg>
+    <div id="grid5"></div>
+    <div class="out" id="o1" style="top:760px"><span class="ic"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quante volte ti nominano</div>
+    <div class="out" id="o2" style="top:940px"><span class="ic"><svg width="38" height="38" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="none" stroke="#FAF6EE" stroke-width="2.6"/><path d="M2.8 19.5c.8-3.4 3.2-5.2 6.2-5.2s5.4 1.8 6.2 5.2M16 4.8a3.4 3.4 0 010 6.4M18.2 14.6c1.6.8 2.6 2.4 3 4.9" fill="none" stroke="#FAF6EE" stroke-width="2.6" stroke-linecap="round"/></svg></span>Chi consigliano al posto tuo</div>
+  </section>
+
+  <!-- 6. interventi -->
+  <section class="sc" id="s6">
+    <div class="head"><div class="step">02</div><div class="mask display h1"><span>Interventi</span></div><div class="mask display h1"><span style="color:var(--blue)">sul sito</span></div></div>
+    <div class="win" id="win">
+      <div class="top"><i></i><i></i><i></i><div class="url">il-tuo-sito.it</div></div>
+      <div style="padding:44px 48px" id="wbody">
+        <div class="bar" style="width:62%;height:40px;background:var(--sand2);margin-bottom:30px"></div>
+        <div class="bar" style="width:92%;margin-bottom:18px"></div>
+        <div class="bar" style="width:84%;margin-bottom:18px"></div>
+        <div class="bar" style="width:70%;margin-bottom:18px"></div>
+        <div class="bar" style="width:88%;margin-bottom:18px"></div>
+        <div class="bar" style="width:56%"></div>
+      </div>
+    </div>
+    <div class="tag" id="t1" style="left:110px;top:950px">Dati strutturati <code>"@type": "Hotel"</code></div>
+    <div class="tag" id="t2" style="left:300px;top:1065px;background:var(--blue)">Contenuti chiari</div>
+    <div class="tag" id="t3" style="left:360px;top:840px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 3px var(--ink)"><code style="color:var(--blue);font-weight:700">llms.txt</code>file per le AI</div>
+  </section>
+
+  <!-- 7. ogni mattina -->
+  <section class="sc" id="s7">
+    <div class="head"><div class="step">03</div><div class="mask display h1"><span>Ogni</span></div><div class="mask display h1"><span style="color:var(--blue)">mattina</span></div></div>
+    <div class="days" id="days" style="top:800px"></div>
+    <div class="abs" id="s7note" style="left:80px;top:960px;width:840px;font-size:44px;font-weight:600;color:var(--muted)">Le stesse domande, ogni giorno</div>
+  </section>
+
+  <!-- 8. report -->
+  <section class="sc" id="s8">
+    <div class="head"><div class="step">04</div><div class="mask display h1"><span>Il report</span></div></div>
+    <div class="slide" id="slide" style="top:640px">
+      <div style="position:absolute;left:40px;top:34px" class="logo"><span style="font-size:30px;color:var(--ink)">Tr<span>AI</span>ce</span></div>
+      <div class="display" style="position:absolute;left:40px;top:110px;font-size:120px;color:var(--ink)">Il tuo<br>hotel</div>
+      <div style="position:absolute;left:44px;top:330px;font-size:34px;font-weight:650">Come ti vedono le AI</div>
+      <span class="sticker" style="--r:6deg;right:40px;top:40px;font-size:26px">Report settimanale</span>
+      <div style="position:absolute;left:-20px;right:-20px;bottom:0;height:64px;background:var(--blue);color:var(--cream);font-weight:850;font-stretch:70%;font-size:34px;display:flex;align-items:center;justify-content:center;white-space:nowrap">FATTI TROVARE &nbsp;/&nbsp; FATTI SCEGLIERE &nbsp;/&nbsp; FATTI CITARE</div>
+    </div>
+    <span class="sticker ink" id="s8st" style="--r:-6deg;left:470px;top:1080px">Numeri veri</span>
+  </section>
+
+  <!-- 9. motto -->
+  <section class="sc" id="s9">
+    <div class="slogan">
+      <div class="mask display"><span class="sl">Fatti</span></div><div class="mask display"><span class="sl" style="color:var(--blue)">trovare.</span></div>
+      <div class="mask display"><span class="sl">Fatti</span></div><div class="mask display"><span class="sl" style="color:var(--blue)">scegliere.</span></div>
+      <div class="mask display"><span class="sl">Fatti</span></div><div class="mask display"><span class="sl" style="color:var(--blue)">citare.</span></div>
+    </div>
+    <svg class="band" viewBox="0 0 1080 1920">
+      <defs><path id="bandPath" d="M-260,1720 C 60,1720 250,1560 560,1550 S 1050,1610 1400,1470"/></defs>
+      <use href="#bandPath" id="bandStroke" fill="none" stroke="#0046FD" stroke-width="124"/>
+      <text dy="0.34em"><textPath href="#bandPath" id="bandText" startOffset="0">FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE</textPath></text>
+    </svg>
+  </section>
+
+  <!-- 10. chiusura -->
+  <section class="sc" id="s10">
+    <div class="logo end-logo" id="elogo"><div class="mask"><span>Tr<span>AI</span>ce</span></div></div>
+    <div class="end-claim" id="eclaim">Fatti trovare. Fatti scegliere. Fatti citare.</div>
+    <div class="cta" id="ecta">Analisi gratuita</div>
+    <div class="url-end" id="eurl">traice.it</div>
+  </section>
+
+  <div id="subs"></div>
+</div>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+// La penna del sito (assets/js/main.js): sempre curve, i riccioli ripartono nella direzione in cui finivano.
+class Pen {
+  constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
+  curve(x1, y1, x2, y2, x, y) { this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; this.x = x; this.y = y; return this; }
+  // curva che parte e arriva in orizzontale (verso destra): nessun angolo con i tratti vicini
+  flow(x, y) { const dx = (x - this.x) * 0.45; return this.curve(this.x + dx, this.y, x - dx, y, x, y); }
+  curl(deg, len, tall, side = 1) {
+    const a = deg * Math.PI / 180, t = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a) * side, Math.cos(a) * side], o = [this.x, this.y];
+    const P = (u, v) => [o[0] + u * len * t[0] + v * tall * n[0], o[1] + u * len * t[1] + v * tall * n[1]];
+    [[0.55, 0, 0.82, -0.22, 0.74, -0.66], [0.68, -1.08, 0.26, -1.04, 0.3, -0.6], [0.34, -0.16, 0.72, 0.04, 1.25, 0]].forEach(([u1, v1, u2, v2, u3, v3]) => {
+      const c1 = P(u1, v1), c2 = P(u2, v2), e = P(u3, v3); this.curve(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+    });
+    return this;
+  }
+}
+
+const TL = window.TIMELINE; // dalla voce: righe e parole con i tempi
+const OFF = window.OFFSET || 0.15;
+const L = TL.righe.map(r => ({ ...r, inizio: r.inizio + OFF, fine: r.fine + OFF, parole: r.parole.map(p => ({ ...p, inizio: p.inizio + OFF, fine: p.fine + OFF })) }));
+const W = (i, k) => L[i].parole[k].inizio;
+const END = L[12].fine + 3.4;
+window.DURATA = END;
+const CUES = []; window.CUES = CUES;
+const cue = (t, tipo, v = 1) => CUES.push({ t: +t.toFixed(3), tipo, v });
+const $ = (s) => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+window.tl = tl;
+const E = 'expo.out', E2 = 'power3.inOut';
+
+// tempi delle scene
+const S = {
+  s1: [0, L[1].inizio - 0.15], s2: [L[1].inizio - 0.15, L[3].inizio - 0.2], s3: [L[3].inizio - 0.2, L[5].inizio - 0.25],
+  s4: [L[5].inizio - 0.25, L[6].inizio - 0.3], s5: [L[6].inizio - 0.3, L[8].inizio - 0.25], s6: [L[8].inizio - 0.25, L[9].inizio - 0.2],
+  s7: [L[9].inizio - 0.2, L[10].inizio - 0.15], s8: [L[10].inizio - 0.15, L[11].inizio - 0.3], s9: [L[11].inizio - 0.3, L[12].inizio - 0.5],
+  s10: [L[12].inizio - 0.5, END],
+};
+// entrata e uscita di una scena
+function scene(id, inOpts = {}, outOpts = {}) {
+  const [a, b] = S[id];
+  tl.set('#' + id, { opacity: 1 }, a);
+  if (id !== 's10') tl.to('#' + id, { opacity: 0, scale: 0.97, y: -30, duration: 0.32, ease: 'power2.in' }, b - 0.32).set('#' + id, { opacity: 0 }, b);
+}
+function rise(sel, t, opt = {}) {
+  tl.fromTo(sel, { y: opt.y ?? 60, opacity: 0, scale: opt.s ?? 1 }, { y: 0, opacity: 1, scale: 1, duration: opt.d ?? 0.7, ease: E, stagger: opt.st ?? 0 }, t);
+}
+function maskIn(sel, t, st = 0.08) { tl.fromTo(sel, { yPercent: 110 }, { yPercent: 0, duration: 0.75, ease: E, stagger: st }, t); }
+
+// ---------- 1. la domanda ----------
+scene('s1');
+const Q = 'Mi consigli un hotel a Milano?';
+const qt = { n: 0 };
+tl.fromTo('.chip', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 0);
+tl.fromTo('.bub.q', { scale: 0.6, opacity: 0, transformOrigin: '100% 100%' }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' }, 0.02);
+tl.to(qt, { n: Q.length, duration: 1.0, ease: 'none', onUpdate: () => { $('#qtext').textContent = Q.slice(0, Math.round(qt.n)); } }, 0.08);
+for (let i = 0; i < Q.length; i += 2) if (Q[i] !== ' ') cue(0.08 + i / Q.length * 1.0, 'type', 0.5);
+tl.set('#qcaret', { opacity: 0 }, 1.15);
+cue(1.2, 'send');
+tl.fromTo('#abub', { scale: 0.7, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.5)' }, 1.25);
+tl.fromTo('#adots i', { y: 0 }, { y: -12, duration: 0.25, yoyo: true, repeat: 3, stagger: 0.12, ease: 'sine.inOut' }, 1.35);
+tl.set('#adots', { display: 'none' }, 2.1).set('#alist', { display: 'block' }, 2.1);
+tl.fromTo('#alist .row', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: E }, 2.1);
+cue(2.1, 'pop', 0.6);
+tl.fromTo('#s1st', { scale: 0, rotate: -30 }, { scale: 1, rotate: -7, duration: 0.6, ease: 'back.out(2)' }, W(0, 8) - 0.05);
+cue(W(0, 8) - 0.05, 'pop');
+
+// ---------- 2. dalla ricerca alle AI ----------
+scene('s2');
+const [a2] = S.s2;
+let h = '';
+for (let i = 0; i < 6; i++) h += `<div class="res r2" style="top:${620 + i * 86}px"><div class="t" style="width:${50 + (i * 37) % 40}%"></div><div class="d" style="width:${70 + (i * 23) % 25}%"></div></div>`;
+$('#sres').innerHTML = h;
+rise('#sbar', a2, { y: 40 });
+const st2 = { n: 0 }, SQ = 'hotel milano';
+tl.to(st2, { n: SQ.length, duration: 0.6, ease: 'none', onUpdate: () => { $('#stext').textContent = SQ.slice(0, Math.round(st2.n)); } }, a2 + 0.15);
+for (let i = 0; i < SQ.length; i += 2) cue(a2 + 0.15 + i / SQ.length * 0.6, 'type', 0.4);
+rise('#sres .res', a2 + 0.8, { y: 30, st: 0.05, d: 0.5 });
+// "non cercano più solo su Google": la ricerca si spegne
+tl.to(['#sbar', '#sres .res'], { opacity: 0.18, scale: 0.94, duration: 0.6, ease: E2 }, W(1, 2));
+tl.to(['#sbar', '#sres'], { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in' }, W(2, 0) - 0.2);
+cue(W(2, 0) - 0.2, 'swoosh', 0.6);
+// "chiedono all'AI": gli 8 assistenti
+const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
+h = '';
+AIS.forEach((f, i) => {
+  const a = -Math.PI / 2 + i * Math.PI * 2 / 8;
+  h += `<div class="ai" style="left:${500 + Math.cos(a) * 300}px;top:${790 + Math.sin(a) * 300}px"><img src="../../assets/img/ai/${f}" alt=""></div>`;
+});
+$('#ring').innerHTML = h;
+$('#s2').insertAdjacentHTML('beforeend', `<div class="abs display" id="ringc" style="left:400px;top:735px;width:200px;text-align:center;font-size:130px;color:var(--blue)">AI</div>`);
+const t2 = W(2, 0) + 0.05;
+tl.fromTo('#ring .ai', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.8)', stagger: 0.06 }, t2);
+for (let i = 0; i < 8; i++) cue(t2 + i * 0.06, 'tap', 0.55);
+tl.fromTo('#ringc', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: E }, W(2, 1));
+tl.to('#ring', { rotate: 18, duration: S.s2[1] - t2, ease: 'none', transformOrigin: '500px 790px' }, t2);
+tl.to('#ring .ai', { rotate: -18, duration: S.s2[1] - t2, ease: 'none' }, t2);
+
+// ---------- 3. pochi nomi ----------
+scene('s3');
+const [a3] = S.s3;
+h = '';
+for (let i = 0; i < 10; i++) h += `<div class="abs lk" style="left:80px;top:${640 + i * 50}px;width:${520 + (i * 53) % 320}px;height:24px;border-radius:12px;background:var(--sand2)"></div>`;
+$('#links').innerHTML = h;
+maskIn('#s3t1', a3 + 0.05);
+tl.fromTo('.lk', { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 0.5, ease: E, stagger: 0.035 }, W(3, 5) - 0.25);
+cue(W(3, 5) - 0.25, 'swoosh', 0.45);
+// "consiglia pochi nomi": i dieci link diventano tre nomi
+const t3 = W(3, 7);
+tl.to('#s3t1', { yPercent: -110, duration: 0.5, ease: 'power3.in' }, t3 - 0.3);
+maskIn('#s3t2', t3 + 0.05);
+tl.to('.lk', { opacity: 0, scaleX: 0.2, duration: 0.4, ease: 'power3.in', stagger: { each: 0.025, from: 'end' } }, t3 - 0.2);
+h = '';
+[0, 1, 2].forEach(i => h += `<div class="ans nm" style="top:${660 + i * 176}px"><span class="n">${i + 1}</span><span class="bar" style="background:var(--sand2);max-width:${[520, 420, 560][i]}px"></span>${i ? '' : '<span class="lab la">Tu?</span><span class="lab lb">Un concorrente</span>'}</div>`);
+$('#names').innerHTML = h;
+rise('.nm', t3 + 0.15, { y: 80, st: 0.1, s: 0.96 });
+[0, 1, 2].forEach(i => cue(t3 + 0.15 + i * 0.1, 'tap', 0.6));
+// "ci sei tu": il primo posto si accende di blu
+const nm1 = '#names .nm:nth-child(1)';
+const lab1 = nm1 + ' .la', lab2 = nm1 + ' .lb';
+tl.to(nm1, { backgroundColor: '#0046FD', scale: 1.04, duration: 0.35, ease: E }, W(4, 2) - 0.1);
+tl.to([nm1 + ' .n'], { color: '#FAF6EE', duration: 0.3 }, W(4, 2) - 0.1);
+tl.to(nm1 + ' .bar', { opacity: 0, duration: 0.2 }, W(4, 2) - 0.1);
+tl.fromTo(lab1, { opacity: 0, y: 20 }, { opacity: 1, y: 0, color: '#FAF6EE', duration: 0.4, ease: E }, W(4, 2) - 0.05);
+cue(W(4, 2) - 0.1, 'pop');
+// "o un concorrente?": il posto va a qualcun altro
+const tc = W(4, 5) - 0.05;
+tl.to(nm1, { backgroundColor: '#0A0B0B', scale: 1, duration: 0.35, ease: E }, tc);
+tl.to(lab1, { opacity: 0, y: -20, duration: 0.15 }, tc);
+tl.fromTo(lab2, { opacity: 0, y: 20 }, { opacity: 1, y: 0, color: '#FAF6EE', duration: 0.4, ease: E }, tc + 0.15);
+cue(tc, 'tap', 0.8);
+
+// ---------- 4. GEO ----------
+scene('s4');
+const [a4, b4] = S.s4;
+tl.fromTo('#bgBlue', { scale: 0 }, { scale: 1, duration: 0.7, ease: 'power3.inOut' }, a4 - 0.1);
+cue(a4 - 0.1, 'whoosh');
+tl.set('#bgBlue', { scale: 0 }, b4 + 0.2);
+maskIn('#geo .mask span', W(5, 2) - 0.15);
+cue(W(5, 2) - 0.1, 'ding', 0.7);
+tl.fromTo('#geosub', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: E }, W(5, 3));
+tl.fromTo('#geo', { scale: 1.06, transformOrigin: '0 50%' }, { scale: 1, duration: b4 - a4, ease: 'power1.out' }, a4);
+// riccio color crema intorno alla scritta (sotto i sottotitoli? no: nel vuoto sopra il titolo)
+{
+  const p = new Pen(-60, 250);
+  p.flow(260, 215).curl(0, 200, 120, 1).flow(680, 240).curl(0, 170, 100, -1).flow(1150, 210);
+  $('#ribGeo').setAttribute('d', p.d);
+}
+
+// ---------- 5. analisi ----------
+scene('s5');
+const [a5] = S.s5;
+tl.fromTo('#bgCream', { scale: 0 }, { scale: 1, duration: 0.7, ease: 'power3.inOut' }, a5 - 0.1);
+tl.set('#bgCream', { scale: 0 }, S.s5[1] + 0.1);
+cue(a5 - 0.1, 'whoosh', 0.7);
+rise('#s5 .step', a5 + 0.2, { s: 0.6, y: 0, d: 0.6 });
+maskIn('#s5 .mask span', a5 + 0.25);
+cue(W(6, 0), 'tap', 0.5);
+// la domanda va a otto AI
+const t5 = W(7, 0) - 0.05;
+tl.to('#s5 .head', { y: -10, scale: 0.82, transformOrigin: '0 0', duration: 0.7, ease: E2 }, t5 - 0.4);
+rise('#q5', t5, { y: 50 });
+cue(t5, 'send', 0.8);
+h = '';
+const cells = [];
+AIS.forEach((f, i) => {
+  const x = 80 + (i % 4) * 220, y = 900 + Math.floor(i / 4) * 150;
+  cells.push([x + 90, y]);
+  h += `<div class="mini" style="left:${x}px;top:${y}px"><img src="../../assets/img/ai/${f}" alt=""></div>`;
+});
+$('#grid5').innerHTML = h;
+let ls = '';
+cells.forEach(([x, y], i) => {
+  const sx = 500, sy = 850;
+  ls += `<path d="M${sx},${sy} C${sx},${sy + 30} ${x},${y - 50} ${x},${y}" fill="none" stroke="#C9D7FF" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+});
+$('#q5lines').innerHTML = ls;
+const t5b = W(7, 5);
+tl.to('#q5lines path', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out', stagger: 0.04 }, t5b - 0.1);
+tl.fromTo('.mini', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)', stagger: 0.05 }, t5b);
+for (let i = 0; i < 8; i++) cue(t5b + i * 0.05, 'tap', 0.5);
+// cosa misuriamo
+const t5c = W(7, 8) - 0.05;
+tl.to(['#s5 .head', '#q5', '#q5lines'], { y: -80, opacity: 0, duration: 0.45, ease: 'power2.in' }, t5c - 0.35);
+tl.to('#grid5', { y: -560, duration: 0.7, ease: E2 }, t5c - 0.3);
+tl.fromTo('#o1', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, t5c);
+cue(t5c, 'pop', 0.8);
+const t5d = W(7, 14) - 0.05;
+tl.fromTo('#o2', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, t5d);
+cue(t5d, 'pop', 0.8);
+
+// ---------- 6. interventi ----------
+scene('s6');
+const [a6] = S.s6;
+rise('#s6 .step', a6 + 0.1, { s: 0.6, y: 0, d: 0.6 });
+maskIn('#s6 .mask span', a6 + 0.15);
+rise('#win', a6 + 0.3, { y: 80, s: 0.96 });
+cue(a6 + 0.1, 'swoosh', 0.5);
+const tag = (sel, t, r) => { tl.fromTo(sel, { scale: 0.3, opacity: 0, rotate: r * 3 }, { scale: 1, opacity: 1, rotate: r, duration: 0.6, ease: 'back.out(1.7)' }, t); cue(t, 'pop', 0.85); };
+tag('#t1', W(8, 4) - 0.1, -4);
+tl.to('#wbody .bar', { backgroundColor: '#C9D7FF', duration: 0.4, stagger: 0.04 }, W(8, 6) - 0.1);
+tag('#t2', W(8, 6) - 0.1, 3);
+tag('#t3', W(8, 8) - 0.1, -3);
+
+// ---------- 7. ogni mattina ----------
+scene('s7');
+const [a7] = S.s7;
+rise('#s7 .step', a7 + 0.05, { s: 0.6, y: 0, d: 0.5 });
+maskIn('#s7 .mask span', a7 + 0.1);
+$('#days').innerHTML = ['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(d => `<div class="day">${d}<b>${d}</b></div>`).join('');
+rise('.day', a7 + 0.2, { y: 30, st: 0.03, d: 0.4 });
+const t7 = W(9, 2) - 0.1;
+tl.to('.day b', { scale: 1, duration: 0.35, ease: 'back.out(2)', stagger: 0.11 }, t7);
+for (let i = 0; i < 7; i++) cue(t7 + i * 0.11, 'tap', 0.55);
+rise('#s7note', a7 + 0.45, { y: 20, d: 0.5 });
+
+// ---------- 8. report ----------
+scene('s8');
+const [a8] = S.s8;
+rise('#s8 .step', a8 + 0.05, { s: 0.6, y: 0, d: 0.5 });
+maskIn('#s8 .mask span', a8 + 0.1);
+tl.fromTo('#slide', { y: 140, rotate: 4, opacity: 0 }, { y: 0, rotate: -2, opacity: 1, duration: 0.8, ease: E }, W(10, 3) - 0.3);
+cue(W(10, 3) - 0.3, 'swoosh', 0.7);
+tl.fromTo('#s8st', { scale: 0, rotate: -30 }, { scale: 1, rotate: -6, duration: 0.6, ease: 'back.out(2)' }, W(10, 7) - 0.05);
+cue(W(10, 7) - 0.05, 'ding', 0.55);
+
+// ---------- 9. motto ----------
+scene('s9');
+const [a9, b9] = S.s9;
+const sl = document.querySelectorAll('.sl');
+[[0, 1], [2, 3], [4, 5]].forEach(([x, y], k) => {
+  const t = W(11, k * 2) - 0.08;
+  tl.fromTo([sl[x], sl[y]], { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: E, stagger: 0.07 }, t);
+  cue(t, 'tap', 0.9);
+});
+tl.fromTo('#bandStroke', { strokeDasharray: '2200 2200', strokeDashoffset: 2200 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power3.out' }, a9);
+tl.fromTo('#bandText', { attr: { startOffset: -40 } }, { attr: { startOffset: -1000 }, duration: b9 - a9 + 0.5, ease: 'none' }, a9);
+tl.fromTo('#s9 text', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a9 + 0.3);
+cue(a9, 'whoosh', 0.6);
+
+// ---------- 10. chiusura ----------
+scene('s10');
+const [a10] = S.s10;
+tl.fromTo('#bgInk', { scale: 0 }, { scale: 1, duration: 0.75, ease: 'power3.inOut' }, a10 - 0.25);
+cue(a10 - 0.25, 'whoosh', 0.8);
+maskIn('#elogo .mask > span', a10 + 0.15);
+cue(a10 + 0.2, 'ding', 1);
+rise('#eclaim', a10 + 0.5, { y: 30 });
+rise('#ecta', W(12, 0) - 0.05, { y: 40, s: 0.9 });
+cue(W(12, 0) - 0.05, 'pop', 0.7);
+rise('#eurl', W(12, 3) - 0.1, { y: 40 });
+cue(W(12, 3) - 0.1, 'tap', 0.9);
+{
+  // la linea blu arriva dall'alto e passa sotto il logo, poi esce a destra in basso
+  const p = new Pen(-60, 470);
+  p.flow(240, 430).curl(0, 230, 160, 1).flow(1180, 520);
+  const q = new Pen(-60, 1560);
+  q.flow(300, 1620).curl(0, 240, 170, -1).flow(1180, 1520);
+  $('#ribEnd').setAttribute('d', p.d + ' ' + q.d.replace(/^M/, 'M'));
+}
+const ribEnd = $('#ribEnd'); const lenEnd = ribEnd.getTotalLength();
+tl.fromTo(ribEnd, { strokeDasharray: `${lenEnd} ${lenEnd + 10}`, strokeDashoffset: lenEnd }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, a10 + 0.1);
+
+// ---------- il filo blu in fondo, da una scena all'altra ----------
+{
+  const p = new Pen(-80, 1690);
+  const ys = [1640, 1760, 1650, 1740, 1660, 1770, 1650, 1730, 1680, 1750, 1660];
+  for (let i = 0; i < ys.length; i++) {
+    const x0 = i * 760;
+    p.flow(x0 + 260, ys[i]).curl(0, 200, 140, i % 2 ? -1 : 1);
+    p.flow(x0 + 760, ys[(i + 1) % ys.length]);
+  }
+  $('#rib').setAttribute('d', p.d);
+  const r = $('#rib'), len = r.getTotalLength();
+  r.style.strokeDasharray = `${len} ${len + 10}`;
+  // si disegna e scorre a sinistra a ogni cambio di scena (come una camera che si sposta)
+  const keys = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9'];
+  tl.fromTo(r, { strokeDashoffset: len }, { strokeDashoffset: len - 1300, duration: 1.6, ease: 'power2.out' }, 0.1);
+  keys.forEach((k, i) => {
+    if (!i) return;
+    const t = S[k][0] - 0.3;
+    tl.to('#ribPan', { x: -i * 760, duration: 0.9, ease: E2 }, t);
+    tl.to(r, { strokeDashoffset: len - 1300 - i * 760, duration: 0.9, ease: E2 }, t);
+  });
+  tl.to('#ribPan', { opacity: 0, duration: 0.3 }, S.s10[0] - 0.2);
+  // durante GEO il filo è color crema, sul blu
+  tl.to(r, { stroke: '#FAF6EE', duration: 0.3 }, S.s4[0]);
+  tl.to(r, { stroke: '#0046FD', duration: 0.3 }, S.s5[0]);
+  const rg = $('#ribGeo'), lg = rg.getTotalLength();
+  tl.fromTo(rg, { strokeDasharray: `${lg} ${lg + 10}`, strokeDashoffset: lg }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, S.s4[0] + 0.2);
+  tl.to(rg, { opacity: 0, duration: 0.3 }, S.s4[1] - 0.3);
+}
+
+// ---------- sottotitoli parola per parola ----------
+const KEY = /^(chatgpt|milano|google|ai|l'ai|all'ai|geo|traice|gratuita|otto|mattina|veri|nomi|tu|concorrente)$/i;
+const groups = [];
+L.forEach((r, i) => {
+  if (i >= 11) return; // motto e chiusura: le parole sono già grandi sullo schermo
+  let g = [];
+  r.parole.forEach((p, k) => {
+    g.push(p);
+    const fine = /[,.:?!]$/.test(p.w) || k === r.parole.length - 1;
+    const len = g.map(x => x.w).join(' ').length;
+    const next = r.parole[k + 1];
+    if (fine || g.length >= 5 || (next && len + next.w.length > 24)) { groups.push(g); g = []; }
+  });
+});
+// ogni gruppo resta fino all'inizio del successivo (al massimo 0.6 s dopo l'ultima parola)
+groups.forEach((g, i) => {
+  g.start = g[0].inizio - 0.06;
+  const nx = groups[i + 1];
+  g.end = Math.min(g[g.length - 1].fine + 0.6, nx ? nx[0].inizio - 0.06 : 1e9);
+});
+const subs = $('#subs');
+subs.innerHTML = groups.map((g, i) => `<div class="grp" data-g="${i}">${g.map(p => `<span class="w${KEY.test(p.w.replace(/[,.:?!]/g, '')) ? ' key' : ''}">${p.w.replace(/[,:.]$/, '')}</span>`).join('')}</div>`).join('');
+const gEls = [...subs.querySelectorAll('.grp')].map(el => [...el.querySelectorAll('.w')]);
+const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function renderSubs(t) {
+  subs.classList.toggle('on-blue', t >= S.s4[0] + 0.15 && t < S.s4[1]);
+  groups.forEach((g, i) => {
+    const els = gEls[i];
+    const vis = t >= g.start && t < g.end;
+    const inP = easeOut((t - g.start) / 0.2);
+    const outP = easeOut((t - (g.end - 0.12)) / 0.12);
+    els.forEach((el, k) => {
+      if (!vis) { el.style.opacity = 0; return; }
+      const p = g[k];
+      const s = Math.max(g.start, p.inizio - 0.06);
+      const x = easeOut((t - g.start - k * 0.03) / 0.2);
+      const pop = t >= s ? Math.max(0, 1 - (t - s) / 0.22) : 0;
+      el.style.opacity = (x * (1 - outP)).toFixed(3);
+      el.style.transform = `translateY(${((1 - x) * 30 - outP * 14).toFixed(1)}px) scale(${(0.92 + 0.08 * x + 0.06 * Math.sin(Math.PI * (1 - pop)) * (pop > 0)).toFixed(3)})`;
+      const now = t >= s && t < (g[k + 1] ? Math.max(g.start, g[k + 1].inizio - 0.06) : g.end);
+      el.classList.toggle('now', now);
+    });
+  });
+}
+window.seek = (t) => { tl.time(t, false); renderSubs(t); };
+window.GROUPS = groups.map(g => ({ start: g.start, end: g.end, testo: g.map(p => p.w).join(' ') }));
+window.seek(0);
+window.READY = true;
+</script>
+</body>
+</html>
