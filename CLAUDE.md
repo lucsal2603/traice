@@ -4,28 +4,29 @@ Scrivi a Luca in italiano semplice. Il repository è pubblico: niente dati perso
 
 ## I report che mandiamo ai clienti (regola di Luca del 4/12/2026)
 
-Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e quello mensile) ha questa grafica e queste parti. Luca l'ha scelta guardando il report di un'altra agenzia GEO: si prende l'impaginazione, mai il loro nome, logo o colore. Il file di riferimento non va nel repository.
+Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e quello mensile) ha queste parti, in quest'ordine, e la grafica di TrAIce. Le parti vengono dal report di un'altra agenzia GEO che Luca ha visto; la grafica e la disposizione invece sono nostre, prese dal sito, per non copiare nulla (Luca, 4/12/2026). Il file di riferimento non va nel repository. Il programma è `monitor/report-slide.mjs`.
 
-**Impaginazione**
+**Grafica**
 - Pagine orizzontali 16:9, come slide, salvate in PDF.
 - Colori e carattere del sito di TrAIce (`assets/css/style.css`): blu `#0046FD`, blu scuro `#00238A`, azzurro `#C9D7FF`, nero `#0A0B0B`, crema `#FAF6EE`, sabbia `#F1EADF` e `#EADFCC`, grigio `#5E5B54`; il carattere Archivo, il logo di TrAIce.
-- La linea blu con i riccioli del sito (la stessa penna di `assets/js/main.js`): in qualche punto esce da una slide ed entra nella successiva, passando dietro le schede e mai sopra un testo. Sempre curve, mai angoli, nemmeno quando gira: ogni tratto riparte nella direzione in cui finiva il precedente. Sulle pagine blu è color crema. (Luca, 4/12/2026)
-- In alto in ogni pagina: il logo a sinistra; a destra il nome del cliente e il periodo, per esempio «Agriturismo Beatilla   Ultimi 7 giorni». Mai i puntini «·» come separatori, in nessuna parte del report (Luca, 4/12/2026).
-- Titoli di sezione grandi e pesanti. Sotto, schede bianche con angoli arrotondati, un bordo sottile e un'ombra leggera. In ogni scheda: titolo in grassetto, una riga grigia che spiega cosa misura, il numero molto grande al centro e una riga sotto.
-- La variazione sta in una pillola chiara con la freccia: «+3% rispetto alla prima settimana».
-- In fondo alle pagine coi numeri: una riga sottile e «Come lo misuriamo», due o tre frasi in grigio.
+- Titoli come sul sito: maiuscolo, stretto e pesantissimo, in alto a sinistra. In alto a destra, accanto al titolo, «Come lo misuriamo» con una barretta blu, due o tre frasi in grigio.
+- Niente testata in alto: in fondo a ogni pagina una riga con il logo piccolo, il nome del cliente, il periodo e il numero di pagina («03 / 17»).
+- Il numero principale di ogni pagina è enorme, allineato a sinistra, spesso in blu; la spiegazione sopra in grigio, la riga che lo racconta sotto.
+- La variazione è un adesivo inclinato, come sul sito: «↑ +3 punti rispetto alla settimana prima».
+- La linea blu con i riccioli del sito (la stessa penna di `assets/js/main.js`): in qualche punto esce da una slide ed entra nella successiva, passando dietro i riquadri e mai sopra un testo. Sempre curve, mai angoli, nemmeno quando gira: ogni tratto riparte nella direzione in cui finiva il precedente.
+- Mai i puntini «·» come separatori, in nessuna parte del report.
 
 **Le pagine, in quest'ordine**
-1. Copertina: sfondo sfumato blu, il titolo del report, il nome del cliente, il logo e «Report settimanale | Dati al <data>».
-2. Cosa abbiamo fatto: tre schede. Risposte analizzate dall'inizio, con i loghi delle AI controllate. Interventi fatti, presi dal registro del cliente. Interventi suggeriti.
-3. Visibilità sulle AI: due schede. La quota di risposte che nominano il cliente, media degli ultimi 7 giorni. La quota di risposte che usano il sito del cliente come fonte, dall'inizio.
-4. Visite dalle AI: le visite al sito arrivate da un assistente AI, misurate dal tag o dal worker. Accanto le prenotazioni o i contatti: se non li misuriamo ancora, la scheda resta vuota con un lucchetto grigio, senza numero.
-5. Andamento: grafico ad area della visibilità, media mobile a 7 giorni, dall'inizio del monitoraggio, con il numero di oggi e la pillola della variazione.
-6. Le domande migliori: una tabella con domanda, lingua, visibilità e posizione rispetto ai concorrenti.
-7. Una pagina per ogni domanda principale: visibilità, posizione «su N nomi», e una ciambella «Da dove prendono le informazioni le AI (ultimi 14 giorni)» con i primi cinque siti e «Altre fonti». Il sito del cliente ha sempre il colore di TrAIce.
+1. Copertina: crema, il nome del cliente enorme, «Come ti vedono le AI», il sito, «Dati al <data>», il logo e l'adesivo «Report settimanale». In basso la fascia blu del sito con la scritta «FATTI TROVARE / FATTI SCEGLIERE / FATTI CITARE», che continua nella pagina dopo.
+2. Cosa abbiamo fatto: tre righe una sotto l'altra, col numero blu a sinistra. Risposte analizzate dall'inizio, con i loghi delle AI controllate. Interventi fatti, con le date, presi dal registro del cliente. Interventi suggeriti.
+3. Visibilità sulle AI: la metà sinistra è blu, con la quota di risposte che nominano il cliente (media degli ultimi 7 giorni); a destra, su crema, la quota di risposte che usano il sito del cliente come fonte, dall'inizio.
+4. Visite dalle AI: le visite al sito arrivate da un assistente AI, misurate dal tag o dal worker, con una barra per ogni AI. A destra le prenotazioni o i contatti: se non li misuriamo ancora, un riquadro tratteggiato con il lucchetto, senza numero.
+5. Andamento: a sinistra il numero di oggi, a destra il grafico ad area della visibilità (media mobile a 7 giorni, dall'inizio del monitoraggio).
+6. Le domande migliori: una classifica numerata con domanda, lingua, una barra della visibilità e la posizione rispetto ai concorrenti.
+7. Una pagina per ogni domanda principale: la domanda è il titolo; sotto, «Da dove prendono le informazioni le AI (ultimi 14 giorni)» come barre, con i primi cinque siti e «Altre fonti»; a destra visibilità e posizione «su N nomi». Il sito del cliente è sempre in blu, gli altri in grigio.
 8. Se il cliente è seguito in più lingue: prima di ogni lingua una pagina a tutto colore col nome della lingua.
-9. Chiusura: il logo di TrAIce sullo sfondo sfumato.
+9. Chiusura: nera, il logo di TrAIce grande, «Fatti trovare. Fatti scegliere. Fatti citare.» e la linea blu che arriva dalla pagina prima.
 
 **I numeri**
-- Solo dati veri, presi dal gestionale. Un numero che non abbiamo non si stima: o la scheda col lucchetto, o la pagina non c'è.
-- La pillola della variazione c'è solo se esiste davvero la settimana con cui confrontare.
+- Solo dati veri, presi dal gestionale. Un numero che non abbiamo non si stima: o il riquadro col lucchetto, o la pagina non c'è.
+- L'adesivo della variazione c'è solo se esiste davvero la settimana con cui confrontare.
