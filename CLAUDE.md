@@ -9,8 +9,8 @@ Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e qu
 **Impaginazione**
 - Pagine orizzontali 16:9, come slide, salvate in PDF.
 - Colori e carattere del sito di TrAIce (`assets/css/style.css`): blu `#0046FD`, blu scuro `#00238A`, azzurro `#C9D7FF`, nero `#0A0B0B`, crema `#FAF6EE`, sabbia `#F1EADF` e `#EADFCC`, grigio `#5E5B54`; il carattere Archivo, il logo di TrAIce.
-- La linea blu con i riccioli del sito (la stessa penna di `assets/js/main.js`): in qualche punto esce da una slide ed entra nella successiva, passando dietro le schede e mai sopra un testo. Sulle pagine blu è color crema. (Luca, 4/12/2026)
-- In alto in ogni pagina: il logo a sinistra; a destra il nome del cliente e il periodo, per esempio «Agriturismo Beatilla · Ultimi 7 giorni».
+- La linea blu con i riccioli del sito (la stessa penna di `assets/js/main.js`): in qualche punto esce da una slide ed entra nella successiva, passando dietro le schede e mai sopra un testo. Sempre curve, mai angoli, nemmeno quando gira: ogni tratto riparte nella direzione in cui finiva il precedente. Sulle pagine blu è color crema. (Luca, 4/12/2026)
+- In alto in ogni pagina: il logo a sinistra; a destra il nome del cliente e il periodo, per esempio «Agriturismo Beatilla   Ultimi 7 giorni». Mai i puntini «·» come separatori, in nessuna parte del report (Luca, 4/12/2026).
 - Titoli di sezione grandi e pesanti. Sotto, schede bianche con angoli arrotondati, un bordo sottile e un'ombra leggera. In ogni scheda: titolo in grassetto, una riga grigia che spiega cosa misura, il numero molto grande al centro e una riga sotto.
 - La variazione sta in una pillola chiara con la freccia: «+3% rispetto alla prima settimana».
 - In fondo alle pagine coi numeri: una riga sottile e «Come lo misuriamo», due o tre frasi in grigio.

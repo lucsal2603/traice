@@ -131,7 +131,17 @@ function grafico(serie) {
    così in qualche punto la linea esce da una slide ed entra nella successiva, passando dietro le schede. */
 class Pen {
   constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
-  curve(x1, y1, x2, y2, x, y) { this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; this.x = x; this.y = y; return this; }
+  // Mai angoli: ogni curva parte nella stessa direzione in cui finiva la precedente
+  // (la prima maniglia è allineata all'ultima maniglia di prima; resta la lunghezza scelta).
+  curve(x1, y1, x2, y2, x, y) {
+    if (this.c2) {
+      const dx = this.x - this.c2[0]; const dy = this.y - this.c2[1]; const l = Math.hypot(dx, dy);
+      const h = Math.max(Math.hypot(x1 - this.x, y1 - this.y), 1);
+      if (l > 0.01) { x1 = this.x + (dx / l) * h; y1 = this.y + (dy / l) * h; }
+    }
+    this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+    this.c2 = [x2, y2]; this.x = x; this.y = y; return this;
+  }
   curl(deg, len, tall, side = 1) {
     const a = deg * Math.PI / 180; const t = [Math.cos(a), Math.sin(a)]; const nn = [-Math.sin(a) * side, Math.cos(a) * side]; const o = [this.x, this.y];
     const P = (u, v) => [o[0] + u * len * t[0] + v * tall * nn[0], o[1] + u * len * t[1] + v * tall * nn[1]];
@@ -151,11 +161,12 @@ function lineaTraSlide(tipi) {
   if (tipi[0] === 'copertina' && tipi[1] === 'schede3') {
     const a = at(0); const b = at(1); const c = at(2);
     const p = new Pen(...a(720, 790));
-    p.curve(...a(860, 700), ...a(820, 520), ...a(960, 470)).curl(-20, 220, 170, 1)
-      .curve(...a(1240, 400), ...b(-40, 400), ...b(60, 430))
+    p.curve(...a(840, 700), ...a(780, 540), ...a(890, 500)).curl(-20, 190, 165, 1)
+      .curve(...a(1180, 380), ...a(1230, 420), ...b(60, 440))
       .curve(...b(400, 470), ...b(800, 280), ...b(1100, 330))
-      .curve(...b(1180, 360), ...b(960, 210), ...b(1000, 165)).curl(0, 170, 58, 1)
-      .curve(...b(1290, 160), ...b(1250, 420), ...b(1150, 440))
+      .curve(...b(1080, 260), ...b(960, 180), ...b(1040, 140))
+      .curve(...b(1120, 105), ...b(1232, 110), ...b(1246, 210))
+      .curve(...b(1256, 310), ...b(1210, 420), ...b(1150, 440))
       .curve(...b(1100, 450), ...c(-200, 470), ...c(260, 470));
     tratti.push(p.d);
   }
@@ -164,8 +175,9 @@ function lineaTraSlide(tipi) {
   if (k > 1) {
     const a = at(k - 1); const b = at(k);
     const p = new Pen(...a(900, 420));
-    p.curve(...a(880, 300), ...a(860, 210), ...a(905, 160)).curl(-4, 180, 62, 1)
-      .curve(...a(1300, 140), ...a(1250, 400), ...b(40, 430))
+    p.curve(...a(880, 300), ...a(860, 190), ...a(950, 140))
+      .curve(...a(1040, 100), ...a(1232, 110), ...a(1246, 220))
+      .curve(...a(1258, 330), ...a(1262, 420), ...b(40, 430))
       .curve(...b(120, 450), ...b(300, 470), ...b(420, 470));
     tratti.push(p.d);
   }
@@ -193,7 +205,7 @@ const posizione = (q) => (q.citati.length ? `${Math.min(...q.citati.map((c) => c
 
 export function render(scheda, d, tipo) {
   const periodo = d.inizio === d.data ? giorno(d.data) : `Dal ${giornoBreve(d.inizio)} al ${giorno(d.data)}`;
-  const testa = `<header>${logo()}<span class="chi"><b>${esc(scheda.nome)}</b> · ${esc(periodo)}</span></header>`;
+  const testa = `<header>${logo()}<span class="chi"><b>${esc(scheda.nome)}</b><span class="per">${esc(periodo)}</span></span></header>`;
   const pagina = (tipo, titolo, corpo, misura) => ({ tipo, html: `<section class="pag"><!--linea-->${testa}<h2>${titolo}</h2>${corpo}${misura ? `<footer><p>${misura}</p></footer>` : ''}</section>` });
   const scheda_ = (titolo, sotto, numero, riga, extra = '') => `<div class="card"><h3>${titolo}</h3><p class="cosa">${sotto}</p><div class="num">${numero}</div><p class="riga">${riga}</p>${extra}</div>`;
   const lucchetto = '<svg class="lock" viewBox="0 0 24 24" width="88" height="88" fill="none" stroke="#5E5B54" stroke-width="1.6"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
@@ -202,7 +214,7 @@ export function render(scheda, d, tipo) {
   const elencoAi = nomiAi.length > 1 ? `${nomiAi.slice(0, -1).join(', ')} e ${nomiAi[nomiAi.length - 1]}` : nomiAi[0];
   const pagine = [];
 
-  pagine.push({ tipo: 'copertina', html: `<section class="pag cover"><!--linea--><div class="cover-top">${logo(true)}</div><div><p class="kicker">Report GEO</p><h1>Come le AI parlano di ${esc(scheda.nome)}</h1><p class="cliente">${esc(scheda.nome)} · ${esc(dominio(scheda.sito))}</p></div><p class="cover-foot">Report ${tipo} | Dati al ${esc(giorno(d.data))}</p></section>` });
+  pagine.push({ tipo: 'copertina', html: `<section class="pag cover"><!--linea--><div class="cover-top">${logo(true)}</div><div><p class="kicker">Report GEO</p><h1>Come le AI parlano di ${esc(scheda.nome)}</h1><p class="cliente">${esc(dominio(scheda.sito))}</p></div><p class="cover-foot">Report ${tipo} | Dati al ${esc(giorno(d.data))}</p></section>` });
 
   const passi = d.suggeriti.map((x) => `<li>${esc(x.replace(/https?:\/\//g, '').replace(/\s*\([^)]*\)\s*$/, ''))}</li>`).join('');
   pagine.push(pagina('schede3', 'Cosa abbiamo fatto', `<div class="cards c3">
@@ -217,7 +229,7 @@ export function render(scheda, d, tipo) {
   </div>`, `Una risposta ti nomina se il nome del sito compare nel testo. Una risposta usa il tuo sito come fonte se tra i link che l'AI indica c'è ${esc(dominio(scheda.sito))}. ${d.date.length === 1 ? `Il ${esc(giorno(d.ultima))} è il punto di partenza: le prime modifiche sono arrivate dopo, il confronto parte dal prossimo controllo.` : ''}`));
 
   if (d.visite) {
-    const perAi = d.visite.perAi.map(([a, v]) => `${esc(NOMI[a] || a)} ${n(v)}`).join(' · ');
+    const perAi = d.visite.perAi.map(([a, v]) => `${esc(NOMI[a] || a)} ${n(v)}`).join(', ');
     pagine.push(pagina('schede2', 'Visite dalle AI', `<div class="cards c2">
       ${scheda_('Visite arrivate da un assistente AI', `Persone entrate sul sito cliccando un link in una risposta delle AI, dal ${esc(giornoBreve(d.visite.dal))}`, n(d.visite.persone), perAi || 'Ancora nessuna')}
       <div class="card vuota"><h3>Contatti da queste visite</h3><p class="cosa">Richieste e contatti arrivati da chi è entrato da una risposta AI</p><div class="num">${lucchetto}</div><p class="riga">Non lo misuriamo ancora</p></div>
@@ -240,7 +252,7 @@ export function render(scheda, d, tipo) {
 
   pagine.push({ tipo: 'chiusura', html: `<section class="pag cover fine"><!--linea--><div class="fine-logo">${logo(true)}</div></section>` });
 
-  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Report ${esc(tipo)}: ${esc(scheda.nome)} · ${esc(giorno(d.data))}</title><meta name="robots" content="noindex">
+  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Report ${esc(tipo)}: ${esc(scheda.nome)}, ${esc(giorno(d.data))}</title><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:Archivo;src:url(${ASSETS}/fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 @font-face{font-family:Archivo;src:url(${ASSETS}/fonts/archivo-latin-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-024F,U+1E00-1EFF}
@@ -254,7 +266,7 @@ html,body{margin:0;background:#FAF6EE;font-family:Archivo,sans-serif;color:#0A0B
 .cover .ribbon path{stroke:#FAF6EE}
 .pag:last-child{page-break-after:auto;break-after:auto}
 header{display:flex;justify-content:space-between;align-items:center;font-size:17px}
-.chi{color:#5E5B54}.chi b{color:#0A0B0B}
+.chi{color:#5E5B54;display:flex;gap:18px;align-items:baseline}.chi b{color:#0A0B0B}
 .logo{font-weight:800;font-size:30px;letter-spacing:-.02em}.logo span{color:#0046FD}
 .logo.chiaro{color:#FAF6EE}.logo.chiaro span{color:#C9D7FF}
 h2{font-size:58px;line-height:1;font-weight:900;font-stretch:80%;letter-spacing:-.01em;margin:30px 0 26px}
