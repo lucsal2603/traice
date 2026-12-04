@@ -1,54 +1,13 @@
 [
- {
-  "testo": "Se chiedi a ChatGPT un hotel a Milano, ti nomina?",
-  "voce": "Se chiedi a ciat gi pi tì un ottèl a Milano, ti nomina?"
- },
- {
-  "testo": "Le persone non cercano più solo su Google.",
-  "voce": "Le persone non cercano più solo su gùgol."
- },
- {
-  "testo": "Chiedono all'AI.",
-  "voce": "Chiedono all'ei ài."
- },
- {
-  "testo": "E l'AI non ti dà dieci link: consiglia pochi nomi.",
-  "voce": "E l'ei ài non ti dà dieci link: consiglia pochi nomi."
- },
- {
-  "testo": "Ci sei tu, o un concorrente?",
-  "voce": "Ci sei tu, o un concorrente?"
- },
- {
-  "testo": "Si chiama GEO: il lavoro per farti consigliare dalle AI.",
-  "voce": "Si chiama gèo: il lavoro per farti consigliare dalle ei ài."
- },
- {
-  "testo": "Noi di TrAIce partiamo da un'analisi gratuita.",
-  "voce": "Noi di Tréis, partiamo da un'analisi gratuita."
- },
- {
-  "testo": "Facciamo le stesse domande a otto AI e contiamo quante volte ti nominano, e chi consigliano al posto tuo.",
-  "voce": "Facciamo le stesse domande a otto ei ài, e contiamo quante volte ti nominano, e chi consigliano al posto tuo."
- },
- {
-  "testo": "Poi interveniamo sul sito: dati strutturati, contenuti chiari, file per le AI.",
-  "voce": "Poi interveniamo sul sito: dati strutturati, contenuti chiari, file per le ei ài."
- },
- {
-  "testo": "Ogni mattina rifacciamo le domande.",
-  "voce": "Ogni mattina rifacciamo le domande."
- },
- {
-  "testo": "E tu ricevi un report con i numeri veri.",
-  "voce": "E tu ricevi un rìport con i numeri veri."
- },
- {
-  "testo": "Fatti trovare. Fatti scegliere. Fatti citare.",
-  "voce": "Fatti trovare. Fatti scegliere. Fatti citare."
- },
- {
-  "testo": "Analisi gratuita su traice.it",
-  "voce": "Analisi gratuita, su tréis punto it."
- }
+ {"testo":"Chiedi a ChatGPT un hotel a Milano.", "voce":"Chiedi a ciat gi pi tì un hotel a Milano."},
+ {"testo":"Ti nomina? O nomina un tuo concorrente?", "voce":"Ti nòmina? O nòmina un tuo concorrente?"},
+ {"testo":"Ogni giorno a ChatGPT arrivano miliardi di domande.", "voce":"Ogni giorno, a ciat gi pi tì arrivano miliardi di domande."},
+ {"testo":"E la risposta non ha dieci link. Ha pochi nomi.", "voce":"E la risposta non ha dieci link. Ha pochi nomi."},
+ {"testo":"Se il tuo non c'è, per quel cliente non esisti.", "voce":"Se il tuo non c'è, per quel cliente non esisti."},
+ {"testo":"Come ci entri? Si chiama GEO.", "voce":"Come ci entri? Si chiama gèo."},
+ {"testo":"Uno: facciamo le tue domande a otto AI, e vediamo chi nominano al posto tuo. Gratis.", "voce":"Uno: facciamo le tue domande a otto ei ài, e vediamo chi nòminano al posto tuo. Gratis."},
+ {"testo":"Due: sistemiamo il tuo sito, perché le AI lo capiscano. Dati strutturati, contenuti chiari, un file solo per loro.", "voce":"Due: sistemiamo il tuo sito, perché le ei ài lo capiscano. Dati strutturati, contenuti chiari, un file solo per loro."},
+ {"testo":"Tre: ogni mattina ricontrolliamo. E tu ricevi un report con i numeri veri.", "voce":"Tre: ogni mattina ricontrolliamo. E tu ricevi un rìport, con i numeri veri."},
+ {"testo":"Fatti trovare. Fatti scegliere. Fatti citare.", "voce":"Fatti trovare. Fatti scegliere. Fatti citare."},
+ {"testo":"Analisi gratuita su traice.it", "voce":"Analisi gratuita, su trèis punto it."}
 ]

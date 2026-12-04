@@ -56,7 +56,11 @@ def ding(v):
     x += 0.35 * np.sin(2 * np.pi * fc * 2 * t) * env(d, 0.003, 0.25)
     x += 0.25 * np.sin(2 * np.pi * fc / 2 * t) * env(d, 0.006, 0.6)
     return x * v * 0.32
-F = {'tap': tap, 'type': type_, 'pop': pop, 'swoosh': swoosh, 'send': send, 'whoosh': whoosh, 'ding': ding}
+def thud(v):
+    # colpo basso e morbido per i momenti forti
+    t = t_(0.5); f = 70 * (1 + 1.2 * np.exp(-t / 0.04))
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env(0.5, 0.002, 0.14) * 0.9 + swoosh(0.25, 0.5, 2000, 300)[:len(t)]) * v * 0.6
+F = {'thud': thud, 'tap': tap, 'type': type_, 'pop': pop, 'swoosh': swoosh, 'send': send, 'whoosh': whoosh, 'ding': ding}
 
 sfx = np.zeros((N, 2))
 for c in info['cues']:

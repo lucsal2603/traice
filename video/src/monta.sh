@@ -4,10 +4,10 @@ set -e
 O=$1
 mix() { # $1 = con musica (1/0), $2 = file wav di uscita
   if [ "$1" = 1 ]; then
-    F="[0:a]aresample=48000,aformat=channel_layouts=stereo,adelay=150|150,apad=whole_dur=47,asplit=2[v][sc];[1:a]volume=0.30[s];[2:a]volume=0.55[m0];[m0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[m];[v][s][m]amix=inputs=3:normalize=0:duration=first[x]"
+    F="[0:a]aresample=48000,aformat=channel_layouts=stereo,adelay=100|100,apad=whole_dur=42,asplit=2[v][sc];[1:a]volume=0.30[s];[2:a]volume=0.55[m0];[m0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[m];[v][s][m]amix=inputs=3:normalize=0:duration=first[x]"
     IN="-i $O/voce.wav -i $O/suoni.wav -i $O/musica.wav"
   else
-    F="[0:a]aresample=48000,aformat=channel_layouts=stereo,adelay=150|150,apad=whole_dur=47[v];[1:a]volume=0.30[s];[v][s]amix=inputs=2:normalize=0:duration=first[x]"
+    F="[0:a]aresample=48000,aformat=channel_layouts=stereo,adelay=100|100,apad=whole_dur=42[v];[1:a]volume=0.30[s];[v][s]amix=inputs=2:normalize=0:duration=first[x]"
     IN="-i $O/voce.wav -i $O/suoni.wav"
   fi
   ffmpeg -v error -y $IN -filter_complex "$F" -map "[x]" $O/tmp.wav
