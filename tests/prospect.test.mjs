@@ -92,7 +92,12 @@ test('analisi senza API: prompt e pagina dai resoconti incollati', () => {
   assert.equal(pages.length, 2);
   const second = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'))[0].file;
   assert.notEqual(second, page);
-  assert.match(readFileSync(join(dir, second), 'utf8'), new RegExp(`Analisi precedente[^<]*<a href="${page}">50%`));
+  // la nuova ha l'adesivo col confronto e il link alla precedente (modello a slide dei report, Luca 4/12/2026)
+  const nuova = readFileSync(join(dir, second), 'utf8');
+  assert.match(nuova, new RegExp(`<a class="prec" href="${page}">`));
+  assert.match(nuova, /rispetto all'analisi del/);
+  assert.match(nuova, /Analisi gratuita/);
+  assert.ok(!nuova.includes('·'));
   // --pagina: completa la stessa pagina (es. ChatGPT arrivato dopo), niente pagine in più
   again(`--pagina=${second}`);
   assert.equal(readdirSync(dir).filter((f) => f.endsWith('.html')).length, 2);

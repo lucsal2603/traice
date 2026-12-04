@@ -19,6 +19,10 @@ import { analyzeAnswer, extractNames, normalize } from './analyze.mjs';
 import { ENGINES, enabledEngines } from './providers.mjs';
 import { grokPrompt, allAiPrompt, extractReports, NOMI_AI } from './grok.mjs';
 import { saveToGestionale } from './gestionale.mjs';
+import { calcola, render as renderSlide } from './report-slide.mjs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const label = (e) => ENGINES[e]?.label || NOMI_AI[e] || e;
 
@@ -124,95 +128,9 @@ export function summarize(rows, brandName, alias = []) {
   };
 }
 
-/* ---------- Pagina da mandare al potenziale cliente ---------- */
-export function renderPage(p, rows, sum, engines, questions) {
-  const date = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-  const verdict = sum.presence < 20
-    ? `Quando i clienti chiedono consiglio alle AI, ${esc(p.nome)} quasi non compare.`
-    : sum.presence < 50
-      ? `Le AI nominano ${esc(p.nome)} solo in una parte delle risposte.`
-      : `Le AI conoscono già ${esc(p.nome)}: c'è spazio per arrivare primi più spesso.`;
-  const cell = (q, e) => {
-    const r = rows.find((x) => x.question === q && x.engine === e);
-    if (!r || r.error) return '<td class="na">n.d.</td>';
-    return r.mentioned ? `<td class="yes">${r.position}°</td>` : '<td class="no">assente</td>';
-  };
-  const absent = rows.find((r) => !r.error && !r.mentioned && r.names.length);
-  const maxR = sum.rivals.length ? Math.max(sum.presence, sum.rivals[0].pct, 1) : Math.max(sum.presence, 1);
-  return `<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Analisi gratuita: ${esc(p.nome)} e le AI</title>
-<link rel="icon" href="../assets/img/favicon.ico" sizes="48x48">
-<link rel="icon" href="../assets/img/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<style>
-@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
-:root{--ink:#0A0B0B;--soft:#5E5B54;--line:#E4DED2;--blue:#0046FD;--cream:#FAF6EE}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.w{max-width:860px;margin:0 auto;padding:32px 20px 60px}h1,h2,p{margin:0}
-.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.logo{font-weight:800;font-stretch:108%;font-size:24px;letter-spacing:-.04em}.logo span{color:var(--blue)}.top p{color:var(--soft);font-size:14px}
-h1{font-weight:850;font-stretch:66%;text-transform:uppercase;font-size:clamp(40px,8vw,64px);line-height:.92;margin:36px 0 6px;text-wrap:balance}
-.sub{color:var(--soft)}
-.hero{margin-top:28px;background:var(--ink);color:var(--cream);border-radius:18px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
-.hero strong{font-weight:850;font-stretch:70%;font-size:clamp(64px,14vw,110px);line-height:.85;color:#7FA2FF}
-.hero p{font-size:20px;line-height:1.35}.hero small{display:block;color:#C9C3B8;font-size:14px;margin-top:8px}
-h2{font-size:22px;font-weight:750;margin:40px 0 12px;letter-spacing:-.01em}
-.eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.eng div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.eng b{display:block;font-size:30px;font-weight:800}.eng span{color:var(--soft);font-size:14px}
-.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.bars li{display:grid;grid-template-columns:minmax(120px,36%) 1fr 52px;gap:12px;align-items:center}
-.bars .t{height:12px;background:#ECE6DA;border-radius:0 4px 4px 0}.bars .t i{display:block;height:100%;background:#8A8478;border-radius:0 4px 4px 0}
-.bars .me{font-weight:750}.bars .me .t i{background:var(--blue)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-.tbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
-.tbl th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--ink)}
-.tbl td{padding:10px 12px;border-bottom:1px solid var(--line)}.tbl td.yes,.tbl td.no,.tbl td.na,.tbl th.c{text-align:center;white-space:nowrap}
-.yes{color:#1E8A55;font-weight:700}.no{color:#B3261E}.na{color:var(--soft)}
-.quote{background:#fff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 18px;white-space:pre-wrap;font-size:15px}
-.quote small{display:block;color:var(--soft);margin-bottom:8px;white-space:normal}
-.next{display:grid;gap:12px;padding-left:22px;margin:0}
-.cta{margin-top:40px;background:var(--blue);color:#fff;border-radius:18px;padding:26px}.cta h2{margin:0 0 8px;color:#fff}.cta a{color:#fff;font-weight:700}
-.foot{margin-top:28px;color:var(--soft);font-size:13px}
-.scroll{overflow-x:auto}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.bars li{grid-template-columns:minmax(90px,40%) 1fr 44px}}
-@media print{body{background:#fff}.w{padding:0}}
-</style></head><body><main class="w">
-<header class="top"><div class="logo">Tr<span>AI</span>ce</div><p>Analisi gratuita di visibilità sulle AI</p></header>
-<h1>${esc(p.nome)}</h1>
-<p class="sub">${esc([SECTORS[p.settore]?.label !== 'Altro' ? SECTORS[p.settore]?.label : p.servizio, p.citta].filter(Boolean).join(', '))}. Analisi del ${esc(date)}.${p.precedente ? ` Analisi precedente del ${esc(new Date(p.precedente.data).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }))}: <a href="${esc(p.precedente.file)}">${p.precedente.presenza}%</a>, oggi ${pct(sum.presence)}.` : ''}</p>
+/* La pagina da mandare al potenziale cliente è il modello a slide dei report (slideAnalisi, più sotto).
+   La vecchia pagina (renderPage) è stata tolta il 4/12/2026 per decisione di Luca: non va rifatta. */
 
-<section class="hero"><strong>${pct(sum.presence)}</strong><div><p>${verdict}</p><small>Quota di risposte in cui ${esc(p.nome)} viene nominato, su ${sum.answers} risposte di ${engines.map((e) => label(e)).join(', ')} a ${questions.length} domande che i clienti fanno davvero.</small></div></section>
-
-<h2>Assistente per assistente</h2>
-<div class="eng">${engines.map((e) => `<div><span>${label(e)}</span><b>${pct(sum.byEngine[e] || 0)}</b><span>delle risposte vi nomina</span></div>`).join('')}</div>
-
-<h2>Chi consigliano le AI</h2>
-<p class="sub" style="margin-bottom:14px">I nomi che compaiono più spesso nelle stesse risposte.</p>
-<ul class="bars">
-<li class="me"><span>${esc(p.nome)}</span><span class="t"><i style="width:${((100 * sum.presence) / maxR).toFixed(1)}%"></i></span><b>${pct(sum.presence)}</b></li>
-${sum.rivals.map((r) => `<li><span>${esc(r.name)}</span><span class="t"><i style="width:${((100 * r.pct) / maxR).toFixed(1)}%"></i></span><b>${pct(r.pct)}</b></li>`).join('\n')}
-</ul>
-
-<h2>Le domande</h2>
-<div class="scroll"><table class="tbl"><thead><tr><th>Domanda</th>${engines.map((e) => `<th class="c">${label(e)}</th>`).join('')}</tr></thead>
-<tbody>${questions.map((q) => `<tr><td>${esc(q)}</td>${engines.map((e) => cell(q, e)).join('')}</tr>`).join('')}</tbody></table></div>
-
-${absent ? `<h2>Un esempio di risposta</h2><div class="quote"><small>${esc(label(absent.engine))}, alla domanda "${esc(absent.question)}"</small>${esc(absent.answer.slice(0, 900)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}${absent.answer.length > 900 ? '...' : ''}</div>` : ''}
-
-<h2>Cosa si può fare</h2>
-<ol class="next">
-<li><strong>Dare alle AI le informazioni giuste.</strong> Dati strutturati, FAQ e una scheda pensata per i modelli linguistici sul sito, perché l'AI capisca chi siete, dove siete e per cosa scegliervi.</li>
-<li><strong>Essere presenti dove le AI si informano.</strong> Guide, portali e testate che gli assistenti usano come fonte nel vostro settore.</li>
-<li><strong>Misurare ogni settimana.</strong> Le stesse domande a tutti gli assistenti, per vedere quanto cresce la vostra presenza rispetto ai concorrenti.</li>
-</ol>
-
-<section class="cta"><h2>Vuoi comparire in queste risposte?</h2><p>Scrivici a <a href="mailto:info@traice.it">info@traice.it</a> o visita <a href="https://traice.it">traice.it</a>: ti spieghiamo in 20 minuti come lavoriamo.</p></section>
-<p class="foot">Metodo: ogni domanda è stata fatta una volta a ciascun assistente, come la farebbe un cliente, con la ricerca web attiva dove disponibile. Le risposte delle AI cambiano da un giorno all'altro: questa analisi è una fotografia, non una misura definitiva.${p.demo ? ' Analisi di esempio con risposte simulate.' : ''}</p>
-</main></body></html>`;
-}
-
-/* ---------- Esecuzione ---------- */
 async function main() {
   const env = process.env;
   const p = options(process.argv.slice(2), env);
@@ -291,6 +209,50 @@ export function rowsFromReports(texts, brand, known = [], domande = []) {
   return rows;
 }
 
+const dominio = (u) => String(u || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+
+/** L'analisi con la grafica dei report ai clienti: pagine 16:9 (monitor/report-slide.mjs). */
+export function slideAnalisi(p, rows, sum, questions, data = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })) {
+  const scheda = { nome: p.nome, sito: p.sito || '', alias: list(p.alias), domande: questions };
+  const ok = rows.filter((r) => !r.error);
+  const ai = [...new Set(ok.map((r) => r.engine))];
+  const controlli = ai.map((fonte) => ({
+    data, fonte,
+    risposte: questions.map((q) => {
+      const r = ok.find((x) => x.engine === fonte && x.question === q);
+      return r && { domanda: q, citato: !!r.mentioned, posizione: r.position, nomi: r.names || [], fonti: (r.sources || []).map((x) => x.url || x) };
+    }),
+  }));
+  const d = calcola({ scheda, controlli, registro: [], visite: null, data });
+  const sito = dominio(p.sito);
+  const conta = new Map();
+  for (const r of ok) for (const x of r.sources || []) { const k = dominio(x.url || x); if (k && k !== sito) conta.set(k, (conta.get(k) || 0) + 1); }
+  d.rivali = sum.rivals.map((r) => ({ nome: r.name, quota: Math.round(r.pct) }));
+  d.saltate = Object.keys(NOMI_AI).filter((a) => !ai.includes(a));
+  // l'adesivo della variazione solo se esiste davvero un'analisi prima (regola dei report)
+  d.precedente = p.precedente ? { valore: Number(p.precedente.presenza), data: p.precedente.data, file: p.precedente.file } : null;
+  d.fontiTop = [...conta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+  return renderSlide(scheda, d, 'analisi gratuita', { assets: '../assets' });
+}
+
+/** Il PDF accanto alla pagina, con il Chromium della macchina. Se non c'è, resta la pagina. */
+async function salvaPdf(html) {
+  try {
+    const { chromium } = createRequire(import.meta.url)('playwright');
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.goto(pathToFileURL(resolve(html)).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const out = html.replace(/\.html$/, '.pdf');
+    await page.pdf({ path: out, width: '1280px', height: '720px', printBackground: true, preferCSSPageSize: true });
+    await browser.close();
+    return out;
+  } catch (e) {
+    console.log(`PDF non fatto (${e.message.split('\n')[0]}): resta la pagina.`);
+    return null;
+  }
+}
+
 async function publish(p, rows, engines, questions, env) {
   const sum = summarize(rows, p.nome, list(p.alias));
   if (!sum.answers) throw new Error('Nessuna risposta valida dagli assistenti: controlla le chiavi API');
@@ -303,14 +265,16 @@ async function publish(p, rows, engines, questions, env) {
   const file = p.pagina && /^[a-z0-9-]+\.html$/.test(String(p.pagina)) ? String(p.pagina) : `${slugify(p.nome)}-${randomBytes(3).toString('hex')}.html`;
   index = index.filter((x) => x.file !== file);
   const prev = index.find((x) => normalize(x.nome) === normalize(p.nome) && !x.demo);
-  writeFileSync(`${outDir}/${file}`, renderPage({ ...p, precedente: prev || null }, rows, sum, engines, questions));
+  // Luca, 4/12/2026: l'analisi gratuita si fa SOLO col modello a slide dei report (CLAUDE.md), mai più con la vecchia pagina
+  writeFileSync(`${outDir}/${file}`, slideAnalisi({ ...p, precedente: prev || null }, rows, sum, questions));
+  const pdf = await salvaPdf(`${outDir}/${file}`);
   index.unshift({ file, nome: p.nome, citta: p.citta, settore: p.settore, data: new Date().toISOString().slice(0, 10), presenza: Math.round(sum.presence), risposte: sum.answers, demo: !!p.demo });
   writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 
   const url = `https://traice.it/${outDir}/${file}`;
   console.log(`Presenza: ${pct(sum.presence)} su ${sum.answers} risposte${sum.errors ? `, ${sum.errors} errori` : ''}.`);
   console.log(`Nomi consigliati al posto suo: ${sum.rivals.slice(0, 4).map((r) => r.name).join(', ') || 'nessuno'}`);
-  console.log(`Pagina: ${outDir}/${file}`);
+  console.log(`Pagina: ${outDir}/${file}${pdf ? `\nPDF: ${pdf}` : ''}`);
   console.log(`Link (dopo la pubblicazione): ${url}`);
   if (env.GITHUB_STEP_SUMMARY) writeFileSync(env.GITHUB_STEP_SUMMARY, `## Analisi gratuita: ${p.nome}\n\nPresenza nelle risposte: **${pct(sum.presence)}**\n\nLink da mandare (attivo tra un paio di minuti): ${url}\n`, { flag: 'a' });
 

@@ -53,7 +53,7 @@ export function calcola({ scheda, controlli, registro, visite, data }) {
   const fino = controlli.filter((c) => c.data <= data);
   const date = [...new Set(fino.map((c) => c.data))].sort();
   const ultima = date[date.length - 1];
-  const tutte = fino.flatMap((c) => c.risposte.map((r) => ({ ...r, ai: c.fonte, data: c.data })));
+  const tutte = fino.flatMap((c) => c.risposte.filter(Boolean).map((r) => ({ ...r, ai: c.fonte, data: c.data })));
   const citaSito = (r) => (r.fonti || []).some((f) => dominio(f) === sitoCliente || dominio(f).endsWith(`.${sitoCliente}`));
   // media mobile a 7 giorni: per ogni data di controllo, le risposte dei 7 giorni fino a quel giorno
   const finestra = (g) => tutte.filter((r) => r.data > addDays(g, -7) && r.data <= g);
@@ -92,7 +92,7 @@ export function calcola({ scheda, controlli, registro, visite, data }) {
   };
 }
 
-const ASSETS = '../../../assets';
+const ASSETS_CLIENTE = '../../../assets'; // da clienti/<id>/report/
 const logo = (cls = '') => `<span class="logo ${cls}">Tr<span>AI</span>ce</span>`;
 
 /* Grafica nostra, presa dal sito (assets/css/style.css e assets/js/main.js): titoli in maiuscolo stretto,
@@ -182,7 +182,7 @@ function lineaTraSlide(tipi) {
   }
   // dall'ultima domanda alla chiusura: esce da dietro il riquadro della posizione e gira sotto il logo
   const f = tipi.lastIndexOf('chiusura');
-  if (f > 0 && tipi[f - 1] === 'domanda') {
+  if (f > 0 && ['domanda', 'passi'].includes(tipi[f - 1])) {
     const a = at(f - 1); const b = at(f);
     const p = new Pen(...a(1060, 380));
     p.curve(...a(1180, 380), ...a(1240, 420), ...b(40, 470))
@@ -203,7 +203,12 @@ const conLinea = (pagine) => {
   });
 };
 
-export function render(scheda, d, tipo) {
+/* tipo: 'settimanale', 'mensile' o 'analisi gratuita' (Luca, 4/12/2026: anche le analisi gratuite si fanno con
+   questo modello, mai più con la vecchia pagina). Per l'analisi: d.rivali (chi consigliano le AI) e d.saltate (AI non raggiunte);
+   niente andamento né visite, che con un solo controllo non esistono. */
+export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
+  const ASSETS = assets;
+  const analisi = tipo === 'analisi gratuita';
   const periodo = d.inizio === d.data ? giorno(d.data) : `Dal ${giornoBreve(d.inizio)} al ${giorno(d.data)}`;
   const nomiAi = d.ai.map((a) => NOMI[a] || a);
   const elencoAi = nomiAi.length > 1 ? `${nomiAi.slice(0, -1).join(', ')} e ${nomiAi[nomiAi.length - 1]}` : nomiAi[0];
@@ -218,15 +223,23 @@ export function render(scheda, d, tipo) {
 
   // 1. copertina: crema, il nome enorme, la fascia blu con la scritta
   pagine.push({ tipo: 'copertina', html: () => `<section class="pag copertina"><!--linea-->
-    <div class="cop-alto">${logo()}<span class="adesivo fisso">Report ${esc(tipo)}</span></div>
-    <div class="cop-centro"><p class="sopra">Come ti vedono le AI</p><h1>${esc(scheda.nome)}</h1><p class="sotto">${sito}<span>Dati al ${esc(giorno(d.data))}</span></p></div>
+    <div class="cop-alto">${logo()}<span class="adesivo fisso">${analisi ? 'Analisi gratuita' : `Report ${esc(tipo)}`}</span></div>
+    <div class="cop-centro"><p class="sopra">Come ti vedono le AI</p><h1${scheda.nome.length > 10 ? ' class="lungo"' : ''}>${esc(scheda.nome)}</h1><p class="sotto">${sito}<span>Dati al ${esc(giorno(d.data))}</span></p></div>
   </section>` });
 
   // 2. cosa abbiamo fatto: tre righe una sotto l'altra, il numero a sinistra
   const loghi = `<div class="loghi">${d.ai.map((a) => `<span><img src="${ASSETS}/img/ai/${LOGHI[a]}" alt="">${esc(NOMI[a] || a)}</span>`).join('')}</div>`;
   const passi = d.suggeriti.map((x) => `<li>${esc(x.replace(/https?:\/\//g, '').replace(/\s*\([^)]*\)\s*$/, ''))}</li>`).join('');
   const riga = (numero, titolo, cosa, dettagli) => `<div class="riga-box"><div class="r-num">${numero}</div><div class="r-txt"><h3>${titolo}</h3><p>${cosa}</p></div><div class="r-det">${dettagli}</div></div>`;
-  pagina('righe', 'Cosa abbiamo fatto', `<div class="righe">
+  if (analisi) {
+    const top = d.rivali.slice(0, 3).map((r) => esc(r.nome));
+    const saltate = d.saltate.length ? `<p class="nota-ai">Non raggiunte questa volta: ${esc(d.saltate.map((a) => NOMI[a] || a).join(', '))}.</p>` : '';
+    pagina('righe', 'Cosa abbiamo fatto', `<div class="righe">
+    ${riga(n(d.domande.length), 'Domande', 'Quelle che fanno i tuoi clienti, con le stesse parole, a ogni AI.', `<ul class="date">${d.domande.slice(0, 3).map((q) => `<li>${esc(q.testo)}</li>`).join('')}${d.domande.length > 3 ? `<li class="tenue-t">e altre ${d.domande.length - 3}</li>` : ''}</ul>`)}
+    ${riga(n(d.risposte), 'Risposte analizzate', `Le risposte di ${d.ai.length} AI, il ${esc(giorno(d.ultima))}.`, loghi + saltate)}
+    ${riga(n(d.rivali.length), 'Nomi consigliati al posto tuo', 'Le attività che le AI nominano più spesso nelle stesse risposte.', top.length ? `<ul class="date">${top.map((x) => `<li>${x}</li>`).join('')}</ul>` : 'Nessuno')}
+  </div>`, `Abbiamo fatto le stesse domande, con le stesse parole, a ${esc(elencoAi)}, ognuna in una chat nuova, come le farebbe un cliente.`);
+  } else pagina('righe', 'Cosa abbiamo fatto', `<div class="righe">
     ${riga(n(d.risposte), 'Risposte analizzate', `Le risposte delle AI alle ${d.domande.length} domande che fanno i tuoi clienti, dall'inizio. ${d.date.length === 1 ? 'Un controllo' : `${d.date.length} controlli`} su ${d.ai.length} AI.`, loghi)}
     ${riga(n(d.fatti.length), 'Interventi fatti', 'Le modifiche al sito e alla sua installazione, dal registro del cliente.', `<ul class="date">${d.fatti.map((r) => `<li><b>${esc(giornoBreve(r.data))}</b>${esc((r.titolo || 'intervento').replace(/^./, (c) => c.toUpperCase()))}</li>`).join('') || '<li>Ancora nessuno</li>'}</ul>`)}
     ${riga(n(d.suggeriti.length), 'Interventi suggeriti', 'Fuori dal sito, dove le AI prendono le informazioni.', d.suggeriti.length ? `<ul class="passi">${passi}</ul>` : 'Per ora nessuno')}
@@ -234,9 +247,18 @@ export function render(scheda, d, tipo) {
 
   // 3. visibilità: metà blu col numero principale, metà crema con le fonti
   pagina('meta', 'Visibilità sulle AI', `<div class="meta">
-    <div class="m-blu"><p class="m-cosa">Risposte che nominano ${esc(scheda.nome)}</p><div class="enorme">${d.oggi.valore}%</div><p class="m-riga">media degli ultimi 7 giorni: ${d.citate7} risposte su ${d.risposte7}${d.date.length === 1 ? `, controllo del ${esc(giornoBreve(d.ultima))}` : ''}</p>${adesivo(d.oggi.valore, d.prima, 'alla settimana prima')}</div>
+    <div class="m-blu"><p class="m-cosa">Risposte che nominano ${esc(scheda.nome)}</p><div class="enorme">${d.oggi.valore}%</div><p class="m-riga">${analisi ? `${d.citate7} risposte su ${d.risposte7}, controllo del ${esc(giorno(d.ultima))}` : `media degli ultimi 7 giorni: ${d.citate7} risposte su ${d.risposte7}${d.date.length === 1 ? `, controllo del ${esc(giornoBreve(d.ultima))}` : ''}`}</p>${analisi ? (d.precedente ? `<a class="prec" href="${esc(d.precedente.file)}">${adesivo(d.oggi.valore, d.precedente, `all'analisi del ${esc(giornoBreve(d.precedente.data))}`)}</a>` : '') : adesivo(d.oggi.valore, d.prima, 'alla settimana prima')}</div>
     <div class="m-crema"><p class="m-cosa">Risposte che usano ${sito} come fonte</p><div class="grande">${pct(d.conFonte, d.risposte)}%</div><p class="m-riga">dall'inizio: ${d.conFonte} risposte su ${d.risposte}</p></div>
-  </div>`, `Una risposta ti nomina se il nome compare nel testo; usa il tuo sito come fonte se tra i link indicati dall'AI c'è ${sito}.${d.date.length === 1 ? ` Il ${esc(giorno(d.ultima))} è il punto di partenza: le modifiche sono arrivate dopo.` : ''}`, 'con-blu');
+  </div>`, `Una risposta ti nomina se il nome compare nel testo; usa il tuo sito come fonte se tra i link indicati dall'AI c'è ${sito}.${analisi ? ' Una fotografia di oggi: le AI cambiano risposta da un giorno all\'altro.' : d.date.length === 1 ? ` Il ${esc(giorno(d.ultima))} è il punto di partenza: le modifiche sono arrivate dopo.` : ''}`, 'con-blu');
+
+  // 3b. analisi: chi consigliano le AI, il nome del cliente sempre in blu
+  if (analisi) {
+    const righe = [{ nome: scheda.nome, quota: d.oggi.valore, cli: true }, ...d.rivali.slice(0, 8)];
+    const max = Math.max(1, ...righe.map((r) => r.quota));
+    pagina('rivali', 'Chi consigliano le AI', `<div class="rivali"><p class="m-cosa">Quota di risposte che nominano ciascuno, su ${n(d.risposte)} risposte</p>
+      <ul class="barre">${righe.map((r) => `<li class="${r.cli ? 'cli' : ''}"><span class="dom">${esc(r.nome)}</span><span class="traccia"><i style="width:${Math.max(2, (r.quota / max) * 100).toFixed(1)}%"></i></span><b>${r.quota}%</b></li>`).join('')}</ul></div>`,
+    `Contiamo in quante risposte compare ogni nome. ${esc(scheda.nome)} è sempre in blu, gli altri in grigio.`);
+  }
 
   // 4. visite dalle AI: il numero a sinistra, le AI in barre, il lucchetto a destra
   if (d.visite) {
@@ -248,8 +270,8 @@ export function render(scheda, d, tipo) {
     </div>`, 'Le conta il nostro tag sul sito, dal link di provenienza: ChatGPT, Gemini, Perplexity, Copilot, Claude e gli altri assistenti. Nessun dato personale: solo assistente, pagina e ora.');
   }
 
-  // 5. andamento: il numero di oggi a sinistra, il grafico in un riquadro a destra
-  pagina('andamento', 'Andamento', `<div class="andamento">
+  // 5. andamento: il numero di oggi a sinistra, il grafico in un riquadro a destra (non nell'analisi: un solo controllo)
+  if (!analisi) pagina('andamento', 'Andamento', `<div class="andamento">
     <div class="a-sx"><p class="m-cosa">Visibilità oggi</p><div class="enorme blu">${d.oggi.valore}%</div><p class="m-riga">media mobile a 7 giorni, dal ${esc(giorno(d.inizio))}</p>${adesivo(d.oggi.valore, d.prima, 'alla settimana prima')}</div>
     <div class="a-graf">${grafico(d.serie)}${d.serie.length === 1 ? '<p class="nota">Il primo punto: la linea si allunga a ogni controllo.</p>' : ''}</div>
   </div>`, 'Ogni punto è la media delle risposte dei 7 giorni prima. Le AI cambiano risposta anche da un giorno all\'altro: conta la linea, non il singolo controllo.');
@@ -270,13 +292,22 @@ export function render(scheda, d, tipo) {
       <footer class="piede">${logo('piccolo')}<span class="cli"><b>${esc(scheda.nome)}</b><span>${esc(periodo)}</span></span><span class="num">${String(num).padStart(2, '0')} / ${String(tot).padStart(2, '0')}</span></footer></section>` });
   }
 
+  // 8b. analisi: cosa si può fare, come le righe della seconda pagina
+  if (analisi) {
+    pagina('passi', 'Cosa si può fare', `<div class="righe">
+    ${riga('1', 'Dare alle AI le informazioni giuste', `Dati strutturati, domande frequenti e una scheda per le AI sul sito di ${esc(scheda.nome)}.`, 'Perché capiscano chi sei, dove sei e per cosa sceglierti.')}
+    ${riga('2', 'Essere dove le AI si informano', 'Guide, portali e testate che le AI usano come fonte.', d.fontiTop.length ? `Qui: ${esc(d.fontiTop.join(', '))}.` : 'Le fonti del tuo settore.')}
+    ${riga('3', 'Misurare ogni settimana', 'Le stesse domande a tutte le AI, con un report ogni settimana.', 'Per vedere quanto cresci rispetto ai concorrenti.')}
+  </div>`, 'Sono i passi del nostro lavoro: nel mese di prova li facciamo e misuriamo ogni settimana cosa cambia. Per cominciare: info@traice.it');
+  }
+
   // 9. chiusura: nero, il logo grande e la linea blu
   pagine.push({ tipo: 'chiusura', html: () => `<section class="pag chiusura"><!--linea--><div class="fine">${logo('chiaro')}<p>Fatti trovare. Fatti scegliere. Fatti citare.</p></div></section>` });
 
   const tot = pagine.length;
   const html = pagine.map((p, i) => ({ tipo: p.tipo, html: p.html(i + 1, tot) }));
 
-  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Report ${esc(tipo)}: ${esc(scheda.nome)}, ${esc(giorno(d.data))}</title><meta name="robots" content="noindex">
+  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>${analisi ? 'Analisi gratuita' : `Report ${esc(tipo)}`}: ${esc(scheda.nome)}, ${esc(giorno(d.data))}</title><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:Archivo;src:url(${ASSETS}/fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 @font-face{font-family:Archivo;src:url(${ASSETS}/fonts/archivo-latin-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-024F,U+1E00-1EFF}
@@ -376,11 +407,15 @@ h2{font-size:84px;white-space:nowrap;line-height:.86;font-weight:850;font-stretc
 .cop-alto .adesivo{margin:0}
 .cop-centro{margin-top:70px}
 .sopra{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0046FD;margin:0 0 10px}
+.copertina h1.lungo{font-size:180px}
 .copertina h1{font-size:250px;line-height:.82;font-weight:850;font-stretch:62%;text-transform:uppercase;margin:0;letter-spacing:-.01em}
 .sotto{font-size:24px;margin:22px 0 0;display:flex;gap:28px;color:#2B2A27}.sotto span{color:#5E5B54}
 /* chiusura */
 .chiusura{background:#0A0B0B;display:flex;align-items:center;justify-content:center}
-.fine{text-align:center;margin-top:-250px}.fine .logo{font-size:150px}.fine p{color:#C9D7FF;font-size:22px;margin:12px 0 0;letter-spacing:.04em}
+.fine .contatto{color:#FAF6EE;font-size:20px;margin-top:34px;letter-spacing:0;display:flex;gap:28px;justify-content:center}.fine .contatto span{color:#C9D7FF}
+.rivali{margin-top:18px;background:#fff;border-radius:18px;padding:22px 30px;width:900px}.rivali .barre li{grid-template-columns:300px 1fr 64px;padding:8px 0;font-size:17px}
+.nota-ai{margin:10px 0 0;font-size:13px;color:#5E5B54}.tenue-t{color:#5E5B54}
+.fine{text-align:center;margin-top:-330px}.fine .logo{font-size:150px}.fine p{color:#C9D7FF;font-size:22px;margin:12px 0 0;letter-spacing:.04em}
 @media screen{body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0;background:#EADFCC}}
 </style></head><body>
 ${conLinea(html).join('\n')}

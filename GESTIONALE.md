@@ -64,6 +64,8 @@ Il giro parte da solo ogni mattina (file `.github/workflows/monitoraggio.yml`). 
 
 ## Analisi gratuite per i potenziali clienti
 
+La pagina e il PDF hanno sempre la grafica a slide dei report ai clienti (`CLAUDE.md`, regola di Luca del 4/12/2026); la vecchia pagina non esiste più.
+
 Lo strumento per vendere: per un'attività che non è ancora cliente, fa 10 domande tipiche del suo settore nella sua città a ogni assistente attivo, misura in quante risposte viene nominata e chi viene consigliato al posto suo, e crea una pagina da mandarle (`https://traice.it/analisi/...`, non indicizzata dai motori di ricerca).
 
 1. Nel gestionale: *Analisi gratuite > Nuova analisi* (oppure su GitHub: *Actions > Analisi gratuita > Run workflow*).
