@@ -186,7 +186,7 @@ test('resoconto di tutte le AI: prompt e importazione', () => {
   assert.match(pc, /tu stesso, ChatGPT[\s\S]*\(grok\.com\), "fonte": "grok"/);
   assert.ok(!pc.includes('(chatgpt.com)'));
   const p = allAiPrompt(scheda, null, 'grok');
-  for (const s of ['chatgpt.com', 'gemini.google.com', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com', 'chat.deepseek.com', 'chat.mistral.ai', '"resoconti"', 'non raggiunta', 'AAAA-MM-GG']) assert.ok(p.includes(s), s);
+  for (const s of ['chatgpt.com', 'gemini.google.com', 'perplexity.ai', 'claude.ai', 'copilot.microsoft.com', 'chat.deepseek.com', 'chat.mistral.ai', '"resoconti"', 'saltata', 'AAAA-MM-GG']) assert.ok(p.includes(s), s);
   assert.ok(!p.includes('Hotel Rossi'));
   const r = (fonte) => ({ fonte, risposte: [{ n: 1, nomi: ['Hotel Rossi'], fonti: [] }] });
   const text = '```json\n' + JSON.stringify({ data: '2026-12-02', resoconti: [r('grok'), r('ChatGPT'), r('Mistral (Le Chat)'), { fonte: 'deepseek', stato: 'non raggiunta', motivo: 'serve accesso' }, r('boh')] }) + '\n```';
@@ -195,7 +195,7 @@ test('resoconto di tutte le AI: prompt e importazione', () => {
   assert.ok(reports.every((x) => x.data === '2026-12-02'));
   assert.equal(saltate.length, 2);
   assert.deepEqual(extractReports(report).reports.map((x) => x.fonte), ['grok']);
-  assert.throws(() => extractReports('{"resoconti":[{"fonte":"claude","stato":"non raggiunta"}]}'), /non raggiunte claude/);
+  assert.throws(() => extractReports('{"resoconti":[{"fonte":"claude","stato":"non raggiunta"}]}'), /AI senza risposte claude/);
 });
 
 test('controllo: fatti inesistenti, numeri e primati non verificati vengono bloccati', () => {

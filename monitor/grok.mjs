@@ -130,7 +130,7 @@ Come fare con gli altri 7:
 - incolla una domanda alla volta, esattamente come è scritta, in una chat nuova per ogni domanda;
 - non aggiungere niente alla domanda e non dire chi le ha preparate;
 - riporta quello che l'assistente ha risposto davvero, non quello che pensi tu.
-Se un assistente non è raggiungibile (accesso obbligatorio, blocco, errore), non inventare: segnalo come "non raggiunta".
+Se un assistente non è raggiungibile (accesso obbligatorio, blocco, errore), non inventare: segnalo come "saltata".
 
 Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido, esattamente in questo formato:
 
@@ -150,7 +150,7 @@ Non scrivere le risposte per esteso. Scrivi SOLO un blocco di codice JSON valido
         }
       ]
     },
-    { "fonte": "deepseek", "stato": "non raggiunta", "motivo": "serve l'accesso" }
+    { "fonte": "deepseek", "stato": "saltata", "motivo": "serve l'accesso" }
   ]
 }
 \`\`\`
@@ -223,7 +223,7 @@ export function extractReports(text) {
       out.push({ ...r, risposte, fonte, data: r.data || o.data });
     }
   }
-  if (!out.length) throw new Error(`Nel resoconto non ci sono risposte${saltate.length ? `: AI non raggiunte ${saltate.join(', ')}` : ''}`);
+  if (!out.length) throw new Error(`Nel resoconto non ci sono risposte${saltate.length ? `: AI senza risposte ${saltate.join(', ')}` : ''}`);
   return { reports: out, saltate };
 }
 
@@ -484,7 +484,7 @@ async function main() {
       done.push(analysis);
       console.log(summaryText(scheda, analysis, hist) + '\n');
     }
-    if (saltate.length) console.log(`AI non raggiunte: ${saltate.join(', ')}`);
+    if (saltate.length) console.log(`AI senza risposte: ${saltate.join(', ')}`);
     // tutto nel gestionale: le risposte di ogni AI e una riga negli interventi
     if (done.length) {
       const { saveToGestionale, rowsFromAnalysis } = await import('./gestionale.mjs');
@@ -492,7 +492,7 @@ async function main() {
       try {
         const g = await saveToGestionale(
           { slug: id, name: scheda.nome, website: scheda.sito || null, brand_names: [scheda.nome, ...(scheda.alias || [])] },
-          { rows: done.flatMap(rowsFromAnalysis), date: done[0].data, kind: 'resoconto', intervention: { kind: 'analisi', description: `Resoconto delle AI: ${per}.${saltate.length ? ` Non raggiunte: ${saltate.map((x) => x.split(' ')[0]).join(', ')}.` : ''}` } },
+          { rows: done.flatMap(rowsFromAnalysis), date: done[0].data, kind: 'resoconto', intervention: { kind: 'analisi', description: `Resoconto delle AI: ${per}.` } },
         );
         if (g) console.log(`Gestionale: ${g.results} risposte salvate.`);
       } catch (e) {

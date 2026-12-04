@@ -204,7 +204,8 @@ const conLinea = (pagine) => {
 };
 
 /* tipo: 'settimanale', 'mensile' o 'analisi gratuita' (Luca, 4/12/2026: anche le analisi gratuite si fanno con
-   questo modello, mai più con la vecchia pagina). Per l'analisi: d.rivali (chi consigliano le AI) e d.saltate (AI non raggiunte);
+   questo modello, mai più con la vecchia pagina). Per l'analisi: d.rivali (chi consigliano le AI);
+   mai scritto quali AI mancano (Luca, 4/12/2026);
    niente andamento né visite, che con un solo controllo non esistono. */
 export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
   const ASSETS = assets;
@@ -233,10 +234,9 @@ export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
   const riga = (numero, titolo, cosa, dettagli) => `<div class="riga-box"><div class="r-num">${numero}</div><div class="r-txt"><h3>${titolo}</h3><p>${cosa}</p></div><div class="r-det">${dettagli}</div></div>`;
   if (analisi) {
     const top = d.rivali.slice(0, 3).map((r) => esc(r.nome));
-    const saltate = d.saltate.length ? `<p class="nota-ai">Non raggiunte questa volta: ${esc(d.saltate.map((a) => NOMI[a] || a).join(', '))}.</p>` : '';
     pagina('righe', 'Cosa abbiamo fatto', `<div class="righe">
     ${riga(n(d.domande.length), 'Domande', 'Quelle che fanno i tuoi clienti, con le stesse parole, a ogni AI.', `<ul class="date">${d.domande.slice(0, 3).map((q) => `<li>${esc(q.testo)}</li>`).join('')}${d.domande.length > 3 ? `<li class="tenue-t">e altre ${d.domande.length - 3}</li>` : ''}</ul>`)}
-    ${riga(n(d.risposte), 'Risposte analizzate', `Le risposte di ${d.ai.length} AI, il ${esc(giorno(d.ultima))}.`, loghi + saltate)}
+    ${riga(n(d.risposte), 'Risposte analizzate', `Le risposte di ${d.ai.length} AI, il ${esc(giorno(d.ultima))}.`, loghi)}
     ${riga(n(d.rivali.length), 'Nomi consigliati al posto tuo', 'Le attività che le AI nominano più spesso nelle stesse risposte.', top.length ? `<ul class="date">${top.map((x) => `<li>${x}</li>`).join('')}</ul>` : 'Nessuno')}
   </div>`, `Abbiamo fatto le stesse domande, con le stesse parole, a ${esc(elencoAi)}, ognuna in una chat nuova, come le farebbe un cliente.`);
   } else pagina('righe', 'Cosa abbiamo fatto', `<div class="righe">
@@ -414,7 +414,7 @@ h2{font-size:84px;white-space:nowrap;line-height:.86;font-weight:850;font-stretc
 .chiusura{background:#0A0B0B;display:flex;align-items:center;justify-content:center}
 .fine .contatto{color:#FAF6EE;font-size:20px;margin-top:34px;letter-spacing:0;display:flex;gap:28px;justify-content:center}.fine .contatto span{color:#C9D7FF}
 .rivali{margin-top:18px;background:#fff;border-radius:18px;padding:22px 30px;width:900px}.rivali .barre li{grid-template-columns:300px 1fr 64px;padding:8px 0;font-size:17px}
-.nota-ai{margin:10px 0 0;font-size:13px;color:#5E5B54}.tenue-t{color:#5E5B54}
+.tenue-t{color:#5E5B54}
 .fine{text-align:center;margin-top:-330px}.fine .logo{font-size:150px}.fine p{color:#C9D7FF;font-size:22px;margin:12px 0 0;letter-spacing:.04em}
 @media screen{body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0;background:#EADFCC}}
 </style></head><body>

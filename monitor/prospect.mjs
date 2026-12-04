@@ -184,7 +184,7 @@ export function rowsFromReports(texts, brand, known = [], domande = []) {
   const rows = [];
   for (const t of texts) {
     const { reports, saltate } = extractReports(t);
-    if (saltate.length) console.log(`AI non raggiunte: ${saltate.join(', ')}`);
+    if (saltate.length) console.log(`AI senza risposte: ${saltate.join(', ')}`);
     for (const rep of reports) {
       for (const [i, r] of rep.risposte.entries()) {
         const nomi = (Array.isArray(r.nomi) ? r.nomi : []).map((n) => String(n).trim()).filter(Boolean);
@@ -228,7 +228,6 @@ export function slideAnalisi(p, rows, sum, questions, data = new Date().toLocale
   const conta = new Map();
   for (const r of ok) for (const x of r.sources || []) { const k = dominio(x.url || x); if (k && k !== sito) conta.set(k, (conta.get(k) || 0) + 1); }
   d.rivali = sum.rivals.map((r) => ({ nome: r.name, quota: Math.round(r.pct) }));
-  d.saltate = Object.keys(NOMI_AI).filter((a) => !ai.includes(a));
   // l'adesivo della variazione solo se esiste davvero un'analisi prima (regola dei report)
   d.precedente = p.precedente ? { valore: Number(p.precedente.presenza), data: p.precedente.data, file: p.precedente.file } : null;
   d.fontiTop = [...conta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
