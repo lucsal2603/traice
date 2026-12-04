@@ -17,9 +17,11 @@ const browser = await chromium.launch({ args: ['--allow-file-access-from-files']
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('console', m => { if (m.type() === 'error') console.error('pagina:', m.text()); });
 page.on('pageerror', e => console.error('errore pagina:', e.message));
-await page.addInitScript(t => { window.TIMELINE = t; }, timeline);
+await page.addInitScript(([t, m]) => { window.TIMELINE = t; window.MUTO = m; }, [timeline, 'muto' in opt]);
 await page.goto(pathToFileURL(resolve(here, 'video.html')).href);
-await page.waitForFunction(() => window.READY === true);
+await page.waitForFunction(() => window.READY === true || window.ERRORE);
+const errore = await page.evaluate(() => window.ERRORE);
+if (errore) { console.error(errore); await browser.close(); process.exit(1); }
 await page.evaluate(() => document.fonts.ready);
 const durata = await page.evaluate(() => window.DURATA);
 const info = await page.evaluate(() => ({ cues: window.CUES, groups: window.GROUPS }));

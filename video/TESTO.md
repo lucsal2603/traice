@@ -32,6 +32,13 @@ Il dato dei miliardi è quello del sito: ChatGPT, circa 2,5 miliardi di domande 
 - **La faccia:** su TikTok di solito rende più di tutto.
 - **A pagamento (solo con l'ok di Luca):** ElevenLabs, circa 5-22 dollari al mese, voci italiane molto realistiche.
 
+## Versione senza voce
+Stesse scene e stesse scritte, più lente del 22% (48 secondi): niente voce, le frasi brevi sono unite così ogni scritta resta almeno un secondo. Due file: con musica e suoni, oppure solo suoni (per mettere la musica di tendenza dall'app).
+Si fa con `node render.mjs ../out/timeline-muto.json ../out/muto/immagini.mp4 --muto` (la timeline è quella della voce con i tempi per 1,22).
+
+## La linea
+Mai angoli: si disegna solo con `penna.js` e ogni linea passa da `controllaAngoli` prima del video.
+
 ## Didascalia (TikTok e Instagram)
 Se chiedi a ChatGPT un hotel a Milano, ti nomina? 🤔
 Le AI non danno dieci link: consigliano pochi nomi. Noi di TrAIce lavoriamo perché ci sia il tuo.

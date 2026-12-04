@@ -2,6 +2,12 @@
 
 Scrivi a Luca in italiano semplice. Il repository è pubblico: niente dati personali, numeri di telefono o chiavi.
 
+## La linea blu: MAI angoli (regola di Luca del 4/12/2026)
+
+Vale ovunque: sito, gestionale, report, analisi, video, qualsiasi cosa futura. La linea blu con i riccioli è sempre e solo curve: mai un angolo, nemmeno piccolo, nemmeno dove gira o dove un tratto si attacca al successivo. Ogni tratto riparte esattamente nella direzione in cui finiva il precedente.
+- Nei video si disegna solo con `video/src/penna.js`: niente curve libere, solo `go(x, y, gradi)`, `flow(x, y)` e `curl(lunghezza, altezza, lato)`, che raccordano i tratti da soli.
+- Prima di consegnare si controlla con `controllaAngoli(d)` (in `penna.js`): sopra mezzo grado è un errore e il video non si crea.
+
 ## I report che mandiamo ai clienti (regola di Luca del 4/12/2026)
 
 Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e quello mensile) ha queste parti, in quest'ordine, e la grafica di TrAIce. Le parti vengono dal report di un'altra agenzia GEO che Luca ha visto; la grafica e la disposizione invece sono nostre, prese dal sito, per non copiare nulla (Luca, 4/12/2026). Il file di riferimento non va nel repository. Il programma è `monitor/report-slide.mjs`.

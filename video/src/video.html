@@ -199,7 +199,7 @@ svg.lay path { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-li
       <div class="mask display"><span class="sl">Fatti</span></div><div class="mask display"><span class="sl" style="color:var(--blue)">citare.</span></div>
     </div>
     <svg class="lay band" viewBox="0 0 1080 1920">
-      <defs><path id="bandPath" d="M-260,1720 C 60,1720 250,1560 560,1550 S 1050,1610 1400,1470"/></defs>
+      <defs><path id="bandPath" d="M-260,1720 C 60,1720 250,1560 560,1550 C 870,1540 1050,1610 1400,1470"/></defs>
       <use href="#bandPath" id="bandStroke" style="fill:none;stroke:#0046FD;stroke-width:124"/>
       <text dy="0.34em"><textPath href="#bandPath" id="bandText" startOffset="0">FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE</textPath></text>
     </svg>
@@ -219,23 +219,8 @@ svg.lay path { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-li
 </div>
 
 <script src="../../assets/vendor/gsap.min.js"></script>
+<script src="penna.js"></script>
 <script>
-// La penna del sito (assets/js/main.js): sempre curve, i riccioli ripartono nella direzione in cui finivano.
-class Pen {
-  constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
-  curve(x1, y1, x2, y2, x, y) { this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; this.x = x; this.y = y; return this; }
-  // curva che parte e arriva in orizzontale: nessun angolo con i tratti vicini
-  flow(x, y) { const dx = (x - this.x) * 0.45; return this.curve(this.x + dx, this.y, x - dx, y, x, y); }
-  curl(deg, len, tall, side = 1) {
-    const a = deg * Math.PI / 180, t = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a) * side, Math.cos(a) * side], o = [this.x, this.y];
-    const P = (u, v) => [o[0] + u * len * t[0] + v * tall * n[0], o[1] + u * len * t[1] + v * tall * n[1]];
-    [[0.55, 0, 0.82, -0.22, 0.74, -0.66], [0.68, -1.08, 0.26, -1.04, 0.3, -0.6], [0.34, -0.16, 0.72, 0.04, 1.25, 0]].forEach(([u1, v1, u2, v2, u3, v3]) => {
-      const c1 = P(u1, v1), c2 = P(u2, v2), e = P(u3, v3); this.curve(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
-    });
-    return this;
-  }
-}
-
 const TL = window.TIMELINE;
 const OFF = window.OFFSET || 0.1;
 const L = TL.righe.map(r => ({ ...r, inizio: r.inizio + OFF, fine: r.fine + OFF, parole: r.parole.map(p => ({ ...p, inizio: p.inizio + OFF, fine: p.fine + OFF })) }));
@@ -313,7 +298,7 @@ tl.fromTo('#r1 .lb', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, 
 tl.to('#qb', { x: 16, duration: 0.06, yoyo: true, repeat: 3, ease: 'sine.inOut' }, t1b + 0.1);
 cue(t1b, 'tap', 0.9);
 // la linea entra subito da destra e passa dietro la chat
-line(new Pen(1140, 1150).curve(980, 1150, 900, 1130, 780, 1130).curl(180, 220, 110, 1).curve(300, 1130, 160, 1140, -80, 1140).d, 0.3, 1.1, { under: true, vol: 0.25, hideAt: S.s1[1] });
+line(new Pen(1140, 1150, 180).go(780, 1130, 180).curl(220, 110, -1).go(-80, 1140, 180).d, 0.3, 1.1, { under: true, vol: 0.25, hideAt: S.s1[1] });
 
 // ---------- 2. miliardi di domande ----------
 scene('s2');
@@ -327,7 +312,7 @@ maskIn('.big-lab .mask span', W(2, 5) - 0.15);
 pop('#s2st', W(2, 0) + 0.1, 6, 'pop', 0.7);
 rise('#s2src', W(2, 6), { y: 20, d: 0.5 });
 // un grande ricciolo che gira dietro il numero
-line(new Pen(1160, 760).curve(1060, 760, 980, 700, 900, 640).curl(-120, 200, 120, -1).curve(820, 300, 900, 260, 1160, 250).d, a2 + 0.1, 1.4, { under: true, hideAt: S.s2[1] });
+line(new Pen(1160, 760, 180).go(900, 640, -120).curl(200, 120, -1).go(1160, 250, 0).d, a2 + 0.1, 1.4, { under: true, hideAt: S.s2[1] });
 
 // ---------- 3. pochi nomi ----------
 scene('s3');
@@ -360,7 +345,7 @@ tl.to('#ghost', { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power3.in' }, t3
 tl.to('.nm', { opacity: 0.35, duration: 0.4 }, t3c);
 cue(t3c, 'thud', 1);
 // la linea gira a destra dei tre nomi, dietro di loro
-line(new Pen(1160, 470).curve(1060, 470, 1000, 560, 1000, 660).curl(95, 180, 60, 1).curve(1000, 1000, 1040, 1100, 1160, 1120).d, t3 + 0.2, 1.2, { under: true, vol: 0.2, hideAt: S.s3[1] });
+line(new Pen(1160, 470, 180).go(1000, 660, 95).curl(180, 60, 1).go(1160, 1120, 0).d, t3 + 0.2, 1.2, { under: true, vol: 0.2, hideAt: S.s3[1] });
 
 // ---------- 4. "come ci entri?" e GEO ----------
 scene('s4');
@@ -369,7 +354,7 @@ maskIn('.q4 .mask span', a4 + 0.02);
 cue(a4 + 0.05, 'tap', 0.7);
 // la linea grossa attraversa lo schermo e lo fa diventare blu
 const tGeo = W(5, 3) - 0.4;
-line(new Pen(-200, 1500).curve(200, 1500, 400, 1300, 560, 1100).curl(-60, 360, 260, 1).curve(900, 500, 1000, 300, 1300, 200).d, tGeo - 0.15, 0.5, { w: 460, ease: 'power2.in', whoosh: false, hideAt: tGeo + 0.36 });
+line(new Pen(-200, 1600, 0).go(420, 1200, -50).curl(620, 440, 1).go(1350, 100, -40).d, tGeo - 0.15, 0.5, { w: 210, ease: 'power2.in', whoosh: false, hideAt: tGeo + 0.36 });
 cue(tGeo - 0.15, 'whoosh', 1);
 tl.fromTo('#bgBlue', { scale: 0 }, { scale: 1, duration: 0.01 }, tGeo + 0.33);
 tl.to('.q4', { opacity: 0, duration: 0.01 }, tGeo + 0.33);
@@ -379,7 +364,7 @@ cue(tGeo + 0.4, 'ding', 0.8);
 tl.fromTo('#geosub', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, tGeo + 0.6);
 tl.fromTo('#geo', { scale: 1.08, transformOrigin: '0 50%' }, { scale: 1, duration: 1.4, ease: 'power2.out' }, tGeo + 0.36);
 // riccioli color crema sul blu, sopra la scritta
-line(new Pen(-60, 330).flow(240, 300).curl(0, 200, 120, 1).flow(640, 330).curl(0, 180, 110, -1).flow(1150, 300).d, tGeo + 0.45, 1.1, { color: '#FAF6EE', vol: 0.3, hideAt: b4 });
+line(new Pen(-60, 330).flow(240, 300).curl(200, 120, 1).flow(640, 330).curl(180, 110, -1).flow(1150, 300).d, tGeo + 0.45, 1.1, { color: '#FAF6EE', vol: 0.3, hideAt: b4 });
 
 // ---------- 5. analisi ----------
 scene('s5');
@@ -391,7 +376,7 @@ rise('#h5 .step', a5 + 0.05, { s: 0.5, y: 0, d: 0.5 });
 maskIn('#h5 .mask span', a5 + 0.1);
 cue(a5 + 0.05, 'tap', 0.8);
 // dal cerchio 01 parte la linea verso destra
-line(new Pen(180, 338).flow(430, 320).curl(0, 180, 110, 1).flow(1160, 350).d, a5 + 0.15, 0.9, { under: true, vol: 0.25, hideAt: W(6, 9) - 0.2 });
+line(new Pen(180, 338).flow(430, 320).curl(180, 110, 1).flow(1160, 350).d, a5 + 0.15, 0.9, { under: true, vol: 0.25, hideAt: W(6, 9) - 0.2 });
 const t5 = W(6, 1) - 0.05; // "facciamo le tue domande"
 rise('#q5', t5, { y: 50 });
 cue(t5, 'send', 0.8);
@@ -416,7 +401,7 @@ tl.fromTo('#o2', { y: 60, opacity: 0 }, { y: -140, opacity: 1, duration: 0.55, e
 cue(t5c + 0.1, 'pop', 0.8);
 // "Gratis": l'adesivo grande
 pop('#gratis', W(6, 15) - 0.1, -8, 'ding', 0.7);
-line(new Pen(-60, 1110).flow(160, 1080).curl(0, 160, 100, -1).flow(1160, 1120).d, W(6, 15) - 0.25, 0.7, { under: true, vol: 0.2, hideAt: S.s5[1] });
+line(new Pen(-60, 1110).flow(160, 1080).curl(160, 100, -1).flow(1160, 1120).d, W(6, 15) - 0.25, 0.7, { under: true, vol: 0.2, hideAt: S.s5[1] });
 
 // ---------- 6. il sito ----------
 scene('s6');
@@ -424,7 +409,7 @@ const [a6] = S.s6;
 rise('#s6 .step', a6 + 0.05, { s: 0.5, y: 0, d: 0.5 });
 maskIn('#s6 .mask span', a6 + 0.1);
 cue(a6 + 0.05, 'tap', 0.8);
-line(new Pen(180, 338).flow(400, 330).curl(0, 170, 100, 1).flow(1160, 350).d, a6 + 0.15, 0.9, { under: true, vol: 0.25, hideAt: S.s6[1] });
+line(new Pen(180, 338).flow(400, 330).curl(170, 100, 1).flow(1160, 350).d, a6 + 0.15, 0.9, { under: true, vol: 0.25, hideAt: S.s6[1] });
 rise('#win', a6 + 0.25, { y: 80, s: 0.96 });
 const tag = (sel, t, r) => { tl.fromTo(sel, { scale: 0.3, opacity: 0, rotate: r * 3 }, { scale: 1, opacity: 1, rotate: r, duration: 0.5, ease: 'back.out(1.7)' }, t); cue(t, 'pop', 0.85); };
 tl.to('#wbody .bar', { backgroundColor: '#C9D7FF', duration: 0.3, stagger: 0.04 }, W(7, 6) - 0.1);
@@ -433,7 +418,7 @@ tag('#t1', W(7, 9) - 0.12, -4);
 tag('#t2', W(7, 11) - 0.12, 3);
 tag('#t3', W(7, 13) - 0.12, -3);
 // una linea che lega le tre etichette, dietro di loro
-line(new Pen(-60, 1000).flow(140, 960).curve(320, 960, 420, 1120, 600, 1110).curl(-10, 170, 110, 1).curve(900, 1000, 980, 860, 1160, 830).d, W(7, 9) - 0.2, 1.6, { under: true, vol: 0.2, hideAt: S.s6[1] });
+line(new Pen(-60, 1000).flow(140, 960).go(600, 1110, -10).curl(170, 110, 1).go(1160, 830, -25).d, W(7, 9) - 0.2, 1.6, { under: true, vol: 0.2, hideAt: S.s6[1] });
 
 // ---------- 7. ogni mattina e il report ----------
 scene('s7');
@@ -442,7 +427,7 @@ rise('#s7 .step', a7 + 0.05, { s: 0.5, y: 0, d: 0.5 });
 tl.fromTo('#s7t2', { yPercent: 110 }, { yPercent: 110, duration: 0.01 }, 0);
 maskIn('#s7t1', a7 + 0.1);
 cue(a7 + 0.05, 'tap', 0.8);
-line(new Pen(180, 338).flow(560, 316).curl(0, 160, 96, 1).flow(1160, 340).d, a7 + 0.15, 0.8, { under: true, vol: 0.2, hideAt: S.s7[1] });
+line(new Pen(180, 338).flow(560, 316).curl(160, 96, 1).flow(1160, 340).d, a7 + 0.15, 0.8, { under: true, vol: 0.2, hideAt: S.s7[1] });
 $('#days').innerHTML = ['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(d => `<div class="day">${d}<b>${d}</b></div>`).join('');
 rise('.day', a7 + 0.15, { y: 30, st: 0.03, d: 0.4 });
 const t7 = W(8, 1) - 0.05;
@@ -471,13 +456,13 @@ tl.fromTo('#bandText', { attr: { startOffset: -40 } }, { attr: { startOffset: -9
 tl.fromTo('#s8 text', { opacity: 0 }, { opacity: 1, duration: 0.3 }, a8 + 0.25);
 cue(a8, 'whoosh', 0.5);
 // a destra del motto un ricciolo che scende verso la fascia
-line(new Pen(1160, 380).curve(1040, 380, 990, 520, 990, 700).curl(95, 220, 110, -1).curve(990, 1200, 900, 1350, 760, 1480).d, a8 + 0.3, 2.0, { under: true, vol: 0.2, hideAt: S.s8[1] });
+line(new Pen(1160, 380, 180).go(1010, 700, 95).curl(220, 90, -1).go(780, 1480, 125).d, a8 + 0.3, 2.0, { under: true, vol: 0.2, hideAt: S.s8[1] });
 
 // ---------- 9. chiusura ----------
 scene('s9');
 const [a9] = S.s9;
 // la linea grossa passa e lascia lo schermo nero
-line(new Pen(-200, 300).curve(200, 300, 400, 700, 540, 900).curl(60, 320, 230, -1).curve(800, 1500, 900, 1700, 1300, 1800).d, a9 - 0.55, 0.45, { w: 460, ease: 'power2.in', whoosh: false, hideAt: a9 - 0.1 });
+line(new Pen(-200, 200, 0).go(420, 760, 60).curl(620, 440, -1).go(1350, 1850, 25).d, a9 - 0.55, 0.45, { w: 210, ease: 'power2.in', whoosh: false, hideAt: a9 - 0.1 });
 cue(a9 - 0.55, 'whoosh', 1);
 tl.fromTo('#bgInk', { scale: 0 }, { scale: 1, duration: 0.01 }, a9 - 0.12);
 maskIn('#elogo .mask > span', a9);
@@ -488,8 +473,8 @@ cue(W(LAST, 0) - 0.05, 'pop', 0.7);
 rise('#eurl', W(LAST, 3) - 0.1, { y: 40 });
 cue(W(LAST, 3) - 0.1, 'tap', 0.9);
 tl.to('#ecta', { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, W(LAST, 3) + 0.4);
-line(new Pen(-60, 470).flow(240, 430).curl(0, 230, 160, 1).flow(1180, 520).d, a9 + 0.1, 1.4, { vol: 0.3 });
-line(new Pen(1160, 1560).flow(780, 1620).curl(180, 240, 170, 1).flow(-80, 1520).d, a9 + 0.5, 1.6, { vol: 0.2 });
+line(new Pen(-60, 470).flow(240, 430).curl(230, 160, 1).flow(1180, 520).d, a9 + 0.1, 1.4, { vol: 0.3 });
+line(new Pen(1160, 1560, 180).flow(780, 1620).curl(240, 170, 1).flow(-80, 1520).d, a9 + 0.5, 1.6, { vol: 0.2 });
 
 // ---------- il filo blu in fondo, da una scena all'altra ----------
 {
@@ -497,7 +482,7 @@ line(new Pen(1160, 1560).flow(780, 1620).curl(180, 240, 170, 1).flow(-80, 1520).
   const ys = [1640, 1760, 1650, 1740, 1660, 1770, 1650, 1730, 1680, 1750, 1660];
   for (let i = 0; i < ys.length; i++) {
     const x0 = i * 760;
-    p.flow(x0 + 260, ys[i]).curl(0, 200, 140, i % 2 ? -1 : 1);
+    p.flow(x0 + 260, ys[i]).curl(200, 140, i % 2 ? -1 : 1);
     p.flow(x0 + 760, ys[(i + 1) % ys.length]);
   }
   const r = $('#rib');
@@ -522,13 +507,22 @@ L.forEach((r, i) => {
   if (i >= 9) return; // motto e chiusura: le parole sono già grandi sullo schermo
   let g = [];
   r.parole.forEach((p, k) => {
-    g.push(p);
+    g.push(p); g.riga = i;
     const fine = /[,.:?!]$/.test(p.w) || k === r.parole.length - 1;
     const len = g.map(x => x.w).join(' ').length;
     const next = r.parole[k + 1];
     if (fine || g.length >= 5 || (next && len + next.w.length > 24)) { groups.push(g); g = []; }
   });
 });
+// senza voce le scritte devono restare di più: i gruppi troppo brevi si uniscono al successivo
+if (window.MUTO) {
+  for (let i = 0; i < groups.length - 1; i++) {
+    const g = groups[i], n = groups[i + 1];
+    const dur = n[0].inizio - g[0].inizio;
+    const txt = [...g, ...n].map(p => p.w).join(' ');
+    if (g.riga === n.riga && dur < 1.25 && txt.length <= 34) { const m = [...g, ...n]; m.riga = g.riga; groups.splice(i, 2, m); i--; }
+  }
+}
 groups.forEach((g, i) => {
   g.start = g[0].inizio - 0.06;
   const nx = groups[i + 1];
@@ -558,7 +552,9 @@ function renderSubs(t) {
 }
 window.seek = (t) => { tl.time(t, false); renderSubs(t); };
 window.GROUPS = groups.map(g => ({ start: g.start, end: g.end, testo: g.map(p => p.w).join(' ') }));
+const ANGOLI = [...document.querySelectorAll('svg.lay path')].flatMap((p, i) => controllaAngoli(p.getAttribute('d') || '').map(e => `linea ${i}: ${e}`));
 window.seek(0);
+if (ANGOLI.length) { window.ERRORE = 'La linea ha degli angoli: ' + ANGOLI.join('; '); throw new Error(window.ERRORE); }
 window.READY = true;
 </script>
 </body>
