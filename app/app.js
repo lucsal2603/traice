@@ -2,6 +2,7 @@
    Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
 import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202x';
 import { renderGeo } from './geo.js';
+import { startRibbon } from './linea.js?v=20261204a';
 import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202x';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
 
@@ -134,13 +135,13 @@ function renderOverview() {
       <button class="btn" type="button" data-new-client>Nuovo cliente</button>
     </header>
     <section class="kpis">
+      <div class="kpi kpi--main"><p>Presenza media dei clienti, 7 giorni</p><strong>${pct(all.pct)}</strong>${deltaHtml(all.delta)}</div>
       <div class="kpi"><p>Clienti seguiti</p><strong>${active.length}</strong></div>
       <div class="kpi"><p>Canoni mensili</p><strong>${eur(fee)}</strong></div>
       <div class="kpi"><p>Risposte analizzate, 30 giorni</p><strong>${last30.toLocaleString('it-IT')}</strong></div>
-      <div class="kpi"><p>Presenza media, 7 giorni</p><strong>${pct(all.pct)}</strong>${deltaHtml(all.delta)}</div>
     </section>
     <section class="panel">
-      <h2>Clienti</h2>
+      <div class="panel-head"><h2>Clienti</h2><aside class="misura"><b>Come lo misuriamo</b>Presenza: quota di risposte in cui il cliente viene nominato. Posizione: 1 = primo nome citato. Variazione: ultimi 7 giorni rispetto ai 7 precedenti.</aside></div>
       <div class="table-wrap"><table class="table">
         <thead><tr><th>Cliente</th><th>Settore</th><th class="num">Presenza 7 gg</th><th>Variazione</th><th class="num">Posizione media</th><th>Ultimi 30 giorni</th><th>Stato</th></tr></thead>
         <tbody>${rows.map(({ c, t, s }) => `
@@ -155,7 +156,6 @@ function renderOverview() {
           </tr>`).join('') || '<tr><td colspan="7" class="muted">Nessun cliente. Aggiungi il primo con "Nuovo cliente".</td></tr>'}
         </tbody>
       </table></div>
-      <p class="foot muted">Presenza: quota di risposte in cui il cliente viene nominato. Posizione: 1 = primo nome citato. Variazione: ultimi 7 giorni rispetto ai 7 precedenti.</p>
     </section>`;
   main().querySelectorAll('tr[data-go]').forEach((tr) => {
     const go = () => { location.hash = `#/cliente/${tr.dataset.go}`; };
@@ -286,9 +286,8 @@ async function renderClient(slug) {
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2>Andamento della presenza</h2>
-        <p class="legend">${EN.map((e) => `<span><i style="background:${e.color}"></i>${aiLogo(e, 14)}${e.label}</span>`).join('')}</p></div>
-      <p class="muted small">Quota di risposte in cui ${esc(c.name)} viene nominato, media su 7 giorni.</p>
+      <div class="panel-head"><h2>Andamento della presenza</h2><aside class="misura"><b>Come lo misuriamo</b>Quota di risposte in cui ${esc(c.name)} viene nominato, media mobile su 7 giorni. Conta la linea, non il singolo controllo.</aside></div>
+        <p class="legend">${EN.map((e) => `<span><i style="background:${e.color}"></i>${aiLogo(e, 14)}${e.label}</span>`).join('')}</p>
       <div class="chart" id="chart"></div>
     </section>
 
@@ -303,8 +302,7 @@ async function renderClient(slug) {
         </form>
       </section>
       <section class="panel">
-        <h2>Fonti più usate dalle AI, 30 giorni</h2>
-        <p class="muted small">I siti da cui gli assistenti prendono le informazioni: è lì che conviene essere presenti.</p>
+        <div class="panel-head"><h2>Fonti più usate dalle AI, 30 giorni</h2><aside class="misura"><b>Come lo misuriamo</b>I siti indicati come fonte nelle risposte: è lì che conviene essere presenti.</aside></div>
         <ul class="bars bars--src">${topDom.map(([d, k]) => `<li><span class="bars__name">${esc(d)}</span><span class="bars__track"><span style="width:${((100 * k) / maxDom).toFixed(1)}%"></span></span><span class="bars__val">${k}</span></li>`).join('') || '<li class="muted">Nessuna fonte registrata.</li>'}</ul>
       </section>
     </div>
@@ -325,12 +323,11 @@ async function renderClient(slug) {
     </section>
 
     <section class="panel">
-      <h2>Domande monitorate</h2>
+      <div class="panel-head"><h2>Domande monitorate</h2><aside class="misura"><b>Come lo misuriamo</b>Ultimo esito per ogni AI: posizione in cui viene nominato il cliente, oppure assente.</aside></div>
       <div class="table-wrap"><table class="table table--prompts">
         <thead><tr><th>Domanda</th>${EN.map((e) => `<th class="res-h"><span class="ai-name">${aiLogo(e)}${e.label}</span></th>`).join('')}<th>Attiva</th></tr></thead>
         <tbody>${detail.prompts.map((p) => `<tr class="${p.active ? '' : 'off'}"><td>${esc(p.text)}</td>${EN.map((e) => cell(p.id, e.id)).join('')}<td><input type="checkbox" aria-label="Domanda attiva" data-toggle="${esc(p.id)}" ${p.active ? 'checked' : ''}></td></tr>`).join('') || '<tr><td colspan="${EN.length + 2}" class="muted">Nessuna domanda: aggiungi quelle che i clienti fanno davvero.</td></tr>'}</tbody>
       </table></div>
-      <p class="foot muted">Ultimo esito per ogni assistente: posizione in cui viene nominato il cliente, oppure assente.</p>
       <form class="inline-form" data-form="prompt">
         <label class="visually-hidden" for="prompt-text">Nuova domanda</label>
         <input id="prompt-text" name="text" placeholder="Es. Qual è il miglior hotel boutique a Firenze?" required>
@@ -475,18 +472,17 @@ async function renderLeads() {
       <button class="btn" type="button" data-new-lead>Nuova azienda</button>
     </header>
     <section class="kpis">
+      <div class="kpi kpi--main"><p>Diventate clienti</p><strong>${total.clients}</strong><span class="kpi__note">${total.interested} interessate in corso</span></div>
       <div class="kpi"><p>Aziende in lista</p><strong>${total.total}</strong></div>
       <div class="kpi"><p>Contattate</p><strong>${total.contacted}</strong></div>
-      <div class="kpi"><p>Hanno risposto</p><strong>${total.replies}</strong><span class="delta">${total.rate == null ? 'nessuna email ancora' : `${total.rate}% delle contattate`}</span></div>
-      <div class="kpi kpi--main"><p>Diventate clienti</p><strong>${total.clients}</strong><span class="delta">${total.interested} interessate in corso</span></div>
+      <div class="kpi"><p>Hanno risposto</p><strong>${total.replies}</strong><span class="kpi__note">${total.rate == null ? 'nessuna email ancora' : `${total.rate}% delle contattate`}</span></div>
     </section>
     <section class="panel">
-      <h2>Per settore</h2>
+      <div class="panel-head"><h2>Per settore</h2><aside class="misura"><b>Come lo misuriamo</b>Tasso di risposta: quante delle aziende contattate hanno risposto, anche con un no. Dice su quale settore conviene insistere.</aside></div>
       <div class="table-wrap"><table class="table table--sectors">
         <thead><tr><th>Settore</th><th class="num">Aziende</th><th class="num">Contattate</th><th class="num">Risposte</th><th class="num">Tasso di risposta</th><th class="num">Interessate</th><th class="num">Clienti</th></tr></thead>
         <tbody>${rows.map((r) => `<tr data-sector="${r.id}" tabindex="0"><td><a href="#/contatti">${esc(r.label)}</a></td><td class="num">${r.total}</td><td class="num">${r.contacted}</td><td class="num">${r.replies}</td><td class="num">${r.rate == null ? '<span class="muted">–</span>' : `<strong>${r.rate}%</strong>`}</td><td class="num">${r.interested}</td><td class="num">${r.clients ? `<strong class="blue">${r.clients}</strong>` : 0}</td></tr>`).join('')}</tbody>
       </table></div>
-      <p class="foot muted">Tasso di risposta: quante delle aziende contattate hanno risposto, anche con un no. Dice su quale settore conviene insistere.</p>
     </section>
     <section class="panel">
       <div class="panel-head"><h2>Zone di Milano</h2>${zs.unzoned.length ? `<button class="btn btn--ghost btn--small" type="button" data-zone="senza">${zs.unzoned.length} di Milano senza zona</button>` : ''}</div>
@@ -494,7 +490,7 @@ async function renderLeads() {
         <div class="zones-layout" data-zones-layout>
           <div class="zones">${zs.rows.map((z) => `<button type="button" class="zone${z.total ? '' : ' zone--empty'}" data-zone="${z.id}" aria-haspopup="true">
             <span class="zone__n">${z.id}</span><span class="zone__name">${esc(z.label)}</span><span class="zone__area">${esc(z.area)}</span>
-            <span class="zone__nums"><b>${z.total}</b> ${z.total === 1 ? 'azienda' : 'aziende'} · ${z.contacted} contattate · ${z.replies} risposte${z.clients ? ` · <strong>${z.clients} clienti</strong>` : ''}</span>
+            <span class="zone__nums"><b>${z.total}</b> ${z.total === 1 ? 'azienda' : 'aziende'}, ${z.contacted} contattate, ${z.replies} risposte${z.clients ? `, <strong>${z.clients} clienti</strong>` : ''}</span>
           </button>`).join('')}</div>
         </div>
         <div class="zone-sheet" data-zone-sheet hidden></div>
@@ -512,7 +508,7 @@ async function renderLeads() {
         <thead><tr><th>Azienda</th><th>Settore</th><th>Email</th><th>Prima email</th><th>Stato</th></tr></thead>
         <tbody>${shown.map((l) => `
           <tr data-lead="${esc(l.id)}" tabindex="0">
-            <td><a href="#/contatti">${esc(l.name)}</a><small>${esc(l.city || '')}${l.zone ? ` · Municipio ${esc(l.zone)}` : ''}${l.domain ? ` · ${esc(l.domain)}` : ''}</small></td>
+            <td><a href="#/contatti">${esc(l.name)}</a><small>${esc(l.city || '')}${l.zone ? `, Municipio ${esc(l.zone)}` : ''}${l.domain ? `, ${esc(l.domain)}` : ''}</small></td>
             <td>${esc(SECTOR[l.sector]?.label || l.sector)}</td>
             <td class="mail">${esc(l.email || '')}</td>
             <td>${l.contacted_on ? esc(longDate(l.contacted_on)) : '<span class="muted">–</span>'}${followupDue(l) ? '<small class="due">da richiamare</small>' : ''}</td>
@@ -604,7 +600,7 @@ function openZone(id, card, leads, { instant = false } = {}) {
             <span class="zcard__top"><span class="zcard__sector">${esc(SECTOR[l.sector]?.label || l.sector)}</span>${statusPill(l.status)}</span>
             <strong class="zcard__name">${esc(l.name)}</strong>
             <span class="zcard__addr">${esc(l.address || 'Indirizzo da completare')}</span>
-            <span class="zcard__foot">${l.contacted_on ? `Prima email ${esc(longDate(l.contacted_on))}` : 'Non ancora contattata'}${followupDue(l) ? ' · <em>da richiamare</em>' : ''}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5"/></svg></span>
+            <span class="zcard__foot">${l.contacted_on ? `Prima email ${esc(longDate(l.contacted_on))}` : 'Non ancora contattata'}${followupDue(l) ? ', <em>da richiamare</em>' : ''}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5"/></svg></span>
           </button></li>`).join('')}</ul>`
         : `<div class="zempty">
             <svg class="zempty__art" viewBox="0 0 220 160" aria-hidden="true">
@@ -720,7 +716,7 @@ async function openLead(lead, preset = {}) {
         <label>Zona di Milano<select name="zone"><option value="">Fuori Milano o non so</option>${MILANO_ZONES.map((z) => `<option value="${z.id}"${Number(l.zone) === z.id ? ' selected' : ''}>${esc(z.label)}, ${esc(z.area)}</option>`).join('')}</select></label>
       </div>
       <label>Note<textarea name="notes" rows="3">${esc(l.notes || '')}</textarea></label>
-      ${lead ? `<p class="small muted">Stato: <strong>${esc(lead.status)}</strong>${lead.contacted_on ? ` · prima email ${esc(longDate(lead.contacted_on))}` : ''}${lead.subject ? ` · oggetto «${esc(lead.subject)}»` : ''}${lead.replied_on ? ` · risposta ${esc(longDate(lead.replied_on))}` : ''}</p>` : ''}
+      ${lead ? `<p class="small muted">Stato: <strong>${esc(lead.status)}</strong>${lead.contacted_on ? `, prima email ${esc(longDate(lead.contacted_on))}` : ''}${lead.subject ? `, oggetto «${esc(lead.subject)}»` : ''}${lead.replied_on ? `, risposta ${esc(longDate(lead.replied_on))}` : ''}</p>` : ''}
       <div class="actions">
         ${lead && !lead.client_id ? '<button class="btn btn--ghost" type="button" data-convert>Diventa cliente</button>' : ''}
         ${lead && lead.client_id ? '<button class="btn btn--ghost" type="button" data-to-client>Apri la scheda cliente</button>' : ''}
@@ -730,7 +726,7 @@ async function openLead(lead, preset = {}) {
     ${lead ? `<section class="lead-diary">
       <h3>Diario</h3>
       <form class="inline-form" data-note><input name="text" placeholder="Aggiungi una nota (telefonata, risposta, appuntamento...)" required><button class="btn btn--small" type="submit">Aggiungi</button></form>
-      <ul class="timeline">${events.map((e) => `<li><time>${esc(longDate(e.at.slice(0, 10)))}</time><span class="kind">${esc(e.kind)}</span><p>${linkify(esc(e.description))}${e.author ? ` <span class="muted small">· ${esc(e.author)}</span>` : ''}</p></li>`).join('') || '<li class="muted">Ancora niente.</li>'}</ul>
+      <ul class="timeline">${events.map((e) => `<li><time>${esc(longDate(e.at.slice(0, 10)))}</time><span class="kind">${esc(e.kind)}</span><p>${linkify(esc(e.description))}${e.author ? ` <span class="muted small">(${esc(e.author)})</span>` : ''}</p></li>`).join('') || '<li class="muted">Ancora niente.</li>'}</ul>
     </section>` : ''}`;
   dlg.showModal();
   $('[data-close]', dlg).onclick = () => dlg.close();
@@ -838,6 +834,7 @@ function route() {
 }
 
 async function start() {
+  startRibbon();
   store = await openStore();
   $('#mode').hidden = !isDemo;
   const session = await store.session();
