@@ -1,0 +1,492 @@
+[
+ {
+  "blocchi": [
+   {
+    "id": "t",
+    "righe": [
+     "Quando a Milano",
+     "chiedono all’|AI,",
+     "chi viene",
+     "consigliato?"
+    ],
+    "peso": 800,
+    "size": 110,
+    "lh": 110,
+    "x": 66,
+    "y": 245,
+    "area": [
+     40,
+     130,
+     1080,
+     610
+    ]
+   },
+   {
+    "id": "b",
+    "righe": [
+     "La risposta può includere",
+     "te o un concorrente."
+    ],
+    "peso": 400,
+    "size": 50,
+    "lh": 58,
+    "x": 64,
+    "y": 676,
+    "area": [
+     40,
+     620,
+     1080,
+     750
+    ]
+   },
+   {
+    "id": "logo-tr",
+    "righe": [
+     "tr"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 57,
+    "y": 1262,
+    "area": [
+     45,
+     1200,
+     118,
+     1285
+    ]
+   },
+   {
+    "id": "logo-AI",
+    "righe": [
+     "AI"
+    ],
+    "peso": 800,
+    "size": 64,
+    "lh": 60,
+    "x": 118,
+    "y": 1264,
+    "area": [
+     116,
+     1200,
+     190,
+     1285
+    ],
+    "maschera": "blu"
+   },
+   {
+    "id": "logo-ce",
+    "righe": [
+     "ce"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 191,
+    "y": 1262,
+    "area": [
+     188,
+     1200,
+     280,
+     1285
+    ]
+   }
+  ]
+ },
+ {
+  "blocchi": [
+   {
+    "id": "t",
+    "righe": [
+     "Prova a fare",
+     "la domanda",
+     "di un cliente."
+    ],
+    "peso": 800,
+    "size": 110,
+    "lh": 124,
+    "x": 96,
+    "y": 245,
+    "area": [
+     70,
+     130,
+     1080,
+     520
+    ]
+   },
+   {
+    "id": "q",
+    "righe": [
+     "Dove fare un aperitivo",
+     "in Porta Venezia con",
+     "tavoli all’aperto?"
+    ],
+    "peso": 700,
+    "size": 48,
+    "lh": 68,
+    "x": 212,
+    "y": 705,
+    "area": [
+     190,
+     650,
+     900,
+     880
+    ]
+   },
+   {
+    "id": "logo-tr",
+    "righe": [
+     "tr"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 57,
+    "y": 1262,
+    "area": [
+     45,
+     1200,
+     118,
+     1285
+    ]
+   },
+   {
+    "id": "logo-AI",
+    "righe": [
+     "AI"
+    ],
+    "peso": 800,
+    "size": 64,
+    "lh": 60,
+    "x": 118,
+    "y": 1264,
+    "area": [
+     116,
+     1200,
+     190,
+     1285
+    ],
+    "maschera": "blu"
+   },
+   {
+    "id": "logo-ce",
+    "righe": [
+     "ce"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 191,
+    "y": 1262,
+    "area": [
+     188,
+     1200,
+     280,
+     1285
+    ]
+   }
+  ],
+  "nuvola": true
+ },
+ {
+  "blocchi": [
+   {
+    "id": "t",
+    "righe": [
+     "Una città.",
+     "Mille esigenze."
+    ],
+    "peso": 800,
+    "size": 110,
+    "lh": 124,
+    "x": 70,
+    "y": 338,
+    "area": [
+     40,
+     220,
+     1080,
+     510
+    ]
+   },
+   {
+    "id": "b",
+    "righe": [
+     "Brera o Isola?",
+     "Un dehors o un posto al chiuso?",
+     "Ogni dettaglio può cambiare",
+     "i locali suggeriti dall’AI."
+    ],
+    "peso": 400,
+    "size": 46,
+    "lh": 60,
+    "x": 64,
+    "y": 575,
+    "area": [
+     40,
+     525,
+     1080,
+     790
+    ]
+   },
+   {
+    "id": "logo-tr",
+    "righe": [
+     "tr"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 57,
+    "y": 1262,
+    "area": [
+     45,
+     1200,
+     118,
+     1285
+    ]
+   },
+   {
+    "id": "logo-AI",
+    "righe": [
+     "AI"
+    ],
+    "peso": 800,
+    "size": 64,
+    "lh": 60,
+    "x": 118,
+    "y": 1264,
+    "area": [
+     116,
+     1200,
+     190,
+     1285
+    ],
+    "maschera": "blu"
+   },
+   {
+    "id": "logo-ce",
+    "righe": [
+     "ce"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 191,
+    "y": 1262,
+    "area": [
+     188,
+     1200,
+     280,
+     1285
+    ]
+   }
+  ]
+ },
+ {
+  "blocchi": [
+   {
+    "id": "t",
+    "righe": [
+     "E il tuo locale?",
+     "Viene citato?"
+    ],
+    "peso": 800,
+    "size": 104,
+    "lh": 118,
+    "x": 70,
+    "y": 402,
+    "area": [
+     40,
+     290,
+     960,
+     545
+    ]
+   },
+   {
+    "id": "b",
+    "righe": [
+     "trAIce controlla per quali",
+     "domande compare il tuo locale",
+     "e quali concorrenti vengono",
+     "suggeriti."
+    ],
+    "peso": 400,
+    "size": 46,
+    "lh": 60,
+    "x": 64,
+    "y": 636,
+    "area": [
+     40,
+     580,
+     960,
+     850
+    ]
+   },
+   {
+    "id": "logo-tr",
+    "righe": [
+     "tr"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 57,
+    "y": 1262,
+    "area": [
+     45,
+     1200,
+     118,
+     1285
+    ]
+   },
+   {
+    "id": "logo-AI",
+    "righe": [
+     "AI"
+    ],
+    "peso": 800,
+    "size": 64,
+    "lh": 60,
+    "x": 118,
+    "y": 1264,
+    "area": [
+     116,
+     1200,
+     190,
+     1285
+    ],
+    "maschera": "blu"
+   },
+   {
+    "id": "logo-ce",
+    "righe": [
+     "ce"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 191,
+    "y": 1262,
+    "area": [
+     188,
+     1200,
+     280,
+     1285
+    ]
+   }
+  ]
+ },
+ {
+  "blocchi": [
+   {
+    "id": "t",
+    "righe": [
+     "Scopri se le AI",
+     "consigliano",
+     "il tuo locale."
+    ],
+    "peso": 800,
+    "size": 104,
+    "lh": 118,
+    "x": 66,
+    "y": 305,
+    "area": [
+     40,
+     200,
+     1000,
+     580
+    ]
+   },
+   {
+    "id": "b",
+    "righe": [
+     "Gestisci un locale a Milano?",
+     "Scopri dove compari",
+     "nelle risposte."
+    ],
+    "peso": 400,
+    "size": 46,
+    "lh": 60,
+    "x": 64,
+    "y": 655,
+    "area": [
+     40,
+     605,
+     1000,
+     810
+    ]
+   },
+   {
+    "id": "logo-tr",
+    "righe": [
+     "tr"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 57,
+    "y": 1262,
+    "area": [
+     45,
+     1200,
+     118,
+     1285
+    ]
+   },
+   {
+    "id": "logo-AI",
+    "righe": [
+     "AI"
+    ],
+    "peso": 800,
+    "size": 64,
+    "lh": 60,
+    "x": 118,
+    "y": 1264,
+    "area": [
+     116,
+     1200,
+     190,
+     1285
+    ],
+    "maschera": "blu"
+   },
+   {
+    "id": "logo-ce",
+    "righe": [
+     "ce"
+    ],
+    "peso": 800,
+    "size": 60,
+    "lh": 60,
+    "x": 191,
+    "y": 1262,
+    "area": [
+     188,
+     1200,
+     280,
+     1285
+    ]
+   },
+   {
+    "id": "btn",
+    "righe": [
+     "Richiedi un’analisi gratuita"
+    ],
+    "peso": 700,
+    "size": 40,
+    "lh": 40,
+    "x": 418,
+    "y": 1262,
+    "area": [
+     400,
+     1215,
+     1010,
+     1285
+    ],
+    "maschera": "chiaro"
+   }
+  ],
+  "bottone": true
+ }
+]

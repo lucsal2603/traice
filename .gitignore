@@ -4,3 +4,6 @@ node_modules/
 
 # Video: uscite (MP4, audio, fotogrammi) solo in locale
 video/out/
+
+# Post social: immagini create, solo in locale
+social/out/
