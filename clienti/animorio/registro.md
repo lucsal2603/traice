@@ -33,3 +33,8 @@ Consigliati al posto suo: CodePen, Animista, Uiverse, Animate.css, Codrops, GSAP
 **Costo:** nessuno in più. Il cliente ha Workers Paid con 10 milioni di richieste al mese incluse; il sito ne ha usate circa 640.000 negli ultimi 30 giorni, il nostro worker ne aggiunge solo una per pagina vista.
 **Prove:** prima dell'accensione, 153 risposte su 153 identiche al sito (`scripts/prova-worker.mjs animorio 100`); dopo, 12 pagine su PC e telefono con 0 errori, file e video come prima, ChatGPT-User riceve la nuova descrizione.
 **Per spegnerlo:** togliere la route `animorio.com/*` (pannello Cloudflare, Workers Routes di animorio.com), oppure `"enabled": false` in `tag/sites/animorio.json`.
+
+## 2026-12-04 — report per il cliente (nuova grafica)
+**Perché:** primo report con la grafica fissa decisa da Luca il 4/12 (pagine 16:9, colori e logo TrAIce).
+**Modificato:** niente. Solo il report: `clienti/animorio/report/2026-12-04.pdf`, fatto con `monitor/report-slide.mjs animorio --data=2026-12-04`.
+Dati usati, tutti veri: le 40 risposte del 2/12 (Grok, Copilot, Gemini, Claude), 5% di risposte che nominano Animorio, 5% che usano animorio.com come fonte, 360 visite dalle AI dal 2 al 4/12 dal gestionale (ChatGPT 356, Meta AI 3, Perplexity 1). Nessuna pillola di variazione: c'è un solo controllo. Contatti col lucchetto: il tag ha segnato 3 invii di un modulo da visitatori arrivati da ChatGPT, ma non sappiamo che modulo sia, quindi non li mostriamo come contatti.
