@@ -154,15 +154,20 @@ for path, n in paths:
         return np.array([[-1, 0], [1, 0], [0, -1], [0, 1]][k], float), dists[k]
     def capo(Q, raw):
         n_, dd = fuori(Q[-1])
-        if dd < 40:
+        if dd < 90:
             # fino al bordo e oltre, uscendo dritta
-            e = Q[-1] + n_ * (dd + 60)
-            return [Q[-1] + n_ * (dd * 0.5 + 6), e]
+            # esce dal bordo seguendo la sua direzione (se va verso il bordo), altrimenti dritta
+            v = Q[-1] - Q[-3]; v /= np.linalg.norm(v)
+            if v @ n_ > 0.3: n_ = v; dd = dd / (v @ fuori(Q[-1])[0])
+            return [Q[-1] + n_ * 12, Q[-1] + n_ * 24, Q[-1] + n_ * (dd + 60)]
         v = raw[-14] - raw[-34]; v /= np.linalg.norm(v)
         return [raw[-14] + v * 30, raw[-14] + v * 60]
     def taglia(Q, P):
         n_, dd = fuori(Q[-1])
-        if dd < 40: return Q
+        if dd < 90:
+            # vicino al bordo lo scheletro è storto: si tolgono gli ultimi 30 px e si riparte dritti
+            while len(Q) > 6 and fuori(Q[-1])[1] < 14: Q = Q[:-1]
+            return Q
         k = np.linalg.norm(Q - P[-14], axis=1).argmin(); return Q[:k + 1]
     Q = taglia(Q, P); Q = taglia(Q[::-1], P[::-1])[::-1]
     Q = np.vstack([capo(Q[::-1], P[::-1])[::-1], Q, capo(Q, P)])

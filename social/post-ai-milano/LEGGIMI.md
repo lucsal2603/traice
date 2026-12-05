@@ -10,3 +10,4 @@ Rifatte identiche alle immagini di Luca del 4/12/2026: stesso carattere (Open Sa
 ## Modifiche di Luca del 5/12/2026
 - «il tuo locale» diventa «la tua azienda» (post 3, 4 e 5); nel post 4 il titolo, più lungo, è al 90% per non finire sotto la linea.
 - Il logo in basso a sinistra è `logo-traice.png`, preso dall'immagine di Luca con `logo.py`: «TrAIce» con «AI» in blu #2345FF, maiuscole alte 46 px.
+- Post 1: titolo al 94%, così «Milano» ha a destra lo stesso margine della sinistra. Le linee entrano ed escono dai bordi seguendo la loro direzione, senza pallini.
