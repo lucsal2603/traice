@@ -10,6 +10,7 @@ const spec = JSON.parse(readFileSync(here('testi.json')));
 const mis = JSON.parse(readFileSync(here('misure.json')));
 const linee = [1, 2, 3, 4, 5].map(i => JSON.parse(readFileSync(here(`linea${i}.json`))));
 const font = readFileSync(here('fonts/opensans-latin.woff2')).toString('base64');
+const logo = readFileSync(here('logo-traice.png')).toString('base64');
 const penna = readFileSync(here('../../video/src/penna.js'), 'utf8');
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -18,7 +19,7 @@ await page.addScriptTag({ content: penna });
 await page.evaluate(async (f) => { const ff = new FontFace('OS', `url(data:font/woff2;base64,${f})`, { weight: '300 800' }); await ff.load(); document.fonts.add(ff); }, font);
 for (let i = 0; i < 5; i++) {
   const ref = orig ? readFileSync(`${orig}/${i + 1}.png`).toString('base64') : null;
-  const r = await page.evaluate(async ({ sl, m, ln, ref, i }) => {
+  const r = await page.evaluate(async ({ sl, m, ln, ref, i, logo }) => {
     const c = document.getElementById('c'), g = c.getContext('2d', { willReadFrequently: true });
     const BG = [244, 241, 230], INK = '#151515', BLU = '#2345FF';
     // carta: crema con una grana leggerissima, come l'originale
@@ -32,7 +33,9 @@ for (let i = 0; i < 5; i++) {
     g.strokeStyle = BLU; g.lineWidth = ln.spessore; g.lineCap = 'round'; g.lineJoin = 'round';
     g.stroke(new Path2D(ln.d));
     const txt = (id, color) => {
-      const p = m.find(x => x.id === id), b = sl.blocchi.find(x => x.id === id);
+      const b = sl.blocchi.find(x => x.id === id), p0 = m.find(x => x.id === id);
+      // «scala»: testo nuovo più lungo dell'originale, rimpicciolito per non finire sotto la linea
+      const p = b.scala ? { ...p0, size: p0.size * b.scala } : p0;
       g.font = `${p.peso} ${p.size}px OS`; g.letterSpacing = `${p.ls}px`; g.fontKerning = 'normal'; g.fillStyle = color; g.textBaseline = 'alphabetic';
       b.righe.forEach((rr, k) => { const a = (p.adj || [])[k] || { ox: 0, oy: 0, sc: 1 }; g.font = `${p.peso} ${p.size * a.sc}px OS`; let x = p.x + a.ox; rr.split('|').forEach((pz, j) => { if (j) x += (p.dx || 0); g.fillText(pz, x, p.y + k * p.lh + a.oy); x += g.measureText(pz).width; }); });
     };
@@ -52,8 +55,11 @@ for (let i = 0; i < 5; i++) {
       g.restore();
     }
     if (sl.bottone) { g.fillStyle = BLU; g.beginPath(); g.roundRect(381, 1202, 654, 94, 47); g.fill(); txt('btn', 'rgb(247,244,234)'); }
-    for (const b of sl.blocchi) if (!['btn', 'logo-AI'].includes(b.id)) txt(b.id, INK);
-    txt('logo-AI', BLU);
+    for (const b of sl.blocchi) if (b.id !== 'btn' && !b.id.startsWith('logo')) txt(b.id, INK);
+    // il logo TrAIce in basso a sinistra (dall'immagine di Luca, «AI» in blu): maiuscole alte 46 px
+    const lg = new Image(); lg.src = 'data:image/png;base64,' + logo; await lg.decode();
+    const k = 46 / 241; g.imageSmoothingQuality = 'high';
+    g.drawImage(lg, 57 - 10 * k, 1217 - 10 * k, lg.width * k, lg.height * k);
     const png = c.toDataURL('image/png');
     let diff = null;
     if (ref) {
@@ -68,7 +74,7 @@ for (let i = 0; i < 5; i++) {
       g.putImageData(D, 0, 0); diff = { media: s / (A.length / 4), pixel_diversi: big, png: c.toDataURL('image/png') };
     }
     return { png, diff };
-  }, { sl: spec[i], m: mis[i], ln: linee[i], ref, i });
+  }, { sl: spec[i], m: mis[i], ln: linee[i], ref, i, logo });
   if (r.errore) { console.error(`post ${i + 1}: la linea ha angoli: ${r.errore}`); process.exit(1); }
   writeFileSync(`${out}/post-${i + 1}.png`, Buffer.from(r.png.split(',')[1], 'base64'));
   if (r.diff) { writeFileSync(`${out}/diff-${i + 1}.png`, Buffer.from(r.diff.png.split(',')[1], 'base64')); console.log(`post ${i + 1}: differenza media ${r.diff.media.toFixed(2)}, pixel molto diversi ${r.diff.pixel_diversi} (${(r.diff.pixel_diversi / 14580).toFixed(2)}%)`); }

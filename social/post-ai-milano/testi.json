@@ -214,7 +214,7 @@
      "Brera o Isola?",
      "Un dehors o un posto al chiuso?",
      "Ogni dettaglio può cambiare",
-     "i locali suggeriti dall’AI."
+     "le aziende suggerite dall’AI."
     ],
     "peso": 400,
     "size": 46,
@@ -287,8 +287,8 @@
    {
     "id": "t",
     "righe": [
-     "E il tuo locale?",
-     "Viene citato?"
+     "E la tua azienda?",
+     "Viene citata?"
     ],
     "peso": 800,
     "size": 104,
@@ -300,13 +300,14 @@
      290,
      960,
      545
-    ]
+    ],
+    "scala": 0.9
    },
    {
     "id": "b",
     "righe": [
-     "trAIce controlla per quali",
-     "domande compare il tuo locale",
+     "TrAIce controlla per quali",
+     "domande compare la tua azienda",
      "e quali concorrenti vengono",
      "suggeriti."
     ],
@@ -383,7 +384,7 @@
     "righe": [
      "Scopri se le AI",
      "consigliano",
-     "il tuo locale."
+     "la tua azienda."
     ],
     "peso": 800,
     "size": 104,
@@ -400,7 +401,7 @@
    {
     "id": "b",
     "righe": [
-     "Gestisci un locale a Milano?",
+     "Hai un’azienda a Milano?",
      "Scopri dove compari",
      "nelle risposte."
     ],
