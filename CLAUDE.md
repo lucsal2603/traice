@@ -10,6 +10,9 @@ Vale ovunque: sito, gestionale, report, analisi, video, qualsiasi cosa futura. L
 
 **La linea cambia sempre e continua da un'immagine all'altra** (regola di Luca del 5/12/2026, importantissima). Nei caroselli e in ogni serie di immagini o slide la linea non è mai uguale e non sta sempre nello stesso posto: in un'immagine corre in basso, in un'altra in alto, in un'altra sale lungo un lato o fa un grande ricciolo in mezzo. È una linea sola: esce dal bordo destro di un'immagine e rientra dal bordo sinistro della successiva alla stessa altezza, così scorrendo sembra continua. Passa negli spazi vuoti, mai sopra un testo o un riquadro (il programma lo controlla).
 
+## Post social: frasi da non usare (Luca, 7/12/2026)
+Mai «Dicci nei commenti com'è andata», né nelle immagini né nelle descrizioni dei post.
+
 ## I report che mandiamo ai clienti (regola di Luca del 4/12/2026)
 
 Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e quello mensile) ha queste parti, in quest'ordine, e la grafica di TrAIce. Le parti vengono dal report di un'altra agenzia GEO che Luca ha visto; la grafica e la disposizione invece sono nostre, prese dal sito, per non copiare nulla (Luca, 4/12/2026). Il file di riferimento non va nel repository. Il programma è `monitor/report-slide.mjs`.

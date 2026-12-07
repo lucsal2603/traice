@@ -89,7 +89,6 @@ const res = await page.evaluate(async ({ font, logo }) => {
     g.fillStyle = C.azzurro; g.beginPath(); g.roundRect(wa - 8, 780, wc2 + 16, 62, 14); g.fill(); T(c2, wa, 825, 54, 800, C.blu);
     T('?»', wa + wc2 + 6, 825, 54, 800, C.nero);
     righe(['Ci sei nella risposta?', 'O c’è un concorrente?'], 150, 965, 56, 800, C.nero, 68);
-    adesivo('Dicci nei commenti com’è andata', 600, 1150, -4, C.nero, C.chiaro, 36);
     logoSu('crema');
   });
   const imgs = [], tocca = [];
