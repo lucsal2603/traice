@@ -22,73 +22,241 @@
   <link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/page.css?v=20261202e">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
+  <link rel="stylesheet" href="../assets/css/settore.css?v=20261207a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrAIce","item":"https://traice.it/"},{"@type":"ListItem","position":2,"name":"GEO per studi professionali","item":"https://traice.it/geo-studi-professionali/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://traice.it/geo-studi-professionali/#servizio","name":"GEO per studi professionali","serviceType":"Generative Engine Optimization (GEO)","description":"GEO per studi professionali: facciamo consigliare avvocati, commercialisti e consulenti da ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI. Analisi gratuita.","provider":{"@type":"ProfessionalService","@id":"https://traice.it/#organizzazione","name":"TrAIce","url":"https://traice.it/"},"areaServed":{"@type":"Country","name":"Italia"},"audience":{"@type":"BusinessAudience","name":"Studi legali, commercialisti e consulenti"},"url":"https://traice.it/geo-studi-professionali/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://traice.it/geo-studi-professionali/#domande","mainEntity":[{"@type":"Question","name":"La GEO è compatibile con le regole deontologiche?","acceptedAnswer":{"@type":"Answer","text":"Sì, se fatta bene. Lavoriamo solo su informazioni vere e verificabili (competenze, aree di attività, sede, professionisti) e non scriviamo confronti con altri studi né promesse di risultato."}},{"@type":"Question","name":"Funziona anche per uno studio piccolo, con un solo professionista?","acceptedAnswer":{"@type":"Answer","text":"Sì. Le domande ai motori AI sono spesso locali («commercialista per partita IVA a Bari»): uno studio piccolo ma descritto bene può essere consigliato quanto uno grande."}},{"@type":"Question","name":"Serve rifare il sito dello studio?","acceptedAnswer":{"@type":"Answer","text":"No. Installiamo una volta sola il nostro tag (una riga di codice o un plugin WordPress) e aggiorniamo contenuti e dati strutturati da remoto, senza toccare la grafica."}},{"@type":"Question","name":"Potete garantire che l'AI consigli il mio studio?","acceptedAnswer":{"@type":"Answer","text":"No, nessuno può garantirlo. Misuriamo da dove parte lo studio, diamo alle AI informazioni chiare e verificabili e ti mostriamo ogni mese cosa cambia."}}]}</script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
-  <header class="top">
-    <a class="logo" href="../" aria-label="TrAIce, pagina principale">Tr<span>AI</span>ce</a>
-    <a class="btn btn--small" href="../#contatti">Analisi gratuita</a>
-  </header>
-  <main class="wrap" id="contenuto">
-    <p class="crumbs"><a href="../">TrAIce</a> / GEO per studi professionali</p>
-    <p class="eyebrow">GEO per studi professionali</p>
-    <h1>Fai consigliare il tuo <em>studio</em> dalle AI</h1>
-    <p class="lead">Chi cerca un avvocato, un commercialista o un consulente oggi lo chiede anche a ChatGPT, Gemini, Perplexity, Grok o Claude. L'AI fa pochi nomi e li motiva. TrAIce, agenzia GEO italiana, lavora perché tra quei nomi ci sia il tuo studio.</p>
 
-    <div class="ask">
-      <p><small>Un potenziale cliente chiede a Gemini</small></p>
-      <p class="q">"Mi consigli un commercialista a Torino esperto di startup?"</p>
-      <p><small>La risposta nomina due o tre studi, con i motivi. Se il tuo non c'è, quel cliente non ti chiama.</small></p>
+  <header class="nav" data-nav>
+    <nav class="nav__left" aria-label="Principale">
+      <a class="chip" href="#domande">Le domande</a>
+      <a class="chip" href="#metodo">Cosa facciamo</a>
+      <a class="chip" href="#settori">Altri settori</a>
+    </nav>
+    <a class="nav__logo" href="../" aria-label="TrAIce, pagina principale">Tr<span>AI</span>ce</a>
+    <div class="nav__right">
+      <p class="nav__hours">Lunedì–Venerdì<br>9:00–18:00</p>
+      <a class="btn btn--dark" href="#contatti" data-elastic><span class="btn__label">Parliamone</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M3 8h18"/><path class="l2" d="M3 16h18"/></svg>
+      </button>
     </div>
+  </header>
 
-    <h2>Cosa guarda l'AI per consigliare uno studio</h2>
-    <ul class="list">
-      <li><strong>Competenze verificabili</strong>: aree di attività chiare, una pagina per ogni area, professionisti con titoli e iscrizione all'albo.</li>
-      <li><strong>Dati identici ovunque</strong>: nome, indirizzo e telefono uguali su sito, scheda Google, albi e directory professionali.</li>
-      <li><strong>Risposte alle domande dei clienti</strong>: costi indicativi, tempi, documenti necessari, come si svolge il primo incontro.</li>
-      <li><strong>Fonti autorevoli</strong>: articoli, interventi, portali di settore e recensioni che citano lo studio.</li>
-    </ul>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu mobile">
+      <a href="#domande">Le domande</a>
+      <a href="#metodo">Cosa facciamo</a>
+      <a href="#settori">Settori</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
 
-    <h2>Cosa facciamo per il tuo studio</h2>
-    <ol class="steps">
-      <li><strong>Misuriamo.</strong> Facciamo alle AI le domande che fanno i tuoi clienti nella tua città e nella tua materia, e vediamo chi consigliano e perché.</li>
-      <li><strong>Sistemiamo il sito.</strong> Con il nostro tag aggiorniamo titoli, descrizioni, FAQ e dati strutturati dello studio, senza rifare il sito.</li>
-      <li><strong>Lavoriamo sulle fonti.</strong> Rendiamo coerenti le informazioni su scheda Google e directory, e ti indichiamo dove farsi citare.</li>
-      <li><strong>Ti mostriamo i numeri.</strong> Ogni mese un report semplice: quante volte ti citano, chi ti sta davanti, cosa abbiamo cambiato.</li>
-    </ol>
-    <p>Lavoriamo solo con informazioni vere e nel rispetto delle regole deontologiche della tua professione.</p>
+  <main id="contenuto" tabindex="-1">
 
-    <h2>Domande frequenti</h2>
-    <details><summary>La GEO è compatibile con le regole deontologiche?</summary><p>Sì, se fatta bene. Lavoriamo solo su informazioni vere e verificabili (competenze, aree di attività, sede, professionisti) e non scriviamo confronti con altri studi né promesse di risultato.</p></details>
-    <details><summary>Funziona anche per uno studio piccolo, con un solo professionista?</summary><p>Sì. Le domande ai motori AI sono spesso locali («commercialista per partita IVA a Bari»): uno studio piccolo ma descritto bene può essere consigliato quanto uno grande.</p></details>
-    <details><summary>Serve rifare il sito dello studio?</summary><p>No. Installiamo una volta sola il nostro tag (una riga di codice o un plugin WordPress) e aggiorniamo contenuti e dati strutturati da remoto, senza toccare la grafica.</p></details>
-    <details><summary>Potete garantire che l&#x27;AI consigli il mio studio?</summary><p>No, nessuno può garantirlo. Misuriamo da dove parte lo studio, diamo alle AI informazioni chiare e verificabili e ti mostriamo ogni mese cosa cambia.</p></details>
+    <section class="hero s-hero" id="top">
+      <svg class="ribbon ribbon--hero" data-ribbon="hero" aria-hidden="true"><path/></svg>
+      <div class="hero__inner">
+        <p class="s-crumbs" data-hero-fade><a href="../">TrAIce</a> / GEO per studi professionali</p>
+        <h1 class="s-hero__title" data-reveal-lines>Fai consigliare il tuo <em>studio</em> dalle AI</h1>
+        <span class="sticker sticker--s1" data-sticker>GEO per studi professionali</span>
+        <span class="sticker sticker--s2" data-sticker>Analisi gratuita</span>
+        <span class="sticker sticker--s3" data-sticker>Solo dati veri</span>
+        <p class="hero__lead" data-hero-fade>Chi cerca un avvocato, un commercialista o un consulente oggi lo chiede anche a ChatGPT, Gemini, Perplexity, Grok o Claude. L'AI fa pochi nomi e li motiva. TrAIce, agenzia GEO italiana, lavora perché tra quei nomi ci sia il tuo studio.</p>
+        <div class="hero__actions" data-hero-fade>
+          <a class="btn" href="#contatti" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></a>
+          <a class="btn btn--ghost" href="#metodo" data-elastic><span class="btn__label">Cosa facciamo</span></a>
+        </div>
+      </div>
+      <div class="s-hero__space" aria-hidden="true"></div>
+    </section>
 
-    <h2>Altri settori</h2>
-    <ul class="list">
-      <li><a href="../geo-hotel/">GEO per hotel</a>: hotel, resort e agriturismi.</li>
-      <li><a href="../geo-dentisti/">GEO per dentisti</a>: studi dentistici, cliniche e poliambulatori.</li>
-      <li><a href="../geo-ristoranti/">GEO per ristoranti</a>: ristoranti, pizzerie, bar e locali.</li>
-      <li><a href="../geo-ecommerce/">GEO per e-commerce</a>: negozi online e brand.</li>
-      <li><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a>: vendite e affitti, quartiere per quartiere.</li>
-      <li><a href="../geo-palestre-centri-benessere/">GEO per palestre e centri benessere</a>: palestre, studi di pilates e yoga, spa.</li>
-    </ul>
-    <section class="cta">
-      <h2>Parti dall'analisi gratuita</h2>
-      <p>Ti mostriamo quanto ti nominano oggi le AI, chi consigliano al posto tuo e da quali siti prendono le risposte. Senza impegno.</p>
-      <a class="btn" href="../#contatti">Richiedi l'analisi gratuita</a>
+    <section class="band" aria-label="Fatti trovare, fatti scegliere, fatti citare">
+      <svg class="band__svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="band-path" d="M-200,300 C 200,300 420,120 760,110 S 1300,190 1700,40"/>
+        </defs>
+        <use href="#band-path" class="band__stroke"/>
+        <text class="band__text" dy="0.34em"><textPath href="#band-path" startOffset="0%" data-band-text>FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160;</textPath></text>
+      </svg>
+    </section>
+
+    <section class="s-chat" aria-label="Un potenziale cliente chiede a Gemini">
+      <svg class="ribbon ribbon--chat" data-ribbon="chat" aria-hidden="true"><path/></svg>
+      <div class="s-chat__card" data-chat>
+        <img class="s-chat__logo" src="../assets/img/ai/gemini-color.svg" alt="" width="110" height="110">
+        <p class="s-chat__chi">Un potenziale cliente chiede a Gemini</p>
+        <p class="bubble bubble--q">Mi consigli un commercialista a Torino esperto di startup?</p>
+        <p class="bubble bubble--a"><img src="../assets/img/ai/gemini-color.svg" alt="Gemini" width="22" height="22">Tra quelli che ti consiglio c'è <b>il tuo studio</b>…</p>
+      </div>
+      <p class="s-chat__nota">La risposta nomina due o tre studi, con i motivi. Se il tuo non c'è, quel cliente non ti chiama.</p>
+    </section>
+
+    <section class="s-sec" id="domande" aria-labelledby="domande-titolo">
+      <div class="s-head">
+        <p class="label">Le domande vere</p>
+        <div>
+          <h2 class="display" id="domande-titolo" data-reveal-lines>Le domande che i clienti fanno alle AI</h2>
+          <p class="s-intro">Sono domande lunghe e precise, con dentro la città, il problema e a volte l'urgenza. Qualche esempio:</p>
+        </div>
+      </div>
+      <ul class="s-asks">
+        <li data-ask><p class="bubble bubble--q">Mi consigli un commercialista a Milano esperto di regime forfettario?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un avvocato del lavoro a Milano per un licenziamento, chi è bravo?</p></li>
+        <li data-ask><p class="bubble bubble--q">Uno studio che segua la nascita di una startup innovativa a Torino?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un consulente del lavoro a Bergamo per un'azienda con dieci dipendenti?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un avvocato per una separazione consensuale a Monza, quanto costa più o meno?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un commercialista a Roma che conosca l'e-commerce e le vendite all'estero?</p></li>
+      </ul>
+      <p class="s-end" data-fill>A ognuna l'AI risponde con due o tre nomi. Il nostro lavoro parte da qui: scoprire per quali di queste domande compari, per quali no e chi viene consigliato al tuo posto.</p>
+    </section>
+
+    <section class="s-sec" aria-labelledby="guarda-titolo">
+      <div class="s-head">
+        <p class="label">Cosa conta</p>
+        <h2 class="display" id="guarda-titolo" data-reveal-lines>Cosa guarda l'AI per consigliare uno studio</h2>
+      </div>
+      <ul class="s-look">
+        <li class="look look--blue" data-look><h3>Competenze verificabili</h3><p>Aree di attività chiare, una pagina per ogni area, professionisti con titoli e iscrizione all'albo.</p></li>
+        <li class="look look--ink" data-look><h3>Dati identici ovunque</h3><p>Nome, indirizzo e telefono uguali su sito, scheda Google, albi e directory professionali.</p></li>
+        <li class="look look--pale" data-look><h3>Risposte alle domande dei clienti</h3><p>Costi indicativi, tempi, documenti necessari, come si svolge il primo incontro.</p></li>
+        <li class="look look--sand" data-look><h3>Fonti autorevoli</h3><p>Articoli, interventi, portali di settore e recensioni che citano lo studio.</p></li>
+      </ul>
+    </section>
+
+    <section class="services" id="metodo" aria-labelledby="metodo-titolo">
+      <div class="services__head">
+        <p class="label">Cosa facciamo</p>
+        <h2 class="display" id="metodo-titolo" data-reveal-lines>Cosa facciamo per il tuo studio</h2>
+      </div>
+      <div class="snake" data-snake>
+        <svg class="ribbon ribbon--snake" data-ribbon="snake" aria-hidden="true"><path class="ribbon__main"/></svg>
+
+        <article class="svc" style="--x:40%" data-svc>
+          <h3 class="svc__title"><span>Misuriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><path d="M24 24 36 12"/></svg></span></h3>
+          <p class="pill">Facciamo alle AI le domande che fanno i tuoi clienti nella tua città e nella tua materia, e vediamo chi consigliano e perché.</p>
+        </article>
+
+        <article class="svc" style="--x:6%" data-svc data-far>
+          <h3 class="svc__title"><span>Sistemiamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 7h16l8 8v26H13z"/><path d="M29 7v8h8M19 24h12M19 31h12"/></svg></span>
+            <span>il sito</span></h3>
+          <p class="pill">Con il nostro tag aggiorniamo titoli, descrizioni, FAQ e dati strutturati dello studio, senza rifare il sito.</p>
+        </article>
+
+        <article class="svc" style="--x:34%" data-svc>
+          <h3 class="svc__title"><span>Lavoriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 20v8h6l14 9V11l-14 9z"/><path d="M35 18c2 2 2 10 0 12M39 14c4 4 4 16 0 20"/></svg></span>
+            <span>sulle fonti</span></h3>
+          <p class="pill">Rendiamo coerenti le informazioni su scheda Google e directory, e ti indichiamo dove farsi citare.</p>
+        </article>
+
+        <article class="svc" style="--x:12%" data-svc>
+          <h3 class="svc__title"><span>Ti mostriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40h32"/><path d="M12 34V24M20 34V16M28 34V20M36 34V9"/></svg></span>
+            <span>i numeri</span></h3>
+          <p class="pill">Ogni mese un report semplice: quante volte ti citano, chi ti sta davanti, cosa abbiamo cambiato.</p>
+        </article>
+      </div>
+      <p class="s-note"><b>Le regole che rispettiamo</b>Lavoriamo solo con informazioni vere e nel rispetto delle regole deontologiche della tua professione.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-titolo">
+      <div class="faq__head">
+        <p class="label">Domande frequenti</p>
+        <h2 class="display" id="faq-titolo" data-reveal-lines>Cose che potresti chiederci</h2>
+      </div>
+      <div class="faq__chat" data-faq>
+        <div class="q is-open">
+          <button class="q__btn" type="button" aria-expanded="true" aria-controls="a1" id="q1">La GEO è compatibile con le regole deontologiche?</button>
+          <div class="q__ans" id="a1" role="region" aria-labelledby="q1"><div class="answer"><p>Sì, se fatta bene. Lavoriamo solo su informazioni vere e verificabili (competenze, aree di attività, sede, professionisti) e non scriviamo confronti con altri studi né promesse di risultato.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a2" id="q2">Funziona anche per uno studio piccolo, con un solo professionista?</button>
+          <div class="q__ans" id="a2" role="region" aria-labelledby="q2" hidden><div class="answer"><p>Sì. Le domande ai motori AI sono spesso locali («commercialista per partita IVA a Bari»): uno studio piccolo ma descritto bene può essere consigliato quanto uno grande.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a3" id="q3">Serve rifare il sito dello studio?</button>
+          <div class="q__ans" id="a3" role="region" aria-labelledby="q3" hidden><div class="answer"><p>No. Installiamo una volta sola il nostro tag (una riga di codice o un plugin WordPress) e aggiorniamo contenuti e dati strutturati da remoto, senza toccare la grafica.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a4" id="q4">Potete garantire che l'AI consigli il mio studio?</button>
+          <div class="q__ans" id="a4" role="region" aria-labelledby="q4" hidden><div class="answer"><p>No, nessuno può garantirlo. Misuriamo da dove parte lo studio, diamo alle AI informazioni chiare e verificabili e ti mostriamo ogni mese cosa cambia.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-sec" id="settori" aria-labelledby="settori-titolo">
+      <div class="s-head">
+        <p class="label">Per chi lavoriamo</p>
+        <h2 class="display" id="settori-titolo" data-reveal-lines>Altri settori</h2>
+      </div>
+      <nav class="s-more" aria-label="Altri settori">
+        <a class="s-more__item" href="../geo-hotel/" data-more><span class="s-more__name">hotel</span><span class="s-more__what">Hotel, resort e agriturismi.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-dentisti/" data-more><span class="s-more__name">dentisti</span><span class="s-more__what">Studi dentistici, cliniche e poliambulatori.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-ristoranti/" data-more><span class="s-more__name">ristoranti</span><span class="s-more__what">Ristoranti, pizzerie, bar e locali.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-ecommerce/" data-more><span class="s-more__name">e-commerce</span><span class="s-more__what">Negozi online e brand.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-agenzie-immobiliari/" data-more><span class="s-more__name">agenzie immobiliari</span><span class="s-more__what">Vendite e affitti, quartiere per quartiere.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-palestre-centri-benessere/" data-more><span class="s-more__name">palestre e centri benessere</span><span class="s-more__what">Palestre, studi di pilates e yoga, spa.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      </nav>
+    </section>
+
+    <section class="bridge" aria-label="Parliamone">
+      <p class="bridge__text display display--blue" data-reveal-lines>Partiamo da cosa dicono oggi di te.</p>
+      <span class="sticker sticker--g" data-pop>Senza impegno</span>
+      <span class="sticker sticker--h" data-pop>Risposta in 48 ore</span>
+      <span class="sticker sticker--i" data-pop>Solo dati veri</span>
     </section>
   </main>
-  <footer class="foot">
-    <span>&copy; 2026 TrAIce, agenzia GEO italiana, <a href="mailto:info@traice.it">info@traice.it</a></span>
-    <nav aria-label="Pagine">
-      <a href="../">Home</a><a href="../geo-hotel/">GEO per hotel</a><a href="../geo-studi-professionali/">GEO per studi professionali</a><a href="../geo-dentisti/">GEO per dentisti</a><a href="../geo-ristoranti/">GEO per ristoranti</a><a href="../geo-ecommerce/">GEO per e-commerce</a><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a><a href="../geo-palestre-centri-benessere/">GEO per palestre</a><a href="../privacy/">Privacy</a>
-    </nav>
+
+  <footer class="footer" id="contatti">
+    <svg class="footer__loops" data-ribbon="footer" aria-hidden="true"><path/></svg>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <h2 class="footer__title">Ok, basta leggere.<br>Parliamone.</h2>
+        <p class="footer__lead">Richiedi l'analisi gratuita: entro 48 ore ti mandiamo un report su come ti vedono oggi ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI, e chi consigliano al posto tuo.</p>
+        <div class="footer__contact">
+          <p class="footer__small">Scrivici</p>
+          <a href="mailto:info@traice.it">info@traice.it</a>
+        </div>
+      </div>
+
+      <form class="form" data-form data-endpoint="https://formsubmit.co/ajax/info@traice.it" novalidate>
+        <input type="hidden" name="_subject" value="Nuova richiesta di analisi gratuita dal sito TrAIce (studi professionali)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="pagina" value="GEO per studi professionali">
+        <div class="hp" aria-hidden="true"><label for="f-hp">Non compilare</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="nome" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email aziendale</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-site">Sito web dell'azienda</label><input id="f-site" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required></div>
+        <button class="btn btn--cream btn--wide" type="submit" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></button>
+        <p class="form__msg" data-form-msg role="status" aria-live="polite"></p>
+        <p class="form__note">Usiamo questi dati solo per rispondere alla tua richiesta. <a href="../privacy/">Informativa privacy</a>.</p>
+      </form>
+    </div>
+
+    <div class="footer__mid">
+      <p class="footer__small">&copy; 2026 TrAIce, agenzia GEO italiana</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../">Home</a><a href="../#servizi">Servizi</a><a href="../geo-hotel/">GEO per hotel</a><a href="../geo-studi-professionali/" aria-current="page">GEO per studi</a><a href="../geo-dentisti/">GEO per dentisti</a><a href="../geo-ristoranti/">GEO per ristoranti</a><a href="../geo-ecommerce/">GEO per e-commerce</a><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a><a href="../geo-palestre-centri-benessere/">GEO per palestre</a><a href="../privacy/">Privacy</a><a href="https://www.linkedin.com/in/traice-ai-85485b453" rel="me noopener" target="_blank">LinkedIn</a>
+      </nav>
+      <p class="footer__small">Fatto a mano in Italia.<br>Pensato per le macchine.</p>
+    </div>
+
+    <p class="footer__mark" aria-hidden="true" data-footer-mark><span>Tr</span><span class="is-ai">AI</span><span>ce</span></p>
   </footer>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/SplitText.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../assets/js/main.js?v=20261207a"></script>
   <script src="/assets/js/visite.js" defer></script>
 </body>
 </html>

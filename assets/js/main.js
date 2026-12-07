@@ -147,11 +147,21 @@
   // Penna che disegna con poche Bézier cubiche dalle maniglie ampie, come una linea
   // tracciata a mano: curve lunghe e riccioli ovali "corsivi", mai cerchi.
   class Pen {
-    constructor(x, y) { this.x = x; this.y = y; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
-    move(x, y) { this.x = x; this.y = y; this.d += ` M${x.toFixed(1)},${y.toFixed(1)}`; return this; }
+    constructor(x, y) { this.x = x; this.y = y; this.t = null; this.d = `M${x.toFixed(1)},${y.toFixed(1)}`; }
+    move(x, y) { this.x = x; this.y = y; this.t = null; this.d += ` M${x.toFixed(1)},${y.toFixed(1)}`; return this; }
     curve(x1, y1, x2, y2, x, y) {
       if (this.bounds) { const [lo, hi] = this.bounds; const c = (v) => Math.min(hi, Math.max(lo, v)); x1 = c(x1); x2 = c(x2); x = c(x); }
+      // Mai angoli (regola di Luca del 4/12/2026): la prima maniglia di ogni tratto si gira
+      // nella direzione in cui finiva il tratto prima, tenendo la sua lunghezza.
+      if (this.t) {
+        const l = Math.hypot(x1 - this.x, y1 - this.y) || Math.hypot(x - this.x, y - this.y) * 0.33;
+        x1 = this.x + this.t[0] * l; y1 = this.y + this.t[1] * l;
+      }
       this.d += ` C${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+      let tx = x - x2; let ty = y - y2;
+      if (Math.hypot(tx, ty) < 0.01) { tx = x - x1; ty = y - y1; }
+      const tl = Math.hypot(tx, ty);
+      this.t = tl > 0.01 ? [tx / tl, ty / tl] : this.t;
       this.x = x; this.y = y;
       return this;
     }
@@ -201,7 +211,9 @@
     if (w < 700) {
       // telefono: un solo tratto con un ricciolo, nello spazio tra i bottoni e i loghi
       const logos = $('.logos');
-      const base = logos.offsetTop + 34;
+      const acts = $('.hero__actions');
+      const base = logos ? logos.offsetTop + 34
+        : Math.min(h - 40, acts.getBoundingClientRect().bottom - svg.getBoundingClientRect().top + 50);
       const p = new Pen(-40, base + 18);
       p.curve(w * 0.12, base + 22, w * 0.2, base, w * 0.34, base)
         .curl(-6, w * 0.2, 52, 1)
@@ -226,6 +238,7 @@
   // e resta sempre dentro lo schermo. Davanti è accennato in tenue, si accende scorrendo.
   function buildSnakeRibbon() {
     const wrap = $('[data-snake]');
+    if (!wrap) return;
     const svg = $('[data-ribbon="snake"]', wrap);
     const W = wrap.clientWidth;
     const narrow = W < 700;
@@ -317,6 +330,7 @@
   // Numeri: un'onda lunga che attraversa la sezione con un ricciolo al centro
   function buildSwoosh() {
     const svg = $('[data-ribbon="swoosh"]');
+    if (!svg) return;
     const { width: w, height: h } = svg.getBoundingClientRect();
     const base = Math.min(h * 0.24, 170);
     const tall = Math.min(base * 0.85, 140);
@@ -330,6 +344,7 @@
   // Footer: una riga scritta a mano, con riccioli di misure diverse
   function buildFooterLoops() {
     const svg = $('[data-ribbon="footer"]');
+    if (!svg) return;
     const { width: w, height: h } = svg.getBoundingClientRect();
     const u = Math.min(w / 1440, 1.2);
     const y = h * 0.52;
@@ -342,16 +357,52 @@
     setRibbon('footer', svg, p.d);
   }
 
+  // Pagine dei settori: la linea arriva da sinistra, fa un ricciolo nello spazio accanto alla chat,
+  // passa dietro il riquadro, ne fa un altro dall'altra parte ed esce. Sul telefono il ricciolo sta sopra.
+  function buildChatRibbon() {
+    const svg = $('[data-ribbon="chat"]');
+    if (!svg) return;
+    const card = $('[data-chat]');
+    const sb = svg.getBoundingClientRect();
+    const cb = card.getBoundingClientRect();
+    const w = sb.width;
+    const L = cb.left - sb.left; const R = cb.right - sb.left;
+    const T = cb.top - sb.top; const B = cb.bottom - sb.top; const H = B - T;
+    if (w < 860 || L < 150) {
+      const y = T - 62;
+      const len = Math.min(w * 0.24, 110);
+      const p = new Pen(-40, y + 26);
+      p.curve(w * 0.1, y + 26, w * 0.18, y + 4, w * 0.3, y)
+        .curl(-6, len, 50, 1)
+        .curve(w * 0.72, y - 6, w * 0.86, T + 30, w + 40, T + H * 0.3);
+      setRibbon('chat', svg, p.d);
+      return;
+    }
+    const lenL = Math.min(L * 0.42, 190);
+    const lenR = Math.min((w - R) * 0.42, 190);
+    const tall = Math.min(H * 0.34, 170);
+    const y0 = T + H * 0.62;
+    const p = new Pen(-60, y0 + H * 0.2);
+    p.curve(L * 0.1, y0 + H * 0.2, L * 0.16, y0, L * 0.3, y0)
+      .curl(-14, lenL, tall, 1)
+      .curve(R - H * 0.1, T + H * 0.45, R + (w - R) * 0.05, T + H * 0.34, R + (w - R) * 0.3, T + H * 0.3)
+      .curl(-8, lenR, tall * 0.9, 1)
+      .curve(w - (w - R) * 0.06, T + H * 0.12, w - 10, T + H * 0.02, w + 60, T - H * 0.06);
+    setRibbon('chat', svg, p.d);
+  }
+
   function buildAllRibbons() {
     buildHeroRibbon();
     buildSnakeRibbon();
     buildSwoosh();
+    buildChatRibbon();
     buildFooterLoops();
   }
 
   /* ---------------- Rotatore loghi AI nell'hero ---------------- */
   function startRotator() {
     const rot = $('[data-rotator]');
+    if (!rot) return;
     const items = $$('.rot__item', rot);
     let i = 0;
     const widthOf = (el) => el.getBoundingClientRect().width;
@@ -381,6 +432,7 @@
   /* ---------------- Fascia con testo sulla curva ---------------- */
   function startBand() {
     const tp = $('[data-band-text]');
+    if (!tp) return;
     const text = tp.closest('text');
     const unit = text.getComputedTextLength() / 4; // il testo contiene 4 ripetizioni
     const state = { off: 0, dir: 1, speed: 1 };
@@ -430,6 +482,7 @@
   /* ---------------- Marquee loghi ---------------- */
   function startMarquee() {
     const track = $('[data-marquee]');
+    if (!track) return;
     const list = $('.logos__list', track);
     track.appendChild(list.cloneNode(true)).setAttribute('aria-hidden', 'true');
     if (reduced) return;
@@ -444,6 +497,7 @@
 
   /* ---------------- FAQ in stile chat ---------------- */
   function setupFaq() {
+    if (!$('[data-faq]')) return;
     const qs = $$('.q', $('[data-faq]'));
     const open = (q) => {
       const btn = $('.q__btn', q);
@@ -477,6 +531,7 @@
   // Senza backend prepara un'email. Per l'invio diretto aggiungere data-endpoint al <form>.
   function setupForm() {
     const form = $('[data-form]');
+    if (!form) return;
     const msg = $('[data-form-msg]');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -675,8 +730,8 @@
 
     /* Hero: righe che salgono, adesivi che saltano fuori, la striscia si disegna */
     const intro = gsap.timeline({ delay: 0.15 });
+    if ($('[data-hero-line]')) intro.from($$('[data-hero-line]'), { yPercent: 110, stagger: 0.12, duration: 1.3 });
     intro
-      .from('[data-hero-line]', { yPercent: 110, stagger: 0.12, duration: 1.3 })
       .to(ribbons.hero, { p: 1, duration: 2.2, ease: 'power2.inOut', onUpdate: () => drawRibbon('hero') }, 0)
       .from('[data-hero-fade]', { y: 30, autoAlpha: 0, stagger: 0.12, duration: 1.1 }, 0.5)
       .from(nav, { yPercent: -100, duration: 1, clearProps: 'transform' }, 0.3);
@@ -697,6 +752,7 @@
     /* Chi siamo: la sezione resta ferma e il testo si svela lettera per lettera.
        Davanti alla fascia le lettere sono spente, nella fascia sono blu e sollevate,
        dietro diventano piene. Le etichette saltano fuori quando la fascia le raggiunge. */
+    if ($('[data-fill-words]')) {
     const fill = SplitText.create('[data-fill-words]', { type: 'words,chars', wordsClass: 'word', charsClass: 'char' });
     const chars = fill.chars;
     gsap.set(chars, { color: 'rgba(250, 246, 238, .16)' });
@@ -715,6 +771,7 @@
     aboutMM.add('(max-width: 860px)', () => {
       ScrollTrigger.create({ trigger: '[data-fill-words]', start: 'top 80%', end: 'bottom 35%', scrub: 0.6, animation: reveal });
     });
+    }
 
     /* Titoli a righe */
     $$('[data-reveal-lines]').forEach((el) => {
@@ -723,7 +780,7 @@
     });
 
     /* Servizi: la striscia si disegna con lo scroll, i titoli entrano */
-    gsap.to(ribbons.snake, {
+    if (ribbons.snake) gsap.to(ribbons.snake, {
       p: 1, ease: 'none', onUpdate: () => drawRibbon('snake'),
       scrollTrigger: { trigger: '[data-snake]', start: 'top 75%', end: 'bottom 70%', scrub: 0.6 },
     });
@@ -738,6 +795,7 @@
     /* Settori: le card si aprono dal basso, le bolle arrivano dopo */
     // stato iniziale impostato subito: le card restano nascoste finché non arrivi,
     // così non compaiono per un attimo prima dell'animazione
+    if ($('[data-card]')) {
     gsap.set('.card__media', { clipPath: 'inset(100% 0% 0% 0% round 14px)' });
     gsap.set('.card .bubble', { y: 40, autoAlpha: 0 });
     gsap.set('.card__meta', { y: 16, autoAlpha: 0 });
@@ -749,11 +807,12 @@
         gsap.to(batch.map((c) => $('.card__meta', c)), { y: 0, autoAlpha: 1, stagger: 0.12, duration: 0.9, delay: 0.4 });
       },
     });
+    }
 
     $$('.card__logo').forEach((l, k) => gsap.to(l, { y: -10, rotate: k % 2 ? 6 : -6, duration: 3 + k * 0.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 
     /* Numeri: la striscia passa sopra, i valori contano */
-    gsap.to(ribbons.swoosh, { p: 1, ease: 'none', onUpdate: () => drawRibbon('swoosh'), scrollTrigger: { trigger: '.numbers', start: 'top 85%', end: 'top 25%', scrub: 0.6 } });
+    if (ribbons.swoosh) gsap.to(ribbons.swoosh, { p: 1, ease: 'none', onUpdate: () => drawRibbon('swoosh'), scrollTrigger: { trigger: '.numbers', start: 'top 85%', end: 'top 25%', scrub: 0.6 } });
     $$('[data-count]').forEach((el) => {
       const end = parseFloat(el.dataset.count);
       const dec = parseInt(el.dataset.decimals || '0', 10);
@@ -761,6 +820,44 @@
       el.textContent = fmt(0, dec);
       gsap.to(o, { v: end, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }, onUpdate: () => { el.textContent = fmt(o.v, dec); } });
     });
+
+    /* Pagine dei settori */
+    if (ribbons.chat) {
+      gsap.to(ribbons.chat, { p: 1, ease: 'none', onUpdate: () => drawRibbon('chat'), scrollTrigger: { trigger: '.s-chat', start: 'top 85%', end: 'bottom 55%', scrub: 0.6 } });
+      const card = $('[data-chat]');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 80%', toggleActions: 'play none none none' } });
+      tl.from(card, { clipPath: 'inset(100% 0% 0% 0% round 26px)', duration: 1.3, ease: 'expo.inOut' })
+        .from($('.s-chat__logo', card), { scale: 0.4, rotate: -20, autoAlpha: 0, duration: 1.1, ease: 'back.out(2)' }, 0.6)
+        .from($('.s-chat__chi', card), { y: -20, autoAlpha: 0, duration: 0.8 }, 0.7)
+        .from($$('.bubble', card), { y: 40, autoAlpha: 0, scale: 0.9, stagger: 0.35, duration: 1, ease: 'back.out(1.6)' }, 0.9);
+      gsap.to($('.s-chat__logo', card), { y: -10, rotate: -6, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.2 });
+    }
+    ScrollTrigger.batch('[data-ask]', {
+      start: 'top 88%', once: true,
+      onEnter: (batch) => gsap.fromTo(batch, { y: 50, autoAlpha: 0, scale: 0.86, rotate: (k) => (k % 2 ? 6 : -6) }, { y: 0, autoAlpha: 1, scale: 1, rotate: 0, stagger: 0.12, duration: 1.1, ease: 'back.out(1.7)', clearProps: 'transform' }),
+    });
+    if ($('[data-ask]')) gsap.set($$('[data-ask]'), { autoAlpha: 0 });
+    $$('[data-fill]').forEach((el) => {
+      const sp = SplitText.create(el, { type: 'words,chars', wordsClass: 'word', charsClass: 'char' });
+      gsap.set(sp.chars, { color: 'rgba(250, 246, 238, .16)' });
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: 0.6 } })
+        .to(sp.chars, { color: '#3D6BFF', y: '-0.05em', duration: 0.5, stagger: 0.04 }, 0)
+        .to(sp.chars, { color: '#FAF6EE', y: 0, duration: 0.7, stagger: 0.04 }, 0.75);
+    });
+    ScrollTrigger.batch('[data-look]', {
+      start: 'top 90%', once: true,
+      onEnter: (batch) => gsap.fromTo(batch, { y: 70, autoAlpha: 0, rotate: (k) => (k % 2 ? 3 : -3) }, { y: 0, autoAlpha: 1, rotate: 0, stagger: 0.1, duration: 1.2, ease: 'back.out(1.3)', clearProps: 'transform' }),
+    });
+    if ($('[data-look]')) gsap.set($$('[data-look]'), { autoAlpha: 0 });
+    $$('.s-note').forEach((n) => gsap.from(n, { x: 30, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: n, start: 'top 88%', toggleActions: 'play none none none' } }));
+    ScrollTrigger.batch('[data-more]', {
+      start: 'top 92%', once: true,
+      onEnter: (batch) => {
+        gsap.fromTo(batch, { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: 0.08, duration: 1, clearProps: 'transform' });
+        gsap.from(batch.map((a) => $('.s-more__go', a)), { scale: 0, rotate: -90, stagger: 0.08, duration: 0.9, delay: 0.2, ease: 'back.out(2)', clearProps: 'transform' });
+      },
+    });
+    if ($('[data-more]')) gsap.set($$('[data-more]'), { autoAlpha: 0 });
 
     /* Frase ponte */
     $$('.bridge [data-pop]').forEach((s) => popSticker(s, '.bridge'));

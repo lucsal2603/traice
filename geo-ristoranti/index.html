@@ -22,86 +22,245 @@
   <link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/page.css?v=20261202e">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
+  <link rel="stylesheet" href="../assets/css/settore.css?v=20261207a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrAIce","item":"https://traice.it/"},{"@type":"ListItem","position":2,"name":"GEO per ristoranti","item":"https://traice.it/geo-ristoranti/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://traice.it/geo-ristoranti/#servizio","name":"GEO per ristoranti","serviceType":"Generative Engine Optimization (GEO)","description":"GEO per ristoranti, bar e locali: come farsi consigliare da ChatGPT, Gemini, Perplexity e Claude quando si chiede dove mangiare a Milano o nella tua città.","provider":{"@type":"ProfessionalService","@id":"https://traice.it/#organizzazione","name":"TrAIce","url":"https://traice.it/"},"areaServed":{"@type":"Country","name":"Italia"},"audience":{"@type":"BusinessAudience","name":"Ristoranti, trattorie, pizzerie, bar e locali"},"url":"https://traice.it/geo-ristoranti/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://traice.it/geo-ristoranti/#domande","mainEntity":[{"@type":"Question","name":"Funziona anche per un bar o una pizzeria piccola?","acceptedAnswer":{"@type":"Answer","text":"Sì. Le domande sono quasi sempre di quartiere («un bar per la colazione vicino a Porta Venezia»): un locale piccolo, con informazioni chiare e recensioni curate, può essere consigliato quanto un ristorante famoso."}},{"@type":"Question","name":"Ho già la scheda Google e TheFork: non basta?","acceptedAnswer":{"@type":"Answer","text":"Sono un ottimo punto di partenza, ma l'AI incrocia più fonti: se sito, scheda e portali dicono cose diverse su orari, menu o prezzi, si fida meno. Noi mettiamo tutto in ordine e controlliamo cosa risponde davvero."}},{"@type":"Question","name":"Scrivete recensioni per il mio locale?","acceptedAnswer":{"@type":"Answer","text":"No, mai: le recensioni finte vanno contro le regole di Google e dei portali e fanno più danni che altro. Lavoriamo su tutto quello che l'AI legge oltre alle recensioni."}},{"@type":"Question","name":"Serve rifare il sito del ristorante?","acceptedAnswer":{"@type":"Answer","text":"No. Installiamo una volta sola il nostro tag (una riga di codice, oppure un plugin se il sito è su WordPress) e da lì aggiorniamo titoli, descrizioni, dati strutturati e FAQ senza toccare la grafica."}},{"@type":"Question","name":"Potete garantire che ChatGPT consigli il mio ristorante?","acceptedAnswer":{"@type":"Answer","text":"No, e diffida di chi lo promette: nessuno controlla le risposte delle AI. Quello che possiamo fare è misurare, dare alle AI informazioni chiare e verificabili e farti citare dalle fonti di cui si fidano."}}]}</script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
-  <header class="top">
-    <a class="logo" href="../" aria-label="TrAIce, pagina principale">Tr<span>AI</span>ce</a>
-    <a class="btn btn--small" href="../#contatti">Analisi gratuita</a>
-  </header>
-  <main class="wrap" id="contenuto">
-    <p class="crumbs"><a href="../">TrAIce</a> / GEO per ristoranti</p>
-    <p class="eyebrow">GEO per ristoranti</p>
-    <h1>Fai consigliare il tuo <em>ristorante</em> dalle AI</h1>
-    <p class="lead">«Dove mangiamo stasera?» Sempre più persone lo chiedono a ChatGPT, Gemini, Perplexity, Grok o Claude, spesso dal telefono, già per strada. L'AI non apre una mappa con cento puntini: fa due o tre nomi. TrAIce, agenzia GEO italiana, lavora perché tra quei nomi ci sia il tuo ristorante, il tuo bar o il tuo locale.</p>
 
-    <div class="ask">
-      <p><small>Una coppia chiede a Gemini</small></p>
-      <p class="q">"Un ristorante a Milano in zona Brera per una cena tranquilla, non troppo caro?"</p>
-      <p><small>La risposta nomina pochi locali, con i motivi. Se il tuo non c'è, quel tavolo lo prenota da un'altra parte.</small></p>
+  <header class="nav" data-nav>
+    <nav class="nav__left" aria-label="Principale">
+      <a class="chip" href="#domande">Le domande</a>
+      <a class="chip" href="#metodo">Cosa facciamo</a>
+      <a class="chip" href="#settori">Altri settori</a>
+    </nav>
+    <a class="nav__logo" href="../" aria-label="TrAIce, pagina principale">Tr<span>AI</span>ce</a>
+    <div class="nav__right">
+      <p class="nav__hours">Lunedì–Venerdì<br>9:00–18:00</p>
+      <a class="btn btn--dark" href="#contatti" data-elastic><span class="btn__label">Parliamone</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="l1" d="M3 8h18"/><path class="l2" d="M3 16h18"/></svg>
+      </button>
     </div>
+  </header>
 
-    <h2>Le domande che i clienti fanno alle AI</h2>
-    <p>Non chiedono «ristorante Milano». Chiedono come chiederebbero a un amico, con il quartiere, l'occasione e le esigenze. Qualche esempio:</p>
-    <ul class="list">
-      <li>"Dove mangiare un buon risotto alla milanese a Milano, non in un posto per turisti?"</li>
-      <li>"Una pizzeria a Milano con impasto senza glutine, in zona Città Studi?"</li>
-      <li>"Un bar per l'aperitivo sui Navigli con i tavoli all'aperto?"</li>
-      <li>"Ristorante per una cena di lavoro vicino alla Stazione Centrale, con una sala tranquilla?"</li>
-      <li>"Una trattoria tipica a Bologna aperta la domenica sera?"</li>
-      <li>"Un posto per il brunch a Torino dove si può portare il cane?"</li>
-    </ul>
-    <p>A ognuna l'AI risponde con pochi nomi. Il nostro lavoro parte da qui: scoprire per quali di queste domande compari, per quali no e chi viene consigliato al tuo posto.</p>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu mobile">
+      <a href="#domande">Le domande</a>
+      <a href="#metodo">Cosa facciamo</a>
+      <a href="#settori">Settori</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
 
-    <h2>Cosa guarda l'AI per consigliare un ristorante</h2>
-    <ul class="list">
-      <li><strong>Recensioni</strong>: quelle su Google, Tripadvisor e TheFork, e quello che raccontano: i piatti, il servizio, l'atmosfera, il conto.</li>
-      <li><strong>Guide e giornali</strong>: guide come la Guida Michelin, il Gambero Rosso e Osterie d'Italia di Slow Food, e gli articoli di giornali locali e blog di cucina che parlano del locale.</li>
-      <li><strong>Informazioni uguali ovunque</strong>: orari, giorni di chiusura, indirizzo, telefono e link per prenotare identici su sito, scheda Google, TheFork e social. Basta un orario sbagliato perché l'AI mandi qualcuno davanti alla serranda abbassata.</li>
-      <li><strong>Il menu leggibile</strong>: un menu scritto come testo sul sito, non solo in una foto, con i piatti, i prezzi, gli allergeni e le opzioni vegetariane o senza glutine.</li>
-      <li><strong>Dati strutturati</strong>: le informazioni scritte nel formato che i motori e le AI leggono senza errori (schema.org Restaurant, con cucina, fascia di prezzo, orari e prenotazione).</li>
-    </ul>
+  <main id="contenuto" tabindex="-1">
 
-    <h2>Cosa facciamo per il tuo locale</h2>
-    <ol class="steps">
-      <li><strong>Misuriamo.</strong> Facciamo alle AI le domande che fanno i tuoi clienti nella tua città e nel tuo quartiere, e vediamo chi consigliano, in che ordine e da quali siti prendono le informazioni.</li>
-      <li><strong>Sistemiamo il sito.</strong> Con il nostro tag aggiorniamo titoli, descrizioni, menu, FAQ e dati strutturati del locale, senza rifare il sito e senza toccare la grafica.</li>
-      <li><strong>Lavoriamo sulle fonti.</strong> Rendiamo coerenti le informazioni su scheda Google, TheFork, Tripadvisor e social, e ti diciamo quali guide e giornali della tua zona contano per le AI.</li>
-      <li><strong>Ti mostriamo i numeri.</strong> Ogni mese un report semplice: quante volte ti citano, chi ti sta davanti, cosa abbiamo cambiato.</li>
-    </ol>
+    <section class="hero s-hero" id="top">
+      <svg class="ribbon ribbon--hero" data-ribbon="hero" aria-hidden="true"><path/></svg>
+      <div class="hero__inner">
+        <p class="s-crumbs" data-hero-fade><a href="../">TrAIce</a> / GEO per ristoranti</p>
+        <h1 class="s-hero__title" data-reveal-lines>Fai consigliare il tuo <em>ristorante</em> dalle AI</h1>
+        <span class="sticker sticker--s1" data-sticker>GEO per ristoranti</span>
+        <span class="sticker sticker--s2" data-sticker>Analisi gratuita</span>
+        <span class="sticker sticker--s3" data-sticker>Solo dati veri</span>
+        <p class="hero__lead" data-hero-fade>«Dove mangiamo stasera?» Sempre più persone lo chiedono a ChatGPT, Gemini, Perplexity, Grok o Claude, spesso dal telefono, già per strada. L'AI non apre una mappa con cento puntini: fa due o tre nomi. TrAIce, agenzia GEO italiana, lavora perché tra quei nomi ci sia il tuo ristorante, il tuo bar o il tuo locale.</p>
+        <div class="hero__actions" data-hero-fade>
+          <a class="btn" href="#contatti" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></a>
+          <a class="btn btn--ghost" href="#metodo" data-elastic><span class="btn__label">Cosa facciamo</span></a>
+        </div>
+      </div>
+      <div class="s-hero__space" aria-hidden="true"></div>
+    </section>
 
-    <h2>Domande frequenti</h2>
-    <details><summary>Funziona anche per un bar o una pizzeria piccola?</summary><p>Sì. Le domande sono quasi sempre di quartiere («un bar per la colazione vicino a Porta Venezia»): un locale piccolo, con informazioni chiare e recensioni curate, può essere consigliato quanto un ristorante famoso.</p></details>
-    <details><summary>Ho già la scheda Google e TheFork: non basta?</summary><p>Sono un ottimo punto di partenza, ma l&#x27;AI incrocia più fonti: se sito, scheda e portali dicono cose diverse su orari, menu o prezzi, si fida meno. Noi mettiamo tutto in ordine e controlliamo cosa risponde davvero.</p></details>
-    <details><summary>Scrivete recensioni per il mio locale?</summary><p>No, mai: le recensioni finte vanno contro le regole di Google e dei portali e fanno più danni che altro. Lavoriamo su tutto quello che l&#x27;AI legge oltre alle recensioni.</p></details>
-    <details><summary>Serve rifare il sito del ristorante?</summary><p>No. Installiamo una volta sola il nostro tag (una riga di codice, oppure un plugin se il sito è su WordPress) e da lì aggiorniamo titoli, descrizioni, dati strutturati e FAQ senza toccare la grafica.</p></details>
-    <details><summary>Potete garantire che ChatGPT consigli il mio ristorante?</summary><p>No, e diffida di chi lo promette: nessuno controlla le risposte delle AI. Quello che possiamo fare è misurare, dare alle AI informazioni chiare e verificabili e farti citare dalle fonti di cui si fidano.</p></details>
+    <section class="band" aria-label="Fatti trovare, fatti scegliere, fatti citare">
+      <svg class="band__svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="band-path" d="M-200,300 C 200,300 420,120 760,110 S 1300,190 1700,40"/>
+        </defs>
+        <use href="#band-path" class="band__stroke"/>
+        <text class="band__text" dy="0.34em"><textPath href="#band-path" startOffset="0%" data-band-text>FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160; FATTI TROVARE &#160;/&#160; FATTI SCEGLIERE &#160;/&#160; FATTI CITARE &#160;/&#160;</textPath></text>
+      </svg>
+    </section>
 
-    <h2>Altri settori</h2>
-    <ul class="list">
-      <li><a href="../geo-hotel/">GEO per hotel</a>: hotel, resort e agriturismi.</li>
-      <li><a href="../geo-studi-professionali/">GEO per studi professionali</a>: avvocati, commercialisti e consulenti.</li>
-      <li><a href="../geo-dentisti/">GEO per dentisti</a>: studi dentistici, cliniche e poliambulatori.</li>
-      <li><a href="../geo-ecommerce/">GEO per e-commerce</a>: negozi online e brand.</li>
-      <li><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a>: vendite e affitti, quartiere per quartiere.</li>
-      <li><a href="../geo-palestre-centri-benessere/">GEO per palestre e centri benessere</a>: palestre, studi di pilates e yoga, spa.</li>
-    </ul>
-    <section class="cta">
-      <h2>Parti dall'analisi gratuita</h2>
-      <p>Ti mostriamo quanto ti nominano oggi le AI, chi consigliano al posto tuo e da quali siti prendono le risposte. Senza impegno.</p>
-      <a class="btn" href="../#contatti">Richiedi l'analisi gratuita</a>
+    <section class="s-chat" aria-label="Una coppia chiede a Gemini">
+      <svg class="ribbon ribbon--chat" data-ribbon="chat" aria-hidden="true"><path/></svg>
+      <div class="s-chat__card" data-chat>
+        <img class="s-chat__logo" src="../assets/img/ai/gemini-color.svg" alt="" width="110" height="110">
+        <p class="s-chat__chi">Una coppia chiede a Gemini</p>
+        <p class="bubble bubble--q">Un ristorante a Milano in zona Brera per una cena tranquilla, non troppo caro?</p>
+        <p class="bubble bubble--a"><img src="../assets/img/ai/gemini-color.svg" alt="Gemini" width="22" height="22">Tra quelli che ti consiglio c'è <b>il tuo ristorante</b>…</p>
+      </div>
+      <p class="s-chat__nota">La risposta nomina pochi locali, con i motivi. Se il tuo non c'è, quel tavolo lo prenota da un'altra parte.</p>
+    </section>
+
+    <section class="s-sec" id="domande" aria-labelledby="domande-titolo">
+      <div class="s-head">
+        <p class="label">Le domande vere</p>
+        <div>
+          <h2 class="display" id="domande-titolo" data-reveal-lines>Le domande che i clienti fanno alle AI</h2>
+          <p class="s-intro">Non chiedono «ristorante Milano». Chiedono come chiederebbero a un amico, con il quartiere, l'occasione e le esigenze. Qualche esempio:</p>
+        </div>
+      </div>
+      <ul class="s-asks">
+        <li data-ask><p class="bubble bubble--q">Dove mangiare un buon risotto alla milanese a Milano, non in un posto per turisti?</p></li>
+        <li data-ask><p class="bubble bubble--q">Una pizzeria a Milano con impasto senza glutine, in zona Città Studi?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un bar per l'aperitivo sui Navigli con i tavoli all'aperto?</p></li>
+        <li data-ask><p class="bubble bubble--q">Ristorante per una cena di lavoro vicino alla Stazione Centrale, con una sala tranquilla?</p></li>
+        <li data-ask><p class="bubble bubble--q">Una trattoria tipica a Bologna aperta la domenica sera?</p></li>
+        <li data-ask><p class="bubble bubble--q">Un posto per il brunch a Torino dove si può portare il cane?</p></li>
+      </ul>
+      <p class="s-end" data-fill>A ognuna l'AI risponde con pochi nomi. Il nostro lavoro parte da qui: scoprire per quali di queste domande compari, per quali no e chi viene consigliato al tuo posto.</p>
+    </section>
+
+    <section class="s-sec" aria-labelledby="guarda-titolo">
+      <div class="s-head">
+        <p class="label">Cosa conta</p>
+        <h2 class="display" id="guarda-titolo" data-reveal-lines>Cosa guarda l'AI per consigliare un ristorante</h2>
+      </div>
+      <ul class="s-look">
+        <li class="look look--blue" data-look><h3>Recensioni</h3><p>Quelle su Google, Tripadvisor e TheFork, e quello che raccontano: i piatti, il servizio, l'atmosfera, il conto.</p></li>
+        <li class="look look--ink" data-look><h3>Guide e giornali</h3><p>Guide come la Guida Michelin, il Gambero Rosso e Osterie d'Italia di Slow Food, e gli articoli di giornali locali e blog di cucina che parlano del locale.</p></li>
+        <li class="look look--pale" data-look><h3>Informazioni uguali ovunque</h3><p>Orari, giorni di chiusura, indirizzo, telefono e link per prenotare identici su sito, scheda Google, TheFork e social. Basta un orario sbagliato perché l'AI mandi qualcuno davanti alla serranda abbassata.</p></li>
+        <li class="look look--sand" data-look><h3>Il menu leggibile</h3><p>Un menu scritto come testo sul sito, non solo in una foto, con i piatti, i prezzi, gli allergeni e le opzioni vegetariane o senza glutine.</p></li>
+        <li class="look look--deep" data-look><h3>Dati strutturati</h3><p>Le informazioni scritte nel formato che i motori e le AI leggono senza errori (schema.org Restaurant, con cucina, fascia di prezzo, orari e prenotazione).</p></li>
+      </ul>
+    </section>
+
+    <section class="services" id="metodo" aria-labelledby="metodo-titolo">
+      <div class="services__head">
+        <p class="label">Cosa facciamo</p>
+        <h2 class="display" id="metodo-titolo" data-reveal-lines>Cosa facciamo per il tuo locale</h2>
+      </div>
+      <div class="snake" data-snake>
+        <svg class="ribbon ribbon--snake" data-ribbon="snake" aria-hidden="true"><path class="ribbon__main"/></svg>
+
+        <article class="svc" style="--x:40%" data-svc>
+          <h3 class="svc__title"><span>Misuriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><path d="M24 24 36 12"/></svg></span></h3>
+          <p class="pill">Facciamo alle AI le domande che fanno i tuoi clienti nella tua città e nel tuo quartiere, e vediamo chi consigliano, in che ordine e da quali siti prendono le informazioni.</p>
+        </article>
+
+        <article class="svc" style="--x:6%" data-svc data-far>
+          <h3 class="svc__title"><span>Sistemiamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 7h16l8 8v26H13z"/><path d="M29 7v8h8M19 24h12M19 31h12"/></svg></span>
+            <span>il sito</span></h3>
+          <p class="pill">Con il nostro tag aggiorniamo titoli, descrizioni, menu, FAQ e dati strutturati del locale, senza rifare il sito e senza toccare la grafica.</p>
+        </article>
+
+        <article class="svc" style="--x:34%" data-svc>
+          <h3 class="svc__title"><span>Lavoriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 20v8h6l14 9V11l-14 9z"/><path d="M35 18c2 2 2 10 0 12M39 14c4 4 4 16 0 20"/></svg></span>
+            <span>sulle fonti</span></h3>
+          <p class="pill">Rendiamo coerenti le informazioni su scheda Google, TheFork, Tripadvisor e social, e ti diciamo quali guide e giornali della tua zona contano per le AI.</p>
+        </article>
+
+        <article class="svc" style="--x:12%" data-svc>
+          <h3 class="svc__title"><span>Ti mostriamo</span>
+            <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40h32"/><path d="M12 34V24M20 34V16M28 34V20M36 34V9"/></svg></span>
+            <span>i numeri</span></h3>
+          <p class="pill">Ogni mese un report semplice: quante volte ti citano, chi ti sta davanti, cosa abbiamo cambiato.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-titolo">
+      <div class="faq__head">
+        <p class="label">Domande frequenti</p>
+        <h2 class="display" id="faq-titolo" data-reveal-lines>Cose che potresti chiederci</h2>
+      </div>
+      <div class="faq__chat" data-faq>
+        <div class="q is-open">
+          <button class="q__btn" type="button" aria-expanded="true" aria-controls="a1" id="q1">Funziona anche per un bar o una pizzeria piccola?</button>
+          <div class="q__ans" id="a1" role="region" aria-labelledby="q1"><div class="answer"><p>Sì. Le domande sono quasi sempre di quartiere («un bar per la colazione vicino a Porta Venezia»): un locale piccolo, con informazioni chiare e recensioni curate, può essere consigliato quanto un ristorante famoso.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a2" id="q2">Ho già la scheda Google e TheFork: non basta?</button>
+          <div class="q__ans" id="a2" role="region" aria-labelledby="q2" hidden><div class="answer"><p>Sono un ottimo punto di partenza, ma l'AI incrocia più fonti: se sito, scheda e portali dicono cose diverse su orari, menu o prezzi, si fida meno. Noi mettiamo tutto in ordine e controlliamo cosa risponde davvero.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a3" id="q3">Scrivete recensioni per il mio locale?</button>
+          <div class="q__ans" id="a3" role="region" aria-labelledby="q3" hidden><div class="answer"><p>No, mai: le recensioni finte vanno contro le regole di Google e dei portali e fanno più danni che altro. Lavoriamo su tutto quello che l'AI legge oltre alle recensioni.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a4" id="q4">Serve rifare il sito del ristorante?</button>
+          <div class="q__ans" id="a4" role="region" aria-labelledby="q4" hidden><div class="answer"><p>No. Installiamo una volta sola il nostro tag (una riga di codice, oppure un plugin se il sito è su WordPress) e da lì aggiorniamo titoli, descrizioni, dati strutturati e FAQ senza toccare la grafica.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+        <div class="q">
+          <button class="q__btn" type="button" aria-expanded="false" aria-controls="a5" id="q5">Potete garantire che ChatGPT consigli il mio ristorante?</button>
+          <div class="q__ans" id="a5" role="region" aria-labelledby="q5" hidden><div class="answer"><p>No, e diffida di chi lo promette: nessuno controlla le risposte delle AI. Quello che possiamo fare è misurare, dare alle AI informazioni chiare e verificabili e farti citare dalle fonti di cui si fidano.</p><span class="answer__av" aria-hidden="true">AI</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-sec" id="settori" aria-labelledby="settori-titolo">
+      <div class="s-head">
+        <p class="label">Per chi lavoriamo</p>
+        <h2 class="display" id="settori-titolo" data-reveal-lines>Altri settori</h2>
+      </div>
+      <nav class="s-more" aria-label="Altri settori">
+        <a class="s-more__item" href="../geo-hotel/" data-more><span class="s-more__name">hotel</span><span class="s-more__what">Hotel, resort e agriturismi.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-studi-professionali/" data-more><span class="s-more__name">studi professionali</span><span class="s-more__what">Avvocati, commercialisti e consulenti.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-dentisti/" data-more><span class="s-more__name">dentisti</span><span class="s-more__what">Studi dentistici, cliniche e poliambulatori.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-ecommerce/" data-more><span class="s-more__name">e-commerce</span><span class="s-more__what">Negozi online e brand.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-agenzie-immobiliari/" data-more><span class="s-more__name">agenzie immobiliari</span><span class="s-more__what">Vendite e affitti, quartiere per quartiere.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+        <a class="s-more__item" href="../geo-palestre-centri-benessere/" data-more><span class="s-more__name">palestre e centri benessere</span><span class="s-more__what">Palestre, studi di pilates e yoga, spa.</span><span class="s-more__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      </nav>
+    </section>
+
+    <section class="bridge" aria-label="Parliamone">
+      <p class="bridge__text display display--blue" data-reveal-lines>Partiamo da cosa dicono oggi di te.</p>
+      <span class="sticker sticker--g" data-pop>Senza impegno</span>
+      <span class="sticker sticker--h" data-pop>Risposta in 48 ore</span>
+      <span class="sticker sticker--i" data-pop>Solo dati veri</span>
     </section>
   </main>
-  <footer class="foot">
-    <span>&copy; 2026 TrAIce, agenzia GEO italiana, <a href="mailto:info@traice.it">info@traice.it</a></span>
-    <nav aria-label="Pagine">
-      <a href="../">Home</a><a href="../geo-hotel/">GEO per hotel</a><a href="../geo-studi-professionali/">GEO per studi professionali</a><a href="../geo-dentisti/">GEO per dentisti</a><a href="../geo-ristoranti/">GEO per ristoranti</a><a href="../geo-ecommerce/">GEO per e-commerce</a><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a><a href="../geo-palestre-centri-benessere/">GEO per palestre</a><a href="../privacy/">Privacy</a>
-    </nav>
+
+  <footer class="footer" id="contatti">
+    <svg class="footer__loops" data-ribbon="footer" aria-hidden="true"><path/></svg>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <h2 class="footer__title">Ok, basta leggere.<br>Parliamone.</h2>
+        <p class="footer__lead">Richiedi l'analisi gratuita: entro 48 ore ti mandiamo un report su come ti vedono oggi ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI, e chi consigliano al posto tuo.</p>
+        <div class="footer__contact">
+          <p class="footer__small">Scrivici</p>
+          <a href="mailto:info@traice.it">info@traice.it</a>
+        </div>
+      </div>
+
+      <form class="form" data-form data-endpoint="https://formsubmit.co/ajax/info@traice.it" novalidate>
+        <input type="hidden" name="_subject" value="Nuova richiesta di analisi gratuita dal sito TrAIce (ristoranti)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="pagina" value="GEO per ristoranti">
+        <div class="hp" aria-hidden="true"><label for="f-hp">Non compilare</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="nome" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email aziendale</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-site">Sito web dell'azienda</label><input id="f-site" name="sito" type="text" inputmode="url" placeholder="www.tuaazienda.it" required></div>
+        <button class="btn btn--cream btn--wide" type="submit" data-elastic><span class="btn__label">Richiedi l'analisi gratuita</span></button>
+        <p class="form__msg" data-form-msg role="status" aria-live="polite"></p>
+        <p class="form__note">Usiamo questi dati solo per rispondere alla tua richiesta. <a href="../privacy/">Informativa privacy</a>.</p>
+      </form>
+    </div>
+
+    <div class="footer__mid">
+      <p class="footer__small">&copy; 2026 TrAIce, agenzia GEO italiana</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../">Home</a><a href="../#servizi">Servizi</a><a href="../geo-hotel/">GEO per hotel</a><a href="../geo-studi-professionali/">GEO per studi</a><a href="../geo-dentisti/">GEO per dentisti</a><a href="../geo-ristoranti/" aria-current="page">GEO per ristoranti</a><a href="../geo-ecommerce/">GEO per e-commerce</a><a href="../geo-agenzie-immobiliari/">GEO per agenzie immobiliari</a><a href="../geo-palestre-centri-benessere/">GEO per palestre</a><a href="../privacy/">Privacy</a><a href="https://www.linkedin.com/in/traice-ai-85485b453" rel="me noopener" target="_blank">LinkedIn</a>
+      </nav>
+      <p class="footer__small">Fatto a mano in Italia.<br>Pensato per le macchine.</p>
+    </div>
+
+    <p class="footer__mark" aria-hidden="true" data-footer-mark><span>Tr</span><span class="is-ai">AI</span><span>ce</span></p>
   </footer>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/SplitText.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../assets/js/main.js?v=20261207a"></script>
   <script src="/assets/js/visite.js" defer></script>
 </body>
 </html>
