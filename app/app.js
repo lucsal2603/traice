@@ -1,7 +1,8 @@
 /* TrAIce Gestionale: interfaccia.
-   Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi. */
-import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261202x';
+   Pagine: #/ panoramica clienti, #/cliente/<slug> scheda cliente, #/contatti le aziende a cui scriviamo, #/analisi, #/sito le visite a traice.it. */
+import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261207a';
 import { renderGeo } from './geo.js';
+import { renderSito } from './sito.js?v=20261207a';
 import { startRibbon } from './linea.js?v=20261204a';
 import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202x';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';
@@ -813,7 +814,7 @@ async function loadData() {
 
 function route() {
   window.scrollTo(0, 0);
-  const page = location.hash.startsWith('#/analisi') ? '#/analisi' : location.hash.startsWith('#/contatti') ? '#/contatti' : '#/';
+  const page = location.hash.startsWith('#/sito') ? '#/sito' : location.hash.startsWith('#/analisi') ? '#/analisi' : location.hash.startsWith('#/contatti') ? '#/contatti' : '#/';
   document.querySelectorAll('.topnav a').forEach((a) => {
     const on = a.getAttribute('href') === page;
     a.classList.toggle('is-on', on);
@@ -821,6 +822,7 @@ function route() {
   });
   const open = $('#lead-dialog');
   if (open && open.open) open.close();
+  if (page === '#/sito') { renderSito(main(), store); return; }
   if (page === '#/analisi') { renderProspects(); return; }
   if (page !== '#/contatti') leadsView.openZone = null;
   if (page === '#/contatti') { renderLeads(); return; }

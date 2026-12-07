@@ -419,7 +419,7 @@ h2{font-size:84px;white-space:nowrap;line-height:.86;font-weight:850;font-stretc
 @media screen{body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0;background:#EADFCC}}
 </style></head><body>
 ${conLinea(html).join('\n')}
-</body></html>`;
+${analisi ? `<script src="${ASSETS}/js/visite.js" defer></script>\n` : ''}</body></html>`;
 }
 
 const posizione = (q) => (q.citati.length ? `${Math.min(...q.citati.map((c) => c.posizione))}° su ${Math.max(...q.citati.map((c) => c.su))} nomi` : 'Non nominato');

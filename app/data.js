@@ -156,8 +156,29 @@ function buildDemo() {
   return { clients, competitors, prompts, results, interventions, visits, leads, leadEvents };
 }
 
+/* visite di esempio al nostro sito, per la pagina «Il nostro sito» in modalità demo */
+function demoSiteVisits() {
+  const R = rng(7); const out = [];
+  const fonti = [['diretto', 0.3], ['google', 0.25], ['linkedin', 0.18], ['email', 0.15], ['chatgpt', 0.07], ['altro sito', 0.05]];
+  const pagine = ['/', '/', '/', '/geo-hotel/', '/geo-studi-professionali/', '/privacy/'];
+  for (let off = 29; off >= 0; off--) {
+    const n = Math.round(R() * 6 + (30 - off) / 4);
+    for (let k = 0; k < n; k++) {
+      let x = R(); let src = 'diretto';
+      for (const [id, w] of fonti) { if (x < w) { src = id; break; } x -= w; }
+      const at = new Date(Date.now() - off * 86400000 - R() * 36e6).toISOString();
+      const mobile = R() < 0.55;
+      const viste = 1 + Math.floor(R() * 3);
+      for (let v = 0; v < viste; v++) out.push({ visited_at: at, path: v ? pagine[Math.floor(R() * pagine.length)] : '/', source: src, ref_host: src === 'google' ? 'google.com' : src === 'linkedin' ? 'linkedin.com' : null, new_visit: v === 0, mobile });
+    }
+    if (off % 6 === 2) out.push({ visited_at: new Date(Date.now() - off * 86400000).toISOString(), path: '/analisi/hotel-di-esempio-a9dd5f.html', source: 'email', ref_host: null, new_visit: true, mobile: false });
+  }
+  return out;
+}
+
 function demoStore() {
   const d = buildDemo();
+  d.siteVisits = demoSiteVisits();
   const id = () => `demo-new-${Math.random().toString(36).slice(2, 9)}`;
   return {
     mode: 'demo',
@@ -184,6 +205,7 @@ function demoStore() {
     async addCompetitor(client_id, name, aliases) { const row = { id: id(), client_id, name, aliases }; d.competitors.push(row); return row; },
     async addIntervention(row) { const r = { id: id(), ...row }; d.interventions.push(r); return r; },
     async leads() { return d.leads.map((l) => ({ ...l })); },
+    async siteVisits(sinceIso) { return d.siteVisits.filter((v) => v.visited_at >= sinceIso); },
     async leadEvents(leadId) { return d.leadEvents.filter((e) => e.lead_id === leadId).sort((a, b) => b.at.localeCompare(a.at)); },
     async addLead(row) {
       if (row.domain && d.leads.some((l) => l.domain === row.domain)) throw new Error(`c'è già un'azienda con il sito ${row.domain}`);
@@ -242,6 +264,14 @@ async function supabaseStore() {
     async setClientStatus(cid, status) { must(await sb.from('clients').update({ status }).eq('id', cid)); },
     async addCompetitor(client_id, name, aliases) { return must(await sb.from('competitors').insert({ client_id, name, aliases }).select().single()); },
     async addIntervention(row) { return must(await sb.from('interventions').insert(row).select().single()); },
+    async siteVisits(sinceIso) {
+      const out = [];
+      for (let from = 0; ; from += 1000) {
+        const page = must(await sb.from('site_visits').select('visited_at,path,source,ref_host,new_visit,mobile').gte('visited_at', sinceIso).order('visited_at').range(from, from + 999));
+        out.push(...page);
+        if (page.length < 1000) return out;
+      }
+    },
     async leads() { return must(await sb.from('leads').select('*').order('created_at', { ascending: false }).limit(5000)); },
     async leadEvents(leadId) { return must(await sb.from('lead_events').select('*').eq('lead_id', leadId).order('at', { ascending: false })); },
     async addLead(row) {

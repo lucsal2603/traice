@@ -108,6 +108,15 @@ node monitor/contatti.mjs zone                               # i numeri per Muni
 
 Il database va aggiornato una volta con `supabase/migrations/003_contatti.sql` (SQL Editor > New query > incolla > Run). I dati delle aziende stanno solo nel database, mai nel repository (è pubblico).
 
+## Il nostro sito: le visite a traice.it (dal 7/12/2026)
+
+Pagina «Il nostro sito» del gestionale (`app/sito.js`). Lo script `assets/js/visite.js`, su tutte le pagine del sito e delle analisi gratuite, conta ogni pagina vista: niente cookie, niente indirizzo IP, solo la pagina, da dove arriva la visita (Google, LinkedIn, email, ChatGPT, diretto...), se è l'inizio della visita e se è un telefono. Scrive nella tabella `site_visits` solo attraverso la funzione `conta_visita` (migrazione `005_visite_sito.sql`, da eseguire una volta nell'editor SQL di Supabase); la legge solo il team.
+- **Visite** (persone che entrano) e **pagine viste**, giorno per giorno negli ultimi 30 giorni, con la variazione sulla settimana prima.
+- **Da dove arrivano** e **pagine più viste**.
+- **Analisi gratuite aperte**: quando un potenziale cliente apre la sua analisi, quante volte e quando l'ultima. È il momento giusto per richiamarlo.
+- **Noi non contiamo**: basta aprire una volta `traice.it/?io` da ogni browser che usiamo (anche dal telefono). `traice.it/?io=no` riattiva il conteggio.
+- Ogni pagina nuova del sito deve avere `<script src="/assets/js/visite.js" defer></script>` prima di `</body>`.
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).

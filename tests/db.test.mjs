@@ -61,3 +61,32 @@ test('schema del gestionale: tabelle, vista e regole di accesso', async () => {
   await db.exec('reset role;');
   await db.close();
 });
+
+test('visite al sito: gli anonimi scrivono solo con conta_visita, legge solo il team', async () => {
+  const db = new PGlite();
+  await db.exec(`
+    create role authenticated; create role anon; create role service_role;
+    create schema auth;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated, anon;
+  `);
+  await db.exec(sql + readFileSync(new URL('../supabase/migrations/005_visite_sito.sql', import.meta.url), 'utf8'));
+  await db.exec(`insert into team_members (email, name) values ('socio@traice.it', 'Socio');`);
+  await db.exec('set role anon;');
+  await db.query(`select conta_visita('/geo-hotel/', 'google', 'google.com', true, true)`);
+  await db.query(`select conta_visita('/Analisi/X.html', 'email', null, true, false)`);
+  await db.query(`select conta_visita('senza-barra', 'google')`); // scartata
+  await db.query(`select conta_visita('/', '<script>')`); // scartata
+  await db.query(`select conta_visita('/', 'linkedin', 'Strano Host!', false, false)`); // host scartato, visita tenuta
+  await assert.rejects(db.query('select * from site_visits'));
+  await assert.rejects(db.query(`insert into site_visits (path, source) values ('/', 'x')`));
+  await db.exec(`reset role; set role authenticated; set test.jwt = '{"email":"socio@traice.it"}';`);
+  const r = await db.query('select path, source, ref_host, new_visit, mobile from site_visits order by id');
+  assert.deepEqual(r.rows, [
+    { path: '/geo-hotel/', source: 'google', ref_host: 'google.com', new_visit: true, mobile: true },
+    { path: '/analisi/x.html', source: 'email', ref_host: null, new_visit: true, mobile: false },
+    { path: '/', source: 'linkedin', ref_host: null, new_visit: false, mobile: false },
+  ]);
+  await db.exec(`set test.jwt = '{"email":"estraneo@gmail.com"}';`);
+  assert.equal((await db.query('select count(*)::int as n from site_visits')).rows[0].n, 0);
+});

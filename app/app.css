@@ -579,3 +579,8 @@ img.ai-logo[src$="openai.svg"], img.ai-logo[src$="grok.svg"] { filter: none; }
   .panel { border-radius: 20px; }
   .wrap > .ribbon-gap { margin-bottom: 110px !important; }
 }
+
+/* Il nostro sito (7/12/2026): colonne delle visite per giorno */
+.chart--col { height: 280px; }
+.chart .col--pag { fill: var(--blue-pale, #C9D7FF); }
+.chart .col--vis { fill: var(--blue, #0046FD); }
