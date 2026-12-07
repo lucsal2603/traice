@@ -14,7 +14,7 @@
 Prima di tutto misuriamo il punto di partenza: quanto l'azienda viene nominata dalle AI e chi viene consigliato al suo posto. L'analisi è gratuita: https://traice.it/#contatti
 
 ## Per chi
-Piccole e medie imprese italiane: hotel e hospitality, studi professionali, sanità privata, e-commerce, industria e B2B, food & wine, real estate.
+Piccole e medie imprese italiane: hotel e hospitality, studi professionali, sanità privata e dentisti, ristoranti e locali, e-commerce, industria e B2B, food & wine, agenzie immobiliari, palestre e centri benessere.
 
 ## Come lavoriamo
 - Non serve rifare il sito: interveniamo su contenuti, informazioni e dati strutturati senza toccare la grafica.
@@ -23,6 +23,11 @@ Piccole e medie imprese italiane: hotel e hospitality, studi professionali, sani
 ## Pagine utili
 - [GEO per hotel](https://traice.it/geo-hotel/): come facciamo consigliare un hotel da ChatGPT, Gemini, Perplexity, Grok, Claude e le altre AI
 - [GEO per studi professionali](https://traice.it/geo-studi-professionali/): avvocati, commercialisti e consulenti
+- [GEO per dentisti](https://traice.it/geo-dentisti/): studi dentistici, cliniche odontoiatriche e poliambulatori privati
+- [GEO per ristoranti](https://traice.it/geo-ristoranti/): ristoranti, trattorie, pizzerie, bar e locali
+- [GEO per e-commerce](https://traice.it/geo-ecommerce/): negozi online e brand che vendono online
+- [GEO per agenzie immobiliari](https://traice.it/geo-agenzie-immobiliari/): agenzie per vendite e affitti
+- [GEO per palestre e centri benessere](https://traice.it/geo-palestre-centri-benessere/): palestre, studi di pilates e yoga, spa e centri benessere
 - [Privacy](https://traice.it/privacy/)
 
 ## Contatti

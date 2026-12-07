@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://traice.it/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://traice.it/geo-hotel/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://traice.it/geo-studi-professionali/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://traice.it/geo-hotel/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-studi-professionali/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-dentisti/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-ristoranti/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-ecommerce/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-agenzie-immobiliari/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://traice.it/geo-palestre-centri-benessere/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://traice.it/privacy/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
