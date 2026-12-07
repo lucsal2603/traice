@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TrAIce spot</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --crema:#F4F1E6; --chiaro:#F7F4EA; --blu:#2345FF; --blusc:#00238A; --azzurro:#C9D7FF; --nero:#151515; --grigio:#5E5B54; --sabbia:#EADFCC; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); font-family: "Archivo", sans-serif; -webkit-font-smoothing: antialiased; }
+.atto { position: absolute; inset: 0; opacity: 0; }
+.mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 6000px; }
+svg.linea { position: absolute; left: 0; top: 0; width: 1080px; height: 6000px; overflow: visible; pointer-events: none; }
+svg.linea path { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+/* una parola che cambia forma: spessore (--w) e larghezza (--s) del carattere variabile */
+.k { position: absolute; white-space: nowrap; line-height: 1; letter-spacing: -0.01em;
+  font-variation-settings: "wght" var(--w, 800), "wdth" var(--s, 85); transform-origin: 0 75%; will-change: transform; }
+.k b { font-weight: inherit; color: var(--blu); }
+.card { position: absolute; border-radius: 30px; background: #fff; }
+.bar { position: absolute; height: 22px; border-radius: 11px; background: var(--sabbia); }
+.mini { position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 20px 40px -24px rgba(10,11,11,.35); }
+.mini img { width: 66px; height: 66px; }
+.pill { position: absolute; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; white-space: nowrap; }
+#fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 40; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- ATTO A: crema, la domanda -->
+  <section class="atto" id="A"><div class="mondo" id="mA">
+    <svg class="linea" viewBox="0 0 1080 6000"><path id="lA" style="stroke:var(--blu)"/></svg>
+    <div class="k" id="a1" style="left:70px;top:500px;font-size:112px;color:var(--nero)">Quando</div>
+    <div class="k" id="a2" style="left:70px;top:630px;font-size:112px;color:var(--nero)">i tuoi clienti</div>
+    <div class="k" id="a3" style="left:70px;top:760px;font-size:112px;color:var(--nero)">chiedono</div>
+    <div class="k" id="a4" style="left:64px;top:870px;font-size:300px;color:var(--nero)">all’<b>AI</b></div>
+    <div class="k" id="a5" style="left:70px;top:1600px;font-size:120px;color:var(--nero)">ricevono</div>
+    <div class="k" id="a6" style="left:66px;top:1730px;font-size:230px;color:var(--blu)">pochi</div>
+    <div class="k" id="a7" style="left:66px;top:1940px;font-size:150px;color:var(--nero)">nomi.</div>
+    <div id="carte"></div>
+    <div class="k" id="a8" style="left:70px;top:3070px;font-size:170px;color:var(--nero)">Il tuo</div>
+    <div class="k" id="a9" style="left:60px;top:3240px;font-size:400px;color:var(--blu)">c’è?</div>
+  </div></section>
+
+  <!-- ATTO B: blu, chi siamo -->
+  <section class="atto" id="B" style="color:var(--chiaro)">
+    <svg class="linea" viewBox="0 0 1080 1920"><path id="lB" style="stroke:var(--chiaro)"/></svg>
+    <img id="logoB" src="logo-blu.png" style="position:absolute;left:140px;top:600px;width:800px;transform-origin:0 0">
+    <div class="k" id="b1" style="left:70px;top:820px;font-size:100px">un’agenzia</div>
+    <div class="k" id="b2" style="left:60px;top:930px;font-size:420px">GEO</div>
+    <div class="k" id="b3" style="left:70px;top:560px;font-size:96px">Lavoriamo perché</div>
+    <div class="k" id="b4" style="left:70px;top:680px;font-size:96px">le AI consiglino</div>
+    <div class="k" id="b5" style="left:66px;top:820px;font-size:190px;color:var(--nero)">la tua</div>
+    <div class="k" id="b6" style="left:66px;top:1010px;font-size:190px;color:var(--nero)">azienda.</div>
+  </section>
+
+  <!-- ATTO C: crema, come lavoriamo -->
+  <section class="atto" id="C"><div class="mondo" id="mC">
+    <svg class="linea" viewBox="0 0 1080 6000"><path id="lC" style="stroke:var(--blu)"/></svg>
+    <div class="k" id="c1" style="left:64px;top:450px;font-size:190px;color:var(--nero)">Misuriamo</div>
+    <div class="k" id="c2" style="left:70px;top:660px;font-size:76px;color:var(--grigio)">cosa rispondono le AI.</div>
+    <div id="loghi"></div>
+    <div class="k" id="c3" style="left:64px;top:2040px;font-size:170px;color:var(--nero)">Sistemiamo</div>
+    <div class="k" id="c4" style="left:70px;top:2300px;font-size:120px;color:var(--nero)">contenuti</div>
+    <div class="k" id="c5" style="left:470px;top:2460px;font-size:230px;color:var(--blu)">dati</div>
+    <div class="k" id="c6" style="left:140px;top:2720px;font-size:170px;color:var(--nero)">e fonti.</div>
+    <div class="k" id="c7" style="left:70px;top:3500px;font-size:120px;color:var(--nero)">Ogni mese</div>
+    <div class="k" id="c8" style="left:70px;top:3630px;font-size:120px;color:var(--nero)">i numeri</div>
+    <div class="k" id="c9" style="left:60px;top:3740px;font-size:300px;color:var(--blu)">veri.</div>
+    <div id="report" style="position:absolute;left:150px;top:4060px;width:800px;height:450px;border-radius:22px;background:var(--chiaro);box-shadow:0 0 0 3px var(--sabbia),0 40px 80px -40px rgba(10,11,11,.35);overflow:hidden">
+      <img src="logo-crema.png" style="position:absolute;left:36px;top:34px;width:120px">
+      <div class="k" style="position:absolute;left:36px;top:100px;font-size:110px;color:var(--nero);--w:850;--s:62">IL TUO<br>HOTEL</div>
+      <div style="position:absolute;left:38px;top:330px;font-size:30px;font-weight:650">Come ti vedono le AI</div>
+      <div class="pill" style="right:30px;top:34px;height:44px;padding:0 20px;background:var(--blu);color:var(--chiaro);font-size:22px;font-weight:700;transform:rotate(6deg)">Report mensile</div>
+      <div style="position:absolute;left:-10px;right:-10px;bottom:0;height:58px;background:var(--blu);color:var(--chiaro);display:flex;align-items:center;justify-content:center;font-size:30px;font-variation-settings:'wght' 850,'wdth' 70;white-space:nowrap">FATTI TROVARE &nbsp;/&nbsp; FATTI SCEGLIERE &nbsp;/&nbsp; FATTI CITARE</div>
+    </div>
+  </div></section>
+
+  <!-- ATTO D: nero, il motto -->
+  <section class="atto" id="D" style="color:var(--chiaro)">
+    <style>#D .k b { color: var(--nero); }</style>
+    <svg class="linea" viewBox="0 0 1080 1920"><path id="lD" style="stroke:var(--chiaro)"/></svg>
+    <div class="k" id="d1" style="left:70px;top:820px;font-size:150px">Fatti <b>trovare.</b></div>
+    <div class="k" id="d2" style="left:70px;top:820px;font-size:150px">Fatti <b>scegliere.</b></div>
+    <div class="k" id="d3" style="left:70px;top:820px;font-size:150px">Fatti <b>citare.</b></div>
+  </section>
+
+  <!-- ATTO E: blu, l'invito -->
+  <section class="atto" id="E" style="color:var(--nero)">
+    <svg class="linea" viewBox="0 0 1080 1920"><path id="lE" style="stroke:var(--blu)"/></svg>
+    <img id="logoE" src="logo-crema.png" style="position:absolute;left:170px;top:520px;width:740px;transform-origin:50% 50%">
+    <div class="pill" id="e1" style="left:170px;top:820px;width:740px;height:140px;background:var(--blu);color:var(--chiaro);font-size:62px;font-variation-settings:'wght' 800,'wdth' 90">Analisi gratuita</div>
+    <div class="k" id="e2" style="left:0;width:1080px;text-align:center;top:1010px;font-size:120px;--w:800;--s:95">traice.it</div>
+  </section>
+
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../src/penna.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const tl = gsap.timeline({ paused: true });
+const CUES = []; window.CUES = CUES;
+const cue = (t, tipo, v = 1) => CUES.push({ t: +t.toFixed(3), tipo, v });
+const E = 'expo.out', IO = 'power3.inOut';
+const COL = { crema: '#F4F1E6', blu: '#2345FF', blusc: '#00238A', nero: '#151515', chiaro: '#F7F4EA', azzurro: '#C9D7FF' };
+const END = 36.8; window.DURATA = END;
+const tutteLeLinee = [];
+
+// ---------------- strumenti ----------------
+const atto = (id, a, b) => { tl.set('#' + id, { opacity: 1 }, a); if (b < END) tl.set('#' + id, { opacity: 0 }, b); };
+const bg = (t, c) => tl.set('#stage', { backgroundColor: c }, t);
+// una parola entra cambiando forma: da sottile e larga a piena e stretta (o il contrario)
+function entra(sel, t, o = {}) {
+  const da = { opacity: 0, y: o.dy ?? 50, scale: o.sc0 ?? 1, '--w': o.w0 ?? 150, '--s': o.s0 ?? 125 };
+  const a = { opacity: 1, y: 0, scale: o.sc1 ?? 1, '--w': o.w1 ?? 820, '--s': o.s1 ?? 82, duration: o.d ?? 0.9, ease: E };
+  tl.fromTo(sel, da, a, t);
+  cue(t, 'tap', o.v ?? 0.6);
+}
+function cambia(sel, t, props, d = 0.8, ease = IO) { tl.to(sel, { ...props, duration: d, ease }, t); }
+function esce(sel, t, o = {}) { tl.to(sel, { opacity: 0, y: o.dy ?? -60, '--w': o.w ?? 200, '--s': o.s ?? 125, duration: o.d ?? 0.45, ease: 'power2.in' }, t); }
+
+// linea a pezzi: si disegna un pezzo alla volta, mentre la telecamera la segue
+function linea(sel, costruisci, pezzi) {
+  const pen = costruisci();
+  const el = $(sel); el.setAttribute('d', pen.d); tutteLeLinee.push(pen.d);
+  const L = el.getTotalLength();
+  el.style.strokeDasharray = `${L} ${L + 10}`; el.style.strokeDashoffset = L;
+  // pezzi: [inizio, durata, frazione fino a cui disegnare]
+  let prima = 0;
+  pezzi.forEach(([t, d, f], k) => {
+    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: d, ease: 'power2.inOut', immediateRender: k === 0 }, t);
+    cue(t, 'swoosh', 0.3); prima = f;
+  });
+  return el;
+}
+
+// ---------------- la striscia che gira e poi riempie lo schermo ----------------
+// Ogni passaggio: la linea entra, fa un grande ricciolo girando su se stessa come un nastro
+// (davanti un colore, dietro uno più scuro), poi si allarga fino a coprire tutto con il colore nuovo.
+const fx = $('#fx'), g = fx.getContext('2d');
+const nastri = [];
+const NS = 'http://www.w3.org/2000/svg';
+const nSvg = document.createElementNS(NS, 'svg'); nSvg.style.position = 'absolute'; nSvg.style.width = '0'; document.body.appendChild(nSvg);
+function giro(t0, pen, fronte, retro, nuovoBg) {
+  tutteLeLinee.push(pen.d);
+  const el = document.createElementNS(NS, 'path'); el.setAttribute('d', pen.d); nSvg.appendChild(el);
+  const L = el.getTotalLength(), P = [];
+  for (let s = 0; s <= L; s += 3) { const p = el.getPointAtLength(s); P.push([p.x, p.y]); }
+  const N = P.map((p, i) => { const a = P[Math.max(0, i - 2)], b = P[Math.min(P.length - 1, i + 2)]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; });
+  nastri.push({ t0, P, N, fronte, retro, path: new Path2D(pen.d) });
+  bg(t0 + 1.12, nuovoBg);
+  cue(t0, 'whoosh', 0.8); cue(t0 + 0.62, 'swoosh', 0.9);
+}
+const easeIO = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeIn = (x) => x * x * x;
+function disegnaNastri(t) {
+  g.clearRect(0, 0, 1080, 1920);
+  for (const n of nastri) {
+    const dt = t - n.t0;
+    if (dt < 0 || dt > 1.15) continue;
+    if (dt < 0.62) {
+      // 1. il nastro si disegna e gira su se stesso
+      const p = easeIO(dt / 0.62), testa = Math.floor(p * (n.P.length - 1));
+      for (let i = 0; i < testa; i++) {
+        const s = i * 3, fase = s / 210 - dt * 5;
+        const k = Math.min(1, i / 30, (testa - i) / 12 + 0.25);
+        const h0 = 34 * Math.cos(fase) * k, h1 = 34 * Math.cos(fase + 3 / 210) * k;
+        const [x0, y0] = n.P[i], [x1, y1] = n.P[i + 1], [a0, b0] = n.N[i], [a1, b1] = n.N[i + 1];
+        g.beginPath(); g.moveTo(x0 + a0 * h0, y0 + b0 * h0); g.lineTo(x1 + a1 * h1, y1 + b1 * h1); g.lineTo(x1 - a1 * h1, y1 - b1 * h1); g.lineTo(x0 - a0 * h0, y0 - b0 * h0); g.closePath();
+        g.fillStyle = g.strokeStyle = Math.sin(fase) >= 0 ? n.fronte : n.retro; g.lineWidth = 1.2; g.fill(); g.stroke();
+      }
+    } else {
+      // 2. il nastro si distende e si allarga fino a riempire lo schermo
+      const q = easeIn((dt - 0.62) / 0.5);
+      g.save(); g.strokeStyle = n.fronte; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 60 + q * 2900; g.stroke(n.path); g.restore();
+    }
+  }
+}
+
+// ================= ATTO A (0 - 9.3): la domanda =================
+atto('A', 0, 9.35); bg(0, COL.crema);
+entra('#a1', 0.15, { w0: 120, s0: 125 });
+entra('#a2', 0.45);
+entra('#a3', 0.75);
+// «all'AI»: arriva piccola e larga, diventa enorme, stretta e nerissima
+tl.fromTo('#a4', { opacity: 0, scale: 0.35, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.2, ease: E }, 1.15);
+cue(1.15, 'pop', 0.9);
+cambia('#a4', 2.35, { '--s': 62, scale: 1.04 }, 0.7, 'sine.inOut');
+// le prime righe si fanno sottili mentre la telecamera scende
+cambia(['#a1', '#a2', '#a3'], 3.0, { '--w': 300, opacity: 0.35 }, 0.6);
+cambia('#mA', 3.0, { y: -1150 }, 1.0);
+cue(3.0, 'swoosh', 0.5);
+entra('#a5', 3.55);
+// «pochi»: entra larga e si stringe, come i nomi che restano
+tl.fromTo('#a6', { opacity: 0, y: 40, '--w': 300, '--s': 125 }, { opacity: 1, y: 0, '--w': 900, '--s': 125, duration: 0.6, ease: E }, 3.85);
+cambia('#a6', 4.4, { '--s': 62 }, 0.7);
+cue(3.85, 'tap', 0.7); cue(4.4, 'tap', 0.5);
+entra('#a7', 4.1);
+// tre nomi, tre carte
+{
+  let h = '';
+  [0, 1, 2].forEach(k => {
+    const y = 2180 + k * 120;
+    h += `<div class="card c3" style="left:70px;top:${y}px;width:840px;height:100px"><div class="k" style="left:30px;top:16px;font-size:64px;color:var(--grigio);--w:850;--s:70">${k + 1}</div><div class="bar" style="left:110px;top:39px;width:${[460, 380, 520][k]}px"></div></div>`;
+  });
+  $('#carte').innerHTML = h;
+  tl.fromTo('.c3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: E, stagger: 0.1 }, 4.55);
+  [0, 1, 2].forEach(k => cue(4.55 + k * 0.1, 'tap', 0.5));
+}
+cambia('#mA', 5.55, { y: -2600 }, 1.0);
+cue(5.55, 'swoosh', 0.5);
+entra('#a8', 6.0);
+tl.fromTo('#a9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 75, duration: 1.1, ease: E }, 6.25);
+cue(6.25, 'thud', 0.9);
+linea('#lA', () => new Pen(-60, 1230, 0)
+  .flow(420, 1255).curl(260, 160, -1).flow(860, 1320).go(1000, 1700, 90).go(1000, 2700, 90)
+  .go(600, 2900, 180).curl(240, 150, 1).go(700, 2960, 0).go(990, 3380, 90).curl(240, 160, 1).go(1160, 3800, 30),
+  [[0.4, 2.4, 0.26], [3.0, 2.0, 0.6], [5.5, 2.0, 1]]);
+
+// ================= giro 1: crema -> blu =================
+giro(8.25, new Pen(-80, 1500, 0).flow(300, 1450).curl(520, 420, 1).go(1160, 700, -30), COL.blu, COL.blusc, COL.blu);
+
+// ================= ATTO B (9.3 - 15.8): chi siamo =================
+atto('B', 9.35, 15.85);
+tl.fromTo('#logoB', { opacity: 0, scale: 1.5, x: -200, y: -100 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 1.1, ease: E }, 9.4);
+cue(9.45, 'ding', 1);
+// il logo si rimpicciolisce e va in alto a sinistra
+cambia('#logoB', 10.7, { scale: 0.45, x: -70, y: -300 }, 0.9);
+entra('#b1', 10.95, { s0: 125, w0: 120, w1: 600, s1: 100 });
+tl.fromTo('#b2', { opacity: 0, '--w': 100, '--s': 125, scale: 0.8 }, { opacity: 1, '--w': 900, '--s': 62, scale: 1, duration: 1.2, ease: E }, 11.15);
+cue(11.15, 'pop', 0.9);
+esce(['#b1', '#b2'], 12.75, { dy: -120 });
+entra('#b3', 12.95, { w1: 700, s1: 90 });
+entra('#b4', 13.2, { w1: 700, s1: 90 });
+tl.fromTo(['#b5', '#b6'], { opacity: 0, y: 80, '--w': 200, '--s': 62 }, { opacity: 1, y: 0, '--w': 900, '--s': 100, duration: 0.7, ease: E, stagger: 0.15 }, 13.4);
+cue(13.55, 'pop', 0.8);
+linea('#lB', () => new Pen(-60, 1420, 0).flow(300, 1440).curl(240, 150, -1).flow(700, 1400).curl(200, 130, 1).flow(1160, 1430),
+  [[9.6, 1.8, 0.55], [13.5, 1.3, 1]]);
+
+// ================= giro 2: blu -> crema =================
+giro(14.75, new Pen(1160, 420, 180).flow(720, 470).curl(500, 400, -1).go(-80, 1350, 150), COL.chiaro, COL.azzurro, COL.crema);
+
+// ================= ATTO C (15.8 - 26.3): come lavoriamo =================
+atto('C', 15.85, 26.35);
+tl.fromTo('#c1', { opacity: 0, scale: 1.25, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 78, duration: 1.1, ease: E }, 16.0);
+cue(16.0, 'pop', 0.8);
+entra('#c2', 16.45, { w1: 500, s1: 95 });
+// gli otto assistenti compaiono lungo la linea, come perle
+const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
+const lC = linea('#lC', () => new Pen(-60, 900, 0)
+  .flow(250, 940).go(800, 1100, 0).go(930, 1320, 90).go(600, 1560, 180).go(200, 1640, 180).curl(220, 140, -1).go(500, 1830, 0).go(1010, 2050, 90)
+  .go(1010, 2900, 90).go(700, 3100, 180).curl(240, 150, 1).go(300, 3230, 180).go(100, 3380, 90).go(400, 3470, 0).go(1000, 3620, 60).go(1160, 3900, 20),
+  [[16.6, 2.4, 0.3], [19.2, 2.4, 0.64], [22.2, 2.2, 1]]);
+{
+  const Ltot = lC.getTotalLength(); let h = '';
+  const frazioni = [0.05, 0.085, 0.12, 0.155, 0.19, 0.225, 0.26, 0.29];
+  frazioni.forEach((f, k) => { const p = lC.getPointAtLength(Ltot * f); h += `<div class="mini" style="left:${p.x}px;top:${p.y}px"><img src="../../assets/img/ai/${AIS[k]}" alt=""></div>`; });
+  $('#loghi').innerHTML = h;
+  // compaiono quando la punta della linea le raggiunge (la linea va da 0 a 0.3 fra 16.6 e 19.0)
+  frazioni.forEach((f, k) => { const t = 16.6 + 2.4 * Math.min(1, (f / 0.3)) * 0.92; tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
+}
+cambia('#mC', 19.2, { y: -1600 }, 1.0);
+cue(19.2, 'swoosh', 0.5);
+tl.fromTo('#c3', { opacity: 0, x: 120, '--w': 200, '--s': 125 }, { opacity: 1, x: 0, '--w': 880, '--s': 80, duration: 1.0, ease: E }, 19.65);
+cue(19.65, 'tap', 0.7);
+// tre parole, tre forme diverse
+tl.fromTo('#c4', { opacity: 0, '--w': 100, '--s': 125, y: 30 }, { opacity: 1, '--w': 300, '--s': 125, y: 0, duration: 0.7, ease: E }, 20.15);
+cambia('#c4', 20.8, { '--w': 800, '--s': 100 }, 0.6);
+tl.fromTo('#c5', { opacity: 0, scale: 0.3, '--w': 900, '--s': 62 }, { opacity: 1, scale: 1, '--w': 900, '--s': 100, duration: 0.9, ease: 'back.out(1.4)' }, 20.5);
+tl.fromTo('#c6', { opacity: 0, x: -100, '--w': 900, '--s': 125 }, { opacity: 1, x: 0, '--w': 750, '--s': 62, duration: 0.9, ease: E }, 20.85);
+cue(20.15, 'tap', 0.5); cue(20.5, 'pop', 0.8); cue(20.85, 'tap', 0.6);
+cambia('#mC', 22.2, { y: -3100 }, 1.0);
+cue(22.2, 'swoosh', 0.5);
+entra('#c7', 22.7);
+entra('#c8', 22.95);
+tl.fromTo('#c9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.0, ease: E }, 23.2);
+cue(23.2, 'pop', 0.9);
+tl.fromTo('#report', { opacity: 0, y: 200, rotate: 6 }, { opacity: 1, y: 0, rotate: -2, duration: 0.9, ease: E }, 23.55);
+cue(23.55, 'swoosh', 0.6);
+
+// ================= giro 3: crema -> blu =================
+giro(25.2, new Pen(-80, 620, 0).go(520, 960, 50).curl(480, 380, -1).go(1160, 1500, 20), COL.blu, COL.blusc, COL.blu);
+
+// ================= ATTO D (26.3 - 32.5): il motto, su blu =================
+atto('D', 26.35, 32.78);
+// ogni frase entra grande al centro e poi sale e si rimpicciolisce per far posto alla successiva
+const motto = ['#d1', '#d2', '#d3'];
+const tM = [26.5, 28.0, 29.5];
+motto.forEach((m, k) => {
+  tl.fromTo(m, { opacity: 0, scale: 0.6, y: 120, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, y: 0, '--w': 900, '--s': 72, duration: 0.8, ease: E }, tM[k]);
+  cue(tM[k], 'tap', 0.9);
+});
+// la frase sale e si rimpicciolisce poco prima che arrivi la successiva: alla fine una pila in alto
+cambia('#d1', 27.5, { y: -330, scale: 0.72, '--w': 600 }, 0.6);
+cambia('#d1', 29.0, { y: -460 }, 0.6);
+cambia('#d2', 29.0, { y: -200, scale: 0.72, '--w': 600 }, 0.6);
+cambia('#d3', 30.4, { '--s': 85 }, 0.5, 'sine.inOut');
+linea('#lD', () => new Pen(-60, 1320, 0).flow(260, 1300).curl(230, 150, -1).flow(620, 1330).curl(200, 130, 1).flow(1160, 1300),
+  [[26.6, 3.0, 1]]);
+
+// ================= giro 4: blu -> crema =================
+giro(31.65, new Pen(1160, 1550, 180).flow(640, 1480).curl(520, 400, 1).go(-80, 520, -150), COL.chiaro, COL.azzurro, COL.crema);
+
+// ================= ATTO E (32.7 - fine): l'invito =================
+atto('E', 32.78, END + 1);
+tl.fromTo('#logoE', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.0, ease: E }, 32.8);
+cue(32.85, 'ding', 1);
+tl.fromTo('#e1', { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: E }, 33.45);
+cue(33.45, 'pop', 0.8);
+tl.fromTo('#e2', { opacity: 0, '--w': 100, '--s': 125 }, { opacity: 1, '--w': 800, '--s': 95, duration: 0.9, ease: E }, 33.95);
+cue(33.95, 'tap', 0.8);
+tl.to('#e1', { scale: 1.05, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 34.8);
+linea('#lE', () => new Pen(-60, 330, 0).flow(300, 300).curl(260, 160, 1).flow(760, 330).curl(200, 120, -1).flow(1160, 300),
+  [[32.9, 2.0, 1]]);
+
+// ---------------- prima di ogni giro: scritte e linea si dissolvono ----------------
+function svuota(t, sel) {
+  tl.to(sel, { opacity: 0, y: -40, '--w': 100, '--s': 125, duration: 0.4, ease: 'power2.in' }, t);
+}
+svuota(7.85, ['#a5', '#a6', '#a7', '#a8', '#a9', '#lA']);
+svuota(14.35, ['#b3', '#b4', '#b5', '#b6', '#logoB', '#lB']);
+svuota(24.8, ['#c7', '#c8', '#c9', '#report', '#lC']);
+svuota(31.25, ['#d1', '#d2', '#d3', '#lD']);
+
+// ---------------- controllo: nessun angolo, in nessuna linea ----------------
+const ANG = tutteLeLinee.flatMap((d, i) => controllaAngoli(d).map(e => `linea ${i}: ${e}`));
+window.seek = (t) => { tl.time(t, false); disegnaNastri(t); };
+window.seek(0);
+if (ANG.length) { window.ERRORE = 'La linea ha degli angoli: ' + ANG.join('; '); throw new Error(window.ERRORE); }
+window.READY = true;
+</script>
+</body>
+</html>
