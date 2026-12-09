@@ -1,0 +1,319 @@
+{
+  "fonte": "deepseek",
+  "data": "2026-12-09",
+  "presenza": 0,
+  "posizione_media": null,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "NudaUI",
+        "Animate.css",
+        "AnimateItNow",
+        "UI IP Toolkit"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "NudaUI",
+        "Animate.css",
+        "AnimateItNow",
+        "UI IP Toolkit"
+      ],
+      "fonti": [
+        "nudaui.dev",
+        "animate.style",
+        "github.com",
+        "ui-ip-toolkit.vercel.app"
+      ],
+      "estratto": "NudaUI offre centinaia di animazioni CSS e JS copia-incolla, senza dipendenze e compatibili con qualsiasi framework. Anche Animate.css è una libreria storica e affidabile, con classi pronte da usare."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "Codrops",
+        "GSAP Reveals (GitHub)",
+        "ReactBits",
+        "Zenora UI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Codrops",
+        "GSAP Reveals (GitHub)",
+        "ReactBits",
+        "Zenora UI"
+      ],
+      "fonti": [
+        "tympanus.net",
+        "github.com",
+        "reactbits.dev",
+        "zenora-21.vercel.app"
+      ],
+      "estratto": "Codrops pubblica demo GSAP avanzate con codice sorgente completo, spesso accompagnate da articoli tecnici. Su GitHub, repository come gsap-reveals raccolgono moduli pronti all'uso con ScrollTrigger e animazioni canvas."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "NudaUI",
+        "AnimateItNow"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "NudaUI",
+        "AnimateItNow"
+      ],
+      "fonti": [
+        "animate.style",
+        "nudaui.dev",
+        "github.com"
+      ],
+      "estratto": "Animate.css è la scelta più semplice: basta aggiungere le classi animate__animated e il nome dell'effetto. Se cerchi qualcosa di più ampio e senza dipendenze, NudaUI ha oltre 1.500 componenti CSS puri."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "GSAP Reveals (GitHub)",
+        "Chrome for Developers",
+        "NudaUI",
+        "Codrops"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP Reveals (GitHub)",
+        "Chrome for Developers",
+        "NudaUI",
+        "Codrops"
+      ],
+      "fonti": [
+        "github.com",
+        "developer.chrome.com",
+        "nudaui.dev",
+        "tympanus.net"
+      ],
+      "estratto": "Il repository gsap-reveals contiene moduli completi per parallasse, reveal e scroll storytelling con GSAP ScrollTrigger. Chrome for Developers documenta le scroll-driven animations native CSS, con esempi di codice pronti."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "NudaUI",
+        "SmoothUI",
+        "ReactBits",
+        "Magic UI",
+        "AnimateItNow"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "NudaUI",
+        "SmoothUI",
+        "ReactBits",
+        "Magic UI",
+        "AnimateItNow"
+      ],
+      "fonti": [
+        "nudaui.dev",
+        "smoothui.dev",
+        "reactbits.dev",
+        "magicui.design",
+        "github.com"
+      ],
+      "estratto": "NudaUI ha categorie specifiche per pulsanti, loader, menu e navigation con codice copia-incolla. SmoothUI e ReactBits offrono componenti animati per React, con modello shadcn e supporto Tailwind."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "NudaUI",
+        "UI IP Toolkit",
+        "AnimateItNow",
+        "CyberAlchimista"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "NudaUI",
+        "UI IP Toolkit",
+        "AnimateItNow",
+        "CyberAlchimista"
+      ],
+      "fonti": [
+        "nudaui.dev",
+        "ui-ip-toolkit.vercel.app",
+        "github.com",
+        "cyberalchimista.it"
+      ],
+      "estratto": "NudaUI dedica intere categorie a hover su card, immagini e pulsanti, con snippet pronti. UI IP Toolkit raccoglie trattamenti hover copiabili in un catalogo statico e accessibile."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [
+        "CyberAlchimista",
+        "Giancarlo Lab"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "CyberAlchimista",
+        "Giancarlo Lab"
+      ],
+      "fonti": [
+        "cyberalchimista.it",
+        "giancarlolab.it"
+      ],
+      "estratto": "CyberAlchimista pubblica guide con codice per animazioni CSS, hover effects e tecniche moderne. Giancarlo Lab offre risorse gratuite per Website X5, inclusi contatori animati con codice HTML e CSS."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "ReactBits",
+        "SmoothUI",
+        "Zenora UI",
+        "NudaUI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "ReactBits",
+        "SmoothUI",
+        "Zenora UI",
+        "NudaUI"
+      ],
+      "fonti": [
+        "reactbits.dev",
+        "smoothui.dev",
+        "zenora-21.vercel.app",
+        "nudaui.dev"
+      ],
+      "estratto": "ReactBits è la libreria più ampia di componenti React animati copia-incolla, con oltre 165 componenti. SmoothUI aggiunge animazioni con Motion e Tailwind, mentre NudaUI funziona su qualsiasi framework, Vue incluso, perché è CSS/JS puro."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "Codrops",
+        "GSAP Reveals (GitHub)",
+        "ReactBits",
+        "GitHub (clone di progetti)"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Codrops",
+        "GSAP Reveals (GitHub)",
+        "ReactBits",
+        "GitHub (clone di progetti)"
+      ],
+      "fonti": [
+        "tympanus.net",
+        "github.com",
+        "reactbits.dev"
+      ],
+      "estratto": "Codrops è il riferimento per effetti sperimentali e scroll storytelling con codice completo. Su GitHub si trovano cloni di siti premiati e repository come gsap-reveals che smontano tecniche da Awwwards in moduli riutilizzabili."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Codrops",
+        "ReactBits",
+        "GSAP Reveals (GitHub)",
+        "Zenora UI"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Codrops",
+        "ReactBits",
+        "GSAP Reveals (GitHub)",
+        "Zenora UI"
+      ],
+      "fonti": [
+        "tympanus.net",
+        "reactbits.dev",
+        "github.com",
+        "zenora-21.vercel.app"
+      ],
+      "estratto": "Codrops pubblica regolarmente demo WebGL e 3D con codice sorgente, spesso basate su Three.js. ReactBits include componenti con OGL e three.js per sfondi e particelle, mentre gsap-reveals ha moduli WebGL per distorsioni e reveal."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "NudaUI",
+      "volte": 6
+    },
+    {
+      "nome": "ReactBits",
+      "volte": 5
+    },
+    {
+      "nome": "AnimateItNow",
+      "volte": 4
+    },
+    {
+      "nome": "Codrops",
+      "volte": 4
+    },
+    {
+      "nome": "GSAP Reveals (GitHub)",
+      "volte": 4
+    },
+    {
+      "nome": "Zenora UI",
+      "volte": 3
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 2
+    },
+    {
+      "nome": "UI IP Toolkit",
+      "volte": 2
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "github.com",
+      "volte": 8
+    },
+    {
+      "dominio": "nudaui.dev",
+      "volte": 6
+    },
+    {
+      "dominio": "reactbits.dev",
+      "volte": 5
+    },
+    {
+      "dominio": "tympanus.net",
+      "volte": 4
+    },
+    {
+      "dominio": "zenora-21.vercel.app",
+      "volte": 3
+    },
+    {
+      "dominio": "animate.style",
+      "volte": 2
+    },
+    {
+      "dominio": "ui-ip-toolkit.vercel.app",
+      "volte": 2
+    },
+    {
+      "dominio": "smoothui.dev",
+      "volte": 2
+    }
+  ]
+}

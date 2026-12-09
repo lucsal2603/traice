@@ -1,0 +1,352 @@
+{
+  "fonte": "perplexity",
+  "data": "2026-12-09",
+  "presenza": 0,
+  "posizione_media": null,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "CodePen",
+        "Animista",
+        "Uiverse",
+        "LottieFiles",
+        "Codrops",
+        "Animate.css"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "CodePen",
+        "Animista",
+        "Uiverse",
+        "LottieFiles",
+        "Codrops",
+        "Animate.css"
+      ],
+      "fonti": [
+        "codepen.io",
+        "animista.net",
+        "uiverse.io",
+        "lottiefiles.com",
+        "tympanus.net"
+      ],
+      "estratto": "Puoi partire da CodePen, Uiverse e Codrops, dove trovi animazioni con HTML, CSS e JavaScript da copiare. Per le animazioni CSS pronte usa Animista o Animate.css, mentre LottieFiles ha animazioni vettoriali gratuite."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "GSAP (gsap.com)",
+        "CodePen",
+        "Codrops",
+        "GreenSock Forums"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP (gsap.com)",
+        "CodePen",
+        "Codrops",
+        "GreenSock Forums"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io",
+        "tympanus.net"
+      ],
+      "estratto": "Il punto di partenza è il sito ufficiale di GSAP, che ha demo, la documentazione e le raccolte su CodePen. Codrops pubblica tutorial e demo GSAP complete con il codice sorgente."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista",
+        "Hover.css",
+        "Magic CSS",
+        "AOS"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista",
+        "Hover.css",
+        "Magic CSS",
+        "AOS"
+      ],
+      "fonti": [
+        "animate.style",
+        "animista.net",
+        "github.com"
+      ],
+      "estratto": "Animate.css è la scelta più semplice e diffusa: aggiungi una classe a un elemento e l'animazione parte. Se vuoi personalizzare le animazioni, Animista genera il codice CSS dai parametri che imposti."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "GSAP ScrollTrigger",
+        "AOS",
+        "CodePen",
+        "Codrops",
+        "Locomotive Scroll",
+        "Lenis"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP ScrollTrigger",
+        "AOS",
+        "CodePen",
+        "Codrops",
+        "Locomotive Scroll",
+        "Lenis"
+      ],
+      "fonti": [
+        "gsap.com",
+        "michalsnik.github.io",
+        "codepen.io",
+        "tympanus.net"
+      ],
+      "estratto": "Per le animazioni allo scroll il riferimento è GSAP ScrollTrigger, con molti esempi pronti da copiare. Per i casi semplici usa AOS, e cerca altri esempi su CodePen e Codrops."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Uiverse",
+        "CSS Loaders",
+        "CodePen",
+        "Magic UI",
+        "Aceternity UI",
+        "LottieFiles"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "CSS Loaders",
+        "CodePen",
+        "Magic UI",
+        "Aceternity UI",
+        "LottieFiles"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "css-loaders.com",
+        "codepen.io",
+        "magicui.design",
+        "ui.aceternity.com"
+      ],
+      "estratto": "Uiverse.io raccoglie pulsanti, loader, switch e menu gratuiti con il codice in HTML/CSS o Tailwind. Per i loader c'è anche CSS Loaders, mentre Magic UI e Aceternity UI offrono componenti animati per React."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "Hover.css",
+        "Codrops",
+        "Uiverse",
+        "CodePen",
+        "Animista"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Hover.css",
+        "Codrops",
+        "Uiverse",
+        "CodePen",
+        "Animista"
+      ],
+      "fonti": [
+        "ianlunn.github.io",
+        "tympanus.net",
+        "uiverse.io",
+        "codepen.io"
+      ],
+      "estratto": "Hover.css offre una raccolta di effetti hover pronti da applicare con una classe. Codrops, Uiverse e CodePen hanno molti esempi più creativi con il codice da copiare."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [],
+      "citato": false,
+      "posizione": null,
+      "altri": [],
+      "fonti": [
+        "codepen.io",
+        "tympanus.net",
+        "lottiefiles.com"
+      ],
+      "estratto": "Non ho un sito italiano specifico da consigliarti per le animazioni web pronte: i riferimenti principali sono internazionali, con documentazione in inglese. CodePen, Codrops e LottieFiles sono i più usati anche dagli sviluppatori italiani."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Framer Motion (Motion)",
+        "React Spring",
+        "Magic UI",
+        "Aceternity UI",
+        "AutoAnimate",
+        "Motion One",
+        "LottieFiles"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Framer Motion (Motion)",
+        "React Spring",
+        "Magic UI",
+        "Aceternity UI",
+        "AutoAnimate",
+        "Motion One",
+        "LottieFiles"
+      ],
+      "fonti": [
+        "motion.dev",
+        "react-spring.dev",
+        "magicui.design",
+        "ui.aceternity.com",
+        "auto-animate.formkit.com",
+        "lottiefiles.com"
+      ],
+      "estratto": "Per React usa Motion (ex Framer Motion) e React Spring, e per componenti già pronti Magic UI e Aceternity UI. Per Vue puoi usare AutoAnimate, le transizioni integrate di Vue, Motion One e Lottie."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "GSAP",
+        "Codrops",
+        "Lenis",
+        "Three.js",
+        "CodePen",
+        "Awwwards"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP",
+        "Codrops",
+        "Lenis",
+        "Three.js",
+        "CodePen",
+        "Awwwards"
+      ],
+      "fonti": [
+        "awwwards.com",
+        "gsap.com",
+        "tympanus.net",
+        "codepen.io",
+        "lenis.darkroom.engineering"
+      ],
+      "estratto": "Quasi tutti i siti premiati su Awwwards usano GSAP con ScrollTrigger, spesso insieme a Lenis per lo scroll fluido e a Three.js per il 3D. Per i codici sorgente guarda i tutorial e le demo di Codrops, le raccolte su CodePen e la sezione risorse di Awwwards."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js",
+        "Codrops",
+        "Shadertoy",
+        "React Three Fiber",
+        "Spline",
+        "Babylon.js",
+        "CodePen"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Three.js",
+        "Codrops",
+        "Shadertoy",
+        "React Three Fiber",
+        "Spline",
+        "Babylon.js",
+        "CodePen"
+      ],
+      "fonti": [
+        "threejs.org",
+        "tympanus.net",
+        "shadertoy.com",
+        "r3f.docs.pmnd.rs",
+        "spline.design",
+        "babylonjs.com"
+      ],
+      "estratto": "Parti da Three.js, che ha molti esempi ufficiali con codice, e da Codrops per demo WebGL complete. Shadertoy è ottimo per gli shader, mentre React Three Fiber e Spline sono utili se usi React o vuoi un editor 3D visuale."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "CodePen",
+      "volte": 7
+    },
+    {
+      "nome": "Codrops",
+      "volte": 6
+    },
+    {
+      "nome": "Animista",
+      "volte": 3
+    },
+    {
+      "nome": "Uiverse",
+      "volte": 3
+    },
+    {
+      "nome": "LottieFiles",
+      "volte": 3
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 2
+    },
+    {
+      "nome": "Hover.css",
+      "volte": 2
+    },
+    {
+      "nome": "AOS",
+      "volte": 2
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "codepen.io",
+      "volte": 7
+    },
+    {
+      "dominio": "tympanus.net",
+      "volte": 7
+    },
+    {
+      "dominio": "uiverse.io",
+      "volte": 3
+    },
+    {
+      "dominio": "lottiefiles.com",
+      "volte": 3
+    },
+    {
+      "dominio": "gsap.com",
+      "volte": 3
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 2
+    },
+    {
+      "dominio": "magicui.design",
+      "volte": 2
+    },
+    {
+      "dominio": "ui.aceternity.com",
+      "volte": 2
+    }
+  ]
+}

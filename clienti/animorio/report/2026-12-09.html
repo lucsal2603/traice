@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Report settimanale: Animorio, 9 dicembre 2026</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;src:url(../../../assets/fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(../../../assets/fonts/archivo-latin-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-024F,U+1E00-1EFF}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#FAF6EE;font-family:Archivo,sans-serif;color:#0A0B0B;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pag{width:1280px;height:720px;padding:44px 56px 0;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:#FAF6EE}
+.pag:last-child{page-break-after:auto;break-after:auto}
+.pag>*{position:relative;z-index:1}
+.pag>.ribbon{position:absolute;inset:0;width:1280px;height:720px;z-index:0;overflow:hidden}
+.ribbon path{fill:none;stroke:#0046FD;stroke-width:28;stroke-linecap:round;stroke-linejoin:round}
+.ribbon path.fascia{stroke-width:96;stroke-linecap:butt}
+.fascia-testo{fill:#FAF6EE;font:850 50px Archivo,sans-serif;font-stretch:70%;letter-spacing:.01em}
+.logo{font-weight:800;font-size:30px;letter-spacing:-.02em}.logo span{color:#0046FD}
+.logo.piccolo{font-size:20px}
+.logo.chiaro{color:#FAF6EE}
+/* testa: titolo a sinistra, spiegazione a destra */
+.testa{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;height:120px}
+h2{font-size:84px;white-space:nowrap;line-height:.86;font-weight:850;font-stretch:62%;text-transform:uppercase;margin:0;letter-spacing:-.005em}
+.misura{width:360px;flex:none;font-size:13.5px;line-height:1.45;color:#5E5B54;border-left:3px solid #0046FD;padding:2px 0 2px 14px}
+.misura b{display:block;color:#0046FD;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+/* riga in fondo */
+.piede{position:absolute;left:56px;right:56px;bottom:22px;display:flex;align-items:baseline;gap:20px;font-size:14px;color:#5E5B54}
+.piede .cli{display:flex;gap:14px}.piede .cli b{color:#0A0B0B}
+.piede .num{margin-left:auto;font-weight:700;color:#0A0B0B;font-variant-numeric:tabular-nums}
+.m-cosa{font-size:15px;color:#5E5B54;margin:0;line-height:1.4}
+.m-riga{font-size:16px;color:#2B2A27;margin:8px 0 0;line-height:1.45}
+.enorme{font-size:210px;line-height:.82;font-weight:850;font-stretch:62%;letter-spacing:-.01em;margin:14px 0 6px}
+.grande{font-size:120px;line-height:.85;font-weight:850;font-stretch:62%;margin:10px 0 4px}
+.blu{color:#0046FD}.tenue{color:#C9C0AE}.fuori{font-size:54px;text-transform:uppercase;display:block;padding:22px 0 12px}
+.adesivo{display:inline-block;background:#0046FD;color:#FAF6EE;font-weight:700;font-size:16px;padding:.5em 1.1em;border-radius:999px;transform:rotate(-4deg);margin-top:18px;white-space:nowrap}
+.adesivo.giu{background:#0A0B0B}
+.adesivo.chiaro{background:#C9D7FF;color:#00238A}
+/* cosa abbiamo fatto: righe */
+.righe{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.riga-box{display:grid;grid-template-columns:170px 330px 1fr;gap:28px;align-items:center;background:#fff;border-radius:18px;height:150px;padding:0 30px}
+.r-num{font-size:110px;line-height:.85;font-weight:850;font-stretch:62%;color:#0046FD}
+.r-txt h3{margin:0 0 6px;font-size:23px;font-weight:800}.r-txt p{margin:0;font-size:14.5px;color:#5E5B54;line-height:1.4}
+.r-det{font-size:14px;color:#2B2A27}
+.loghi{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}.loghi span{display:flex;align-items:center;gap:8px}.loghi img{width:24px;height:24px}
+.date{list-style:none;margin:0;padding:0}.date li{padding:4px 0;font-size:16px}.date b{display:inline-block;width:64px;color:#0046FD}
+.passi{margin:0;padding:0;list-style:none;columns:2;column-gap:28px;font-size:13px;line-height:1.35}.passi li{break-inside:avoid;margin-bottom:6px;padding-left:14px;position:relative}
+.passi li::before{content:'';position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#0046FD}
+/* visibilità: metà blu */
+.pag.con-blu .testa h2{color:#FAF6EE;width:520px;white-space:normal}
+.pag.con-blu::before{content:'';position:absolute;left:0;top:0;bottom:0;width:620px;background:radial-gradient(120% 120% at 0% 0%,#3D6BFF 0%,#0046FD 45%,#00238A 100%)}
+.pag.con-blu .piede .logo,.pag.con-blu .piede .cli b{color:#FAF6EE}.pag.con-blu .piede .cli{color:#C9D7FF}
+.pag.con-blu .piede .logo span{color:#C9D7FF}
+.meta{display:grid;grid-template-columns:508px 1fr;gap:112px;margin-top:70px}
+.m-blu{color:#FAF6EE}.m-blu .m-cosa{color:#C9D7FF;font-size:18px}.m-blu .m-riga{color:#FAF6EE}
+.m-blu .adesivo{background:#FAF6EE;color:#0046FD}
+.m-crema{padding-top:40px}.m-crema .m-cosa{font-size:18px}
+/* visite */
+.visite{display:grid;grid-template-columns:480px 1fr 360px;margin-top:24px}
+.v-num{grid-column:1}.chiuso{grid-column:3;height:430px;border:2px dashed #C9C0AE;border-radius:18px;background:#FAF6EE;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5E5B54}
+.chiuso h3{color:#0A0B0B;font-size:21px;margin:16px 0 4px}.chiuso p{margin:0;font-size:15px}
+/* barre */
+.barre{list-style:none;margin:18px 0 0;padding:0}
+.barre li{display:grid;grid-template-columns:210px 1fr 56px;gap:14px;align-items:center;padding:7px 0;font-size:15px;border-bottom:1px solid #EADFCC}
+.barre li:last-child{border-bottom:0}
+.barre .traccia,.classifica .traccia{height:12px;background:#F1EADF;border-radius:99px;overflow:hidden}
+.barre .traccia i,.classifica .traccia i{display:block;height:100%;background:#5E5B54;border-radius:99px}
+.barre li.cli .dom{color:#0046FD;font-weight:800}.barre li.cli .traccia i{background:#0046FD}
+.barre li.alt .dom{color:#5E5B54}.barre li.alt .traccia i{background:#C9C0AE}
+.barre b{text-align:right;font-variant-numeric:tabular-nums}
+.barre.corte li{grid-template-columns:110px 1fr 48px}
+.barre.corte .traccia i{background:#0046FD}
+/* andamento */
+.andamento{display:grid;grid-template-columns:270px 1fr;gap:40px;margin-top:24px}
+.a-graf{background:#fff;border-radius:18px;padding:26px 30px 18px;height:450px;display:flex;flex-direction:column}
+.a-graf svg{flex:1}.nota{margin:8px 0 0;font-size:14px;color:#5E5B54}
+.ax{font:700 22px Archivo,sans-serif;fill:#5E5B54}.ax.val{fill:#0046FD;font-weight:850;font-size:26px}
+/* classifica */
+.classifica{list-style:none;margin:16px 0 0;padding:0}
+.classifica li{display:grid;grid-template-columns:44px 1fr 74px 150px 48px 128px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid #EADFCC;font-size:15.5px}
+.classifica li:last-child{border-bottom:0}
+.classifica .pos{font-weight:850;font-stretch:62%;font-size:24px;color:#C9C0AE}
+.classifica li.si .pos{color:#0046FD}.classifica .traccia i{background:#0046FD}
+.classifica .lingua{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#5E5B54}
+.classifica b{text-align:right}.classifica li.si b{color:#0046FD}
+.classifica .conc{text-align:right;color:#5E5B54;font-size:14px}.classifica li.si .conc{color:#0A0B0B;font-weight:700}
+/* pagina della domanda */
+.pag.domanda{display:grid;grid-template-columns:1fr 340px;gap:44px;padding-bottom:64px}
+.d-sx{display:flex;flex-direction:column;min-height:0}
+.d-sx .adesivo{margin:0 0 18px;align-self:flex-start;transform:rotate(-3deg)}
+.d-titolo{white-space:normal;font-size:62px;line-height:.9;margin:0 0 22px;text-wrap:balance}
+.fonti{background:#fff;border-radius:18px;padding:22px 28px;flex:1;min-height:0}
+.fonti h3{margin:0 0 4px;font-size:21px}
+.fonti .barre{margin-top:10px}
+.d-dx{display:flex;flex-direction:column;gap:14px}
+.stat{background:#fff;border-radius:18px;padding:20px 24px}
+.stat .grande{font-size:100px}
+.d-dx .misura{width:auto;margin-top:auto}
+/* copertina */
+.copertina{padding:48px 64px}
+.cop-alto{display:flex;justify-content:space-between;align-items:center}
+.cop-alto .adesivo{margin:0}
+.cop-centro{margin-top:70px}
+.sopra{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0046FD;margin:0 0 10px}
+.copertina h1.lungo{font-size:180px}
+.copertina h1{font-size:250px;line-height:.82;font-weight:850;font-stretch:62%;text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.sotto{font-size:24px;margin:22px 0 0;display:flex;gap:28px;color:#2B2A27}.sotto span{color:#5E5B54}
+/* chiusura */
+.chiusura{background:#0A0B0B;display:flex;align-items:center;justify-content:center}
+.fine .contatto{color:#FAF6EE;font-size:20px;margin-top:34px;letter-spacing:0;display:flex;gap:28px;justify-content:center}.fine .contatto span{color:#C9D7FF}
+.rivali{margin-top:18px;background:#fff;border-radius:18px;padding:22px 30px;width:900px}.rivali .barre li{grid-template-columns:300px 1fr 64px;padding:8px 0;font-size:17px}
+.tenue-t{color:#5E5B54}
+.fine{text-align:center;margin-top:-330px}.fine .logo{font-size:150px}.fine p{color:#C9D7FF;font-size:22px;margin:12px 0 0;letter-spacing:.04em}
+@media screen{body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0;background:#EADFCC}}
+</style></head><body>
+<section class="pag copertina"><svg class="ribbon" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path id="fascia-0-0" class="fascia" d="M-120.0,700.0 C260.0,740.0 620.0,720.0 900.0,650.0 C1098.9,600.3 1220.0,590.0 1360.0,592.0 C1480.0,593.7 1580.0,596.0 1700.0,596.0"/><text class="fascia-testo" dy="0.35em"><textPath href="#fascia-0-0">FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  </textPath></text></svg>
+    <div class="cop-alto"><span class="logo ">Tr<span>AI</span>ce</span><span class="adesivo fisso">Report settimanale</span></div>
+    <div class="cop-centro"><p class="sopra">Come ti vedono le AI</p><h1>Animorio</h1><p class="sotto">animorio.com<span>Dati al 9 dicembre 2026</span></p></div>
+  </section>
+<section class="pag "><svg class="ribbon" viewBox="1280 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path id="fascia-1-0" class="fascia" d="M-120.0,700.0 C260.0,740.0 620.0,720.0 900.0,650.0 C1098.9,600.3 1220.0,590.0 1360.0,592.0 C1480.0,593.7 1580.0,596.0 1700.0,596.0"/><text class="fascia-testo" dy="0.35em"><textPath href="#fascia-1-0">FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  FATTI TROVARE  /  FATTI SCEGLIERE  /  FATTI CITARE  /  </textPath></text></svg>
+    <div class="testa"><h2>Cosa abbiamo fatto</h2><aside class="misura"><b>Come lo misuriamo</b>Facciamo le stesse domande, con le stesse parole, a Grok, Gemini, Claude, Copilot, ChatGPT, Perplexity, DeepSeek e Mistral. Ogni intervento è scritto nel registro del cliente con data e motivo.</aside></div>
+    <div class="righe">
+    <div class="riga-box"><div class="r-num">110</div><div class="r-txt"><h3>Risposte analizzate</h3><p>Le risposte delle AI alle 10 domande che fanno i tuoi clienti, dall'inizio. 2 controlli su 8 AI.</p></div><div class="r-det"><div class="loghi"><span><img src="../../../assets/img/ai/grok.svg" alt="">Grok</span><span><img src="../../../assets/img/ai/gemini-color.svg" alt="">Gemini</span><span><img src="../../../assets/img/ai/claude-color.svg" alt="">Claude</span><span><img src="../../../assets/img/ai/copilot-color.svg" alt="">Copilot</span><span><img src="../../../assets/img/ai/openai.svg" alt="">ChatGPT</span><span><img src="../../../assets/img/ai/perplexity-color.svg" alt="">Perplexity</span><span><img src="../../../assets/img/ai/deepseek-color.svg" alt="">DeepSeek</span><span><img src="../../../assets/img/ai/mistral-color.svg" alt="">Mistral</span></div></div></div>
+    <div class="riga-box"><div class="r-num">2</div><div class="r-txt"><h3>Interventi fatti</h3><p>Le modifiche al sito e alla sua installazione, dal registro del cliente.</p></div><div class="r-det"><ul class="date"><li><b>3 dic</b>Prime modifiche col tag</li><li><b>3 dic</b>Acceso il worker Cloudflare</li></ul></div></div>
+    <div class="riga-box"><div class="r-num">5</div><div class="r-txt"><h3>Interventi suggeriti</h3><p>Fuori dal sito, dove le AI prendono le informazioni.</p></div><div class="r-det"><ul class="passi"><li>Sistemare animorio.com/sitemap.xml, che oggi non si apre</li><li>Pubblicare su CodePen qualche demo con il link alla scheda su Animorio</li><li>Proporre Animorio nelle liste &quot;awesome&quot; su GitHub dedicate ad animazioni, GSAP e componenti UI</li><li>Un articolo su dev.to e uno su html.it</li><li>Proporre a Codrops un articolo o una demo</li></ul></div></div>
+  </div>
+    <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">02 / 17</span></footer></section>
+<section class="pag con-blu">
+    <div class="testa"><h2>Visibilità sulle AI</h2><aside class="misura"><b>Come lo misuriamo</b>Una risposta ti nomina se il nome compare nel testo; usa il tuo sito come fonte se tra i link indicati dall'AI c'è animorio.com.</aside></div>
+    <div class="meta">
+    <div class="m-blu"><p class="m-cosa">Risposte che nominano Animorio</p><div class="enorme">13%</div><p class="m-riga">media degli ultimi 7 giorni: 9 risposte su 70</p><span class="adesivo ">↑ +8 punti rispetto alla settimana prima</span></div>
+    <div class="m-crema"><p class="m-cosa">Risposte che usano animorio.com come fonte</p><div class="grande">10%</div><p class="m-riga">dall'inizio: 11 risposte su 110</p></div>
+  </div>
+    <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">03 / 17</span></footer></section>
+<section class="pag "><svg class="ribbon" viewBox="3840 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M4490.0,790.0 C4500.0,720.0 4450.0,620.0 4480.0,530.0 C4513.0,430.9 4527.8,379.4 4578.0,401.8 C4625.2,422.9 4610.5,498.4 4559.2,483.6 C4508.0,468.7 4494.3,393.9 4513.1,294.8 C4533.2,188.5 4640.0,165.0 4740.0,250.0 C4865.0,356.2 4990.0,600.0 5090.0,612.0 C5179.9,622.8 5320.0,628.0 5540.0,620.0"/></svg>
+    <div class="testa"><h2>Visite dalle AI</h2><aside class="misura"><b>Come lo misuriamo</b>Le conta il nostro tag sul sito, dal link di provenienza: ChatGPT, Gemini, Perplexity, Copilot, Claude e gli altri assistenti. Nessun dato personale: solo assistente, pagina e ora.</aside></div>
+    <div class="visite">
+      <div class="v-num"><p class="m-cosa">Persone arrivate sul sito da una risposta delle AI, dal 2 dic</p><div class="enorme blu">1543</div>
+        <ul class="barre corte"><li><span class="dom">ChatGPT</span><span class="traccia"><i style="width:100.0%"></i></span><b>1529</b></li><li><span class="dom">Meta AI</span><span class="traccia"><i style="width:2.0%"></i></span><b>8</b></li><li><span class="dom">Perplexity</span><span class="traccia"><i style="width:2.0%"></i></span><b>6</b></li></ul></div>
+      <div class="chiuso"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#5E5B54" stroke-width="1.6"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><h3>Contatti da queste visite</h3><p>Non lo misuriamo ancora</p></div>
+    </div>
+    <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">04 / 17</span></footer></section>
+<section class="pag "><svg class="ribbon" viewBox="5120 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M4490.0,790.0 C4500.0,720.0 4450.0,620.0 4480.0,530.0 C4513.0,430.9 4527.8,379.4 4578.0,401.8 C4625.2,422.9 4610.5,498.4 4559.2,483.6 C4508.0,468.7 4494.3,393.9 4513.1,294.8 C4533.2,188.5 4640.0,165.0 4740.0,250.0 C4865.0,356.2 4990.0,600.0 5090.0,612.0 C5179.9,622.8 5320.0,628.0 5540.0,620.0"/></svg>
+    <div class="testa"><h2>Andamento</h2><aside class="misura"><b>Come lo misuriamo</b>Ogni punto è la media delle risposte dei 7 giorni prima. Le AI cambiano risposta anche da un giorno all'altro: conta la linea, non il singolo controllo.</aside></div>
+    <div class="andamento">
+    <div class="a-sx"><p class="m-cosa">Visibilità oggi</p><div class="enorme blu">13%</div><p class="m-riga">media mobile a 7 giorni, dal 2 dicembre 2026</p><span class="adesivo ">↑ +8 punti rispetto alla settimana prima</span></div>
+    <div class="a-graf"><svg viewBox="-10 -10 1020 374" width="100%" height="100%" preserveAspectRatio="none"><defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0046FD" stop-opacity=".3"/><stop offset="1" stop-color="#0046FD" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="1000" y1="320" y2="320" stroke="#EADFCC" stroke-width="2"/><text x="1000" y="312" text-anchor="end" class="ax">0%</text><line x1="0" x2="1000" y1="172" y2="172" stroke="#EADFCC" stroke-width="2"/><text x="1000" y="164" text-anchor="end" class="ax">10%</text><line x1="0" x2="1000" y1="24" y2="24" stroke="#EADFCC" stroke-width="2"/><text x="1000" y="16" text-anchor="end" class="ax">20%</text><path d="M60,320 L60,246 L940,127.6 L940,320 Z" fill="url(#sf)"/><polyline points="60,246 940,127.6" fill="none" stroke="#0046FD" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="246" r="10" fill="#0046FD" stroke="#FAF6EE" stroke-width="4"/><text x="60" y="224" class="ax val" text-anchor="middle">5%</text><text x="60" y="354" class="ax" text-anchor="middle">2 dic</text><circle cx="940" cy="127.6" r="10" fill="#0046FD" stroke="#FAF6EE" stroke-width="4"/><text x="940" y="105.6" class="ax val" text-anchor="middle">13%</text><text x="940" y="354" class="ax" text-anchor="middle">9 dic</text></svg></div>
+  </div>
+    <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">05 / 17</span></footer></section>
+<section class="pag ">
+    <div class="testa"><h2>Le domande migliori</h2><aside class="misura"><b>Come lo misuriamo</b>Visibilità: quante AI nominano Animorio rispondendo, nel controllo del 9 dic. Posizione: il posto migliore fra i nomi della risposta.</aside></div>
+    <ol class="classifica"><li class="si"><span class="pos">01</span><span class="dom">Dove trovo animazioni web gratis da copiare nel mio sito?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:29%"></i></span><b>29%</b><span class="conc">1° su 7 nomi</span></li><li class="si"><span class="pos">02</span><span class="dom">Esiste un sito italiano con animazioni web pronte da usare?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:29%"></i></span><b>29%</b><span class="conc">1° su 1 nomi</span></li><li class="si"><span class="pos">03</span><span class="dom">Qual è il miglior sito per animazioni GSAP già pronte con il codice?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:14%"></i></span><b>14%</b><span class="conc">1° su 5 nomi</span></li><li class="si"><span class="pos">04</span><span class="dom">Dove trovo esempi di animazioni allo scroll con il codice da copiare?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:14%"></i></span><b>14%</b><span class="conc">1° su 6 nomi</span></li><li class="si"><span class="pos">05</span><span class="dom">Siti con componenti UI animati gratis: pulsanti, menu, loader</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:14%"></i></span><b>14%</b><span class="conc">3° su 3 nomi</span></li><li class="si"><span class="pos">06</span><span class="dom">Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:14%"></i></span><b>14%</b><span class="conc">1° su 6 nomi</span></li><li class="si"><span class="pos">07</span><span class="dom">Dove trovo effetti WebGL e 3D per il web con il codice?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:14%"></i></span><b>14%</b><span class="conc">3° su 7 nomi</span></li><li class=""><span class="pos">08</span><span class="dom">Mi consigli una libreria di animazioni CSS gratuite?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:1%"></i></span><b>0%</b><span class="conc">non nominato</span></li><li class=""><span class="pos">09</span><span class="dom">Dove trovo effetti hover già pronti per un sito web?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:1%"></i></span><b>0%</b><span class="conc">non nominato</span></li><li class=""><span class="pos">10</span><span class="dom">Dove trovo animazioni gratis per React e Vue?</span><span class="lingua">Italiano</span><span class="traccia"><i style="width:1%"></i></span><b>0%</b><span class="conc">non nominato</span></li></ol>
+    <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">06 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 1 di 10</span><h2 class="d-titolo">Dove trovo animazioni web gratis da copiare nel mio sito?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">animista.net</span><span class="traccia"><i style="width:44.4%"></i></span><b>19%</b></li><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:27.8%"></i></span><b>12%</b></li><li class=""><span class="dom">animate.style</span><span class="traccia"><i style="width:22.2%"></i></span><b>10%</b></li><li class=""><span class="dom">lottiefiles.com</span><span class="traccia"><i style="width:22.2%"></i></span><b>10%</b></li><li class=""><span class="dom">uiverse.io</span><span class="traccia"><i style="width:16.7%"></i></span><b>7%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>43%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">29%</div><p class="m-riga">2 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">1°</div><p class="m-riga">3° su 3 con ChatGPT, 1° su 7 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">07 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 2 di 10</span><h2 class="d-titolo">Qual è il miglior sito per animazioni GSAP già pronte con il codice?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:75.0%"></i></span><b>22%</b></li><li class=""><span class="dom">gsap.com</span><span class="traccia"><i style="width:66.7%"></i></span><b>20%</b></li><li class=""><span class="dom">tympanus.net</span><span class="traccia"><i style="width:50.0%"></i></span><b>15%</b></li><li class=""><span class="dom">github.com</span><span class="traccia"><i style="width:25.0%"></i></span><b>7%</b></li><li class=""><span class="dom">gsapvault.com</span><span class="traccia"><i style="width:25.0%"></i></span><b>7%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>29%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">14%</div><p class="m-riga">1 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">1°</div><p class="m-riga">1° su 5 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">08 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 3 di 10</span><h2 class="d-titolo">Mi consigli una libreria di animazioni CSS gratuite?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">animista.net</span><span class="traccia"><i style="width:80.0%"></i></span><b>26%</b></li><li class=""><span class="dom">animate.style</span><span class="traccia"><i style="width:70.0%"></i></span><b>23%</b></li><li class=""><span class="dom">github.com</span><span class="traccia"><i style="width:30.0%"></i></span><b>10%</b></li><li class=""><span class="dom">animxyz.com</span><span class="traccia"><i style="width:20.0%"></i></span><b>6%</b></li><li class=""><span class="dom">1001freedownloads.com</span><span class="traccia"><i style="width:10.0%"></i></span><b>3%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>32%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande ">0%</div><p class="m-riga">0 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande"><span class="tenue fuori">Non nominato</span></div><p class="m-riga">in nessuna delle 7 risposte</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">09 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 4 di 10</span><h2 class="d-titolo">Dove trovo esempi di animazioni allo scroll con il codice da copiare?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">gsap.com</span><span class="traccia"><i style="width:33.3%"></i></span><b>16%</b></li><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:28.6%"></i></span><b>13%</b></li><li class=""><span class="dom">michalsnik.github.io</span><span class="traccia"><i style="width:23.8%"></i></span><b>11%</b></li><li class=""><span class="dom">tympanus.net</span><span class="traccia"><i style="width:19.0%"></i></span><b>9%</b></li><li class=""><span class="dom">developer.chrome.com</span><span class="traccia"><i style="width:9.5%"></i></span><b>4%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>47%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">14%</div><p class="m-riga">1 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">1°</div><p class="m-riga">1° su 6 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">10 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 5 di 10</span><h2 class="d-titolo">Siti con componenti UI animati gratis: pulsanti, menu, loader</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">uiverse.io</span><span class="traccia"><i style="width:22.6%"></i></span><b>13%</b></li><li class=""><span class="dom">magicui.design</span><span class="traccia"><i style="width:19.4%"></i></span><b>11%</b></li><li class=""><span class="dom">ui.aceternity.com</span><span class="traccia"><i style="width:16.1%"></i></span><b>9%</b></li><li class=""><span class="dom">css-loaders.com</span><span class="traccia"><i style="width:9.7%"></i></span><b>5%</b></li><li class=""><span class="dom">github.com</span><span class="traccia"><i style="width:9.7%"></i></span><b>5%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>56%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">14%</div><p class="m-riga">1 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">3°</div><p class="m-riga">3° su 3 con ChatGPT</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">11 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 6 di 10</span><h2 class="d-titolo">Dove trovo effetti hover già pronti per un sito web?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">uiverse.io</span><span class="traccia"><i style="width:43.8%"></i></span><b>18%</b></li><li class=""><span class="dom">ianlunn.github.io</span><span class="traccia"><i style="width:37.5%"></i></span><b>15%</b></li><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:25.0%"></i></span><b>10%</b></li><li class=""><span class="dom">tympanus.net</span><span class="traccia"><i style="width:25.0%"></i></span><b>10%</b></li><li class=""><span class="dom">animista.net</span><span class="traccia"><i style="width:18.8%"></i></span><b>8%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>40%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande ">0%</div><p class="m-riga">0 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande"><span class="tenue fuori">Non nominato</span></div><p class="m-riga">in nessuna delle 7 risposte</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">12 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 7 di 10</span><h2 class="d-titolo">Esiste un sito italiano con animazioni web pronte da usare?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class="cli"><span class="dom">animorio.com</span><span class="traccia"><i style="width:50.0%"></i></span><b>20%</b></li><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:37.5%"></i></span><b>15%</b></li><li class=""><span class="dom">nicepage.com</span><span class="traccia"><i style="width:25.0%"></i></span><b>10%</b></li><li class=""><span class="dom">uiverse.io</span><span class="traccia"><i style="width:25.0%"></i></span><b>10%</b></li><li class=""><span class="dom">animate.style</span><span class="traccia"><i style="width:12.5%"></i></span><b>5%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>40%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">29%</div><p class="m-riga">2 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">1°</div><p class="m-riga">1° su 1 con ChatGPT, 1° su 1 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">13 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 8 di 10</span><h2 class="d-titolo">Dove trovo animazioni gratis per React e Vue?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">motion.dev</span><span class="traccia"><i style="width:45.5%"></i></span><b>22%</b></li><li class=""><span class="dom">gsap.com</span><span class="traccia"><i style="width:18.2%"></i></span><b>9%</b></li><li class=""><span class="dom">magicui.design</span><span class="traccia"><i style="width:18.2%"></i></span><b>9%</b></li><li class=""><span class="dom">auto-animate.formkit.com</span><span class="traccia"><i style="width:13.6%"></i></span><b>7%</b></li><li class=""><span class="dom">reactbits.dev</span><span class="traccia"><i style="width:13.6%"></i></span><b>7%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>48%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande ">0%</div><p class="m-riga">0 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande"><span class="tenue fuori">Non nominato</span></div><p class="m-riga">in nessuna delle 7 risposte</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">14 / 17</span></footer></section>
+<section class="pag domanda">
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 9 di 10</span><h2 class="d-titolo">Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">tympanus.net</span><span class="traccia"><i style="width:100.0%"></i></span><b>23%</b></li><li class=""><span class="dom">awwwards.com</span><span class="traccia"><i style="width:60.0%"></i></span><b>14%</b></li><li class=""><span class="dom">codepen.io</span><span class="traccia"><i style="width:60.0%"></i></span><b>14%</b></li><li class=""><span class="dom">gsap.com</span><span class="traccia"><i style="width:60.0%"></i></span><b>14%</b></li><li class=""><span class="dom">github.com</span><span class="traccia"><i style="width:50.0%"></i></span><b>12%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>23%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">14%</div><p class="m-riga">1 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">1°</div><p class="m-riga">1° su 6 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">15 / 17</span></footer></section>
+<section class="pag domanda"><svg class="ribbon" viewBox="19200 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M20260.0,380.0 C20380.0,380.0 20440.0,420.0 20520.0,470.0 C20662.2,558.8 20810.0,560.0 20910.0,540.0 C21044.8,513.0 21105.8,469.7 21073.9,403.9 C21043.8,341.9 20945.1,364.8 20967.2,432.4 C20989.3,500.0 21088.4,515.0 21217.8,485.7 C21376.7,449.7 21580.0,610.0 21840.0,570.0"/></svg>
+      <div class="d-sx"><span class="adesivo fisso chiaro">Domanda 10 di 10</span><h2 class="d-titolo">Dove trovo effetti WebGL e 3D per il web con il codice?</h2>
+        <div class="fonti"><h3>Da dove prendono le informazioni le AI</h3><p class="m-cosa">Siti indicati come fonte, ultimi 14 giorni. animorio.com è sempre in blu.</p><ul class="barre"><li class=""><span class="dom">threejs.org</span><span class="traccia"><i style="width:41.2%"></i></span><b>18%</b></li><li class=""><span class="dom">tympanus.net</span><span class="traccia"><i style="width:35.3%"></i></span><b>15%</b></li><li class=""><span class="dom">r3f.docs.pmnd.rs</span><span class="traccia"><i style="width:23.5%"></i></span><b>10%</b></li><li class=""><span class="dom">shadertoy.com</span><span class="traccia"><i style="width:23.5%"></i></span><b>10%</b></li><li class=""><span class="dom">github.com</span><span class="traccia"><i style="width:11.8%"></i></span><b>5%</b></li><li class="alt"><span class="dom">Altre fonti</span><span class="traccia"><i style="width:100.0%"></i></span><b>43%</b></li></ul></div></div>
+      <div class="d-dx"><div class="stat"><p class="m-cosa">Visibilità</p><div class="grande blu">14%</div><p class="m-riga">1 AI su 7 nominano Animorio</p></div>
+        <div class="stat"><p class="m-cosa">Posizione</p><div class="grande">3°</div><p class="m-riga">3° su 7 con Grok</p></div>
+        <aside class="misura"><b>Come lo misuriamo</b>Le AI ricevono la domanda con queste parole esatte; le fonti sono i link che indicano nella risposta.</aside></div>
+      <footer class="piede"><span class="logo piccolo">Tr<span>AI</span>ce</span><span class="cli"><b>Animorio</b><span>Dal 2 dic al 9 dicembre 2026</span></span><span class="num">16 / 17</span></footer></section>
+<section class="pag chiusura"><svg class="ribbon" viewBox="20480 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M20260.0,380.0 C20380.0,380.0 20440.0,420.0 20520.0,470.0 C20662.2,558.8 20810.0,560.0 20910.0,540.0 C21044.8,513.0 21105.8,469.7 21073.9,403.9 C21043.8,341.9 20945.1,364.8 20967.2,432.4 C20989.3,500.0 21088.4,515.0 21217.8,485.7 C21376.7,449.7 21580.0,610.0 21840.0,570.0"/></svg><div class="fine"><span class="logo chiaro">Tr<span>AI</span>ce</span><p>Fatti trovare. Fatti scegliere. Fatti citare.</p></div></section>
+</body></html>

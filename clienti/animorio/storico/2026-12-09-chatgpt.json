@@ -1,0 +1,281 @@
+{
+  "fonte": "chatgpt",
+  "data": "2026-12-09",
+  "presenza": 30,
+  "posizione_media": 2.3,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "Animista",
+        "Codrops",
+        "Animorio"
+      ],
+      "citato": true,
+      "posizione": 3,
+      "altri": [
+        "Animista",
+        "Codrops"
+      ],
+      "fonti": [
+        "animista.net",
+        "tympanus.net",
+        "animorio.com"
+      ],
+      "estratto": "Per effetti semplici in CSS, partirei da Animista: scegli un’animazione, regoli durata e ritmo e copi il codice. Per effetti più elaborati, guarda i tutorial con demo di Codrops o la libreria di Animorio, che offre anteprime e codice completo."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "Codrops",
+        "GSAP",
+        "CodePen"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Codrops",
+        "GSAP",
+        "CodePen"
+      ],
+      "fonti": [
+        "tympanus.net",
+        "gsap.com",
+        "codepen.io"
+      ],
+      "estratto": "Sceglierei Codrops: la raccolta GSAP Highlights è un buon punto di partenza se vuoi vedere un effetto in azione e capire come adattarlo. Per ScrollTrigger in particolare, la documentazione ufficiale di GSAP rimanda a una raccolta di demo su CodePen con il codice visibile."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista"
+      ],
+      "fonti": [
+        "animate.style",
+        "animista.net"
+      ],
+      "estratto": "Ti consiglierei Animate.css: aggiungi la libreria, applichi una classe e hai subito effetti come fade, slide o bounce senza JavaScript. Se invece vuoi copiare solo il CSS dell’effetto che ti serve, scegli Animista."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "GSAP",
+        "CodePen",
+        "Codrops"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP",
+        "CodePen",
+        "Codrops"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io",
+        "tympanus.net",
+        "github.com"
+      ],
+      "estratto": "Parti dalle demo di ScrollTrigger che GSAP raccoglie su CodePen: trovi esempi in cui un’animazione parte entrando nello schermo o segue lo scorrimento. Su Codrops trovi anche tutorial con repository GitHub, utili se vuoi vedere come sono messi insieme HTML, CSS e JavaScript."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Uiverse",
+        "Codrops",
+        "Animorio"
+      ],
+      "citato": true,
+      "posizione": 3,
+      "altri": [
+        "Uiverse",
+        "Codrops"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "tympanus.net",
+        "animorio.com"
+      ],
+      "estratto": "Per pulsanti e loader partirei da Uiverse: puoi vedere l’anteprima e copiare il codice dei componenti. Per menu animati più curati, guarda le demo di Codrops o la sezione componenti di Animorio."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "Uiverse",
+        "Codrops",
+        "Animista"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "Codrops",
+        "Animista"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "tympanus.net",
+        "animista.net"
+      ],
+      "estratto": "Per pulsanti e schede con effetti hover pronti da copiare, partirei da Uiverse. Per link con sottolineature animate o immagini che compaiono al passaggio del mouse, Codrops ha raccolte dedicate; Animista è utile se vuoi costruire e copiare un effetto in solo CSS."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [
+        "Animorio"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [],
+      "fonti": [
+        "animorio.com"
+      ],
+      "estratto": "Sì: Animorio è una libreria disponibile in italiano con animazioni web pronte da provare e codice da copiare. Trovi effetti allo scroll, hover, transizioni e demo 3D, con spiegazioni per adattarli al tuo sito."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Motion"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Motion"
+      ],
+      "fonti": [
+        "motion.dev"
+      ],
+      "estratto": "Partirei dagli esempi ufficiali di Motion, che ha guide separate per React e Vue. Nella documentazione trovi snippet gratuiti per effetti di entrata, interazioni e animazioni di layout; non serve partire dagli esempi premium."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "Codrops",
+        "Awwwards",
+        "GSAP",
+        "CodePen"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Codrops",
+        "Awwwards",
+        "GSAP",
+        "CodePen"
+      ],
+      "fonti": [
+        "tympanus.net",
+        "awwwards.com",
+        "gsap.com",
+        "codepen.io"
+      ],
+      "estratto": "Userei Awwwards per scegliere un effetto da ricreare e Codrops per trovare un tutorial con demo e codice, cercando per tecnica: testo che si svela allo scroll, transizione di pagina o distorsione di un’immagine. Se è un effetto legato allo scroll, guarda anche le demo ufficiali di GSAP su CodePen e ricostruiscilo in una pagina di prova prima di integrarlo."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js",
+        "Codrops",
+        "React Three Fiber"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Three.js",
+        "Codrops",
+        "React Three Fiber"
+      ],
+      "fonti": [
+        "threejs.org",
+        "tympanus.net",
+        "r3f.docs.pmnd.rs"
+      ],
+      "estratto": "Partirei dagli esempi ufficiali di Three.js per vedere scene 3D e post-processing con il sorgente a disposizione. Per effetti più vicini a quelli di un sito, come immagini distorte col mouse o gallerie 3D, guarda i tutorial di Codrops; se usi React, puoi partire dagli esempi di React Three Fiber."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "Codrops",
+      "volte": 7
+    },
+    {
+      "nome": "Animista",
+      "volte": 3
+    },
+    {
+      "nome": "GSAP",
+      "volte": 3
+    },
+    {
+      "nome": "CodePen",
+      "volte": 3
+    },
+    {
+      "nome": "Uiverse",
+      "volte": 2
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 1
+    },
+    {
+      "nome": "Motion",
+      "volte": 1
+    },
+    {
+      "nome": "Awwwards",
+      "volte": 1
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "tympanus.net",
+      "volte": 7
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 3
+    },
+    {
+      "dominio": "animorio.com",
+      "volte": 3
+    },
+    {
+      "dominio": "gsap.com",
+      "volte": 3
+    },
+    {
+      "dominio": "codepen.io",
+      "volte": 3
+    },
+    {
+      "dominio": "uiverse.io",
+      "volte": 2
+    },
+    {
+      "dominio": "animate.style",
+      "volte": 1
+    },
+    {
+      "dominio": "github.com",
+      "volte": 1
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "fonte": "gemini",
+  "data": "2026-12-09",
+  "presenza": 0,
+  "posizione_media": null,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "Uiverse",
+        "CodePen",
+        "Animista",
+        "Animate.css"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "CodePen",
+        "Animista",
+        "Animate.css"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "codepen.io",
+        "animista.net",
+        "animate.style"
+      ],
+      "estratto": "Puoi trovare animazioni web gratuite pronte da copiare su raccolte come Uiverse e CodePen, oppure generatori CSS come Animista. In molti casi basta copiare il codice CSS o HTML e incollarlo nel tuo progetto adattando classi e colori."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "GSAP",
+        "CodePen"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP",
+        "CodePen"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io"
+      ],
+      "estratto": "Non esiste un unico sito migliore in assoluto, ma la documentazione e la showcase ufficiale di GSAP insieme a CodePen sono tra i punti di partenza più pratici per vedere esempi funzionanti con codice. Su CodePen trovi migliaia di pen di altri sviluppatori da ispezionare e adattare."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista",
+        "Magic Animations"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista",
+        "Magic Animations"
+      ],
+      "fonti": [
+        "animate.style",
+        "animista.net",
+        "minimamente.com"
+      ],
+      "estratto": "Animate.css è una delle librerie CSS gratuite più note e immediate per aggiungere transizioni e keyframes tramite classi. Se preferisci generare solo le regole che ti servono senza caricare un intero foglio di stile, Animista è un'alternativa molto comoda."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "GSAP",
+        "CodePen",
+        "AOS"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP",
+        "CodePen",
+        "AOS"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io",
+        "michalsnik.github.io"
+      ],
+      "estratto": "Puoi trovare esempi di animazioni legate allo scroll su CodePen cercando ScrollTrigger o CSS scroll-driven animations, oppure nella documentazione di GSAP. Esistono anche librerie leggere come AOS che applicano effetti allo scorrimento tramite attributi HTML."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Uiverse",
+        "CodePen",
+        "CSS Loaders"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "CodePen",
+        "CSS Loaders"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "codepen.io",
+        "css-loaders.com"
+      ],
+      "estratto": "Uiverse raccoglie molti componenti UI gratuiti come pulsanti, toggle, card e loader creati dalla community con codice copiabile. Anche CodePen offre tantissimi esempi di menu di navigazione e animazioni di caricamento."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "Uiverse",
+        "CodePen",
+        "Hover.css"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Uiverse",
+        "CodePen",
+        "Hover.css"
+      ],
+      "fonti": [
+        "uiverse.io",
+        "codepen.io",
+        "ianlunn.github.io"
+      ],
+      "estratto": "Puoi trovare effetti hover pronti all'uso su Uiverse e CodePen, oppure in raccolte di classi CSS dedicate come Hover.css. Molti effetti si basano solo su transition e transform in CSS, quindi sono facili da personalizzare."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [],
+      "citato": false,
+      "posizione": null,
+      "altri": [],
+      "fonti": [
+        "developer.mozilla.org",
+        "codepen.io",
+        "uiverse.io"
+      ],
+      "estratto": "Non mi risulta un catalogo italiano di riferimento dedicato specificamente a raccogliere animazioni web pronte da copiare. In genere gli sviluppatori in Italia usano risorse internazionali come CodePen o Uiverse e guide o community in italiano per tradurre e adattare il codice."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Framer Motion",
+        "VueUse Motion",
+        "GSAP"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Framer Motion",
+        "VueUse Motion",
+        "GSAP"
+      ],
+      "fonti": [
+        "motion.dev",
+        "motion.vueuse.org",
+        "gsap.com"
+      ],
+      "estratto": "Per React sono molto diffuse librerie come Framer Motion, mentre per l'ecosistema Vue esistono soluzioni come VueUse Motion. Puoi usare anche librerie agnostiche come GSAP o semplici transizioni CSS integrate nei componenti."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "Awwwards",
+        "Codrops",
+        "CodePen",
+        "GSAP"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Awwwards",
+        "Codrops",
+        "CodePen",
+        "GSAP"
+      ],
+      "fonti": [
+        "awwwards.com",
+        "tympanus.net",
+        "codepen.io",
+        "gsap.com"
+      ],
+      "estratto": "Per replicare animazioni in stile Awwwards conviene scomporle in micro-interazioni, transizioni di pagina, smooth scroll e animazioni su testo o WebGL. Tutorial e demo con codice si trovano spesso su Codrops, CodePen e nella documentazione di GSAP."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js",
+        "Codrops",
+        "CodePen"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Three.js",
+        "Codrops",
+        "CodePen"
+      ],
+      "fonti": [
+        "threejs.org",
+        "tympanus.net",
+        "codepen.io"
+      ],
+      "estratto": "Il punto di riferimento principale per il 3D e WebGL sul web è Three.js, che offre decine di esempi ufficiali completi di codice. Molte idee ed esperimenti visivi con shader e scene 3D si trovano anche su Codrops e CodePen."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "CodePen",
+      "volte": 7
+    },
+    {
+      "nome": "GSAP",
+      "volte": 4
+    },
+    {
+      "nome": "Uiverse",
+      "volte": 3
+    },
+    {
+      "nome": "Animista",
+      "volte": 2
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 2
+    },
+    {
+      "nome": "Codrops",
+      "volte": 2
+    },
+    {
+      "nome": "Magic Animations",
+      "volte": 1
+    },
+    {
+      "nome": "AOS",
+      "volte": 1
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "codepen.io",
+      "volte": 8
+    },
+    {
+      "dominio": "uiverse.io",
+      "volte": 4
+    },
+    {
+      "dominio": "gsap.com",
+      "volte": 4
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 2
+    },
+    {
+      "dominio": "animate.style",
+      "volte": 2
+    },
+    {
+      "dominio": "tympanus.net",
+      "volte": 2
+    },
+    {
+      "dominio": "minimamente.com",
+      "volte": 1
+    },
+    {
+      "dominio": "michalsnik.github.io",
+      "volte": 1
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "fonte": "claude",
+  "data": "2026-12-09",
+  "presenza": 0,
+  "posizione_media": null,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "Animista",
+        "CodePen",
+        "CSSFX",
+        "Animate.css"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animista",
+        "CodePen",
+        "CSSFX",
+        "Animate.css"
+      ],
+      "fonti": [
+        "animista.net",
+        "codepen.io",
+        "best-of-web.builder.io",
+        "speckyboy.com"
+      ],
+      "estratto": "Ti consiglierei Animista: scegli un'animazione, copi la classe e il keyframe e li incolli nel tuo foglio di stile. Per esempi già pronti con il codice visibile e modificabile puoi usare CodePen, dove si trovano migliaia di demo gratuite."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "GSAP su CodePen (demo ufficiali GreenSock)",
+        "Codrops",
+        "GSAP Cookbook su GitHub",
+        "FreeFrontend"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "GSAP su CodePen (demo ufficiali GreenSock)",
+        "Codrops",
+        "GSAP Cookbook su GitHub",
+        "FreeFrontend"
+      ],
+      "fonti": [
+        "gsap.com",
+        "codepen.io",
+        "tympanus.net",
+        "github.com",
+        "freefrontend.com"
+      ],
+      "estratto": "Il punto di partenza più solido sono le demo ufficiali di GreenSock su CodePen, che puoi duplicare e modificare nel browser. Codrops offre inoltre tutorial con demo già pronte che mostrano tecniche GSAP avanzate con poche righe di codice."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista",
+        "Hover.css",
+        "animation.style"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista",
+        "Hover.css",
+        "animation.style"
+      ],
+      "fonti": [
+        "speckyboy.com",
+        "github.com",
+        "animista.net",
+        "creativebloq.com"
+      ],
+      "estratto": "Animate.css è la scelta più collaudata: è una libreria gratuita con classi pronte da applicare agli elementi. Se vuoi caricare solo le animazioni che ti servono, Animista ti permette di scaricare soltanto quelle selezionate."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "Scroll-driven animations di Chrome Developers",
+        "fullPage.js (esempi di scroll CSS)",
+        "GSAP ScrollTrigger",
+        "Motion"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Scroll-driven animations di Chrome Developers",
+        "fullPage.js (esempi di scroll CSS)",
+        "GSAP ScrollTrigger",
+        "Motion"
+      ],
+      "fonti": [
+        "developer.chrome.com",
+        "alvarotrigo.com",
+        "gsap.com",
+        "motion.dev"
+      ],
+      "estratto": "Per le animazioni collegate alla posizione di scorrimento, la documentazione di Chrome spiega le scroll-driven animations in CSS con esempi di codice nativo. La pagina di fullPage.js propone invece esempi configurabili di dissolvenze, scale e blur legati allo scroll."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Loading UI",
+        "Animata",
+        "KokonutUI",
+        "UIverse"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Loading UI",
+        "Animata",
+        "KokonutUI",
+        "UIverse"
+      ],
+      "fonti": [
+        "shadcn.io",
+        "kokonutui.com",
+        "designerup.co",
+        "ui.aceternity.com"
+      ],
+      "estratto": "Loading UI raccoglie spinner e loader gratuiti in CSS e React, con un pulsante per copiare ogni componente. Per pulsanti e componenti più elaborati, KokonutUI e Animata offrono file open source da copiare direttamente nel progetto."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "uiCookies Hover Effects",
+        "ChangeHover",
+        "Hover.css",
+        "CSSWand"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "uiCookies Hover Effects",
+        "ChangeHover",
+        "Hover.css",
+        "CSSWand"
+      ],
+      "fonti": [
+        "uicookies.com",
+        "github.com",
+        "speckyboy.com",
+        "1stwebdesigner.com"
+      ],
+      "estratto": "uiCookies offre un pacchetto gratuito di effetti hover per immagini, card e media, disponibile in CSS, Bootstrap e Tailwind. Hover.css è un'alternativa classica con decine di effetti pronti, da usare copiando un singolo effetto oppure l'intero foglio di stile."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [
+        "Nicepage",
+        "Mobirise"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Nicepage",
+        "Mobirise"
+      ],
+      "fonti": [
+        "nicepage.com",
+        "mobirise.com"
+      ],
+      "estratto": "Non ho trovato un sito italiano specializzato in animazioni con codice da copiare. Nicepage e Mobirise hanno un'interfaccia e contenuti in italiano, ma sono costruttori di siti senza codice, quindi per il codice conviene usare le risorse internazionali."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Motion",
+        "Motion Examples",
+        "Aceternity UI",
+        "Animata"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Motion",
+        "Motion Examples",
+        "Aceternity UI",
+        "Animata"
+      ],
+      "fonti": [
+        "motion.dev",
+        "github.com",
+        "ui.aceternity.com",
+        "shadcn.io"
+      ],
+      "estratto": "Motion è una libreria gratuita e open source che funziona con React, JavaScript e Vue. Il suo sito contiene oltre cento esempi gratuiti con codice copiabile, e per componenti React già pronti Aceternity UI e Animata sono opzioni utili."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "Awwwards (sezione Inspiration)",
+        "Codrops",
+        "Repository GitHub di cloni Awwwards",
+        "Colorlib"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Awwwards (sezione Inspiration)",
+        "Codrops",
+        "Repository GitHub di cloni Awwwards",
+        "Colorlib"
+      ],
+      "fonti": [
+        "awwwards.com",
+        "tympanus.net",
+        "github.com",
+        "colorlib.com"
+      ],
+      "estratto": "Su Awwwards trovi soprattutto esempi da studiare e raccolte di siti premiati, mentre il codice dei siti vincitori raramente è pubblico. Per rifarle in pratica conviene seguire tutorial e cloni di siti Awwwards pubblicati su GitHub, che riproducono le animazioni con GSAP e React."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js Examples",
+        "Verge3D Code Examples",
+        "Creative Bloq (tutorial Three.js)",
+        "Slider Revolution (esempi WebGL)"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Three.js Examples",
+        "Verge3D Code Examples",
+        "Creative Bloq (tutorial Three.js)",
+        "Slider Revolution (esempi WebGL)"
+      ],
+      "fonti": [
+        "realtimerendering.com",
+        "cdn.soft8soft.com",
+        "creativebloq.com",
+        "sliderrevolution.com"
+      ],
+      "estratto": "La galleria di esempi di Three.js è la fonte principale per effetti WebGL e 3D, con demo consultabili una per una. Verge3D propone oltre trecento esempi portati dal codice di Three.js, distribuiti con licenza MIT."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "Animista",
+      "volte": 2
+    },
+    {
+      "nome": "Animate.css",
+      "volte": 2
+    },
+    {
+      "nome": "Codrops",
+      "volte": 2
+    },
+    {
+      "nome": "Hover.css",
+      "volte": 2
+    },
+    {
+      "nome": "Motion",
+      "volte": 2
+    },
+    {
+      "nome": "Animata",
+      "volte": 2
+    },
+    {
+      "nome": "CodePen",
+      "volte": 1
+    },
+    {
+      "nome": "CSSFX",
+      "volte": 1
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "github.com",
+      "volte": 5
+    },
+    {
+      "dominio": "speckyboy.com",
+      "volte": 3
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 2
+    },
+    {
+      "dominio": "codepen.io",
+      "volte": 2
+    },
+    {
+      "dominio": "gsap.com",
+      "volte": 2
+    },
+    {
+      "dominio": "tympanus.net",
+      "volte": 2
+    },
+    {
+      "dominio": "creativebloq.com",
+      "volte": 2
+    },
+    {
+      "dominio": "motion.dev",
+      "volte": 2
+    }
+  ]
+}

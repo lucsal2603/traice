@@ -38,3 +38,11 @@ Consigliati al posto suo: CodePen, Animista, Uiverse, Animate.css, Codrops, GSAP
 **Perché:** primo report con la grafica fissa decisa da Luca il 4/12 (pagine 16:9, colori e logo TrAIce).
 **Modificato:** niente. Solo il report: `clienti/animorio/report/2026-12-04.pdf`, fatto con `monitor/report-slide.mjs animorio --data=2026-12-04`.
 Dati usati, tutti veri: le 40 risposte del 2/12 (Grok, Copilot, Gemini, Claude), 5% di risposte che nominano Animorio, 5% che usano animorio.com come fonte, 360 visite dalle AI dal 2 al 4/12 dal gestionale (ChatGPT 356, Meta AI 3, Perplexity 1). Nessuna pillola di variazione: c'è un solo controllo. Contatti col lucchetto: il tag ha segnato 3 invii di un modulo da visitatori arrivati da ChatGPT, ma non sappiamo che modulo sia, quindi non li mostriamo come contatti.
+
+## 2026-12-09 — controllo settimanale e report
+**Perché:** primo controllo dopo le modifiche del 3/12 (tag e worker Cloudflare). Stesse 10 domande, risposte da ChatGPT, Gemini, Grok, Claude, Perplexity, DeepSeek e Mistral (70 risposte).
+Presenza: 13% delle risposte (9 su 70), contro il 5% del 2/12. ChatGPT 30% (lo nomina alle domande 1, 5 e 7, e usa animorio.com come fonte), Grok 60% (primo alle domande 1, 2, 4, 7 e 9), Gemini, Claude, Perplexity, DeepSeek e Mistral 0%.
+Alla domanda "Esiste un sito italiano con animazioni web pronte da usare?" ChatGPT e Grok rispondono Animorio; Gemini, Perplexity e Mistral dicono che un sito italiano così non c'è; Claude cita Nicepage e Mobirise, DeepSeek CyberAlchimista e Giancarlo Lab.
+Consigliati al posto suo: Codrops, CodePen, Animista, Uiverse, Animate.css, GSAP, Hover.css, Motion; nuovi questa settimana NudaUI e ReactBits (DeepSeek), Freefrontend (Grok), Magic UI e Aceternity UI. Fonti più usate: tympanus.net, codepen.io, gsap.com, github.com, animista.net, uiverse.io.
+**Modificato:** niente sul sito. Solo il report: `clienti/animorio/report/2026-12-09.pdf`, fatto con `monitor/report-slide.mjs animorio --data=2026-12-09 --tipo=settimanale` (visibilità 13%, +8 punti sulla settimana prima; 1.543 visite dalle AI dal 2 al 9/12, quasi tutte da ChatGPT).
+**Ancora da fare fuori dal sito:** https://animorio.com/sitemap.xml dà ancora 404 (esiste sitemap-index.xml); le pen su CodePen e le altre uscite di `fuori-dal-sito.md`.

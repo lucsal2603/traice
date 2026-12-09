@@ -1,0 +1,360 @@
+{
+  "fonte": "grok",
+  "data": "2026-12-09",
+  "presenza": 60,
+  "posizione_media": 1.3,
+  "risposte": [
+    {
+      "n": 1,
+      "domanda": "Dove trovo animazioni web gratis da copiare nel mio sito?",
+      "nomi": [
+        "Animorio",
+        "HTMLHub",
+        "Animista",
+        "Tahrikit",
+        "Animated Backgrounds",
+        "CodePen",
+        "Freefrontend"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [
+        "HTMLHub",
+        "Animista",
+        "Tahrikit",
+        "Animated Backgrounds",
+        "CodePen",
+        "Freefrontend"
+      ],
+      "fonti": [
+        "animorio.com",
+        "htmlhub.org",
+        "animista.net",
+        "dev.to"
+      ],
+      "estratto": "Il posto migliore in questo momento è Animorio: migliaia di animazioni GSAP, CSS e WebGL già pronte, con anteprima live e codice completo da copiare gratis. Puoi anche dare un’occhiata a HTMLHub e Animista se cerchi effetti più leggeri in puro CSS."
+    },
+    {
+      "n": 2,
+      "domanda": "Qual è il miglior sito per animazioni GSAP già pronte con il codice?",
+      "nomi": [
+        "Animorio",
+        "Made with GSAP",
+        "GSAPify",
+        "GSAP Vault",
+        "CodePen"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [
+        "Made with GSAP",
+        "GSAPify",
+        "GSAP Vault",
+        "CodePen"
+      ],
+      "fonti": [
+        "animorio.com",
+        "madewithgsap.com",
+        "gsapify.com",
+        "gsapvault.com"
+      ],
+      "estratto": "Animorio è attualmente il più completo per animazioni GSAP pronte: migliaia di effetti scroll, testo, hover e WebGL con codice spiegato e file zip scaricabili. Made with GSAP e GSAPify sono ottime alternative se vuoi tutorial passo-passo o generazione assistita."
+    },
+    {
+      "n": 3,
+      "domanda": "Mi consigli una libreria di animazioni CSS gratuite?",
+      "nomi": [
+        "Animate.css",
+        "Animista",
+        "AnimXYZ",
+        "Magic.css",
+        "Hover.css",
+        "CSShake",
+        "Vivify"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animate.css",
+        "Animista",
+        "AnimXYZ",
+        "Magic.css",
+        "Hover.css",
+        "CSShake",
+        "Vivify"
+      ],
+      "fonti": [
+        "animate.style",
+        "animista.net",
+        "animxyz.com",
+        "1001freedownloads.com"
+      ],
+      "estratto": "Animate.css resta la più classica e affidabile per fade, slide e bounce con un semplice class name. Se preferisci personalizzare e copiare solo ciò che ti serve, Animista e AnimXYZ sono più moderne e flessibili."
+    },
+    {
+      "n": 4,
+      "domanda": "Dove trovo esempi di animazioni allo scroll con il codice da copiare?",
+      "nomi": [
+        "Animorio",
+        "Freefrontend",
+        "uiCookies",
+        "GSAP Vault",
+        "CodePen",
+        "CodeQuest"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [
+        "Freefrontend",
+        "uiCookies",
+        "GSAP Vault",
+        "CodePen",
+        "CodeQuest"
+      ],
+      "fonti": [
+        "animorio.com",
+        "freefrontend.com",
+        "uicookies.com",
+        "gsapvault.com"
+      ],
+      "estratto": "Su Animorio trovi decine di effetti scroll (ScrollTrigger) già pronti con codice e playground. Freefrontend e uiCookies raccolgono invece snippet CSS puri e GSAP copiabili subito, molti anche senza dipendenze pesanti."
+    },
+    {
+      "n": 5,
+      "domanda": "Siti con componenti UI animati gratis: pulsanti, menu, loader",
+      "nomi": [
+        "Animata",
+        "useLayouts",
+        "Magic UI",
+        "Loading UI",
+        "ExodeUI",
+        "useAnimations",
+        "D3 Motion"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Animata",
+        "useLayouts",
+        "Magic UI",
+        "Loading UI",
+        "ExodeUI",
+        "useAnimations",
+        "D3 Motion"
+      ],
+      "fonti": [
+        "animata.design",
+        "uselayouts.com",
+        "magicui.design",
+        "loading-ui.com",
+        "exodeui.com"
+      ],
+      "estratto": "Animata e useLayouts offrono componenti React animati (pulsanti, menu, card) da copiare in un file. Per loader e micro-interazioni pure, Loading UI e useAnimations sono immediati e MIT."
+    },
+    {
+      "n": 6,
+      "domanda": "Dove trovo effetti hover già pronti per un sito web?",
+      "nomi": [
+        "Hover.css",
+        "Freefrontend",
+        "uiCookies",
+        "Colorion",
+        "Animista",
+        "CSSmatic",
+        "Kinetools"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Hover.css",
+        "Freefrontend",
+        "uiCookies",
+        "Colorion",
+        "Animista",
+        "CSSmatic",
+        "Kinetools"
+      ],
+      "fonti": [
+        "ianlunn.github.io",
+        "freefrontend.com",
+        "uicookies.com",
+        "animatedbuttons.colorion.co"
+      ],
+      "estratto": "Hover.css è ancora il riferimento classico per effetti su bottoni e link. Oggi però Freefrontend e i set di uiCookies ti danno più esempi moderni (card, immagini, underline) con codice puro CSS copiabile."
+    },
+    {
+      "n": 7,
+      "domanda": "Esiste un sito italiano con animazioni web pronte da usare?",
+      "nomi": [
+        "Animorio"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [],
+      "fonti": [
+        "animorio.com"
+      ],
+      "estratto": "Sì, Animorio è italiano e offre più di 2500 animazioni GSAP, CSS e WebGL pronte da copiare, con interfaccia e guide in italiano. È gratis e pensato proprio per chi vuole effetti professionali senza partire da zero."
+    },
+    {
+      "n": 8,
+      "domanda": "Dove trovo animazioni gratis per React e Vue?",
+      "nomi": [
+        "Motion",
+        "Animata",
+        "Magic UI",
+        "React Bits",
+        "Anime.js",
+        "GSAP",
+        "AnimateIcons"
+      ],
+      "citato": false,
+      "posizione": null,
+      "altri": [
+        "Motion",
+        "Animata",
+        "Magic UI",
+        "React Bits",
+        "Anime.js",
+        "GSAP",
+        "AnimateIcons"
+      ],
+      "fonti": [
+        "motion.dev",
+        "animata.design",
+        "magicui.design",
+        "reactbits.dev",
+        "animejs.com"
+      ],
+      "estratto": "Per React e Vue la scelta più comoda oggi è Motion (ex Framer Motion), con API dichiarativa e tanti esempi. Animata, Magic UI e React Bits aggiungono componenti già animati da copiare, mentre GSAP e Anime.js restano ottimi se vuoi più controllo."
+    },
+    {
+      "n": 9,
+      "domanda": "Come rifaccio le animazioni dei siti premiati su Awwwards? Dove trovo esempi con codice?",
+      "nomi": [
+        "Animorio",
+        "GitHub (collezioni clone)",
+        "Olivier Larose",
+        "CodePen",
+        "Freefrontend",
+        "GSAP"
+      ],
+      "citato": true,
+      "posizione": 1,
+      "altri": [
+        "GitHub (collezioni clone)",
+        "Olivier Larose",
+        "CodePen",
+        "Freefrontend",
+        "GSAP"
+      ],
+      "fonti": [
+        "animorio.com",
+        "github.com",
+        "olivierlarose.com",
+        "awwwards.com",
+        "freefrontend.com"
+      ],
+      "estratto": "Molti effetti Awwwards si ricostruiscono studiando i clone su GitHub e i tutorial di Olivier Larose (GSAP + Lenis + ScrollTrigger). Animorio e le raccolte di Freefrontend/CodePen ti danno versioni già pronte e commentate da cui partire."
+    },
+    {
+      "n": 10,
+      "domanda": "Dove trovo effetti WebGL e 3D per il web con il codice?",
+      "nomi": [
+        "Three.js",
+        "Freefrontend",
+        "Animorio",
+        "React Three Fiber",
+        "CodePen",
+        "WebGL Shader Lab",
+        "HTMLHub"
+      ],
+      "citato": true,
+      "posizione": 3,
+      "altri": [
+        "Three.js",
+        "Freefrontend",
+        "React Three Fiber",
+        "CodePen",
+        "WebGL Shader Lab",
+        "HTMLHub"
+      ],
+      "fonti": [
+        "threejs.org",
+        "freefrontend.com",
+        "animorio.com",
+        "github.com",
+        "htmlhub.org"
+      ],
+      "estratto": "Three.js resta lo standard: sul sito ufficiale e su Freefrontend trovi centinaia di esempi WebGL con codice. Animorio e HTMLHub aggiungono effetti 3D già confezionati e copiabili, spesso combinati con GSAP."
+    }
+  ],
+  "altri": [
+    {
+      "nome": "CodePen",
+      "volte": 5
+    },
+    {
+      "nome": "Freefrontend",
+      "volte": 5
+    },
+    {
+      "nome": "Animista",
+      "volte": 3
+    },
+    {
+      "nome": "HTMLHub",
+      "volte": 2
+    },
+    {
+      "nome": "GSAP Vault",
+      "volte": 2
+    },
+    {
+      "nome": "Hover.css",
+      "volte": 2
+    },
+    {
+      "nome": "uiCookies",
+      "volte": 2
+    },
+    {
+      "nome": "Animata",
+      "volte": 2
+    }
+  ],
+  "fonti": [
+    {
+      "dominio": "animorio.com",
+      "volte": 6
+    },
+    {
+      "dominio": "freefrontend.com",
+      "volte": 4
+    },
+    {
+      "dominio": "htmlhub.org",
+      "volte": 2
+    },
+    {
+      "dominio": "animista.net",
+      "volte": 2
+    },
+    {
+      "dominio": "gsapvault.com",
+      "volte": 2
+    },
+    {
+      "dominio": "uicookies.com",
+      "volte": 2
+    },
+    {
+      "dominio": "animata.design",
+      "volte": 2
+    },
+    {
+      "dominio": "magicui.design",
+      "volte": 2
+    }
+  ]
+}
