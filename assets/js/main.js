@@ -559,6 +559,8 @@
           const out = await res.json().catch(() => ({}));
           // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
           if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+          // richiesta arrivata davvero: la segnala al pixel delle pubblicità (solo se la persona ha accettato i cookie)
+          if (window.traiceLead) window.traiceLead();
         } catch (err) {
           sent.undo();
           msg.textContent = 'Invio non riuscito. Riprova tra poco o scrivici a info@traice.it.';

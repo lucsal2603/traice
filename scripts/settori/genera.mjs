@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const V = '20261207a';
+const V = '20261209a';
 const DATI = JSON.parse(readFileSync(join(ROOT, 'scripts/settori/dati.json'), 'utf8'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -240,7 +240,7 @@ ${altri.map((x) => `        <a class="s-more__item" href="../${x.slug}/" data-mo
     <div class="footer__mid">
       <p class="footer__small">&copy; 2026 TrAIce, agenzia GEO italiana</p>
       <nav class="footer__nav" aria-label="Footer">
-        <a href="../">Home</a><a href="../#servizi">Servizi</a>${DATI.map((x) => `<a href="../${x.slug}/"${x.slug === d.slug ? ' aria-current="page"' : ''}>${esc(x.nome.replace('GEO per palestre e centri benessere', 'GEO per palestre').replace('GEO per studi professionali', 'GEO per studi'))}</a>`).join('')}<a href="../privacy/">Privacy</a><a href="https://www.linkedin.com/in/traice-ai-85485b453" rel="me noopener" target="_blank">LinkedIn</a>
+        <a href="../">Home</a><a href="../#servizi">Servizi</a>${DATI.map((x) => `<a href="../${x.slug}/"${x.slug === d.slug ? ' aria-current="page"' : ''}>${esc(x.nome.replace('GEO per palestre e centri benessere', 'GEO per palestre').replace('GEO per studi professionali', 'GEO per studi'))}</a>`).join('')}<a href="../privacy/">Privacy</a><a href="#cookie" data-cookie>Preferenze cookie</a><a href="https://www.linkedin.com/in/traice-ai-85485b453" rel="me noopener" target="_blank">LinkedIn</a>
       </nav>
       <p class="footer__small">Fatto a mano in Italia.<br>Pensato per le macchine.</p>
     </div>
@@ -254,6 +254,7 @@ ${altri.map((x) => `        <a class="s-more__item" href="../${x.slug}/" data-mo
   <script src="../assets/vendor/lenis.min.js"></script>
   <script src="../assets/js/main.js?v=${V}"></script>
   <script src="/assets/js/visite.js" defer></script>
+  <script src="/assets/js/consenso.js?v=${V}" defer></script>
 </body>
 </html>
 `;
