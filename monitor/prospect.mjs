@@ -6,7 +6,7 @@
 
    Uso:
      node monitor/prospect.mjs --nome="Hotel Rossi" --citta=Firenze --settore=hotel
-     opzioni: --servizio="idraulico" (per settore "altro"), --sito=https://..., --alias="Rossi Hotel,Hotel Rossi Firenze",
+     opzioni: --servizio="idraulico" (per settore "altro"), --sito=https://..., --interventi=file.json (le modifiche concrete: [{dove:"sito"|"fuori",titolo,visto,facciamo}]), --alias="Rossi Hotel,Hotel Rossi Firenze",
               --concorrenti="Hotel A,Hotel B", --domande="Domanda 1|Domanda 2", --demo (nessuna rete, dati finti)
    Le stesse opzioni si possono passare come variabili d'ambiente PROSPECT_NOME, PROSPECT_CITTA, ecc.
    Gli assistenti usati sono quelli di cui c'è la chiave API (vedi monitor/run.mjs).
@@ -230,6 +230,8 @@ export function slideAnalisi(p, rows, sum, questions, data = new Date().toLocale
   d.rivali = sum.rivals.map((r) => ({ nome: r.name, quota: Math.round(r.pct) }));
   // l'adesivo della variazione solo se esiste davvero un'analisi prima (regola dei report)
   d.precedente = p.precedente ? { valore: Number(p.precedente.presenza), data: p.precedente.data, file: p.precedente.file } : null;
+  // le modifiche concrete trovate sul sito e fuori: [{ dove: 'sito'|'fuori', titolo, visto, facciamo }]
+  d.interventi = p.interventi ? JSON.parse(readFileSync(p.interventi, 'utf8')) : [];
   d.fontiTop = [...conta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
   return renderSlide(scheda, d, 'analisi gratuita', { assets: '../assets' });
 }

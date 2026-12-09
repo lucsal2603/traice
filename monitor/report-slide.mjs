@@ -293,7 +293,19 @@ export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
   }
 
   // 8b. analisi: cosa si può fare, come le righe della seconda pagina
-  if (analisi) {
+  // con le modifiche concrete trovate sul sito (--interventi=file.json): tre per pagina, cosa abbiamo visto e cosa cambiamo
+  const interventi = analisi && Array.isArray(d.interventi) ? d.interventi : [];
+  for (const [dove, titolo, misura] of [
+    ['sito', 'Le modifiche al sito', 'Le abbiamo trovate confrontando il sito con le risposte delle AI. Le facciamo noi da remoto con un tag: grafica e contenuti restano come sono.'],
+    ['fuori', 'Fuori dal sito', 'Partiamo dai siti che le AI hanno indicato come fonte in queste 80 risposte. Ogni settimana misuriamo cosa cambia.'],
+  ]) {
+    const lista = interventi.filter((x) => (x.dove || 'sito') === dove);
+    for (let i = 0; i < lista.length; i += 3) {
+      pagina('passi', titolo, `<div class="righe interv">${lista.slice(i, i + 3).map((x, k) => riga(String(interventi.indexOf(x) + 1), esc(x.titolo),
+        `<span class="visto">Cosa abbiamo visto</span>${esc(x.visto)}`, `<span class="visto">Cosa facciamo</span>${esc(x.facciamo)}`)).join('')}</div>`, misura);
+    }
+  }
+  if (analisi && !interventi.length) {
     pagina('passi', 'Cosa si può fare', `<div class="righe">
     ${riga('1', 'Dare alle AI le informazioni giuste', `Dati strutturati, domande frequenti e una scheda per le AI sul sito di ${esc(scheda.nome)}.`, 'Perché capiscano chi sei, dove sei e per cosa sceglierti.')}
     ${riga('2', 'Essere dove le AI si informano', 'Guide, portali e testate che le AI usano come fonte.', d.fontiTop.length ? `Qui: ${esc(d.fontiTop.join(', '))}.` : 'Le fonti del tuo settore.')}
@@ -347,6 +359,8 @@ h2{font-size:84px;white-space:nowrap;line-height:.86;font-weight:850;font-stretc
 .r-num{font-size:110px;line-height:.85;font-weight:850;font-stretch:62%;color:#0046FD}
 .r-txt h3{margin:0 0 6px;font-size:23px;font-weight:800}.r-txt p{margin:0;font-size:14.5px;color:#5E5B54;line-height:1.4}
 .r-det{font-size:14px;color:#2B2A27}
+.righe.interv .riga-box{grid-template-columns:70px 1fr 1fr;height:146px;gap:30px}.righe.interv .r-num{font-size:96px}.righe.interv .r-txt h3{font-size:21px}.righe.interv .r-det{font-size:15px;line-height:1.4}
+.visto{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0046FD;margin-bottom:4px}.r-det .visto{color:#0A0B0B}
 .loghi{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}.loghi span{display:flex;align-items:center;gap:8px}.loghi img{width:24px;height:24px}
 .date{list-style:none;margin:0;padding:0}.date li{padding:4px 0;font-size:16px}.date b{display:inline-block;width:64px;color:#0046FD}
 .passi{margin:0;padding:0;list-style:none;columns:2;column-gap:28px;font-size:13px;line-height:1.35}.passi li{break-inside:avoid;margin-bottom:6px;padding-left:14px;position:relative}
