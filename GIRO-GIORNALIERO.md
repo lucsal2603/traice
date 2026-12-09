@@ -48,7 +48,7 @@ Si risponde sempre in italiano, in modo breve e concreto.
 
 ## Altre richieste che possono arrivare
 
-- **"Report mensile di <id>"**: `node monitor/report-mese.mjs <id> <AAAA-MM>`, poi PDF dalla pagina creata, da mandare all'utente.
+- **"Report settimanale o mensile di <id>"**: prima il giro delle modifiche (punti 2-6 qui sopra), sempre, anche se l'utente non le chiede (regola di Luca del 9/12/2026); poi `NODE_USE_ENV_PROXY=1 node monitor/report-slide.mjs <id> --data=<AAAA-MM-GG> --tipo=settimanale|mensile`, che scrive il PDF, da mandare all'utente.
 - **"Analisi gratuita per <nome>, <città>, <settore>"**: prompt con `monitor/prospect.mjs --prompt`, poi pagina con `--resoconto` (vedi GROK.md).
 - **"Nuovo cliente"** con la scheda compilata (traice.it/scheda/): creare `clienti/<id>/` dal modello, scrivere i fatti
   verificati solo da ciò che il cliente ha indicato, 8-12 domande senza il nome del cliente, la configurazione

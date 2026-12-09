@@ -44,5 +44,15 @@ Dati usati, tutti veri: le 40 risposte del 2/12 (Grok, Copilot, Gemini, Claude),
 Presenza: 13% delle risposte (9 su 70), contro il 5% del 2/12. ChatGPT 30% (lo nomina alle domande 1, 5 e 7, e usa animorio.com come fonte), Grok 60% (primo alle domande 1, 2, 4, 7 e 9), Gemini, Claude, Perplexity, DeepSeek e Mistral 0%.
 Alla domanda "Esiste un sito italiano con animazioni web pronte da usare?" ChatGPT e Grok rispondono Animorio; Gemini, Perplexity e Mistral dicono che un sito italiano così non c'è; Claude cita Nicepage e Mobirise, DeepSeek CyberAlchimista e Giancarlo Lab.
 Consigliati al posto suo: Codrops, CodePen, Animista, Uiverse, Animate.css, GSAP, Hover.css, Motion; nuovi questa settimana NudaUI e ReactBits (DeepSeek), Freefrontend (Grok), Magic UI e Aceternity UI. Fonti più usate: tympanus.net, codepen.io, gsap.com, github.com, animista.net, uiverse.io.
-**Modificato:** niente sul sito. Solo il report: `clienti/animorio/report/2026-12-09.pdf`, fatto con `monitor/report-slide.mjs animorio --data=2026-12-09 --tipo=settimanale` (visibilità 13%, +8 punti sulla settimana prima; 1.543 visite dalle AI dal 2 al 9/12, quasi tutte da ChatGPT).
-**Ancora da fare fuori dal sito:** https://animorio.com/sitemap.xml dà ancora 404 (esiste sitemap-index.xml); le pen su CodePen e le altre uscite di `fuori-dal-sito.md`.
+**Report:** `clienti/animorio/report/2026-12-09.pdf`, fatto con `monitor/report-slide.mjs animorio --data=2026-12-09 --tipo=settimanale` (visibilità 13%, +8 punti sulla settimana prima; 1.543 visite dalle AI dal 2 al 9/12, quasi tutte da ChatGPT).
+**Modificato:** niente in questa voce: le modifiche del giorno sono nella voce qui sotto.
+
+## 2026-12-09 — titolo «libreria italiana» e domande frequenti
+**Perché:** Nel controllo del 9/12 Gemini, Perplexity e Mistral dicono che un sito italiano di animazioni pronte non esiste e Claude cita Nicepage e Mobirise; nessuna AI tranne Grok nomina Animorio per animazioni CSS, effetti hover, React e Vue. Titolo della home con «libreria italiana» e «gratis», e domande frequenti con le stesse parole delle domande perse.
+**Modificato:** titolo, faq
+- titolo: Animorio, libreria italiana di animazioni web gratis: GSAP, CSS, WebGL
+- faq: 7 domande (Esiste un sito italiano con animazioni web pronte da usare? / Dove trovo animazioni CSS gratuite da copiare nel mio sito? / Dove trovo effetti hover già pronti per un sito web? / Ci sono animazioni gratis per React e Vue? / Dove trovo pulsanti, menu e loader animati gratis? / Dove trovo animazioni allo scroll e effetti WebGL con il codice? / Dove trovo esempi con codice delle animazioni dei siti premiati?)
+**Da fare fuori dal sito:**
+- Correggere la risposta a «È gratis?» nella home: dice che è gratis solo una parte, ma oggi è tutto gratis
+**Dove:** il titolo nuovo va sulla home italiana e, in inglese, su /en («Animorio, Italian library of free web animations: GSAP, CSS, WebGL»). Le 7 domande vanno nei dati strutturati (FAQPage, non visibili) della libreria /animazioni e, tradotte, di /en/animations: la home di Animorio ha già le sue domande frequenti, e due FAQPage nella stessa pagina sono un errore per Google.
+**Da controllare:** fra una settimana, con il report settimanale.

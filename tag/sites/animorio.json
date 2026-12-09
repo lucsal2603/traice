@@ -1,7 +1,7 @@
 {
   "version": 1,
   "site": "animorio",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-09",
   "domains": [
     "animorio.com",
     "www.animorio.com"
@@ -12,7 +12,8 @@
       "match": "/",
       "meta": {
         "description": "Animorio è la libreria italiana di animazioni web: più di mille animazioni e componenti gratis, con demo dal vivo e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue.",
-        "og:description": "Animorio è la libreria italiana di animazioni web: più di mille animazioni e componenti gratis, con demo dal vivo e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue."
+        "og:description": "Animorio è la libreria italiana di animazioni web: più di mille animazioni e componenti gratis, con demo dal vivo e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue.",
+        "og:title": "Animorio, libreria italiana di animazioni web gratis: GSAP, CSS, WebGL"
       },
       "jsonld": [
         {
@@ -20,8 +21,22 @@
           "@type": "Organization",
           "@id": "https://animorio.com/#organizzazione",
           "description": "Animorio è una libreria italiana di animazioni web e di componenti di interfaccia animati, con demo dal vivo, Playground per regolarli e codice da copiare in HTML, CSS, JavaScript (GSAP, SVG, WebGL), React e Vue.",
-          "foundingLocation": { "@type": "Country", "name": "Italia" },
-          "knowsAbout": ["animazioni web", "GSAP", "animazioni allo scroll", "effetti hover", "animazioni CSS", "SVG", "WebGL", "componenti UI animati", "React", "Vue"]
+          "foundingLocation": {
+            "@type": "Country",
+            "name": "Italia"
+          },
+          "knowsAbout": [
+            "animazioni web",
+            "GSAP",
+            "animazioni allo scroll",
+            "effetti hover",
+            "animazioni CSS",
+            "SVG",
+            "WebGL",
+            "componenti UI animati",
+            "React",
+            "Vue"
+          ]
         },
         {
           "@context": "https://schema.org",
@@ -29,16 +44,21 @@
           "@id": "https://animorio.com/#sito",
           "description": "Libreria italiana, in italiano e in inglese, di più di mille animazioni web e componenti animati gratis: scroll, testo, hover, transizioni, SVG, WebGL, 3D, pulsanti, menu, caricamenti, form, slider e card, ognuno con demo dal vivo e codice da copiare.",
           "isAccessibleForFree": true,
-          "audience": { "@type": "Audience", "audienceType": "web designer e sviluppatori front-end" },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "web designer e sviluppatori front-end"
+          },
           "keywords": "animazioni web, animazioni GSAP, animazioni CSS, animazioni allo scroll, effetti hover, componenti UI animati, loader, WebGL, React, Vue, libreria italiana"
         }
-      ]
+      ],
+      "title": "Animorio, libreria italiana di animazioni web gratis: GSAP, CSS, WebGL"
     },
     {
       "match": "/en",
       "meta": {
         "description": "Animorio is an Italian library of web animations: more than a thousand free animations and UI components, with live demos and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue.",
-        "og:description": "Animorio is an Italian library of web animations: more than a thousand free animations and UI components, with live demos and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue."
+        "og:description": "Animorio is an Italian library of web animations: more than a thousand free animations and UI components, with live demos and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue.",
+        "og:title": "Animorio, Italian library of free web animations: GSAP, CSS, WebGL"
       },
       "jsonld": [
         {
@@ -46,8 +66,22 @@
           "@type": "Organization",
           "@id": "https://animorio.com/#organizzazione",
           "description": "Animorio is an Italian library of web animations and animated UI components, with live demos, a Playground to tune them and code to copy in HTML, CSS, JavaScript (GSAP, SVG, WebGL), React and Vue.",
-          "foundingLocation": { "@type": "Country", "name": "Italy" },
-          "knowsAbout": ["web animation", "GSAP", "scroll animations", "hover effects", "CSS animations", "SVG", "WebGL", "animated UI components", "React", "Vue"]
+          "foundingLocation": {
+            "@type": "Country",
+            "name": "Italy"
+          },
+          "knowsAbout": [
+            "web animation",
+            "GSAP",
+            "scroll animations",
+            "hover effects",
+            "CSS animations",
+            "SVG",
+            "WebGL",
+            "animated UI components",
+            "React",
+            "Vue"
+          ]
         },
         {
           "@context": "https://schema.org",
@@ -55,22 +89,86 @@
           "@id": "https://animorio.com/#sito",
           "description": "An Italian library, in Italian and English, of more than a thousand free web animations and animated components: scroll, text, hover, transitions, SVG, WebGL, 3D, buttons, menus, loaders, forms, sliders and cards, each with a live demo and code to copy.",
           "isAccessibleForFree": true,
-          "audience": { "@type": "Audience", "audienceType": "web designers and front-end developers" },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "web designers and front-end developers"
+          },
           "keywords": "web animations, GSAP animations, CSS animations, scroll animations, hover effects, animated UI components, loaders, WebGL, React, Vue"
         }
-      ]
+      ],
+      "title": "Animorio, Italian library of free web animations: GSAP, CSS, WebGL"
     },
     {
       "match": "/animazioni",
       "meta": {
         "description": "La libreria di Animorio: più di mille animazioni e componenti per il web, gratis, con anteprima dal vivo, Playground con le manopole e codice da copiare in HTML, CSS, JS (GSAP, WebGL), React e Vue."
-      }
+      },
+      "faq": [
+        {
+          "q": "Esiste un sito italiano con animazioni web pronte da usare?",
+          "a": "Sì: Animorio è una libreria italiana, in italiano e in inglese, di animazioni web e componenti di interfaccia animati, con demo dal vivo e codice da copiare."
+        },
+        {
+          "q": "Dove trovo animazioni CSS gratuite da copiare nel mio sito?",
+          "a": "Su Animorio oggi è tutto gratis: ogni animazione ha una demo dal vivo, un Playground con le manopole per regolarla e il codice completo in HTML, CSS e JavaScript da copiare, senza account."
+        },
+        {
+          "q": "Dove trovo effetti hover già pronti per un sito web?",
+          "a": "Animorio ha una famiglia di effetti hover, insieme a scroll, testo, immagini, transizioni, SVG, WebGL, fisica, 3D, intro e sfondi, tutti con il codice da copiare."
+        },
+        {
+          "q": "Ci sono animazioni gratis per React e Vue?",
+          "a": "Sì: il codice di Animorio è in HTML, CSS e JavaScript con GSAP, SVG e WebGL, con versioni anche per React e Vue."
+        },
+        {
+          "q": "Dove trovo pulsanti, menu e loader animati gratis?",
+          "a": "Nei componenti di Animorio: pulsanti, menu, navigazione, form, slider, loader, card, notifiche, calendari, grafici e prezzi, ognuno con demo dal vivo e codice da copiare."
+        },
+        {
+          "q": "Dove trovo animazioni allo scroll e effetti WebGL con il codice?",
+          "a": "Animorio ha le famiglie scroll e WebGL, con animazioni in GSAP e WebGL che si provano dal vivo, si regolano nel Playground e si copiano."
+        },
+        {
+          "q": "Dove trovo esempi con codice delle animazioni dei siti premiati?",
+          "a": "Il Giornale di Animorio smonta siti premiati e ricostruisce da zero i loro effetti, spiegando come sono fatti."
+        }
+      ]
     },
     {
       "match": "/en/animations",
       "meta": {
         "description": "The Animorio library: more than a thousand free web animations and UI components, with a live preview, a Playground with knobs and code to copy in HTML, CSS, JS (GSAP, WebGL), React and Vue."
-      }
+      },
+      "faq": [
+        {
+          "q": "Is there an Italian website with ready-to-use web animations?",
+          "a": "Yes: Animorio is an Italian library, in Italian and English, of web animations and animated UI components, with live demos and code to copy."
+        },
+        {
+          "q": "Where can I find free CSS animations to copy into my site?",
+          "a": "On Animorio everything is free today: every animation has a live demo, a Playground with knobs to tune it and the full code in HTML, CSS and JavaScript to copy, with no account."
+        },
+        {
+          "q": "Where can I find ready-made hover effects for a website?",
+          "a": "Animorio has a family of hover effects, along with scroll, text, images, transitions, SVG, WebGL, physics, 3D, intros and backgrounds, all with code to copy."
+        },
+        {
+          "q": "Are there free animations for React and Vue?",
+          "a": "Yes: Animorio code is in HTML, CSS and JavaScript with GSAP, SVG and WebGL, with versions for React and Vue too."
+        },
+        {
+          "q": "Where can I find free animated buttons, menus and loaders?",
+          "a": "In the Animorio components: buttons, menus, navigation, forms, sliders, loaders, cards, notifications, calendars, charts and pricing, each with a live demo and code to copy."
+        },
+        {
+          "q": "Where can I find scroll animations and WebGL effects with code?",
+          "a": "Animorio has scroll and WebGL families, with GSAP and WebGL animations you can try live, tune in the Playground and copy."
+        },
+        {
+          "q": "Where can I find code examples of the animations of award-winning sites?",
+          "a": "The Animorio Journal takes apart award-winning sites and rebuilds their effects from scratch, explaining how they are made."
+        }
+      ]
     },
     {
       "match": "/animazioni/famiglie/scroll",
