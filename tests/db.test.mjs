@@ -118,3 +118,29 @@ test('richieste dal sito: finiscono fra i contatti, gli anonimi non leggono nien
   assert.equal(e.rows.length, 2);
   assert.match(e.rows[0].description, /pagina \/geo-dentisti\/, arrivato da chatgpt-ads\)\. Nome: Mario Rossi/);
 });
+
+test('chiamate: esito, richiamo e storia della chiamata, solo per il team', async () => {
+  const db = new PGlite();
+  await db.exec(`
+    create role authenticated; create role anon; create role service_role;
+    create schema auth;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated, anon;
+  `);
+  await db.exec(sql + readFileSync(new URL('../supabase/migrations/007_chiamate.sql', import.meta.url), 'utf8'));
+  // la migrazione si può rilanciare senza errori
+  await db.exec(readFileSync(new URL('../supabase/migrations/007_chiamate.sql', import.meta.url), 'utf8'));
+  await db.exec(`insert into team_members (email, name) values ('socio@traice.it', 'Socio');`);
+  const l = await db.query(`insert into leads (name, sector, domain, phone, status) values ('Hotel Prova', 'hotel', 'hotelprova.it', '+39 02 1234567', 'contattata') returning id, call_status, calls`);
+  assert.equal(l.rows[0].call_status, 'da chiamare');
+  assert.equal(l.rows[0].calls, 0);
+  const id = l.rows[0].id;
+  await db.exec(`set role authenticated; set test.jwt = '{"email":"socio@traice.it"}';`);
+  await db.query(`update leads set call_status = 'da ricontattare', call_back_at = now() + interval '1 day', last_call_at = now(), calls = calls + 1, contact_person = 'Reception' where id = $1`, [id]);
+  await db.query(`insert into lead_events (lead_id, kind, description, author) values ($1, 'chiamata', 'Da ricontattare domani', 'socio@traice.it')`, [id]);
+  const r = await db.query(`select call_status, calls, contact_person from leads where id = $1`, [id]);
+  assert.deepEqual(r.rows[0], { call_status: 'da ricontattare', calls: 1, contact_person: 'Reception' });
+  await assert.rejects(db.query(`update leads set call_status = 'boh' where id = $1`, [id]));
+  await db.exec(`reset role; set role anon;`);
+  await assert.rejects(db.query('select phone from leads'));
+});

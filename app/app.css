@@ -584,3 +584,71 @@ img.ai-logo[src$="openai.svg"], img.ai-logo[src$="grok.svg"] { filter: none; }
 .chart--col { height: 280px; }
 .chart .col--pag { fill: var(--blue-pale, #C9D7FF); }
 .chart .col--vis { fill: var(--blue, #0046FD); }
+
+/* ---------- chiamate (Seba, 9/12/2026) ---------- */
+.call-warn { border: 2px dashed var(--warn); color: var(--warn); border-radius: 14px; padding: 12px 16px; margin-bottom: 22px; font-weight: 650; }
+.call-table .call-num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.call-table td small { margin-top: 4px; }
+.call-due { color: var(--down) !important; font-weight: 700; }
+.call-empty { padding: 30px 0; }
+.call-pill--da-chiamare { border-color: var(--ink); }
+.call-pill--non-risponde, .call-pill--numero-sbagliato, .call-pill--non-interessata { border-color: var(--line); color: var(--soft); }
+.call-pill--non-interessata, .call-pill--numero-sbagliato { text-decoration: line-through; }
+.call-pill--da-ricontattare { border-color: var(--warn); color: var(--warn); }
+.call-pill--interessata { border-color: var(--blue); color: var(--blue); }
+.call-pill--appuntamento { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+
+.call-back { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; font-weight: 700; }
+.call-next { color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.call-next:hover { text-decoration: none; transform: rotate(-2deg); }
+.call-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.call-sector { font-size: 13px; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; color: var(--soft); }
+.call-name { font-size: clamp(38px, 5vw, 74px); font-weight: 850; font-stretch: 62%; text-transform: uppercase; line-height: .9; margin: 8px 0 14px; }
+.call-phone { display: inline-block; font-size: clamp(36px, 4.6vw, 64px); font-weight: 850; font-stretch: 75%; color: var(--blue); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1; margin-bottom: 18px; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.call-phone:hover { text-decoration: none; transform: rotate(-1.5deg); }
+.call-phone--none { color: var(--soft); font-size: 28px; }
+.call-facts { margin: 0 0 14px; display: grid; gap: 0; }
+.call-facts > div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.call-facts dt { font-size: 13px; font-weight: 700; color: var(--soft); }
+.call-facts dd { margin: 0; font-weight: 650; }
+.call-facts dd small { display: block; font-weight: 500; color: var(--soft); font-size: 13px; margin-top: 2px; }
+.call-edit { margin-bottom: 26px; }
+.call-edit summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--blue); }
+.call-edit form { margin-top: 14px; max-width: 420px; }
+.call-esito .chips { margin-bottom: 14px; }
+.call-chip { position: relative; }
+.call-chip.is-on { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+.call-chip:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.call-when, .call-note { display: grid; gap: 4px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; max-width: 520px; }
+.call-esito .btn[type="submit"] { background: var(--blue); border-color: var(--blue); }
+.call-esito .btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+
+.call-board { position: sticky; top: 86px; max-height: calc(100vh - 106px); overflow: auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; padding: 22px 24px 26px; overscroll-behavior: contain; }
+.call-board__title { font-size: clamp(26px, 2.6vw, 36px); font-weight: 850; font-stretch: 62%; text-transform: uppercase; line-height: 1; }
+.call-board h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; margin: 22px 0 8px; }
+.call-goal { margin-top: 12px; padding: 12px 14px; background: var(--blue); color: var(--cream); border-radius: 14px; font-weight: 600; transform: rotate(-.6deg); }
+.call-goal b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; opacity: .8; }
+.call-script ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.call-script li { font-size: 15.5px; }
+.call-script li::marker { font-weight: 800; color: var(--blue); }
+.call-io { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.call-why ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
+.call-ask { background: var(--cream); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-weight: 650; }
+.call-ask span { display: block; font-size: 12px; font-weight: 700; color: var(--soft); }
+.call-search input { width: 100%; margin-bottom: 8px; }
+.call-faq__list details { border-top: 1px solid var(--line); }
+.call-faq__list summary { cursor: pointer; padding: 10px 0; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.call-faq__list summary::-webkit-details-marker { display: none; }
+.call-faq__list summary::after { content: '+'; color: var(--blue); font-weight: 800; font-size: 18px; line-height: 1; transition: transform .3s; }
+.call-faq__list details[open] summary::after { transform: rotate(45deg); }
+.call-faq__list details p { padding: 0 0 12px; font-size: 15px; }
+@media (max-width: 900px) {
+  .call-grid { grid-template-columns: 1fr; }
+  .call-board { position: static; max-height: none; }
+  .call-facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 900px) {
+  .topnav { overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { white-space: nowrap; flex: none; }
+}

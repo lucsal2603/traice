@@ -131,23 +131,23 @@ function buildDemo() {
   // contatti di esempio (aziende inventate)
   const L = (name, sector, city, status, contactedAgo, extra = {}) => {
     const domain = `${name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '')}.example`;
-    return { id: uid(), name, sector, city, website: `https://${domain}`, domain, email: `info@${domain}`, phone: null, status, contacted_on: contactedAgo == null ? null : day(contactedAgo).toISOString().slice(0, 10), followup_on: null, replied_on: null, subject: null, notes: '', client_id: null, created_at: day((contactedAgo || 0) + 1).toISOString(), ...extra };
+    return { id: uid(), name, sector, city, website: `https://${domain}`, domain, email: `info@${domain}`, phone: `+39 0${(name.length % 9) + 1} 0000 ${String(100 + name.length * 7).slice(-3)}`, contact_person: null, call_status: 'da chiamare', call_back_at: null, last_call_at: null, calls: 0, status, contacted_on: contactedAgo == null ? null : day(contactedAgo).toISOString().slice(0, 10), followup_on: null, replied_on: null, subject: null, notes: '', client_id: null, created_at: day((contactedAgo || 0) + 1).toISOString(), ...extra };
   };
   const leads = [
     L('Studio Dentistico Arcobaleno', 'dentisti', 'Torino', 'contattata', 8),
-    L('Clinica Dentale Sorriso Blu', 'dentisti', 'Bologna', 'interessata', 12, { replied_on: day(10).toISOString().slice(0, 10) }),
-    L('Odontoiatria Ferraro', 'dentisti', 'Verona', 'da contattare', null),
+    L('Clinica Dentale Sorriso Blu', 'dentisti', 'Bologna', 'interessata', 12, { replied_on: day(10).toISOString().slice(0, 10), call_status: 'appuntamento', contact_person: 'Segreteria, poi la titolare', last_call_at: day(3).toISOString(), calls: 1 }),
+    L('Odontoiatria Ferraro', 'dentisti', 'Verona', 'da contattare', null, { contact_person: 'Dott. Ferraro (titolare)', call_status: 'da ricontattare', call_back_at: new Date(Date.now() + 3600000).toISOString(), last_call_at: day(1).toISOString(), calls: 1 }),
     L('Avvocati Lunardi Lavoro', 'legali', 'Milano', 'contattata', 2, { address: 'Via Fatebenefratelli 10', zone: 1 }),
     L('Studio Dentistico Isola', 'dentisti', 'Milano', 'ha risposto', 7, { address: 'Via Borsieri 12', zone: 9, replied_on: day(5).toISOString().slice(0, 10) }),
     L('Navigli Dimore Immobiliare', 'immobiliare', 'Milano', 'contattata', 3, { address: 'Ripa di Porta Ticinese 55', zone: 6 }),
-    L('Clinica Estetica San Babila', 'estetica', 'Milano', 'da contattare', null, { address: 'Corso Venezia 8', zone: 1 }),
+    L('Clinica Estetica San Babila', 'estetica', 'Milano', 'da contattare', null, { address: 'Corso Venezia 8', zone: 1, call_status: 'non risponde', last_call_at: day(2).toISOString(), calls: 2 }),
     L('Studio Legale Brenna Famiglia', 'legali', 'Padova', 'non interessata', 15, { replied_on: day(13).toISOString().slice(0, 10) }),
     L('Aurea Medicina Estetica', 'estetica', 'Roma', 'ha risposto', 6, { replied_on: day(4).toISOString().slice(0, 10) }),
     L('Villa Charme Immobiliare', 'immobiliare', 'Como', 'contattata', 9),
     L('Dimore di Pregio Lucca', 'immobiliare', 'Lucca', 'analisi fatta', 20, { replied_on: day(17).toISOString().slice(0, 10) }),
     L('Meccanica Orsini', 'industria', 'Brescia', 'contattata', 1),
     L('Resort Le Querce', 'hotel', 'Siena', 'cliente', 40, { replied_on: day(37).toISOString().slice(0, 10) }),
-    L('Hotel Torre Antica', 'hotel', 'Matera', 'da contattare', null),
+    L('Hotel Torre Antica', 'hotel', 'Matera', 'da contattare', null, { phone: null }),
   ];
   const leadEvents = leads.filter((l) => l.contacted_on).flatMap((l) => [
     { id: uid(), lead_id: l.id, at: `${l.contacted_on}T09:30:00Z`, kind: 'email', description: 'Prima email di presentazione', author: 'Claude' },

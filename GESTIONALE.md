@@ -119,6 +119,17 @@ Pagina «Il nostro sito» del gestionale (`app/sito.js`). Lo script `assets/js/v
 - **Noi non contiamo**: basta aprire una volta `traice.it/?io` da ogni browser che usiamo (anche dal telefono). `traice.it/?io=no` riattiva il conteggio.
 - Ogni pagina nuova del sito deve avere `<script src="/assets/js/visite.js" defer></script>` prima di `</body>`.
 
+## Chiamate: le telefonate alle aziende (dal 9/12/2026)
+
+Pagina «Chiamate» del gestionale (`app/chiamate.js`, testi in `app/copione.js`), chiesta da Luca per Seba. Le aziende sono quelle dei Contatti (senza i clienti), con il numero di telefono preso dal loro sito.
+
+- **La coda**: prima chi va richiamato oggi (o era da richiamare prima), poi le aziende mai chiamate, poi chi non ha risposto (prima chi è stato chiamato da più tempo), poi i richiami dei giorni dopo. I filtri in alto per esito e settore, la ricerca per nome, città o referente. «Senza numero» mostra le aziende di cui manca il numero.
+- **La telefonata**: si apre cliccando un'azienda. A sinistra il numero grande (sul telefono si chiama toccandolo), chi risponde e a chi chiedere, il sito, quando le abbiamo scritto; sotto «Com'è andata» e la storia. A destra la **bacheca**: l'obiettivo della chiamata, come presentarsi, le risposte pronte alle domande (con la ricerca) e perché conviene a quel settore. «Prossima» porta alla successiva della coda.
+- **Gli esiti**: Non risponde, Da ricontattare (con giorno e ora), Interessata, Appuntamento, Non ha accettato, Numero sbagliato, più una nota. Ogni esito resta nella storia dell'azienda (`lead_events`, tipo `chiamata`) e porta avanti lo stato del contatto: interessata e appuntamento diventano «interessata», non ha accettato diventa «non interessata»; un'azienda già più avanti non torna indietro.
+- **Il copione** dice solo cose vere, prese dal sito e dalle pagine per settore. Niente prezzi al telefono: non sono sul sito, la proposta arriva dopo l'analisi gratuita.
+- Database: migrazione `007_chiamate.sql` (colonne `contact_person`, `call_status`, `call_back_at`, `last_call_at`, `calls` in `leads`), da eseguire una volta nell'editor SQL di Supabase. Senza, la pagina mostra numeri e copione ma salva l'esito solo come nota.
+- Numeri e nomi delle persone stanno solo in Supabase, mai nel repository (è pubblico).
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).
@@ -139,7 +150,7 @@ Pagina «Il nostro sito» del gestionale (`app/sito.js`). Lo script `assets/js/v
 - `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
 - `monitor/`: il programma di monitoraggio (`run.mjs`), le analisi gratuite (`prospect.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
 - `analisi/`: le pagine delle analisi gratuite e il loro elenco (`index.json`)
-- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI), `003_contatti.sql` (i contatti) e `004_zone_milano.sql` (le zone di Milano)
+- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI), `003_contatti.sql` (i contatti) `004_zone_milano.sql` (le zone di Milano), `005_visite_sito.sql`, `006_richieste_sito.sql` e `007_chiamate.sql` (le chiamate)
 - `app/leads.js` e `monitor/contatti.mjs`: i contatti (settori, stati, numeri) e il comando per segnarli
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
 - `.github/workflows/analisi.yml`: l'analisi gratuita, avviata a mano con i campi da compilare
