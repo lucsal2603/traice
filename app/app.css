@@ -620,6 +620,8 @@ img.ai-logo[src$="openai.svg"], img.ai-logo[src$="grok.svg"] { filter: none; }
 .call-chip.is-on { background: var(--blue); border-color: var(--blue); color: var(--cream); }
 .call-chip:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 .call-when, .call-note { display: grid; gap: 4px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; max-width: 520px; }
+.call-note small { font-weight: 400; color: var(--muted, #5E5B54); font-size: 12px; line-height: 1.4; }
+.call-note--claude textarea { border-color: #0046FD; }
 .call-esito .btn[type="submit"] { background: var(--blue); border-color: var(--blue); }
 .call-esito .btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
 

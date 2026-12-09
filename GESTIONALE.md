@@ -130,6 +130,17 @@ Pagina «Chiamate» del gestionale (`app/chiamate.js`, testi in `app/copione.js`
 - Database: migrazione `007_chiamate.sql` (colonne `contact_person`, `call_status`, `call_back_at`, `last_call_at`, `calls` in `leads`), da eseguire una volta nell'editor SQL di Supabase. Senza, la pagina mostra numeri e copione ma salva l'esito solo come nota.
 - Numeri e nomi delle persone stanno solo in Supabase, mai nel repository (è pubblico).
 
+### Le note per Claude (Seba e Luca, 9/12/2026)
+
+«Io scrivo quello che deve fare lui direttamente dalle note, così finisco di richiamare e scrivo subito» (Seba). Sotto «Com'è andata» c'è il campo **Da fare per Claude**: chi chiama scrive cosa va fatto dopo la telefonata, con parole sue. Nella storia la riga diventa «Chiamata (Seba). Da ricontattare. <nota>. Per Claude: <cosa fare>».
+
+Il giro di Claude (un'attività programmata nella sessione di Claude, ogni ora nei giorni feriali dalle 9 alle 19) lancia `NODE_USE_ENV_PROXY=1 node monitor/da-fare.mjs`, che elenca le richieste ancora aperte con i dati e la storia del contatto, e le fa una per una:
+- **«Mandare il prospetto», «l'analisi», «la proposta»**: è l'analisi gratuita. Claude sceglie le dieci domande dal sito e dal settore e dà a Luca solo i blocchi di codice, uno per AI (regola in CLAUDE.md). Arrivate le risposte: analisi con `monitor/prospect.mjs --solo-pdf`, interventi presi dal sito, stato «analisi fatta», PDF a Luca.
+- **Le mail**: una bozza sola in Outlook (info@traice.it), mai mandata da Claude. La firma chi ha fatto la chiamata, e quella persona diventa il referente del cliente. Se la chiamata c'è stata, la mail parte da lì («ho parlato poco fa con…») e non è quella solita: dice subito il dato più interessante dell'analisi. Valgono le regole delle mail di CLAUDE.md (ottanta domande, mese di prova, telefono solo per chi ha domande).
+- **Un'informazione da cercare o un dubbio** (con chi lavorano già, cosa fanno i concorrenti): Claude la cerca e la scrive nella storia.
+- Un indirizzo email scritto male o che non è sul sito si segnala a Luca: la bozza usa quello più probabile e lo dice.
+- Finito, Claude scrive nella storia cosa ha fatto (`node monitor/da-fare.mjs --fatto=<id contatto> --testo="…"`, o una riga «analisi» firmata Claude): da lì la richiesta conta come fatta. Se serve qualcosa da Luca (le risposte delle AI, un ok) lo scrive nella stessa riga e glielo chiede in chat.
+
 ## Uso quotidiano
 
 1. **Nuovo cliente**: dalla panoramica. L'"id del sito" è lo stesso del tag (`data-site`) e del file di configurazione GEO (`tag/sites/ID.json`).

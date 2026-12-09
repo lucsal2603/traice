@@ -18,6 +18,9 @@ export const ESITI = [
   { id: 'numero sbagliato', label: 'Numero sbagliato', fatto: true },
 ];
 const ESITO = Object.fromEntries(ESITI.map((e) => [e.id, e]));
+
+/** Le righe «Da fare per Claude» finiscono nella storia dopo questo segno: monitor/da-fare.mjs le trova e il giro di Claude le fa. */
+export const PER_CLAUDE = 'Per Claude:';
 const DA_FARE = new Set(ESITI.filter((e) => !e.fatto).map((e) => e.id));
 
 const statoChiamata = (l) => l.call_status || 'da chiamare';
@@ -170,6 +173,7 @@ async function telefonata(root, store, l, leads, { toast, io, demoNote, migrata 
             <div class="chips" role="radiogroup" aria-label="Esito della chiamata">${ESITI.filter((e) => e.bottone !== false).map((e) => `<label class="chip call-chip"><input type="radio" name="esito" value="${esc(e.id)}" class="visually-hidden">${esc(e.label)}</label>`).join('')}</div>
             <label class="call-when" hidden>Quando richiamare<input type="datetime-local" name="quando" value="${valoreData(domani)}"></label>
             <label class="call-note">Nota (cosa ha detto, email, a chi chiedere)<textarea name="nota" rows="3"></textarea></label>
+            <label class="call-note call-note--claude">Da fare per Claude<textarea name="claude" rows="3" placeholder="Es.: mandare la mail con l'analisi, ho parlato con la segretaria, chiedere della dottoressa. Claude la prepara entro un'ora."></textarea><small>Claude legge queste righe ogni ora, nei giorni feriali dalle 9 alle 19, e le fa: bozze delle mail, analisi, aggiornamenti. Quello che ha fatto lo trovi qui sotto, nella storia.</small></label>
             <button class="btn" type="submit" disabled>Salva l'esito</button>
           </form>
         </div>
@@ -227,7 +231,8 @@ async function telefonata(root, store, l, leads, { toast, io, demoNote, migrata 
     e.preventDefault();
     const esito = form.elements.esito.value;
     if (!esito) return;
-    const nota = form.elements.nota.value.trim();
+    const nota = form.elements.nota.value.trim().replace(/\.$/, '');
+    const perClaude = form.elements.claude.value.trim();
     const quandoRichiamo = esito === 'da ricontattare' && form.elements.quando.value ? new Date(form.elements.quando.value).toISOString() : null;
     const adesso = new Date().toISOString();
     const nuovoStato = statoDopo(l.status, esito);
@@ -237,8 +242,8 @@ async function telefonata(root, store, l, leads, { toast, io, demoNote, migrata 
       if (migrata) Object.assign(patch, { call_status: esito, call_back_at: quandoRichiamo, last_call_at: adesso, calls: (l.calls || 0) + 1 });
       if (nuovoStato !== l.status) patch.status = nuovoStato;
       if (Object.keys(patch).length) await store.updateLead(l.id, patch);
-      const descr = `${ESITO[esito].label}${quandoRichiamo ? `: richiamare ${quando(quandoRichiamo)}` : ''}${nota ? `. ${nota}` : ''}`;
-      await store.addLeadEvent({ lead_id: l.id, kind: migrata ? 'chiamata' : 'nota', description: `Chiamata. ${descr}`, author: io });
+      const descr = `${ESITO[esito].label}${quandoRichiamo ? `: richiamare ${quando(quandoRichiamo)}` : ''}${nota ? `. ${nota}` : ''}${perClaude ? `. ${PER_CLAUDE} ${perClaude}` : ''}`;
+      await store.addLeadEvent({ lead_id: l.id, kind: migrata ? 'chiamata' : 'nota', description: `Chiamata (${chi}). ${descr}`, author: io });
       if (demoNote) demoNote(); else toast(migrata ? 'Esito salvato.' : 'Salvato come nota: manca la migrazione 007.');
       ricarica();
     } catch (err) { salva.disabled = false; toast(`Non salvato: ${err.message}`); }

@@ -3,7 +3,7 @@
 import { openStore, ENGINES, enginesIn, aiLogo, isDemo, DAYS } from './data.js?v=20261209a';
 import { renderGeo } from './geo.js';
 import { renderSito } from './sito.js?v=20261207a';
-import { renderChiamate } from './chiamate.js?v=20261209a';
+import { renderChiamate } from './chiamate.js?v=20261209b';
 import { startRibbon } from './linea.js?v=20261204a';
 import { SECTORS, SECTOR, STATUSES, MILANO_ZONES, domainOf, followupDue, sectorStats, zoneStats, isMilano } from './leads.js?v=20261202x';
 import { esc, pct, eur, dayKey, shortDate, longDate, fmtPos, windowRows, trend, dailySeries, nameShares, topSources } from './calc.js';

@@ -44,3 +44,17 @@ test('copione: ogni settore ha domanda e argomenti, e niente prezzi né «·»',
   const tutto = JSON.stringify({ SETTORI, DOMANDE });
   assert.doesNotMatch(tutto, /€|euro\b|·/);
 });
+
+import { aperte } from '../monitor/da-fare.mjs';
+test('da-fare: aperta finché Claude non scrive dopo', () => {
+  const ev = [
+    { lead_id: 'a', at: '2026-12-09T10:00', author: 'info@traice.it', description: 'Chiamata (Seba). Da ricontattare. Per Claude: mandare la mail con l\'analisi' },
+    { lead_id: 'b', at: '2026-12-09T10:05', author: 'info@traice.it', description: 'Chiamata (Seba). Non risponde' },
+    { lead_id: 'c', at: '2026-12-09T09:00', author: 'info@traice.it', description: 'Chiamata (Seba). Interessata. Per Claude: richiamare lunedì' },
+    { lead_id: 'c', at: '2026-12-09T11:00', author: 'Claude', description: 'Fatto da Claude: bozza pronta' },
+  ];
+  const r = aperte(ev);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].lead_id, 'a');
+  assert.equal(r[0].richiesta, 'mandare la mail con l\'analisi');
+});
