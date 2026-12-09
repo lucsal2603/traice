@@ -46,6 +46,8 @@ Il cliente incolla questa riga prima di `</head>`:
 
 Il plugin inserisce titolo, meta, dati strutturati, FAQ e blocchi nell'HTML della pagina e serve `/llms.txt`. Le sostituzioni di testo e i blocchi su selettori complessi li completa il tag JavaScript, che il plugin carica da solo (si può disattivare).
 
+**Siti con un plugin di cache** (WP Rocket, W3 Total Cache, LiteSpeed Cache…): la pagina salvata in cache resta quella vecchia finché la cache non si svuota, quindi dopo l'installazione e dopo ogni modifica si svuota la cache (o si aspetta che scada). Con WP Rocket, in *Ottimizzazione file*, `traice.js` va escluso dal ritardo dell'esecuzione (Delay JavaScript execution) e dalla minificazione, altrimenti il tag parte solo quando il visitatore tocca la pagina e Google non lo vede. Prima di mandare le istruzioni guarda se il sito ne ha uno (nel codice della pagina: `wp-rocket`, `litespeed`, `w3tc`). Primo caso: Facility Service, 9/12/2026.
+
 ### 3. Worker Cloudflare
 
 Nella cartella `integrations/cloudflare-worker`, lo stesso `dist/worker.js` per tutti i clienti:
