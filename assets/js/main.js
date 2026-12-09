@@ -550,18 +550,34 @@
       }
       const data = Object.fromEntries(new FormData(form));
       if (form.dataset.endpoint) {
-        // La conferma parte subito, l'invio continua in background (FormSubmit ci mette qualche secondo).
-        // keepalive: la richiesta arriva anche se la persona chiude la pagina. Se fallisce, il modulo torna con i dati.
+        // La conferma parte subito, l'invio continua in background. La richiesta va per due strade insieme:
+        // 1) salvata nel gestionale fra i Contatti (Supabase, risponde in un attimo);
+        // 2) mandata per email con FormSubmit, che a volte risponde con un errore o dopo 30 secondi anche quando la mail parte.
+        // Basta che una delle due confermi. Se falliscono tutte e due il modulo torna con i dati.
+        // keepalive: la richiesta arriva anche se la persona chiude la pagina.
         msg.textContent = '';
         const sent = playSent(form, data.email);
-        try {
-          const res = await fetch(form.dataset.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-          const out = await res.json().catch(() => ({}));
-          // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
-          if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+        if (data._honey) return; // compilato da un programma, non da una persona
+        let fonte = '';
+        try { fonte = sessionStorage.getItem('traice:visita') || ''; } catch (e) { fonte = ''; }
+        const salva = fetch('https://qpqiiqpkfgqnlagehfvc.supabase.co/rest/v1/rpc/richiesta_dal_sito', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: 'sb_publishable_MMM5ieWd_kzKO3fAuGMm9A_FiN41C8z', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_nome: data.nome, p_email: data.email, p_sito: data.sito, p_pagina: location.pathname, p_fonte: fonte }),
+        }).then((r) => (r.ok ? r.json() : false)).then((v) => v === true).catch(() => false);
+        // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
+        const posta = fetch(form.dataset.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+          .then(async (res) => { const out = await res.json().catch(() => ({})); return res.ok && String(out.success) === 'true'; })
+          .catch(() => false);
+        const ok = await new Promise((resolve) => {
+          let no = 0;
+          const fatto = (v) => { if (v) resolve(true); else if (++no === 2) resolve(false); };
+          salva.then(fatto); posta.then(fatto);
+        });
+        if (ok) {
           // richiesta arrivata davvero: la segnala al pixel delle pubblicità (solo se la persona ha accettato i cookie)
           if (window.traiceLead) window.traiceLead();
-        } catch (err) {
+        } else {
           sent.undo();
           msg.textContent = 'Invio non riuscito. Riprova tra poco o scrivici a info@traice.it.';
         }

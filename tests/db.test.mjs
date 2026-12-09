@@ -90,3 +90,31 @@ test('visite al sito: gli anonimi scrivono solo con conta_visita, legge solo il 
   await db.exec(`set test.jwt = '{"email":"estraneo@gmail.com"}';`);
   assert.equal((await db.query('select count(*)::int as n from site_visits')).rows[0].n, 0);
 });
+
+test('richieste dal sito: finiscono fra i contatti, gli anonimi non leggono niente', async () => {
+  const db = new PGlite();
+  await db.exec(`
+    create role authenticated; create role anon; create role service_role;
+    create schema auth;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated, anon;
+  `);
+  await db.exec(sql + readFileSync(new URL('../supabase/migrations/006_richieste_sito.sql', import.meta.url), 'utf8'));
+  await db.exec(`insert into team_members (email, name) values ('socio@traice.it', 'Socio');`);
+  await db.exec(`insert into leads (name, sector, domain, email, status) values ('Hotel Già', 'hotel', 'hotelgia.it', 'info@hotelgia.it', 'contattata');`);
+  await db.exec('set role anon;');
+  const r1 = await db.query(`select richiesta_dal_sito('Mario Rossi', 'Mario@Studio.IT', 'https://www.studiorossi.it/chi-siamo', '/geo-dentisti/', 'chatgpt-ads') as ok`);
+  assert.equal(r1.rows[0].ok, true);
+  await db.query(`select richiesta_dal_sito('Anna', 'anna@hotelgia.it', 'hotelgia.it', '/', 'google')`); // stesso dominio: lo stesso contatto
+  assert.equal((await db.query(`select richiesta_dal_sito('Bot', 'non-una-email', 'x', '/', null) as ok`)).rows[0].ok, false);
+  await assert.rejects(db.query('select * from leads'));
+  await db.exec(`reset role; set role authenticated; set test.jwt = '{"email":"socio@traice.it"}';`);
+  const l = await db.query(`select name, sector, domain, email, status, added_by from leads order by created_at, name`);
+  assert.deepEqual(l.rows, [
+    { name: 'Hotel Già', sector: 'hotel', domain: 'hotelgia.it', email: 'info@hotelgia.it', status: 'interessata', added_by: null },
+    { name: 'studiorossi.it', sector: 'dentisti', domain: 'studiorossi.it', email: 'mario@studio.it', status: 'interessata', added_by: 'sito' },
+  ]);
+  const e = await db.query(`select description from lead_events where author = 'sito' order by at`);
+  assert.equal(e.rows.length, 2);
+  assert.match(e.rows[0].description, /pagina \/geo-dentisti\/, arrivato da chatgpt-ads\)\. Nome: Mario Rossi/);
+});
