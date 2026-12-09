@@ -70,7 +70,7 @@ export function calcola({ scheda, controlli, registro, visite, data }) {
     for (const c of fino.filter((c) => c.data > addDays(ultima, -14))) for (const f of (c.risposte[i] || {}).fonti || []) { const d = dominio(f); conta.set(d, (conta.get(d) || 0) + 1); }
     const fonti = [...conta.entries()].map(([d, v]) => ({ dominio: d, volte: v, cliente: d === sitoCliente })).sort((a, b) => b.volte - a.volte || a.dominio.localeCompare(b.dominio));
     return {
-      n: i + 1, testo, lingua: /[àèéìòù]|\b(dove|qual|mi|siti|esiste|come|il|per|con|vicino|di|del|della|nel|una)\b/i.test(testo) ? 'Italiano' : 'Inglese',
+      n: i + 1, testo, lingua: /[àèéìòù]|\b(dove|qual|mi|siti|esiste|come|il|per|con|vicino|di|del|della|nel|nei|una|un|uno|da|dal|dai|quale|quali|chi|che|zona|dei|delle|degli|gli|al|ai|alla|sul|sulla|migliore|migliori)\b/i.test(testo) ? 'Italiano' : 'Inglese',
       ai: r.length, citati: citati.map((x) => ({ ai: x.ai, posizione: x.posizione, su: (x.nomi || []).length })),
       visibilita: pct(citati.length, r.length), fonti, fontiTot: fonti.reduce((a, f) => a + f.volte, 0),
     };
