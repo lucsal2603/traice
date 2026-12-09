@@ -65,6 +65,7 @@ function pagina(d) {
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="TrAIce">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0A0B0B">
   <link rel="icon" href="../assets/img/favicon.ico" sizes="48x48">
   <link rel="icon" href="../assets/img/favicon-96.png" type="image/png" sizes="96x96">
