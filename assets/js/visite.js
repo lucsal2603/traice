@@ -17,6 +17,10 @@
     try { ref = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { ref = ''; }
     var interno = /(^|\.)traice\.it$/.test(ref);
     var FONTI = [
+      /* le app del telefono mandano il nome del pacchetto (es. com.openai.chatgpt) invece del sito */
+      ['chatgpt', /^com\.openai\.chatgpt$/], ['email', /^com\.(google\.android\.gm|microsoft\.office\.outlook|yahoo\.mobile\.client\.android\.mail)$/],
+      ['google', /^com\.google\.android\.(googlequicksearchbox|gms)$/], ['linkedin', /^com\.linkedin\.android$/],
+      ['instagram', /^com\.instagram\.android$/], ['facebook', /^com\.facebook\.(katana|orca)$/], ['whatsapp', /^com\.whatsapp(\.w4b)?$/],
       ['email', /^(mail\.google\.com|outlook\.(live|office|office365)\.com|mail\.yahoo\.com|webmail\.|posta\.|mail\.libero\.it|mail\.virgilio\.it)/],
       ['chatgpt', /(^|\.)(chatgpt\.com|openai\.com)$/], ['perplexity', /(^|\.)perplexity\.ai$/], ['gemini', /^(gemini|bard)\.google\.com$/],
       ['claude', /(^|\.)claude\.ai$/], ['copilot', /(^|\.)copilot\.(microsoft\.com|cloud\.microsoft)$/], ['deepseek', /(^|\.)deepseek\.com$/],
