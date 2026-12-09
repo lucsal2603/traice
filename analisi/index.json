@@ -1,5 +1,17 @@
 [
   {
+    "pratica": 7,
+    "file": "certosa1515-35c478.html",
+    "nome": "Certosa1515",
+    "citta": "Avigliana",
+    "settore": "hotel",
+    "data": "2026-12-09",
+    "presenza": 38,
+    "risposte": 80,
+    "demo": false,
+    "online": false
+  },
+  {
     "pratica": 6,
     "file": "agriturismo-beatilla-75c9e7.html",
     "nome": "Agriturismo Beatilla",
