@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TrAIce GEO
  * Description:       Collega il sito a TrAIce: titoli, meta, dati strutturati, FAQ e llms.txt vengono gestiti da remoto e inseriti direttamente nell'HTML, leggibili da tutti gli assistenti AI.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            TrAIce
@@ -94,7 +94,10 @@ function traice_geo_config() {
     }
     if (is_array($cfg) && isset($cfg['version']) && (int) $cfg['version'] === 1 && (empty($cfg['site']) || $cfg['site'] === $site)) {
         set_transient('traice_geo_config', $cfg, TRAICE_GEO_CACHE);
-        update_option('traice_geo_last_good', $cfg, false);
+        if (get_option('traice_geo_last_good') !== $cfg) {
+            update_option('traice_geo_last_good', $cfg, false);
+            traice_geo_purge_cache(); // configurazione nuova: le pagine salvate dai plugin di cache vanno rifatte
+        }
         return $cfg;
     }
     // se il server non risponde usa l'ultima configurazione valida, per un minuto
@@ -105,6 +108,59 @@ function traice_geo_config() {
     }
     return null;
 }
+
+/* ---------- Plugin di cache (9/12/2026, primo caso Facility Service con WP Rocket) ----------
+   Il tecnico del cliente non deve toccare niente: il tag non viene ritardato, differito né minificato
+   (deve partire anche per Google, senza aspettare un clic), e la cache si svuota da sola quando cambia
+   la configurazione, quando si salva l'id e quando si disattiva il plugin. */
+
+function traice_geo_purge_cache() {
+    if (function_exists('rocket_clean_domain')) {
+        rocket_clean_domain(); // WP Rocket
+    }
+    if (function_exists('w3tc_flush_all')) {
+        w3tc_flush_all(); // W3 Total Cache
+    }
+    if (function_exists('wp_cache_clear_cache')) {
+        wp_cache_clear_cache(); // WP Super Cache
+    }
+    do_action('litespeed_purge_all'); // LiteSpeed Cache
+}
+
+function traice_geo_exclude_tag($list) {
+    $list = is_array($list) ? $list : array();
+    $list[] = 'traice.it/tag/traice.js';
+    return $list;
+}
+add_filter('rocket_delay_js_exclusions', 'traice_geo_exclude_tag');
+add_filter('rocket_exclude_defer_js', 'traice_geo_exclude_tag');
+add_filter('rocket_exclude_js', 'traice_geo_exclude_tag');
+add_filter('rocket_minify_excluded_external_js', function ($domains) {
+    $domains = is_array($domains) ? $domains : array();
+    $domains[] = 'traice.it';
+    return $domains;
+});
+
+// ogni cinque minuti si guarda se la configurazione è cambiata, anche se le pagine arrivano tutte dalla cache
+add_filter('cron_schedules', function ($schedules) {
+    $schedules['traice_geo_5min'] = array('interval' => TRAICE_GEO_CACHE, 'display' => 'TrAIce GEO, ogni 5 minuti');
+    return $schedules;
+});
+add_action('traice_geo_check', function () {
+    delete_transient('traice_geo_config');
+    traice_geo_config();
+});
+add_action('init', function () {
+    if (!wp_next_scheduled('traice_geo_check')) {
+        wp_schedule_event(time() + 60, 'traice_geo_5min', 'traice_geo_check');
+    }
+});
+register_deactivation_hook(__FILE__, function () {
+    wp_clear_scheduled_hook('traice_geo_check');
+    delete_transient('traice_geo_config');
+    delete_option('traice_geo_last_good');
+    traice_geo_purge_cache(); // il sito torna subito com'era, anche nelle pagine in cache
+});
 
 function traice_geo_active_config($check_feed = true) {
     if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
