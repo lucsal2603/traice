@@ -4,6 +4,7 @@
    diventa «Chiamata (Seba). Da ricontattare. … Per Claude: …».
    Il giro di Claude, ogni ora nei giorni feriali, lancia questo programma, fa quello che c'è scritto
    (regole in GESTIONALE.md, «Le note per Claude») e lo segna fatto: una riga nella storia firmata «Claude».
+   Legge anche la nota delle aziende aggiunte a mano nei Contatti (dal 9/12/2026).
    Una richiesta conta come fatta quando dopo di lei, nello stesso contatto, c'è una riga firmata Claude.
 
    NODE_USE_ENV_PROXY=1 node monitor/da-fare.mjs                       elenco di quello che resta da fare
@@ -12,6 +13,8 @@
 import { gestionale } from './gestionale.mjs';
 
 export const SEGNO = 'Per Claude:';
+/** Da quando il giro legge anche le note delle aziende nuove. */
+const DAL = '2026-12-09T15:00:00Z';
 
 /** Le richieste ancora aperte: righe con «Per Claude:» senza una riga di Claude dopo, nello stesso contatto. */
 export function aperte(eventi) {
@@ -43,6 +46,12 @@ async function main() {
   }
   const eventi = await call('GET', 'lead_events?select=id,lead_id,at,kind,description,author&order=at.asc');
   const da = aperte(eventi);
+  /* anche le aziende aggiunte a mano con una nota (es. «fare analisi e mandamela a me»), finché Claude non ci scrive */
+  const nuove = await call('GET', `leads?select=id,notes,created_at,added_by&created_at=gte.${DAL}&notes=not.is.null&added_by=not.in.(Claude,sito)`);
+  for (const l of nuove) {
+    if (!l.notes.trim() || eventi.some((e) => e.lead_id === l.id && e.author === 'Claude')) continue;
+    da.push({ lead_id: l.id, at: l.created_at, richiesta: `(nota dell'azienda nuova, aggiunta da ${l.added_by}) ${l.notes}`, storia: eventi.filter((e) => e.lead_id === l.id) });
+  }
   if (!da.length) { console.log('Niente da fare.'); return; }
   const ids = [...new Set(da.map((e) => e.lead_id))];
   const leads = await call('GET', `leads?select=id,name,sector,city,website,email,phone,contact_person,status,call_status,call_back_at,notes&id=in.(${ids.join(',')})`);

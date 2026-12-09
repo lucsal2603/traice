@@ -134,6 +134,8 @@ Pagina «Chiamate» del gestionale (`app/chiamate.js`, testi in `app/copione.js`
 
 «Io scrivo quello che deve fare lui direttamente dalle note, così finisco di richiamare e scrivo subito» (Seba). Sotto «Com'è andata» c'è il campo **Da fare per Claude**: chi chiama scrive cosa va fatto dopo la telefonata, con parole sue. Nella storia la riga diventa «Chiamata (Seba). Da ricontattare. <nota>. Per Claude: <cosa fare>».
 
+Vale anche per la **nota di un'azienda nuova** aggiunta a mano nei Contatti (per esempio «fare analisi e mandamela a me»).
+
 Il giro di Claude (un'attività programmata nella sessione di Claude, ogni ora nei giorni feriali dalle 9 alle 19) lancia `NODE_USE_ENV_PROXY=1 node monitor/da-fare.mjs`, che elenca le richieste ancora aperte con i dati e la storia del contatto, e le fa una per una:
 - **«Mandare il prospetto», «l'analisi», «la proposta»**: è l'analisi gratuita. Claude sceglie le dieci domande dal sito e dal settore e dà a Luca solo i blocchi di codice, uno per AI (regola in CLAUDE.md). Arrivate le risposte: analisi con `monitor/prospect.mjs --solo-pdf`, interventi presi dal sito, stato «analisi fatta», PDF a Luca.
 - **Le mail**: una bozza sola in Outlook (info@traice.it), mai mandata da Claude. La firma chi ha fatto la chiamata, e quella persona diventa il referente del cliente. Se la chiamata c'è stata, la mail parte da lì («ho parlato poco fa con…») e non è quella solita: dice subito il dato più interessante dell'analisi. Valgono le regole delle mail di CLAUDE.md (ottanta domande, mese di prova, telefono solo per chi ha domande).
