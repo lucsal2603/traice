@@ -1,5 +1,18 @@
 [
   {
+    "pratica": 9,
+    "file": "i-s-b-impianti-cde840.html",
+    "nome": "I.S.B Impianti",
+    "citta": "Como",
+    "settore": "altro",
+    "data": "2026-12-09",
+    "presenza": 11,
+    "risposte": 80,
+    "demo": false,
+    "online": false,
+    "referente": "Luca"
+  },
+  {
     "pratica": 8,
     "file": "studioesse-1f71ad.html",
     "nome": "StudioESSE",
