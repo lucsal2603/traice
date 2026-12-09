@@ -10,3 +10,6 @@ social/out/
 
 # Analisi solo da allegare (non vanno online)
 analisi/da-allegare/
+
+# il plugin WordPress da scaricare per i clienti (traice.it/tag/traice-geo.zip)
+!tag/traice-geo.zip

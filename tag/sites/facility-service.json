@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "site": "facility-service",
+  "updatedAt": "2026-12-09",
+  "domains": [
+    "facilityservice.mi.it",
+    "www.facilityservice.mi.it"
+  ],
+  "global": {},
+  "pages": []
+}
