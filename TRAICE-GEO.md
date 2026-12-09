@@ -41,7 +41,7 @@ Il cliente incolla questa riga prima di `</head>`:
 
 ### 2. Plugin WordPress
 
-1. Scarica la cartella `integrations/wordpress/traice-geo`, comprimila in zip e caricala da *Plugin → Aggiungi nuovo → Carica plugin*.
+1. Scarica lo zip pronto da https://traice.it/tag/traice-geo.zip (è la cartella `integrations/wordpress/traice-geo`; se cambia il plugin, rifai lo zip con `cd integrations/wordpress && zip -qr ../../tag/traice-geo.zip traice-geo`) e caricalo da *Plugin → Aggiungi nuovo → Carica plugin*.
 2. Attivalo, poi vai su *Impostazioni → TrAIce GEO* e scrivi l'id del cliente.
 
 Il plugin inserisce titolo, meta, dati strutturati, FAQ e blocchi nell'HTML della pagina e serve `/llms.txt`. Le sostituzioni di testo e i blocchi su selettori complessi li completa il tag JavaScript, che il plugin carica da solo (si può disattivare).
