@@ -225,7 +225,7 @@ export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
   // 1. copertina: crema, il nome enorme, la fascia blu con la scritta
   pagine.push({ tipo: 'copertina', html: () => `<section class="pag copertina"><!--linea-->
     <div class="cop-alto">${logo()}<span class="adesivo fisso">${analisi ? 'Analisi gratuita' : `Report ${esc(tipo)}`}</span></div>
-    <div class="cop-centro"><p class="sopra">Come ti vedono le AI</p><h1${scheda.nome.length > 10 ? ' class="lungo"' : ''}>${esc(scheda.nome)}</h1><p class="sotto">${sito}<span>Dati al ${esc(giorno(d.data))}</span></p></div>
+    <div class="cop-centro"><p class="sopra">Come ti vedono le AI</p><h1${scheda.nome.length > 10 ? ' class="lungo"' : ''}>${esc(scheda.nome)}</h1><p class="sotto">${sito}<span>Dati al ${esc(giorno(d.data))}</span>${d.pratica ? `<span>Pratica n. ${esc(d.pratica)}</span>` : ''}</p></div>
   </section>` });
 
   // 2. cosa abbiamo fatto: tre righe una sotto l'altra, il numero a sinistra

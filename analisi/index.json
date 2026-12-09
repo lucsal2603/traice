@@ -1,5 +1,18 @@
 [
   {
+    "pratica": 6,
+    "file": "agriturismo-beatilla-75c9e7.html",
+    "nome": "Agriturismo Beatilla",
+    "citta": "Mantova",
+    "settore": "hotel",
+    "data": "2026-12-09",
+    "presenza": 71,
+    "risposte": 80,
+    "demo": false,
+    "online": false
+  },
+  {
+    "pratica": 5,
     "file": "antonio-saracino-ff8fca.html",
     "nome": "Antonio Saracino",
     "citta": "Milano",
@@ -10,6 +23,7 @@
     "demo": false
   },
   {
+    "pratica": 4,
     "file": "agriturismo-beatilla-5384bb.html",
     "nome": "Agriturismo Beatilla",
     "citta": "Mantova",
@@ -20,6 +34,7 @@
     "demo": false
   },
   {
+    "pratica": 3,
     "file": "making-service-srl-c71ef5.html",
     "nome": "Making Service srl",
     "citta": "Milano",
@@ -30,6 +45,7 @@
     "demo": false
   },
   {
+    "pratica": 2,
     "file": "animorio-7207e8.html",
     "nome": "Animorio",
     "citta": "Italia",
@@ -40,6 +56,7 @@
     "demo": false
   },
   {
+    "pratica": 1,
     "file": "hotel-di-esempio-a9dd5f.html",
     "nome": "Hotel di Esempio",
     "citta": "Firenze",

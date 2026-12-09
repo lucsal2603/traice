@@ -7,3 +7,6 @@ video/out/
 
 # Post social: immagini create, solo in locale
 social/out/
+
+# Analisi solo da allegare (non vanno online)
+analisi/da-allegare/

@@ -6,7 +6,7 @@
 
    Uso:
      node monitor/prospect.mjs --nome="Hotel Rossi" --citta=Firenze --settore=hotel
-     opzioni: --servizio="idraulico" (per settore "altro"), --sito=https://..., --interventi=file.json (le modifiche concrete: [{dove:"sito"|"fuori",titolo,visto,facciamo}]), --alias="Rossi Hotel,Hotel Rossi Firenze",
+     opzioni: --servizio="idraulico" (per settore "altro"), --sito=https://..., --solo-pdf (non va online), --interventi=file.json (le modifiche concrete: [{dove:"sito"|"fuori",titolo,visto,facciamo}]), --alias="Rossi Hotel,Hotel Rossi Firenze",
               --concorrenti="Hotel A,Hotel B", --domande="Domanda 1|Domanda 2", --demo (nessuna rete, dati finti)
    Le stesse opzioni si possono passare come variabili d'ambiente PROSPECT_NOME, PROSPECT_CITTA, ecc.
    Gli assistenti usati sono quelli di cui c'è la chiave API (vedi monitor/run.mjs).
@@ -42,7 +42,7 @@ export const SECTORS = {
 function options(argv, env) {
   const o = {};
   for (const a of argv) {
-    const m = a.match(/^--([a-z]+)(?:=(.*))?$/);
+    const m = a.match(/^--([a-z-]+)(?:=(.*))?$/);
     if (m) o[m[1]] = m[2] === undefined ? true : m[2];
   }
   for (const k of ['nome', 'citta', 'settore', 'servizio', 'sito', 'alias', 'concorrenti', 'domande', 'pagina']) {
@@ -231,9 +231,10 @@ export function slideAnalisi(p, rows, sum, questions, data = new Date().toLocale
   // l'adesivo della variazione solo se esiste davvero un'analisi prima (regola dei report)
   d.precedente = p.precedente ? { valore: Number(p.precedente.presenza), data: p.precedente.data, file: p.precedente.file } : null;
   // le modifiche concrete trovate sul sito e fuori: [{ dove: 'sito'|'fuori', titolo, visto, facciamo }]
+  d.pratica = p.pratica || null;
   d.interventi = p.interventi ? JSON.parse(readFileSync(p.interventi, 'utf8')) : [];
   d.fontiTop = [...conta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
-  return renderSlide(scheda, d, 'analisi gratuita', { assets: '../assets' });
+  return renderSlide(scheda, d, 'analisi gratuita', { assets: p.assets || '../assets' });
 }
 
 /** Il PDF accanto alla pagina, con il Chromium della macchina. Se non c'è, resta la pagina. */
@@ -264,19 +265,34 @@ async function publish(p, rows, engines, questions, env) {
   // --pagina=<file>: completa un'analisi già fatta (es. ChatGPT arrivato dopo), stessa pagina e stesso link.
   // Altrimenti è un controllo nuovo: pagina nuova, la precedente resta online e la nuova la cita per il confronto.
   const file = p.pagina && /^[a-z0-9-]+\.html$/.test(String(p.pagina)) ? String(p.pagina) : `${slugify(p.nome)}-${randomBytes(3).toString('hex')}.html`;
+  // numero di pratica (Luca, 9/12/2026): avanza di uno a ogni analisi; se si completa una pagina già fatta resta lo stesso
+  const pratica = index.find((x) => x.file === file)?.pratica || Math.max(0, ...index.map((x) => Number(x.pratica) || 0)) + 1;
+  const numero = String(pratica).padStart(3, '0');
   index = index.filter((x) => x.file !== file);
   const prev = index.find((x) => normalize(x.nome) === normalize(p.nome) && !x.demo);
   // Luca, 4/12/2026: l'analisi gratuita si fa SOLO col modello a slide dei report (CLAUDE.md), mai più con la vecchia pagina
-  writeFileSync(`${outDir}/${file}`, slideAnalisi({ ...p, precedente: prev || null }, rows, sum, questions));
-  const pdf = await salvaPdf(`${outDir}/${file}`);
-  index.unshift({ file, nome: p.nome, citta: p.citta, settore: p.settore, data: new Date().toISOString().slice(0, 10), presenza: Math.round(sum.presence), risposte: sum.answers, demo: !!p.demo });
+  // --solo-pdf: l'analisi non va online; pagina e PDF in analisi/da-allegare/ (fuori dal repository), il numero si segna lo stesso
+  const soloPdf = !!p['solo-pdf'];
+  const dir = soloPdf ? `${outDir}/da-allegare` : outDir;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/${file}`, slideAnalisi({ ...p, precedente: prev || null, pratica: numero, assets: soloPdf ? '../../assets' : '../assets' }, rows, sum, questions));
+  const pdf = await salvaPdf(`${dir}/${file}`);
+  // la copia da allegare alla mail, col numero di pratica nel nome
+  let allegato = null;
+  if (pdf) {
+    mkdirSync(`${outDir}/da-allegare`, { recursive: true });
+    allegato = `${outDir}/da-allegare/TrAIce analisi ${numero} - ${p.nome.replace(/[\\/:*?"<>|]/g, '')}.pdf`;
+    writeFileSync(allegato, readFileSync(pdf));
+  }
+  index.unshift({ pratica, file, nome: p.nome, citta: p.citta, settore: p.settore, data: new Date().toISOString().slice(0, 10), presenza: Math.round(sum.presence), risposte: sum.answers, demo: !!p.demo, ...(soloPdf ? { online: false } : {}) });
   writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 
   const url = `https://traice.it/${outDir}/${file}`;
   console.log(`Presenza: ${pct(sum.presence)} su ${sum.answers} risposte${sum.errors ? `, ${sum.errors} errori` : ''}.`);
   console.log(`Nomi consigliati al posto suo: ${sum.rivals.slice(0, 4).map((r) => r.name).join(', ') || 'nessuno'}`);
-  console.log(`Pagina: ${outDir}/${file}${pdf ? `\nPDF: ${pdf}` : ''}`);
-  console.log(`Link (dopo la pubblicazione): ${url}`);
+  console.log(`Pratica: ${numero}`);
+  console.log(`Pagina: ${dir}/${file}${pdf ? `\nPDF: ${pdf}` : ''}${allegato ? `\nDa allegare: ${allegato}` : ''}`);
+  if (!soloPdf) console.log(`Link (dopo la pubblicazione): ${url}`);
   if (env.GITHUB_STEP_SUMMARY) writeFileSync(env.GITHUB_STEP_SUMMARY, `## Analisi gratuita: ${p.nome}\n\nPresenza nelle risposte: **${pct(sum.presence)}**\n\nLink da mandare (attivo tra un paio di minuti): ${url}\n`, { flag: 'a' });
 
   // tutto nel gestionale: cliente (in prova se è nuovo), domande, risposte di ogni AI e una riga negli interventi col link

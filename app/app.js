@@ -413,14 +413,15 @@ async function renderProspects() {
     <section class="panel">
       <h2>Analisi fatte</h2>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>Attività</th><th>Città</th><th>Settore</th><th class="num">Presenza</th><th>Data</th><th>Link</th></tr></thead>
+        <thead><tr><th class="num">N.</th><th>Attività</th><th>Città</th><th>Settore</th><th class="num">Presenza</th><th>Data</th><th>Link</th></tr></thead>
         <tbody>${list.map((x) => `<tr>
+          <td class="num">${x.pratica ? String(x.pratica).padStart(3, '0') : ''}</td>
           <td>${esc(x.nome)}${x.demo ? ' <span class="status">esempio</span>' : ''}</td>
           <td>${esc(x.citta)}</td><td>${esc(x.settore)}</td>
           <td class="num"><strong>${esc(x.presenza)}%</strong></td>
           <td>${esc(longDate(x.data))}</td>
-          <td class="links"><a href="../analisi/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">Apri</a><button class="btn btn--ghost btn--small" type="button" data-copy-link="${esc(`${host}/analisi/${x.file}`)}">Copia link</button></td>
-        </tr>`).join('') || '<tr><td colspan="6" class="muted">Ancora nessuna analisi.</td></tr>'}</tbody>
+          <td class="links">${x.online === false ? '<span class="muted">Solo PDF</span>' : `<a href="../analisi/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">Apri</a><button class="btn btn--ghost btn--small" type="button" data-copy-link="${esc(`${host}/analisi/${x.file}`)}">Copia link</button>`}</td>
+        </tr>`).join('') || '<tr><td colspan="7" class="muted">Ancora nessuna analisi.</td></tr>'}</tbody>
       </table></div>
     </section>`;
   main().querySelectorAll('[data-copy-link]').forEach((b) => b.addEventListener('click', async () => {
