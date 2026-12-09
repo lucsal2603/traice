@@ -410,7 +410,7 @@ export function render(scheda, d, tipo, { assets = ASSETS_CLIENTE } = {}) {
   const interventi = analisi && Array.isArray(d.interventi) ? d.interventi : [];
   for (const [dove, titolo, misura] of [
     ['sito', 'Le modifiche al sito', 'Le abbiamo trovate confrontando il sito con le risposte delle AI. Le facciamo noi da remoto con un tag: grafica e contenuti restano come sono.'],
-    ['fuori', 'Fuori dal sito', 'Partiamo dai siti che le AI hanno indicato come fonte in queste 80 risposte. Ogni settimana misuriamo cosa cambia.'],
+    ['fuori', 'Fuori dal sito', `Partiamo dai siti che le AI hanno indicato come fonte in queste ${d.risposte} risposte. Ogni settimana misuriamo cosa cambia.`],
   ]) {
     const lista = interventi.filter((x) => (x.dove || 'sito') === dove);
     for (let i = 0; i < lista.length; i += 3) {
