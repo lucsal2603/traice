@@ -6,6 +6,8 @@ Richiesta di Luca del 10/12/2026: video muto con scritte che spiegano cosa facci
 - `intro-ultimo.png` è il suo ultimo fotogramma: il racconto parte da lì (il logo sale e sfuma mentre entrano le prime parole), così non c'è stacco.
 - `sito.html`: il racconto, preso dallo spot Instagram (`video/spot/spot.html`) con il fondo dell'apertura (#F4F0E6) e la chiusura «Analisi gratuita, il report in 48 ore» (niente indirizzo: si è già sul sito).
 
+Il filo (Luca, 10/12/2026): è sempre lo stesso, blu e sottile, su fondo crema in tutte le scene. Fra una scena e l'altra non ci sono più i nastri colorati: la telecamera scorre a destra e il filo della scena dopo riparte esattamente dove esce quello di prima (funzione `dopo()`). «Fatti trovare / scegliere / citare» compaiono una alla volta, ognuna col suo effetto: le lettere che cadono, la fascia blu inclinata, le virgolette che arrivano dai lati.
+
 Come si rifà (uscita in `video/out/sito/`, fuori da git):
 1. `node render.mjs vuoto.json ../out/sito/racconto.mkv --fps=60 --lossless` (senza perdita di colore, così il fondo combacia con l'apertura)
 2. `ffmpeg -i intro.mp4 -i ../out/sito/racconto.mkv -filter_complex "[0:v]fps=60,format=rgb24,setsar=1[a];[1:v]fps=60,format=rgb24,setsar=1[b];[a][b]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 20 -movflags +faststart ../out/sito/traice-video-sito.mp4`
