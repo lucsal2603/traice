@@ -10,6 +10,8 @@ Il filo (Luca, 10/12/2026): è sempre lo stesso, blu e sottile, su fondo crema i
 
 La punta del filo è sempre in movimento (Luca, 10/12/2026): già mentre la telecamera arriva dall'apertura il filo si sta disegnando, e in ogni scena si disegna di continuo fino a uscire dal bordo proprio quando parte il passaggio. Un solo zoom (Luca, 10/12/2026: niente altri zoom): in «Misuriamo» la telecamera va molto vicina alla punta del filo e la segue mentre compaiono i loghi delle AI, poi torna normale e mostra tutto (funzione `insegui()`).
 
+Movimento (Luca, 10/12/2026): tutti gli scorrimenti della telecamera hanno la stessa durata e lo stesso andamento (`MUOVI`, `EM`); il filo va a velocità costante (`V`, pixel al secondo) e può uscire dallo schermo prima del passaggio. Nella parte dei loghi prima si legge «Misuriamo», poi lo zoom, poi si vedono tutti e otto i loghi per un momento prima di scendere.
+
 Come si rifà (uscita in `video/out/sito/`, fuori da git):
 1. `node render.mjs vuoto.json ../out/sito/racconto.mkv --fps=60 --lossless` (senza perdita di colore, così il fondo combacia con l'apertura)
 2. `ffmpeg -i intro.mp4 -i ../out/sito/racconto.mkv -filter_complex "[0:v]fps=60,format=rgb24,setsar=1[a];[1:v]fps=60,format=rgb24,setsar=1[b];[a][b]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 20 -movflags +faststart ../out/sito/traice-video-sito.mp4`

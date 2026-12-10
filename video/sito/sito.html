@@ -155,23 +155,26 @@ function linea(sel, costruisci, pezzi, giaDisegnato = null) {
   if (giaDisegnato !== null && typeof giaDisegnato === 'object') {
     // il primo pezzo si disegna mentre la telecamera arriva dall'apertura: la punta è sempre in movimento
     const g = giaDisegnato; prima = uscita(el, 0, g.camY); const f0 = prima;
-    PRIMA.push((m) => m.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: L * (1 - f0), duration: g.d, ease: 'none' }, g.t));
+    const d0 = g.d < 0 ? f0 * L / -g.d : g.d;
+    PRIMA.push((m) => m.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: L * (1 - f0), duration: d0, ease: 'none' }, g.t));
   } else if (giaDisegnato !== null) { prima = uscita(el, 0, giaDisegnato); el.style.strokeDashoffset = L * (1 - prima); }
   else el.style.strokeDashoffset = L;
   el.fasi = [];
   pezzi.forEach(([t, d, camY, ease = 'power1.inOut'], k) => {
-    const f = camY === null ? 1 : uscita(el, prima, camY);
-    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: d, ease, immediateRender: k === 0 && giaDisegnato === null }, t);
+    const f = camY === null ? 1 : typeof camY === 'function' ? camY(el) : uscita(el, prima, camY);
+    const dur = d < 0 ? (f - prima) * L / -d : d;   // d negativo: velocità costante in pixel al secondo
+    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: dur, ease, immediateRender: k === 0 && giaDisegnato === null }, t);
     el.fasi.push([prima, f]); cue(t, 'swoosh', 0.3); prima = f;
   });
   return el;
 }
 
 // ---------------- i passaggi: la telecamera scorre a destra seguendo il filo ----------------
-const P1 = 8.2, P2 = 14.7, P3 = 25.15, P4 = 31.6, PD = 1.2;
+const P1 = 8.2, P2 = 14.7, P3 = 25.15, P4 = 31.6, PD = 1.3, V = 900; // V: velocità del filo
+const MUOVI = 1.3, EM = 'power2.inOut'; // tutti i movimenti della telecamera: stessa durata e stesso andamento
 function pan(t, da, a) {
-  tl.fromTo(da, { x: 0 }, { x: -1080, duration: PD, ease: 'power2.inOut', immediateRender: false }, t);
-  tl.fromTo(a, { x: 1080 }, { x: 0, duration: PD, ease: 'power2.inOut', immediateRender: false }, t);
+  tl.fromTo(da, { x: 0 }, { x: -1080, duration: PD, ease: EM, immediateRender: false }, t);
+  tl.fromTo(a, { x: 1080 }, { x: 0, duration: PD, ease: EM, immediateRender: false }, t);
   cue(t, 'whoosh', 0.7);
 }
 // il filo della scena dopo riparte esattamente dove esce quello di prima (stessa altezza, stessa direzione)
@@ -263,7 +266,7 @@ cue(1.15, 'pop', 0.9);
 cambia('#a4', 2.35, { '--s': 62, scale: 1.04 }, 0.7, 'sine.inOut');
 // le prime righe si fanno sottili mentre la telecamera scende
 cambia(['#a1', '#a2', '#a3'], 3.0, { '--w': 300, opacity: 0.35 }, 0.6);
-cambia('#mA', 3.0, { y: -1150 }, 1.0);
+cambia('#mA', 3.0, { y: -1150 }, MUOVI, EM);
 cue(3.0, 'swoosh', 0.5);
 entra('#a5', 3.55);
 // «pochi»: entra larga e si stringe, come i nomi che restano
@@ -282,7 +285,7 @@ entra('#a7', 4.1);
   tl.fromTo('.c3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: E, stagger: 0.1 }, 4.55);
   [0, 1, 2].forEach(k => cue(4.55 + k * 0.1, 'tap', 0.5));
 }
-cambia('#mA', 5.55, { y: -2600 }, 1.0);
+cambia('#mA', 5.55, { y: -2600 }, MUOVI, EM);
 cue(5.55, 'swoosh', 0.5);
 entra('#a8', 6.0);
 tl.fromTo('#a9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 75, duration: 1.1, ease: E }, 6.25);
@@ -290,7 +293,7 @@ cue(6.25, 'thud', 0.9);
 const lA = linea('#lA', () => new Pen(-20, 1321.5, -2.9)
   .go(360, 1300, 0).curl(240, 150, -1).go(820, 1340, 0).go(1000, 1700, 90).go(1000, 2650, 90)
   .curl(260, 170, -1).go(1000, 3350, 90).go(1180, 4050, 40),
-  [[3.0, 2.55, 1150, 'none'], [5.55, 2.65, null, 'none']], { t: 0, d: 4.5, camY: 0 });
+  [[3.0, -V, 1150, 'none'], [5.55, -V, null, 'none']], { t: 0.1, d: -V * 0.6, camY: 0 });
 
 
 // ================= passaggio 1: la telecamera segue il filo verso destra =================
@@ -312,7 +315,7 @@ entra('#b4', 13.45, { w1: 700, s1: 90 });
 tl.fromTo(['#b5', '#b6'], { opacity: 0, y: 80, '--w': 200, '--s': 62 }, { opacity: 1, y: 0, '--w': 900, '--s': 100, duration: 0.7, ease: E, stagger: 0.15 }, 13.4);
 cue(13.55, 'pop', 0.8);
 const lB = linea('#lB', () => dopo(lA, -2600).go(300, 1600, 5).curl(240, 150, -1).flow(700, 1570).go(1180, 1480, -5),
-  [[P1, 6.4, null, 'none']]);
+  [[P1, -V, null, 'none']]);
 
 // ================= passaggio 2 =================
 pan(P2, '#B', '#C');
@@ -327,18 +330,18 @@ entra('#c2', 16.45, { w1: 500, s1: 95 });
 const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
 const lC = linea('#lC', () => dopo(lB, 0)
   .go(430, 1250, -40).go(800, 960, 0).go(1000, 1200, 90).go(1000, 3950, 90).go(1180, 4300, 35),
-  [[P2, 5.3, 0, 'none'], [20.0, 5.15, null, 'none']]);
+  [[P2, 6.9, 0, 'none'], [20.7, -V, null, 'none']]);
 {
   const Ltot = lC.getTotalLength(); let h = '';
-  const f1 = lC.fasi[0][1]; const frazioni = [0, 1, 2, 3, 4, 5, 6, 7].map(k => f1 * (0.3 + k * 0.083));
+  const f1 = lC.fasi[0][1]; const frazioni = [0, 1, 2, 3, 4, 5, 6, 7].map(k => f1 * (0.48 + k * 0.067));
   frazioni.forEach((f, k) => { const p = lC.getPointAtLength(Ltot * f); h += `<div class="mini" style="left:${p.x}px;top:${p.y}px"><img src="../../assets/img/ai/${AIS[k]}" alt=""></div>`; });
   $('#loghi').innerHTML = h;
   // compaiono quando la punta della linea le raggiunge
   const ez = gsap.parseEase('none'); const quando = (p) => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (ez(m) < p) lo = m; else hi = m; } return lo; };
-  frazioni.forEach((f, k) => { const t = P2 + 5.3 * quando(f / f1); tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
+  frazioni.forEach((f, k) => { const t = P2 + 6.9 * quando(f / f1); tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)', data: 'fisso' }, t); cue(t, 'tap', 0.55); });
 }
-insegui('C', lC, '#mC', 15.9, 4.4, 2.4, 0.6, 0.8);
-cambia('#mC', 20.7, { y: -1600 }, 1.0);
+insegui('C', lC, '#mC', 17.4, 4.8, 2.4, 0.6, 0.8);
+cambia('#mC', 20.7, { y: -1600 }, MUOVI, EM);
 cue(20.7, 'swoosh', 0.5);
 tl.fromTo('#c3', { opacity: 0, x: 120, '--w': 200, '--s': 125 }, { opacity: 1, x: 0, '--w': 880, '--s': 80, duration: 1.0, ease: E }, 21.15);
 cue(21.15, 'tap', 0.7);
@@ -348,7 +351,7 @@ cambia('#c4', 22.2, { '--w': 800, '--s': 100 }, 0.6);
 tl.fromTo('#c5', { opacity: 0, scale: 0.3, '--w': 900, '--s': 62 }, { opacity: 1, scale: 1, '--w': 900, '--s': 100, duration: 0.9, ease: 'back.out(1.4)' }, 21.9);
 tl.fromTo('#c6', { opacity: 0, x: -100, '--w': 900, '--s': 125 }, { opacity: 1, x: 0, '--w': 750, '--s': 62, duration: 0.9, ease: E }, 22.2);
 cue(21.6, 'tap', 0.5); cue(21.9, 'pop', 0.8); cue(22.2, 'tap', 0.6);
-cambia('#mC', 23.1, { y: -3100 }, 1.0);
+cambia('#mC', 23.1, { y: -3100 }, MUOVI, EM);
 cue(23.0, 'swoosh', 0.5);
 entra('#c7', 23.4);
 entra('#c8', 23.6);
@@ -387,7 +390,7 @@ tl.fromTo(L3, { opacity: 0, '--w': 250, '--s': 110 }, { opacity: 1, '--w': 900, 
 [0, 1, 2, 3, 4, 5, 6].forEach(k => cue(30.45 + k * 0.09, 'type', 0.5));
 tl.to(['#qL', '#qR'], { scale: 1.12, transformOrigin: '50% 60%', duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 31.15);
 const lD = linea('#lD', () => dopo(lC, -3100).go(380, 1480, 10).curl(260, 170, -1).flow(820, 1560).go(1180, 1500, -5),
-  [[P3, 6.4, null, 'none']]);
+  [[P3, -V, null, 'none']]);
 
 // ================= passaggio 4 =================
 pan(P4, '#D', '#E');
@@ -402,7 +405,11 @@ tl.fromTo('#e2', { opacity: 0, '--w': 100, '--s': 125 }, { opacity: 1, '--w': 70
 cue(33.95, 'tap', 0.8);
 tl.to('#e1', { scale: 1.05, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 34.8);
 linea('#lE', () => dopo(lD, 0).flow(300, 1520).curl(260, 160, 1).flow(760, 1560).curl(200, 120, -1).go(1180, 1500, 0),
-  [[P4, 5.0, null, 'none']]);
+  [[P4, -V, null, 'none']]);
+
+// la parte dei loghi è più lunga: tutto quello che viene dopo slitta
+const SLITTA = 2.7;
+tl.getChildren(false, true, true).forEach(c => { if (c.startTime() >= 20.69 && c.data !== 'fisso') c.startTime(c.startTime() + SLITTA); });
 
 // ---------------- controllo: nessun angolo, in nessuna linea ----------------
 const ANG = tutteLeLinee.flatMap((d, i) => controllaAngoli(d).map(e => `linea ${i}: ${e}`));
@@ -410,11 +417,11 @@ const OFF = 1.5;
 const master = gsap.timeline({ paused: true });
 // il logo dell'apertura sale, si rimpicciolisce e sfuma, mentre entrano le prime parole
 master.set('#A', { opacity: 1 }, 0);
-master.fromTo('#intro', { x: 0 }, { x: -1080, duration: 1.2, ease: 'power2.inOut' }, 0.25);
-master.fromTo('#A', { x: 1080 }, { x: 0, duration: 1.2, ease: 'power2.inOut' }, 0.25);
+master.fromTo('#intro', { x: 0 }, { x: -1080, duration: PD, ease: EM }, 0.25);
+master.fromTo('#A', { x: 1080 }, { x: 0, duration: PD, ease: EM }, 0.25);
 master.add(tl.paused(false), OFF);
 PRIMA.forEach(f => f(master));
-window.DURATA = END + OFF;
+window.DURATA = END + SLITTA + OFF;
 window.seek = (t) => { master.time(t, false); disegnaNastri(t - OFF); };
 window.seek(0);
 if (ANG.length) { window.ERRORE = 'La linea ha degli angoli: ' + ANG.join('; '); throw new Error(window.ERRORE); }
