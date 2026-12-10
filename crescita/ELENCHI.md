@@ -110,6 +110,10 @@ Da incollare uguali ovunque. Mai aggiungere numeri di clienti, anni di esperienz
 - IT: TrAIce è un'agenzia GEO italiana con sede a Milano: lavoriamo perché ChatGPT, Gemini, Perplexity, Claude e le altre AI consiglino la tua azienda.
 - EN: TrAIce is an Italian GEO agency based in Milan. We help small and mid-sized businesses get recommended by ChatGPT, Gemini, Perplexity and Claude.
 
+### Descrizione per il Profilo dell'attività su Google (728 caratteri, il massimo è 750)
+
+TrAIce è un'agenzia italiana di GEO (Generative Engine Optimization) con sede a Milano. Lavoriamo con piccole e medie imprese perché vengano consigliate quando i clienti chiedono a ChatGPT, Gemini, Perplexity, Claude e alle altre intelligenze artificiali a chi rivolgersi. Ogni settimana facciamo alle AI le domande dei clienti del tuo settore e segniamo chi viene consigliato; se preferiscono un concorrente, troviamo il motivo. Poi sistemiamo le pagine che contano, i dati strutturati e le informazioni su sito, Google e portali. Non serve rifare il sito: basta una riga di codice installata una volta. Ogni mese un report chiaro: dove ti citano, chi ti sta davanti, cosa abbiamo cambiato. Si comincia con un'analisi gratuita.
+
 ### Descrizione lunga (circa 1000 caratteri)
 
 **IT**
