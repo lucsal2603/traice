@@ -8,7 +8,7 @@ Richiesta di Luca del 10/12/2026: video muto con scritte che spiegano cosa facci
 
 Il filo (Luca, 10/12/2026): è sempre lo stesso, blu e sottile, su fondo crema in tutte le scene. Fra una scena e l'altra non ci sono più i nastri colorati: la telecamera scorre a destra e il filo della scena dopo riparte esattamente dove esce quello di prima (funzione `dopo()`). «Fatti trovare / scegliere / citare» compaiono una alla volta, ognuna col suo effetto: le lettere che cadono, la fascia blu inclinata, le virgolette che arrivano dai lati.
 
-La punta del filo è sempre in movimento (Luca, 10/12/2026): già mentre la telecamera arriva dall'apertura il filo si sta disegnando, e in ogni scena si disegna di continuo fino a uscire dal bordo proprio quando parte il passaggio. Gli zoom: lenti verso le parole importanti, e in «Misuriamo» la telecamera ingrandita insegue la punta del filo fra i loghi delle AI (funzioni `zoom()` e `insegui()`).
+La punta del filo è sempre in movimento (Luca, 10/12/2026): già mentre la telecamera arriva dall'apertura il filo si sta disegnando, e in ogni scena si disegna di continuo fino a uscire dal bordo proprio quando parte il passaggio. Un solo zoom (Luca, 10/12/2026: niente altri zoom): in «Misuriamo» la telecamera va molto vicina alla punta del filo e la segue mentre compaiono i loghi delle AI, poi torna normale e mostra tutto (funzione `insegui()`).
 
 Come si rifà (uscita in `video/out/sito/`, fuori da git):
 1. `node render.mjs vuoto.json ../out/sito/racconto.mkv --fps=60 --lossless` (senza perdita di colore, così il fondo combacia con l'apertura)

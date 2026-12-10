@@ -231,7 +231,7 @@ function disegnaNastri(t) {
   }
 }
 
-// ---------------- le telecamere: zoom lenti e zoom che seguono la punta del filo ----------------
+// ---------------- la telecamera: l'unico zoom segue la punta del filo fra i loghi delle AI ----------------
 const CAM = {};
 ['A', 'B', 'C', 'D', 'E'].forEach(id => {
   const sec = $('#' + id), c = document.createElement('div');
@@ -239,15 +239,11 @@ const CAM = {};
   while (sec.firstChild) c.appendChild(sec.firstChild);
   sec.appendChild(c); CAM[id] = c;
 });
-// zoom verso un punto (ox, oy) dello schermo, che resta fermo
-function zoom(id, t, s, ox, oy, d, ease = 'power2.inOut') {
-  tl.to(CAM[id], { scale: s, x: ox * (1 - s), y: oy * (1 - s), duration: d, ease }, t);
-}
 // la telecamera insegue la punta del filo, ingrandita, e poi torna indietro
-function insegui(id, el, mondo, t, d, sMax, tx = 540, ty = 1000) {
-  const L = el.getTotalLength(), o = { u: 0 }, sm = (x) => x * x * (3 - 2 * x);
+function insegui(id, el, mondo, t, d, sMax, dIn, dOut, tx = 540, ty = 960) {
+  const L = el.getTotalLength(), o = { u: 0 }, sm = (x) => x * x * (3 - 2 * x), a = dIn / d, b = dOut / d;
   tl.fromTo(o, { u: 0 }, { u: 1, duration: d, ease: 'none', immediateRender: false, onUpdate() {
-    const u = o.u, w = u < 0.22 ? sm(u / 0.22) : u > 0.75 ? sm((1 - u) / 0.25) : 1;
+    const u = o.u, w = u < a ? sm(u / a) : u > 1 - b ? sm((1 - u) / b) : 1;
     const sc = 1 + (sMax - 1) * w;
     const p = el.getPointAtLength(Math.max(0, L - parseFloat(getComputedStyle(el).strokeDashoffset)));
     const mY = mondo ? gsap.getProperty(mondo, 'y') : 0;
@@ -265,8 +261,6 @@ entra('#a3', 0.75);
 tl.fromTo('#a4', { opacity: 0, scale: 0.35, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.2, ease: E }, 1.15);
 cue(1.15, 'pop', 0.9);
 cambia('#a4', 2.35, { '--s': 62, scale: 1.04 }, 0.7, 'sine.inOut');
-zoom('A', 1.6, 1.14, 330, 1050, 1.4, 'power1.inOut');
-zoom('A', 3.0, 1, 330, 1050, 1.0);
 // le prime righe si fanno sottili mentre la telecamera scende
 cambia(['#a1', '#a2', '#a3'], 3.0, { '--w': 300, opacity: 0.35 }, 0.6);
 cambia('#mA', 3.0, { y: -1150 }, 1.0);
@@ -298,8 +292,6 @@ const lA = linea('#lA', () => new Pen(-20, 1321.5, -2.9)
   .curl(260, 170, -1).go(1000, 3350, 90).go(1180, 4050, 40),
   [[3.0, 2.55, 1150, 'none'], [5.55, 2.65, null, 'none']], { t: 0, d: 4.5, camY: 0 });
 
-zoom('A', 6.4, 1.16, 380, 860, 1.3, 'power1.inOut');
-zoom('A', 7.7, 1, 380, 860, 0.5, 'power2.in');
 
 // ================= passaggio 1: la telecamera segue il filo verso destra =================
 pan(P1, '#A', '#B');
@@ -314,8 +306,6 @@ cambia('#logoB', 10.7, { scale: 0.45, x: -70, y: -300 }, 0.9);
 entra('#b1', 10.95, { s0: 125, w0: 120, w1: 600, s1: 100 });
 tl.fromTo('#b2', { opacity: 0, '--w': 100, '--s': 125, scale: 0.8 }, { opacity: 1, '--w': 900, '--s': 62, scale: 1, duration: 1.2, ease: E }, 11.15);
 cue(11.15, 'pop', 0.9);
-zoom('B', 11.2, 1.15, 360, 1150, 1.5, 'power1.inOut');
-zoom('B', 12.7, 1, 360, 1150, 0.7);
 esce(['#b1', '#b2'], 12.75, { dy: -120 });
 entra('#b3', 13.25, { w1: 700, s1: 90 });
 entra('#b4', 13.45, { w1: 700, s1: 90 });
@@ -337,37 +327,35 @@ entra('#c2', 16.45, { w1: 500, s1: 95 });
 const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
 const lC = linea('#lC', () => dopo(lB, 0)
   .go(430, 1250, -40).go(800, 960, 0).go(1000, 1200, 90).go(1000, 3950, 90).go(1180, 4300, 35),
-  [[P2, 4.5, 0, 'none'], [19.2, 5.95, null, 'none']]);
+  [[P2, 5.3, 0, 'none'], [20.0, 5.15, null, 'none']]);
 {
   const Ltot = lC.getTotalLength(); let h = '';
-  const f1 = lC.fasi[0][1]; const frazioni = [0, 1, 2, 3, 4, 5, 6, 7].map(k => f1 * (0.1 + k * 0.105));
+  const f1 = lC.fasi[0][1]; const frazioni = [0, 1, 2, 3, 4, 5, 6, 7].map(k => f1 * (0.3 + k * 0.083));
   frazioni.forEach((f, k) => { const p = lC.getPointAtLength(Ltot * f); h += `<div class="mini" style="left:${p.x}px;top:${p.y}px"><img src="../../assets/img/ai/${AIS[k]}" alt=""></div>`; });
   $('#loghi').innerHTML = h;
   // compaiono quando la punta della linea le raggiunge
   const ez = gsap.parseEase('none'); const quando = (p) => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (ez(m) < p) lo = m; else hi = m; } return lo; };
-  frazioni.forEach((f, k) => { const t = P2 + 4.5 * quando(f / f1); tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
+  frazioni.forEach((f, k) => { const t = P2 + 5.3 * quando(f / f1); tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
 }
-insegui('C', lC, '#mC', 16.7, 2.45, 1.45);
-cambia('#mC', 19.2, { y: -1600 }, 1.0);
-cue(19.2, 'swoosh', 0.5);
-tl.fromTo('#c3', { opacity: 0, x: 120, '--w': 200, '--s': 125 }, { opacity: 1, x: 0, '--w': 880, '--s': 80, duration: 1.0, ease: E }, 19.65);
-cue(19.65, 'tap', 0.7);
+insegui('C', lC, '#mC', 15.9, 4.4, 2.4, 0.6, 0.8);
+cambia('#mC', 20.7, { y: -1600 }, 1.0);
+cue(20.7, 'swoosh', 0.5);
+tl.fromTo('#c3', { opacity: 0, x: 120, '--w': 200, '--s': 125 }, { opacity: 1, x: 0, '--w': 880, '--s': 80, duration: 1.0, ease: E }, 21.15);
+cue(21.15, 'tap', 0.7);
 // tre parole, tre forme diverse
-tl.fromTo('#c4', { opacity: 0, '--w': 100, '--s': 125, y: 30 }, { opacity: 1, '--w': 300, '--s': 125, y: 0, duration: 0.7, ease: E }, 20.15);
-cambia('#c4', 20.8, { '--w': 800, '--s': 100 }, 0.6);
-tl.fromTo('#c5', { opacity: 0, scale: 0.3, '--w': 900, '--s': 62 }, { opacity: 1, scale: 1, '--w': 900, '--s': 100, duration: 0.9, ease: 'back.out(1.4)' }, 20.5);
-tl.fromTo('#c6', { opacity: 0, x: -100, '--w': 900, '--s': 125 }, { opacity: 1, x: 0, '--w': 750, '--s': 62, duration: 0.9, ease: E }, 20.85);
-cue(20.15, 'tap', 0.5); cue(20.5, 'pop', 0.8); cue(20.85, 'tap', 0.6);
-cambia('#mC', 22.2, { y: -3100 }, 1.0);
-cue(22.2, 'swoosh', 0.5);
-entra('#c7', 22.7);
-entra('#c8', 22.95);
-tl.fromTo('#c9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.0, ease: E }, 23.2);
-cue(23.2, 'pop', 0.9);
-tl.fromTo('#report', { opacity: 0, y: 200, rotate: 6 }, { opacity: 1, y: 0, rotate: -2, duration: 0.9, ease: E }, 23.55);
-cue(23.55, 'swoosh', 0.6);
-zoom('C', 23.3, 1.12, 360, 800, 1.2, 'power1.inOut');
-zoom('C', 24.55, 1, 360, 800, 0.6, 'power2.in');
+tl.fromTo('#c4', { opacity: 0, '--w': 100, '--s': 125, y: 30 }, { opacity: 1, '--w': 300, '--s': 125, y: 0, duration: 0.7, ease: E }, 21.6);
+cambia('#c4', 22.2, { '--w': 800, '--s': 100 }, 0.6);
+tl.fromTo('#c5', { opacity: 0, scale: 0.3, '--w': 900, '--s': 62 }, { opacity: 1, scale: 1, '--w': 900, '--s': 100, duration: 0.9, ease: 'back.out(1.4)' }, 21.9);
+tl.fromTo('#c6', { opacity: 0, x: -100, '--w': 900, '--s': 125 }, { opacity: 1, x: 0, '--w': 750, '--s': 62, duration: 0.9, ease: E }, 22.2);
+cue(21.6, 'tap', 0.5); cue(21.9, 'pop', 0.8); cue(22.2, 'tap', 0.6);
+cambia('#mC', 23.1, { y: -3100 }, 1.0);
+cue(23.0, 'swoosh', 0.5);
+entra('#c7', 23.4);
+entra('#c8', 23.6);
+tl.fromTo('#c9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.0, ease: E }, 23.8);
+cue(23.8, 'pop', 0.9);
+tl.fromTo('#report', { opacity: 0, y: 200, rotate: 6 }, { opacity: 1, y: 0, rotate: -2, duration: 0.9, ease: E }, 24.1);
+cue(24.1, 'swoosh', 0.6);
 
 
 // ================= passaggio 3 =================
@@ -398,8 +386,6 @@ cue(30.2, 'pop', 0.8);
 tl.fromTo(L3, { opacity: 0, '--w': 250, '--s': 110 }, { opacity: 1, '--w': 900, '--s': 72, duration: 0.3, ease: E, stagger: 0.09 }, 30.45);
 [0, 1, 2, 3, 4, 5, 6].forEach(k => cue(30.45 + k * 0.09, 'type', 0.5));
 tl.to(['#qL', '#qR'], { scale: 1.12, transformOrigin: '50% 60%', duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 31.15);
-zoom('D', 26.45, 1.1, 540, 880, 3.2, 'power1.inOut');
-zoom('D', 29.7, 1, 540, 880, 0.6);
 const lD = linea('#lD', () => dopo(lC, -3100).go(380, 1480, 10).curl(260, 170, -1).flow(820, 1560).go(1180, 1500, -5),
   [[P3, 6.4, null, 'none']]);
 
@@ -414,7 +400,6 @@ tl.fromTo('#e1', { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1
 cue(33.45, 'pop', 0.8);
 tl.fromTo('#e2', { opacity: 0, '--w': 100, '--s': 125 }, { opacity: 1, '--w': 700, '--s': 95, duration: 0.9, ease: E }, 33.95);
 cue(33.95, 'tap', 0.8);
-zoom('E', 33.4, 1.07, 540, 900, 3.4, 'power1.inOut');
 tl.to('#e1', { scale: 1.05, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 34.8);
 linea('#lE', () => dopo(lD, 0).flow(300, 1520).curl(260, 160, 1).flow(760, 1560).curl(200, 120, -1).go(1180, 1500, 0),
   [[P4, 5.0, null, 'none']]);
