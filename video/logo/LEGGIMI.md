@@ -8,7 +8,7 @@ Le inquadrature, in ordine:
 3. La punta della A e la barra inclinata, dall'altro lato; intanto scende la gamba destra.
 4. La I che cresce dal basso.
 5. Lo zoom che si apre di colpo e mostra «AI» intera, con la linea sotto.
-6. «Tr» e «ce» escono da dietro AI, la linea corre fino al bordo destro, il logo resta fermo.
+6. «Tr» e «ce» escono da dietro AI, la linea corre fino al bordo destro; poi il ricciolo continua a muoversi sotto il logo.
 
 - Il logo è `logo-vettoriale.json`, ricavato dal logo vero (`social/post-ai-milano/logo-traice.png`): T, A e I sono forme geometriche misurate sul logo, «r», «c» ed «e» sono ricalcate e levigate. Così i primi piani non sgranano.
 - Niente sta mai fermo (Luca, 10/12/2026): la linea entra già in movimento, e quando il logo è intero il ricciolo continua a scivolare verso destra e le curve ondeggiano; anche il logo si avvicina piano fino alla fine.
