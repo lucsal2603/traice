@@ -10,6 +10,8 @@ Vale ovunque: sito, gestionale, report, analisi, video, qualsiasi cosa futura. L
 
 **La linea cambia sempre e continua da un'immagine all'altra** (regola di Luca del 5/12/2026, importantissima). Nei caroselli e in ogni serie di immagini o slide la linea non è mai uguale e non sta sempre nello stesso posto: in un'immagine corre in basso, in un'altra in alto, in un'altra sale lungo un lato o fa un grande ricciolo in mezzo. È una linea sola: esce dal bordo destro di un'immagine e rientra dal bordo sinistro della successiva alla stessa altezza, così scorrendo sembra continua. Passa negli spazi vuoti, mai sopra un testo o un riquadro (il programma lo controlla).
 
+**Il filo non si ferma mai dentro lo schermo e non si aggroviglia** (regola di Luca del 10/12/2026). Nei video il filo entra da un bordo ed esce da un altro: la punta non resta mai ferma a metà schermo (si disegna finché non è uscita dalla vista; nei programmi c'è `uscita()` in `video/sito/sito.html`). Fa giri ampi e riccioli singoli, mai tratti che tornano indietro su se stessi. Se un video comincia da un altro video (per esempio l'apertura col logo), il filo continua quello dell'apertura senza interruzioni: stessa altezza, stessa direzione, stesso spessore, con la telecamera che lo segue.
+
 ## Post social: frasi da non usare (Luca, 7/12/2026)
 Mai «Dicci nei commenti com'è andata», né nelle immagini né nelle descrizioni dei post.
 

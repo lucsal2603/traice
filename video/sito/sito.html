@@ -15,7 +15,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .atto { position: absolute; inset: 0; opacity: 0; }
 .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 6000px; }
 svg.linea { position: absolute; left: 0; top: 0; width: 1080px; height: 6000px; overflow: visible; pointer-events: none; }
-svg.linea path { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+svg.linea path { fill: none; stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
 /* una parola che cambia forma: spessore (--w) e larghezza (--s) del carattere variabile */
 .k { position: absolute; white-space: nowrap; line-height: 1; letter-spacing: -0.01em;
   font-variation-settings: "wght" var(--w, 800), "wdth" var(--s, 85); transform-origin: 0 75%; will-change: transform; }
@@ -47,7 +47,7 @@ svg.linea path { fill: none; stroke-width: 30; stroke-linecap: round; stroke-lin
 
   <!-- ATTO B: blu, chi siamo -->
   <section class="atto" id="B" style="color:var(--chiaro)">
-    <svg class="linea" viewBox="0 0 1080 1920"><path id="lB" style="stroke:var(--chiaro)"/></svg>
+    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lB" style="stroke:var(--chiaro)"/></svg>
     <img id="logoB" src="logo-blu.png" style="position:absolute;left:140px;top:600px;width:800px;transform-origin:0 0">
     <div class="k" id="b1" style="left:70px;top:820px;font-size:100px">un’agenzia</div>
     <div class="k" id="b2" style="left:60px;top:930px;font-size:420px">GEO</div>
@@ -82,7 +82,7 @@ svg.linea path { fill: none; stroke-width: 30; stroke-linecap: round; stroke-lin
   <!-- ATTO D: nero, il motto -->
   <section class="atto" id="D" style="color:var(--chiaro)">
     <style>#D .k b { color: var(--nero); }</style>
-    <svg class="linea" viewBox="0 0 1080 1920"><path id="lD" style="stroke:var(--chiaro)"/></svg>
+    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lD" style="stroke:var(--chiaro)"/></svg>
     <div class="k" id="d1" style="left:70px;top:820px;font-size:150px">Fatti <b>trovare.</b></div>
     <div class="k" id="d2" style="left:70px;top:820px;font-size:150px">Fatti <b>scegliere.</b></div>
     <div class="k" id="d3" style="left:70px;top:820px;font-size:150px">Fatti <b>citare.</b></div>
@@ -90,7 +90,7 @@ svg.linea path { fill: none; stroke-width: 30; stroke-linecap: round; stroke-lin
 
   <!-- ATTO E: blu, l'invito -->
   <section class="atto" id="E" style="color:var(--nero)">
-    <svg class="linea" viewBox="0 0 1080 1920"><path id="lE" style="stroke:var(--blu)"/></svg>
+    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lE" style="stroke:var(--blu)"/></svg>
     <img id="logoE" src="logo-crema.png" style="position:absolute;left:170px;top:520px;width:740px;transform-origin:50% 50%">
     <div class="pill" id="e1" style="left:170px;top:820px;width:740px;height:140px;background:var(--blu);color:var(--chiaro);font-size:62px;font-variation-settings:'wght' 800,'wdth' 90">Analisi gratuita</div>
     <div class="k" id="e2" style="left:0;width:1080px;text-align:center;top:1010px;font-size:70px;--w:700;--s:95">Il report in 48 ore.</div>
@@ -126,16 +126,32 @@ function cambia(sel, t, props, d = 0.8, ease = IO) { tl.to(sel, { ...props, dura
 function esce(sel, t, o = {}) { tl.to(sel, { opacity: 0, y: o.dy ?? -60, '--w': o.w ?? 200, '--s': o.s ?? 125, duration: o.d ?? 0.45, ease: 'power2.in' }, t); }
 
 // linea a pezzi: si disegna un pezzo alla volta, mentre la telecamera la segue
-function linea(sel, costruisci, pezzi) {
+// Il filo non si ferma mai dentro lo schermo: ogni pezzo si disegna finché la punta non è uscita
+// dalla vista (camY = dove guarda la telecamera in quel momento; null = fino alla fine, che è fuori schermo).
+function uscita(el, da, camY) {
+  const L = el.getTotalLength();
+  let dentro = false;
+  for (let f = da + 0.002; f < 1; f += 0.002) {
+    const p = el.getPointAtLength(L * f);
+    const fuori = p.y > camY + 1960 || p.y < camY - 40 || p.x > 1100 || p.x < -20;
+    if (!fuori) dentro = true;
+    else if (dentro) return Math.min(1, f + 0.01);
+  }
+  return 1;
+}
+function linea(sel, costruisci, pezzi, giaDisegnato = null) {
   const pen = costruisci();
   const el = $(sel); el.setAttribute('d', pen.d); tutteLeLinee.push(pen.d);
   const L = el.getTotalLength();
-  el.style.strokeDasharray = `${L} ${L + 10}`; el.style.strokeDashoffset = L;
-  // pezzi: [inizio, durata, frazione fino a cui disegnare]
+  el.style.strokeDasharray = `${L} ${L + 10}`;
   let prima = 0;
-  pezzi.forEach(([t, d, f], k) => {
-    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: d, ease: 'power2.inOut', immediateRender: k === 0 }, t);
-    cue(t, 'swoosh', 0.3); prima = f;
+  if (giaDisegnato !== null) { prima = uscita(el, 0, giaDisegnato); el.style.strokeDashoffset = L * (1 - prima); }
+  else el.style.strokeDashoffset = L;
+  el.fasi = [];
+  pezzi.forEach(([t, d, camY], k) => {
+    const f = camY === null ? 1 : uscita(el, prima, camY);
+    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: d, ease: 'power1.inOut', immediateRender: k === 0 && giaDisegnato === null }, t);
+    el.fasi.push([prima, f]); cue(t, 'swoosh', 0.3); prima = f;
   });
   return el;
 }
@@ -218,10 +234,10 @@ cue(5.55, 'swoosh', 0.5);
 entra('#a8', 6.0);
 tl.fromTo('#a9', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 75, duration: 1.1, ease: E }, 6.25);
 cue(6.25, 'thud', 0.9);
-linea('#lA', () => new Pen(-60, 1230, 0)
-  .flow(420, 1255).curl(260, 160, -1).flow(860, 1320).go(1000, 1700, 90).go(1000, 2700, 90)
-  .go(600, 2900, 180).curl(240, 150, 1).go(700, 2960, 0).go(990, 3380, 90).curl(240, 160, 1).go(1160, 3800, 30),
-  [[0.4, 2.4, 0.26], [3.0, 2.0, 0.6], [5.5, 2.0, 1]]);
+linea('#lA', () => new Pen(-20, 1321.5, -2.9)
+  .go(360, 1300, 0).curl(240, 150, -1).go(820, 1340, 0).go(1000, 1700, 90).go(1000, 2650, 90)
+  .curl(260, 170, -1).go(1000, 3350, 90).go(1160, 3700, 30),
+  [[3.0, 2.0, 1150], [5.5, 1.6, null]], 0);
 
 // ================= giro 1: crema -> blu =================
 giro(8.25, new Pen(-80, 1500, 0).flow(300, 1450).curl(520, 420, 1).go(1160, 700, -30), COL.blu, COL.blusc, COL.blu);
@@ -236,12 +252,12 @@ entra('#b1', 10.95, { s0: 125, w0: 120, w1: 600, s1: 100 });
 tl.fromTo('#b2', { opacity: 0, '--w': 100, '--s': 125, scale: 0.8 }, { opacity: 1, '--w': 900, '--s': 62, scale: 1, duration: 1.2, ease: E }, 11.15);
 cue(11.15, 'pop', 0.9);
 esce(['#b1', '#b2'], 12.75, { dy: -120 });
-entra('#b3', 12.95, { w1: 700, s1: 90 });
-entra('#b4', 13.2, { w1: 700, s1: 90 });
+entra('#b3', 13.25, { w1: 700, s1: 90 });
+entra('#b4', 13.45, { w1: 700, s1: 90 });
 tl.fromTo(['#b5', '#b6'], { opacity: 0, y: 80, '--w': 200, '--s': 62 }, { opacity: 1, y: 0, '--w': 900, '--s': 100, duration: 0.7, ease: E, stagger: 0.15 }, 13.4);
 cue(13.55, 'pop', 0.8);
 linea('#lB', () => new Pen(-60, 1420, 0).flow(300, 1440).curl(240, 150, -1).flow(700, 1400).curl(200, 130, 1).flow(1160, 1430),
-  [[9.6, 1.8, 0.55], [13.5, 1.3, 1]]);
+  [[9.6, 2.2, null]]);
 
 // ================= giro 2: blu -> crema =================
 giro(14.75, new Pen(1160, 420, 180).flow(720, 470).curl(500, 400, -1).go(-80, 1350, 150), COL.chiaro, COL.azzurro, COL.crema);
@@ -254,16 +270,16 @@ entra('#c2', 16.45, { w1: 500, s1: 95 });
 // gli otto assistenti compaiono lungo la linea, come perle
 const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
 const lC = linea('#lC', () => new Pen(-60, 900, 0)
-  .flow(250, 940).go(800, 1100, 0).go(930, 1320, 90).go(600, 1560, 180).go(200, 1640, 180).curl(220, 140, -1).go(500, 1830, 0).go(1010, 2050, 90)
-  .go(1010, 2900, 90).go(700, 3100, 180).curl(240, 150, 1).go(300, 3230, 180).go(100, 3380, 90).go(400, 3470, 0).go(1000, 3620, 60).go(1160, 3900, 20),
-  [[16.6, 2.4, 0.3], [19.2, 2.4, 0.64], [22.2, 2.2, 1]]);
+  .flow(250, 930).go(820, 1080, 0).go(960, 1300, 90).go(700, 1520, 180).go(320, 1560, 180).go(110, 1720, 90).go(420, 1870, 0)
+  .go(1010, 2080, 60).go(1010, 2950, 90).go(1160, 3300, 20),
+  [[16.6, 2.6, 0], [19.2, 2.0, null]]);
 {
   const Ltot = lC.getTotalLength(); let h = '';
-  const frazioni = [0.05, 0.085, 0.12, 0.155, 0.19, 0.225, 0.26, 0.29];
+  const f1 = lC.fasi[0][1]; const frazioni = [0, 1, 2, 3, 4, 5, 6, 7].map(k => f1 * (0.1 + k * 0.105));
   frazioni.forEach((f, k) => { const p = lC.getPointAtLength(Ltot * f); h += `<div class="mini" style="left:${p.x}px;top:${p.y}px"><img src="../../assets/img/ai/${AIS[k]}" alt=""></div>`; });
   $('#loghi').innerHTML = h;
   // compaiono quando la punta della linea le raggiunge (la linea va da 0 a 0.3 fra 16.6 e 19.0)
-  frazioni.forEach((f, k) => { const t = 16.6 + 2.4 * Math.min(1, (f / 0.3)) * 0.92; tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
+  frazioni.forEach((f, k) => { const t = 16.6 + 2.6 * (f / f1); tl.fromTo(`#loghi .mini:nth-child(${k + 1})`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }, t); cue(t, 'tap', 0.55); });
 }
 cambia('#mC', 19.2, { y: -1600 }, 1.0);
 cue(19.2, 'swoosh', 0.5);
@@ -330,10 +346,12 @@ svuota(31.25, ['#d1', '#d2', '#d3', '#lD']);
 
 // ---------------- controllo: nessun angolo, in nessuna linea ----------------
 const ANG = tutteLeLinee.flatMap((d, i) => controllaAngoli(d).map(e => `linea ${i}: ${e}`));
-const OFF = 0.95;
+const OFF = 1.5;
 const master = gsap.timeline({ paused: true });
 // il logo dell'apertura sale, si rimpicciolisce e sfuma, mentre entrano le prime parole
-master.fromTo('#intro', { opacity: 1, scale: 1, y: 0 }, { opacity: 0, scale: 0.82, y: -260, duration: 0.85, ease: 'power3.in' }, 0.1);
+master.set('#A', { opacity: 1 }, 0);
+master.fromTo('#intro', { x: 0 }, { x: -1080, duration: 1.2, ease: 'power2.inOut' }, 0.25);
+master.fromTo('#A', { x: 1080 }, { x: 0, duration: 1.2, ease: 'power2.inOut' }, 0.25);
 master.add(tl.paused(false), OFF);
 window.DURATA = END + OFF;
 window.seek = (t) => { master.time(t, false); disegnaNastri(t - OFF); };
