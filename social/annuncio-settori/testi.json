@@ -1,0 +1,18 @@
+{
+ "hotel": {
+  "etichetta": "Per gli hotel di Milano",
+  "domanda": "Mi consigli un hotel boutique a Milano?",
+  "titolo": ["Il tuo hotel", "c’è nella", "risposta?"],
+  "punti": [["Facciamo a ChatGPT, Gemini e alle", "altre AI le domande dei tuoi ospiti."], ["Vediamo quante volte ti nominano", "e chi consigliano al posto tuo."], ["Ti diciamo cosa cambiare", "per farti scegliere."]],
+  "cliente": ["IL TUO", "HOTEL"],
+  "chiusura": ["Stiamo cercando", "i primi hotel", "di Milano con cui", "lavorare."]
+ },
+ "dentisti": {
+  "etichetta": "Per gli studi dentistici di Milano",
+  "domanda": "Mi consigli un dentista bravo a Milano?",
+  "titolo": ["Il tuo studio", "c’è nella", "risposta?"],
+  "punti": [["Facciamo a ChatGPT, Gemini e alle", "altre AI le domande dei tuoi pazienti."], ["Vediamo quante volte ti nominano", "e chi consigliano al posto tuo."], ["Ti diciamo cosa cambiare", "per farti scegliere."]],
+  "cliente": ["IL TUO", "STUDIO"],
+  "chiusura": ["Stiamo cercando", "i primi studi", "di Milano con cui", "lavorare."]
+ }
+}
