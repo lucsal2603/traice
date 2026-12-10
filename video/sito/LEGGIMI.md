@@ -1,0 +1,11 @@
+# Video per il sito (verticale 1080x1920, 60 fps, 42,5 secondi, muto)
+
+Richiesta di Luca del 10/12/2026: video muto con scritte che spiegano cosa facciamo, per il sito, con il suo video del logo come apertura.
+
+- Apertura: il video di Luca (4,8 s, il logo TrAIce che si forma con la linea). Non è nel repository: va messo in `video/sito/intro.mp4` per rifare il montaggio.
+- `intro-ultimo.png` è il suo ultimo fotogramma: il racconto parte da lì (il logo sale e sfuma mentre entrano le prime parole), così non c'è stacco.
+- `sito.html`: il racconto, preso dallo spot Instagram (`video/spot/spot.html`) con il fondo dell'apertura (#F4F0E6) e la chiusura «Analisi gratuita, il report in 48 ore» (niente indirizzo: si è già sul sito).
+
+Come si rifà (uscita in `video/out/sito/`, fuori da git):
+1. `node render.mjs vuoto.json ../out/sito/racconto.mkv --fps=60 --lossless` (senza perdita di colore, così il fondo combacia con l'apertura)
+2. `ffmpeg -i intro.mp4 -i ../out/sito/racconto.mkv -filter_complex "[0:v]fps=60,format=rgb24,setsar=1[a];[1:v]fps=60,format=rgb24,setsar=1[b];[a][b]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 20 -movflags +faststart ../out/sito/traice-video-sito.mp4`
