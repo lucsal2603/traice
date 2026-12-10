@@ -11,6 +11,7 @@ Le inquadrature, in ordine:
 6. «Tr» e «ce» escono da dietro AI, la linea corre fino al bordo destro, il logo resta fermo.
 
 - Il logo è `logo-vettoriale.json`, ricavato dal logo vero (`social/post-ai-milano/logo-traice.png`): T, A e I sono forme geometriche misurate sul logo, «r», «c» ed «e» sono ricalcate e levigate. Così i primi piani non sgranano.
+- Niente sta mai fermo (Luca, 10/12/2026): la linea entra già in movimento, e quando il logo è intero il ricciolo continua a scivolare verso destra e le curve ondeggiano; anche il logo si avvicina piano fino alla fine.
 - La linea è fatta con `video/src/penna.js` e passa da `controllaAngoli`: se c'è un angolo il video non si crea. Non passa mai sopra le lettere.
 - Il mosso: ogni fotogramma è la media di 4 istanti.
 - I suoni (fruscii agli stacchi, due colpi morbidi quando escono le lettere) sono sintetizzati da `suoni.py`.
