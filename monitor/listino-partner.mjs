@@ -33,13 +33,13 @@ export function pagine(s) {
 
   out.push({ tipo: 'copertina', html: () => `<section class="pag copertina"><!--linea-->
     <div class="cop-alto">${logo()}<span class="adesivo fisso">Programma partner</span></div>
-    <div class="cop-centro"><p class="sopra">I prezzi di TrAIce e la tua parte</p><h1${s.nome.length > 10 ? ' class="lungo"' : ''}>${esc(s.nome)}</h1><p class="sotto">${esc(s.ruolo)}<span>Prezzi all'anno, IVA esclusa</span><span>Dicembre 2026</span></p></div>
+    <div class="cop-centro"><p class="sopra">I prezzi di TrAIce e la tua parte</p><h1${s.nome.length > 10 ? ' class="lungo"' : ''}>${esc(s.nome)}</h1><p class="sotto">${esc(s.ruolo)}<span>Prezzi all'anno</span><span>Dicembre 2026</span></p></div>
   </section>` });
 
   pagina('righe', 'Cosa paga il cliente', `<div class="righe">
     ${riga('80', 'Risposte ogni settimana', 'Dieci domande dei suoi clienti, fatte a otto AI.', 'ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek e Mistral. Segniamo se compare, in che posizione, chi consigliano al suo posto e quali fonti usano.')}
     ${riga('1', 'Riga di codice', 'Oppure il plugin WordPress o un worker Cloudflare.', 'Da lì applichiamo dati strutturati, titoli, descrizioni e llms.txt pensati per le AI. Contenuti, link e SEO restano tuoi. Ogni modifica è nel registro e si toglie in un attimo.')}
-    ${riga('12', 'Report all\'anno', 'Uno al mese, con i dati veri.', 'Dove lo citano, chi gli sta davanti, le visite arrivate dalle AI e i passaggi dei loro crawler, cosa abbiamo cambiato e perché.')}
+    ${riga('12', 'Report all\'anno', 'Uno al mese, con i dati veri.', 'Dove lo citano, chi gli sta davanti, le visite arrivate dalle AI (con il worker anche i passaggi dei loro crawler), cosa abbiamo cambiato e perché.')}
   </div>`, '<b>Tutto compreso</b>Un prezzo solo, all\'anno, che comprende monitoraggio, modifiche e report.');
 
   out.push({ tipo: 'meta', html: (num, tot) => `<section class="pag con-blu"><!--linea-->
