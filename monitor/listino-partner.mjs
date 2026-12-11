@@ -2,8 +2,8 @@
 /* TrAIce: i prezzi e la parte del partner, in un PDF a parte (Luca, 11/12/2026: «fai un PDF a parte con i nostri
    costi, sempre con quello stile lì nostro», per i consulenti SEO che ci portano clienti).
    Stessa grafica dei report (monitor/report-slide.mjs). Prezzi decisi da Luca l'11/12/2026: piccole e medie
-   imprese da 1.200 a 1.500 € all'anno, grandi aziende da 1.600 a 2.400 € all'anno; al partner il 15% del primo
-   anno. Se il cliente arriva da un partner non c'è il mese di prova: si parte subito.
+   imprese da 1.200 a 1.500 € all'anno, grandi aziende da 1.600 a 2.400 € all'anno; al partner dal 15% al 20% del
+   primo anno, per ogni cliente (Luca, 11/12/2026). Nel PDF non si parla del mese di prova (Luca: «toglilo proprio»).
    Uso: node monitor/listino-partner.mjs --nome="Nome del partner" [--ruolo="Consulente SEO"]
    Scrive analisi/da-allegare/TrAIce prezzi - <Nome>.pdf (fuori dal repository, va allegato alla mail). */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -15,11 +15,11 @@ import { conLinea, esc, logo, stile } from './report-slide.mjs';
 export const PREZZI = {
   pmi: [1200, 1500],
   grandi: [1600, 2400],
-  quota: 15,
+  quota: [15, 20],
 };
 const mila = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const euro = (n) => `${mila(n)} €`;
-const parte = (n) => Math.round((n * PREZZI.quota) / 100);
+const parte = (n, q) => Math.round((n * q) / 100);
 
 export function pagine(s) {
   const out = [];
@@ -29,7 +29,7 @@ export function pagine(s) {
     ${corpo}
     ${piede(num, tot)}</section>` });
   const riga = (numero, titolo, cosa, dettagli) => `<div class="riga-box"><div class="r-num">${numero}</div><div class="r-txt"><h3>${titolo}</h3><p>${cosa}</p></div><div class="r-det">${dettagli}</div></div>`;
-  const [p1, p2] = PREZZI.pmi; const [g1, g2] = PREZZI.grandi;
+  const [p1, p2] = PREZZI.pmi; const [g1, g2] = PREZZI.grandi; const [q1, q2] = PREZZI.quota;
 
   out.push({ tipo: 'copertina', html: () => `<section class="pag copertina"><!--linea-->
     <div class="cop-alto">${logo()}<span class="adesivo fisso">Programma partner</span></div>
@@ -51,9 +51,9 @@ export function pagine(s) {
     ${piede(num, tot)}</section>` });
 
   pagina('passi', 'La tua parte', `<div class="righe interv parte">
-    ${riga(`${PREZZI.quota}%`, 'Su ogni singolo cliente', 'Di quello che paga il primo anno, per ogni cliente che porti e che firma.', 'Non è una cifra in totale: ogni cliente ha il suo 15%, senza limiti. Il cliente resta sempre tuo, noi gli vendiamo solo il servizio sulle AI.')}
-    ${riga(`${parte(p1)}–${parte(p2)} €`, 'Per ogni piccola o media impresa', `Su un contratto da ${euro(p1)} a ${euro(p2)} all'anno.`, 'Uno studio dentistico, per esempio. Tre studi, tre volte la tua parte.')}
-    ${riga(`${parte(g1)}–${parte(g2)} €`, 'Per ogni grande azienda', `Su un contratto da ${euro(g1)} a ${euro(g2)} all'anno.`, 'Più sedi o più servizi da seguire.')}
+    ${riga(`${q1}–${q2}%`, 'Su ogni singolo cliente', 'Di quello che paga il primo anno, per ogni cliente che porti e che firma.', `Non è una cifra in totale: ogni cliente ha la sua parte, dal ${q1}% al ${q2}%, senza limiti. Il cliente resta sempre tuo, noi gli vendiamo solo il servizio sulle AI.`)}
+    ${riga(`${parte(p1, q1)}–${parte(p2, q2)} €`, 'Per ogni piccola o media impresa', `Su un contratto da ${euro(p1)} a ${euro(p2)} all'anno.`, 'Uno studio dentistico, per esempio. Tre studi, tre volte la tua parte.')}
+    ${riga(`${parte(g1, q1)}–${parte(g2, q2)} €`, 'Per ogni grande azienda', `Su un contratto da ${euro(g1)} a ${euro(g2)} all'anno.`, 'Più sedi o più servizi da seguire.')}
   </div>`, '<b>Come funziona</b>Ci segnali il cliente, gli facciamo l\'analisi gratuita e la ricevi tu per prima. Per ogni cliente che firma, la tua parte arriva sul suo primo anno pagato.');
 
   out.push({ tipo: 'chiusura', html: () => `<section class="pag chiusura"><!--linea--><div class="fine">${logo('chiaro')}<p>Fatti trovare. Fatti scegliere. Fatti citare.</p></div><p class="contatto">Per qualsiasi dubbio<span>info@traice.it</span></p></section>` });
