@@ -29,72 +29,59 @@ svg.linea path { fill: none; stroke-width: 19; stroke-linecap: round; stroke-lin
 .srcw { position: absolute; width: 0; height: 0; }
 .src { position: absolute; right: -40px; top: -46px; height: 92px; padding: 0 34px; border-radius: 46px; background: #fff; display: flex; align-items: center; white-space: nowrap; font-size: 44px; font-variation-settings: "wght" 750, "wdth" 92; color: var(--nero); box-shadow: 0 20px 40px -24px rgba(10,11,11,.35); }
 .ch { opacity: 0; }
+#m { position: absolute; left: 0; top: 0; width: 1080px; height: 8000px; will-change: transform; }
+.dx { text-align: right; }
 #fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 40; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <!-- ATTO A: il titolo dell'episodio, poi «Prima cercavi» -->
-  <section class="atto" id="A"><div class="mondo" id="mA">
-    <svg class="linea" viewBox="0 0 1080 6000"><path id="lA" style="stroke:var(--blu)"/></svg>
-    <div class="pill" id="a0" style="left:70px;top:420px;height:76px;padding:0 34px;background:var(--blu);color:var(--chiaro);font-size:40px;font-variation-settings:'wght' 800,'wdth' 90;transform:rotate(-4deg)">Episodio 1</div>
-    <div class="k" id="a1" style="left:70px;top:560px;font-size:150px;color:var(--nero)">Le domande</div>
-    <div class="k" id="a2" style="left:70px;top:720px;font-size:150px;color:var(--nero)">sono</div>
-    <div class="k" id="a3" style="left:62px;top:860px;font-size:250px;color:var(--blu)">cambiate.</div>
-    <div class="k" id="a4" style="left:70px;top:1890px;font-size:110px;color:var(--nero)">Prima <b>cercavi:</b></div>
-    <div id="barra" style="position:absolute;left:70px;top:2070px;width:860px;height:130px;border-radius:65px;background:#fff;box-shadow:0 0 0 3px var(--sabbia),0 30px 60px -36px rgba(10,11,11,.35)">
-      <svg viewBox="0 0 60 60" style="position:absolute;left:40px;top:35px;width:60px;height:60px"><circle cx="25" cy="25" r="17" fill="none" stroke="#5E5B54" stroke-width="6"/><path d="M38 38 L54 54" stroke="#5E5B54" stroke-width="6" stroke-linecap="round"/></svg>
-      <div id="cerca" style="position:absolute;left:130px;top:32px;font-size:58px;font-variation-settings:'wght' 600,'wdth' 95;color:var(--nero);white-space:nowrap">hotel milano<span id="cursore" style="display:inline-block;width:5px;height:58px;margin-left:6px;background:var(--blu);vertical-align:-8px"></span></div>
-    </div>
-  </div></section>
+ <div id="m">
+  <svg class="linea" viewBox="0 0 1080 8000" style="height:8000px"><path id="l" style="stroke:var(--blu)"/></svg>
 
-  <!-- ATTO B: «Adesso chiedi» -->
-  <section class="atto" id="B" style="color:var(--nero)">
-    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lB" style="stroke:var(--blu)"/></svg>
-    <div class="k" id="b1" style="left:70px;top:400px;font-size:130px">Adesso <b>chiedi:</b></div>
-    <div id="bolla" style="position:absolute;left:110px;top:620px;width:900px;padding:40px 50px;border-radius:52px 52px 14px 52px;background:var(--blu);color:var(--chiaro);font-size:54px;line-height:1.25;font-variation-settings:'wght' 600,'wdth' 92;transform-origin:100% 100%">Un hotel tranquillo vicino al Duomo, con una buona colazione, per due notti a marzo?</div>
-    <div class="k" id="b2" style="left:70px;top:1080px;font-size:110px">Frasi intere,</div>
-    <div class="k" id="b3" style="left:66px;top:1200px;font-size:110px;color:var(--blu)">con i dettagli.</div>
-  </section>
+  <!-- 1. Prima cercavi -->
+  <div class="pill" id="ep" style="left:70px;top:400px;height:72px;padding:0 32px;background:var(--blu);color:var(--chiaro);font-size:38px;font-variation-settings:'wght' 800,'wdth' 90;transform:rotate(-4deg)">Episodio 1</div>
+  <div class="k" id="p1" style="left:62px;top:500px;font-size:280px;color:var(--nero)">Prima</div>
+  <div class="k" id="p2" style="left:70px;top:790px;font-size:190px;color:var(--blu)">cercavi.</div>
+  <div id="barra" style="position:absolute;left:70px;top:1060px;width:820px;height:120px;border-radius:60px;background:#fff;box-shadow:0 0 0 3px var(--sabbia),0 30px 60px -36px rgba(10,11,11,.35)">
+    <svg viewBox="0 0 60 60" style="position:absolute;left:40px;top:30px;width:60px;height:60px"><circle cx="25" cy="25" r="17" fill="none" stroke="#5E5B54" stroke-width="6"/><path d="M38 38 L54 54" stroke="#5E5B54" stroke-width="6" stroke-linecap="round"/></svg>
+    <div id="cerca" style="position:absolute;left:125px;top:30px;font-size:56px;font-variation-settings:'wght' 600,'wdth' 95;color:var(--nero);white-space:nowrap">hotel milano<span id="cursore" style="display:inline-block;width:5px;height:56px;margin-left:6px;background:var(--blu);vertical-align:-8px"></span></div>
+  </div>
+  <div id="risultati"></div>
 
-  <!-- ATTO C: l'AI legge, poi sceglie -->
-  <section class="atto" id="C"><div class="mondo" id="mC">
-    <svg class="linea" viewBox="0 0 1080 6000"><path id="lC" style="stroke:var(--blu)"/></svg>
-    <div class="k" id="c1" style="left:64px;top:450px;font-size:190px;color:var(--nero)">L’AI legge</div>
-    <div class="k" id="c2" style="left:70px;top:660px;font-size:76px;color:var(--grigio)">prima di rispondere.</div>
-    <div id="fonti"></div>
-    <div class="k" id="c3" style="left:70px;top:1980px;font-size:150px;color:var(--nero)">Poi sceglie</div>
-    <div class="k" id="c4" style="left:62px;top:2170px;font-size:190px;color:var(--blu)">pochi nomi.</div>
-    <div id="carte"></div>
-  </div></section>
+  <!-- 2. Adesso chiedi (allineato a destra, il filo scende a sinistra) -->
+  <div class="k dx" id="q1" style="right:70px;top:1960px;font-size:280px;color:var(--nero)">Adesso</div>
+  <div class="k dx" id="q2" style="right:70px;top:2240px;font-size:220px;color:var(--blu)">chiedi.</div>
+  <div id="bolla" style="position:absolute;right:70px;top:2510px;width:780px;padding:38px 48px;border-radius:52px 52px 14px 52px;background:var(--blu);color:var(--chiaro);font-size:52px;line-height:1.25;font-variation-settings:'wght' 600,'wdth' 92;transform-origin:100% 100%">Un hotel tranquillo vicino al Duomo, con una buona colazione, per due notti a marzo?</div>
 
-  <!-- ATTO D: cosa conta, una parola alla volta -->
-  <section class="atto" id="D" style="color:var(--nero)">
-    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lD" style="stroke:var(--blu)"/></svg>
-    <div class="k" id="dT" style="left:70px;top:560px;font-size:110px">Cosa conta, per l’AI:</div>
-    <div class="k" id="w1" style="left:64px;top:760px;font-size:180px;color:var(--blu);--w:900;--s:72">chiarezza.</div>
-    <div id="dMask" style="position:absolute;left:30px;top:770px;width:1020px;height:230px;border-radius:30px;overflow:hidden;transform:rotate(-3deg)">
-      <div id="dBand" style="position:absolute;inset:0;background:var(--blu);transform-origin:0 50%"></div>
-      <div class="k" id="w2" style="left:50px;top:22px;font-size:170px;color:var(--chiaro);--w:900;--s:72">coerenza.</div>
-    </div>
-    <div class="k" id="w3" style="left:250px;top:765px;font-size:220px;--w:900;--s:72">fonti.</div>
-    <div class="k" id="qL" style="left:60px;top:745px;font-size:260px;color:var(--blu);--w:900;--s:80">«</div>
-    <div class="k" id="qR" style="left:780px;top:745px;font-size:260px;color:var(--blu);--w:900;--s:80">»</div>
-    <div class="k" id="s1" style="left:70px;top:1050px;font-size:56px;color:var(--grigio);--w:500;--s:95">informazioni chiare sul tuo sito</div>
-    <div class="k" id="s2" style="left:70px;top:1050px;font-size:56px;color:var(--grigio);--w:500;--s:95">gli stessi dati, ovunque</div>
-    <div class="k" id="s3" style="left:70px;top:1050px;font-size:56px;color:var(--grigio);--w:500;--s:95">altri siti che parlano di te</div>
-  </section>
+  <!-- 3. La risposta: pochi nomi -->
+  <div id="card" style="position:absolute;left:70px;top:3230px;width:840px;height:520px;border-radius:36px;background:#fff;box-shadow:0 0 0 3px var(--sabbia),0 40px 80px -44px rgba(10,11,11,.4)">
+    <div style="position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:18px;font-size:34px;color:var(--grigio);font-variation-settings:'wght' 600,'wdth' 95"><span style="width:44px;height:44px;border-radius:50%;background:var(--blu)"></span>Risposta dell’AI</div>
+    <div id="r0" style="position:absolute;left:44px;top:120px;font-size:46px;color:var(--nero);font-variation-settings:'wght' 650,'wdth' 92">Ecco tre posti che ti consiglio:</div>
+    <div id="righe"></div>
+  </div>
+  <div class="k" id="t1" style="left:70px;top:3830px;font-size:120px;color:var(--nero)">Solo <b>tre</b> nomi.</div>
+  <div class="k" id="t2" style="left:58px;top:3990px;font-size:330px;color:var(--blu)">E tu?</div>
 
-  <!-- ATTO E: la chiusura della serie -->
-  <section class="atto" id="E" style="color:var(--nero)">
-    <svg class="linea" viewBox="0 0 1080 1920" style="height:1920px"><path id="lE" style="stroke:var(--blu)"/></svg>
-    <img id="logoE" src="../sito/logo-crema.png" style="position:absolute;left:170px;top:560px;width:740px;transform-origin:50% 50%">
-    <div class="pill" id="e1" style="left:240px;top:860px;width:600px;height:110px;background:var(--blu);color:var(--chiaro);font-size:50px;font-variation-settings:'wght' 800,'wdth' 90;transform:rotate(-3deg)">Prossimo episodio</div>
-    <div class="k" id="e2" style="left:0;width:1080px;text-align:center;top:1020px;font-size:68px;--w:700;--s:95">Come sceglie le sue fonti?</div>
-  </section>
+  <!-- 4. Cosa guarda l'AI: contatore che gira -->
+  <div class="k dx" id="g1" style="right:70px;top:4700px;font-size:120px;color:var(--nero)">Cosa guarda</div>
+  <div class="k dx" id="g2" style="right:70px;top:4830px;font-size:220px;color:var(--blu)">l’AI?</div>
+  <div id="nMask" style="position:absolute;left:170px;top:5110px;width:250px;height:330px;overflow:hidden">
+    <div id="nCol" class="k" style="left:0;top:0;font-size:330px;line-height:330px;color:var(--blu);--w:900;--s:70">1<br>2<br>3</div>
+  </div>
+  <div id="wMask" style="position:absolute;left:430px;top:5170px;width:640px;height:150px;overflow:hidden">
+    <div id="wCol" class="k" style="left:0;top:0;font-size:120px;line-height:150px;color:var(--nero);--w:900;--s:72">chiarezza.<br>coerenza.<br>fonti.</div>
+  </div>
+  <div class="k" id="s1" style="left:436px;top:5340px;font-size:46px;color:var(--grigio);--w:500;--s:95">informazioni chiare sul sito</div>
+  <div class="k" id="s2" style="left:436px;top:5340px;font-size:46px;color:var(--grigio);--w:500;--s:95">gli stessi dati, ovunque</div>
+  <div class="k" id="s3" style="left:436px;top:5340px;font-size:46px;color:var(--grigio);--w:500;--s:95">altri siti che parlano di te</div>
 
-  <img id="intro" src="../sito/intro-ultimo.png" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:30">
-  <canvas id="fx" width="1080" height="1920"></canvas>
+  <!-- 5. Chiusura della serie -->
+  <img id="logo" src="../sito/logo-crema.png" style="position:absolute;left:70px;top:6010px;width:560px;transform-origin:0 50%">
+  <div class="k" id="f1" style="left:70px;top:6250px;font-size:120px;color:var(--nero)">Come ragionano</div>
+  <div class="k" id="f2" style="left:62px;top:6380px;font-size:230px;color:var(--blu)">le AI.</div>
+  <div class="pill" id="f3" style="left:70px;top:6680px;height:84px;padding:0 36px;background:var(--nero);color:var(--chiaro);font-size:40px;font-variation-settings:'wght' 750,'wdth' 92;transform:rotate(-3deg)">Prossimo: come sceglie le fonti</div>
+ </div>
 </div>
 
 <script src="../../assets/vendor/gsap.min.js"></script>
@@ -102,268 +89,107 @@ svg.linea path { fill: none; stroke-width: 19; stroke-linecap: round; stroke-lin
 <script>
 const $ = (s) => document.querySelector(s);
 const tl = gsap.timeline({ paused: true });
-const CUES = []; window.CUES = CUES;
-const cue = (t, tipo, v = 1) => CUES.push({ t: +t.toFixed(3), tipo, v });
-const E = 'expo.out', IO = 'power3.inOut';
-const COL = { crema: '#F4F0E6', blu: '#2345FF', blusc: '#00238A', nero: '#151515', chiaro: '#F7F4EA', azzurro: '#C9D7FF' };
-const END = 37.2;
-const tutteLeLinee = [];
-const PRIMA = [];
-
-// ---------------- strumenti ----------------
-const atto = (id, a, b) => { tl.set('#' + id, { opacity: 1 }, a); if (b < END) tl.set('#' + id, { opacity: 0 }, b); };
-const bg = (t, c) => tl.set('#stage', { backgroundColor: c }, t);
-// una parola entra cambiando forma: da sottile e larga a piena e stretta (o il contrario)
+const E = 'expo.out';
+window.CUES = [];
 function entra(sel, t, o = {}) {
-  const da = { opacity: 0, y: o.dy ?? 50, scale: o.sc0 ?? 1, '--w': o.w0 ?? 150, '--s': o.s0 ?? 125 };
-  const a = { opacity: 1, y: 0, scale: o.sc1 ?? 1, '--w': o.w1 ?? 820, '--s': o.s1 ?? 82, duration: o.d ?? 0.9, ease: E };
-  tl.fromTo(sel, da, a, t);
-  cue(t, 'tap', o.v ?? 0.6);
+  tl.fromTo(sel, { opacity: 0, y: o.dy ?? 50, '--w': o.w0 ?? 150, '--s': o.s0 ?? 125 }, { opacity: 1, y: 0, '--w': o.w1 ?? 850, '--s': o.s1 ?? 80, duration: o.d ?? 0.9, ease: E }, t);
 }
-function cambia(sel, t, props, d = 0.8, ease = IO) { tl.to(sel, { ...props, duration: d, ease }, t); }
-function esce(sel, t, o = {}) { tl.to(sel, { opacity: 0, y: o.dy ?? -60, '--w': o.w ?? 200, '--s': o.s ?? 125, duration: o.d ?? 0.45, ease: 'power2.in' }, t); }
-
-// linea a pezzi: si disegna un pezzo alla volta, mentre la telecamera la segue
-// Il filo non si ferma mai dentro lo schermo: ogni pezzo si disegna finché la punta non è uscita
-// dalla vista (camY = dove guarda la telecamera in quel momento; null = fino alla fine, che è fuori schermo).
-function uscita(el, da, camY) {
-  const L = el.getTotalLength();
-  let dentro = false;
-  for (let f = da + 0.002; f < 1; f += 0.002) {
-    const p = el.getPointAtLength(L * f);
-    const fuori = p.y > camY + 1960 || p.y < camY - 40 || p.x > 1100 || p.x < -20;
-    if (!fuori) dentro = true;
-    else if (dentro) return Math.min(1, f + 0.01);
-  }
-  return 1;
+function grande(sel, t, s1 = 72) {
+  tl.fromTo(sel, { opacity: 0, scale: 0.45, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': s1, duration: 1.1, ease: E }, t);
 }
-function linea(sel, costruisci, pezzi, giaDisegnato = null) {
-  const pen = costruisci();
-  const el = $(sel); el.setAttribute('d', pen.d); tutteLeLinee.push(pen.d);
-  const L = el.getTotalLength();
-  el.style.strokeDasharray = `${L} ${L + 10}`;
-  let prima = 0;
-  if (giaDisegnato !== null && typeof giaDisegnato === 'object') {
-    // il primo pezzo si disegna mentre la telecamera arriva dall'apertura: la punta è sempre in movimento
-    const g = giaDisegnato; prima = uscita(el, 0, g.camY); const f0 = prima;
-    const d0 = g.d < 0 ? f0 * L / -g.d : g.d;
-    PRIMA.push((m) => m.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: L * (1 - f0), duration: d0, ease: 'none' }, g.t));
-  } else if (giaDisegnato !== null) { prima = uscita(el, 0, giaDisegnato); el.style.strokeDashoffset = L * (1 - prima); }
-  else el.style.strokeDashoffset = L;
-  el.fasi = [];
-  pezzi.forEach(([t, d, camY, ease = 'power1.inOut'], k) => {
-    const f = camY === null ? 1 : typeof camY === 'function' ? camY(el) : uscita(el, prima, camY);
-    const dur = d < 0 ? (f - prima) * L / -d : d;   // d negativo: velocità costante in pixel al secondo
-    tl.fromTo(el, { strokeDashoffset: L * (1 - prima) }, { strokeDashoffset: L * (1 - f), duration: dur, ease, immediateRender: k === 0 && giaDisegnato === null }, t);
-    el.fasi.push([prima, f]); cue(t, 'swoosh', 0.3); prima = f;
-  });
-  return el;
-}
-
-// ---------------- i passaggi: la telecamera scorre a destra seguendo il filo ----------------
-const P1 = 6.8, P2 = 13.6, P3 = 24.6, P4 = 32.0, PD = 1.3, V = 900; // V: velocità del filo
-const MUOVI = 1.3, EM = 'power2.inOut'; // tutti i movimenti della telecamera: stessa durata e stesso andamento
-function pan(t, da, a) {
-  tl.fromTo(da, { x: 0 }, { x: -1080, duration: PD, ease: EM, immediateRender: false }, t);
-  tl.fromTo(a, { x: 1080 }, { x: 0, duration: PD, ease: EM, immediateRender: false }, t);
-  cue(t, 'whoosh', 0.7);
-}
-// il filo della scena dopo riparte esattamente dove esce quello di prima (stessa altezza, stessa direzione)
-function dopo(el, camY) {
-  const L = el.getTotalLength();
-  for (let s = 0; s < L; s += 1) {
-    const p = el.getPointAtLength(s);
-    if (p.x >= 1080) {
-      const q = el.getPointAtLength(s - 2), a = Math.atan2(p.y - q.y, p.x - q.x);
-      // riparte un po' prima del bordo, sulla stessa retta, così al bordo i due fili combaciano
-      return new Pen(p.x - 1080 - 40 * Math.cos(a), p.y + camY - 40 * Math.sin(a), a * 180 / Math.PI);
-    }
-  }
-  throw new Error('il filo non esce a destra');
-}
-
-// ---------------- la striscia che gira e poi riempie lo schermo ----------------
-// Ogni passaggio: la linea entra, fa un grande ricciolo girando su se stessa come un nastro
-// (davanti un colore, dietro uno più scuro), poi si allarga fino a coprire tutto con il colore nuovo.
-const fx = $('#fx'), g = fx.getContext('2d');
-const nastri = [];
-const NS = 'http://www.w3.org/2000/svg';
-const nSvg = document.createElementNS(NS, 'svg'); nSvg.style.position = 'absolute'; nSvg.style.width = '0'; document.body.appendChild(nSvg);
-function giro(t0, pen, fronte, retro, nuovoBg) {
-  tutteLeLinee.push(pen.d);
-  const el = document.createElementNS(NS, 'path'); el.setAttribute('d', pen.d); nSvg.appendChild(el);
-  const L = el.getTotalLength(), P = [];
-  for (let s = 0; s <= L; s += 3) { const p = el.getPointAtLength(s); P.push([p.x, p.y]); }
-  const N = P.map((p, i) => { const a = P[Math.max(0, i - 2)], b = P[Math.min(P.length - 1, i + 2)]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; });
-  nastri.push({ t0, P, N, fronte, retro, path: new Path2D(pen.d) });
-  bg(t0 + 1.12, nuovoBg);
-  cue(t0, 'whoosh', 0.8); cue(t0 + 0.62, 'swoosh', 0.9);
-}
-const easeIO = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const easeIn = (x) => x * x * x;
-function disegnaNastri(t) {
-  g.clearRect(0, 0, 1080, 1920);
-  for (const n of nastri) {
-    const dt = t - n.t0;
-    if (dt < 0 || dt > 1.15) continue;
-    if (dt < 0.62) {
-      // 1. il nastro si disegna e gira su se stesso
-      const p = easeIO(dt / 0.62), testa = Math.floor(p * (n.P.length - 1));
-      for (let i = 0; i < testa; i++) {
-        const s = i * 3, fase = s / 210 - dt * 5;
-        const k = Math.min(1, i / 30, (testa - i) / 12 + 0.25);
-        const h0 = 34 * Math.cos(fase) * k, h1 = 34 * Math.cos(fase + 3 / 210) * k;
-        const [x0, y0] = n.P[i], [x1, y1] = n.P[i + 1], [a0, b0] = n.N[i], [a1, b1] = n.N[i + 1];
-        g.beginPath(); g.moveTo(x0 + a0 * h0, y0 + b0 * h0); g.lineTo(x1 + a1 * h1, y1 + b1 * h1); g.lineTo(x1 - a1 * h1, y1 - b1 * h1); g.lineTo(x0 - a0 * h0, y0 - b0 * h0); g.closePath();
-        g.fillStyle = g.strokeStyle = Math.sin(fase) >= 0 ? n.fronte : n.retro; g.lineWidth = 1.2; g.fill(); g.stroke();
-      }
-    } else {
-      // 2. il nastro si distende e si allarga fino a riempire lo schermo
-      const q = easeIn((dt - 0.62) / 0.5);
-      g.save(); g.strokeStyle = n.fronte; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 60 + q * 2900; g.stroke(n.path); g.restore();
-    }
-  }
-}
-
-// ---------------- la telecamera: l'unico zoom segue la punta del filo fra i loghi delle AI ----------------
-const CAM = {};
-['A', 'B', 'C', 'D', 'E'].forEach(id => {
-  const sec = $('#' + id), c = document.createElement('div');
-  c.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0';
-  while (sec.firstChild) c.appendChild(sec.firstChild);
-  sec.appendChild(c); CAM[id] = c;
-});
-// la telecamera insegue la punta del filo, ingrandita, e poi torna indietro
-function insegui(id, el, mondo, t, d, sMax, dIn, dOut, tx = 540, ty = 960) {
-  const L = el.getTotalLength(), o = { u: 0 }, sm = (x) => x * x * (3 - 2 * x), a = dIn / d, b = dOut / d;
-  tl.fromTo(o, { u: 0 }, { u: 1, duration: d, ease: 'none', immediateRender: false, onUpdate() {
-    const u = o.u, w = u < a ? sm(u / a) : u > 1 - b ? sm((1 - u) / b) : 1;
-    const sc = 1 + (sMax - 1) * w;
-    const p = el.getPointAtLength(Math.max(0, L - parseFloat(getComputedStyle(el).strokeDashoffset)));
-    const mY = mondo ? gsap.getProperty(mondo, 'y') : 0;
-    const x = Math.min(0, Math.max(1080 - 1080 * sc, tx - sc * p.x)), y = Math.min(0, Math.max(1920 - 1920 * sc, ty - sc * (p.y + mY)));
-    gsap.set(CAM[id], { scale: sc, x, y });
-  } }, t);
-}
-
-// lettere una per una (per le scritte che si battono a macchina)
 const caratteri = (sel) => { const el = $(sel); const extra = [...el.children]; el.innerHTML = [...el.childNodes[0].textContent].map(c => `<span class="ch">${c}</span>`).join(''); extra.forEach(x => el.appendChild(x)); return `${sel} .ch`; };
-const lettere = (sel) => { const el = $(sel); el.innerHTML = [...el.textContent].map(c => `<span class="l">${c}</span>`).join(''); return `${sel} .l`; };
 
-// ================= ATTO A: il titolo, poi «Prima cercavi» =================
-atto('A', 0, P1 + PD); bg(0, COL.crema);
-tl.fromTo('#a0', { opacity: 0, scale: 0.6, rotate: -14 }, { opacity: 1, scale: 1, rotate: -4, duration: 0.7, ease: 'back.out(1.7)' }, 0.1);
-entra('#a1', 0.3, { w0: 120, s0: 125 });
-entra('#a2', 0.55);
-tl.fromTo('#a3', { opacity: 0, scale: 0.4, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 70, duration: 1.2, ease: E }, 0.8);
-cambia('#a3', 2.0, { '--s': 64 }, 0.7, 'sine.inOut');
-cambia(['#a0', '#a1', '#a2'], 2.9, { opacity: 0.35 }, 0.6);
-cambia('#mA', 3.0, { y: -1150 }, MUOVI, EM);
-entra('#a4', 3.5, { w0: 120, s0: 125 });
-tl.fromTo('#barra', { opacity: 0, scaleX: 0.3, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: 0.7, ease: E }, 3.8);
-const C1 = caratteri('#cerca');
-tl.to(C1, { opacity: 1, duration: 0.01, stagger: 0.08 }, 4.4);
-tl.fromTo('#cursore', { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 7, yoyo: true, ease: 'steps(1)' }, 4.4);
-const lA = linea('#lA', () => new Pen(-20, 1321.5, -2.9)
-  .go(360, 1300, 0).curl(240, 150, -1).go(820, 1340, 0).go(1000, 1700, 90).go(1000, 2350, 90).go(1180, 2700, 40),
-  [[3.0, -V, null, 'none']], { t: 0.1, d: -V * 0.6, camY: 0 });
-
-pan(P1, '#A', '#B');
-
-// ================= ATTO B: «Adesso chiedi» =================
-atto('B', P1, P2 + PD);
-entra('#b1', 8.15, { w0: 120, s0: 125 });
-tl.fromTo('#bolla', { opacity: 0, scale: 0.7, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(1.5)' }, 8.6);
-const C2 = caratteri('#bolla');
-tl.to(C2, { opacity: 1, duration: 0.01, stagger: 0.026 }, 8.9);
-entra('#b2', 11.5, { w0: 120, s0: 125 });
-tl.fromTo('#b3', { opacity: 0, x: -80, '--w': 900, '--s': 125 }, { opacity: 1, x: 0, '--w': 850, '--s': 80, duration: 0.9, ease: E }, 11.8);
-const lB = linea('#lB', () => dopo(lA, -1150).go(320, 1650, 5).curl(240, 150, -1).flow(720, 1640).go(1180, 1560, -5),
-  [[P1, -V, null, 'none']]);
-
-pan(P2, '#B', '#C');
-
-// ================= ATTO C: l'AI legge (zoom sulla punta del filo), poi sceglie =================
-atto('C', P2, P3 + PD);
-tl.fromTo('#c1', { opacity: 0, scale: 1.25, '--w': 100, '--s': 125 }, { opacity: 1, scale: 1, '--w': 900, '--s': 78, duration: 1.1, ease: E }, 15.0);
-entra('#c2', 15.45, { w1: 500, s1: 95 });
-const FONTI = ['il tuo sito', 'recensioni', 'articoli', 'guide', 'elenchi', 'forum'];
-const DC = 6.4;
-const lC = linea('#lC', () => dopo(lB, 0)
-  .go(420, 1300, -40).go(800, 980, 0).go(1000, 1220, 90).go(1000, 2500, 90).go(1180, 2850, 35),
-  [[P2, DC, 0, 'none'], [21.6, -V, null, 'none']]);
+// ---------------- il filo: una linea sola dall'inizio alla fine, a velocità costante ----------------
+// La telecamera non si muove da sola: segue la punta del filo (dolcemente, con un piccolo ritardo).
+// Quando il filo attraversa lo schermo la telecamera si ferma e si legge; quando scende, si scende.
+const pen = new Pen(-40, 260, 0).flow(380, 240).curl(260, 170, 1).flow(820, 280).go(1000, 560, 90).go(1000, 1650, 90)
+  .go(760, 1830, 180).curl(240, 160, -1).flow(300, 1830).go(80, 2080, 90).go(80, 2960, 90)
+  .go(320, 3090, 0).curl(240, 160, 1).flow(760, 3090).go(1000, 3330, 90).go(1000, 4420, 90)
+  .go(760, 4580, 180).curl(240, 160, -1).flow(300, 4580).go(80, 4820, 90).go(80, 5650, 90)
+  .go(320, 5790, 0).curl(240, 160, 1).flow(760, 5790).go(1000, 6020, 90).go(1000, 6900, 90).go(1180, 7150, 40);
+const ERR = controllaAngoli(pen.d);
+const el = $('#l'); el.setAttribute('d', pen.d);
+const L = el.getTotalLength(), V = 400, FPS = 120;
+el.style.strokeDasharray = `${L} ${L + 10}`;
+const DUR = L / V + 0.6;
+const N = Math.ceil(DUR * FPS) + 1, tipY = new Float32Array(N), cam = new Float32Array(N);
+for (let i = 0; i < N; i++) tipY[i] = el.getPointAtLength(Math.min(L, (i / FPS) * V)).y;
+// telecamera: segue la punta (che resta a 1350 px dall'alto), smorzata due volte per essere morbida
 {
-  const Ltot = lC.getTotalLength(), f1 = lC.fasi[0][1]; let h = '';
-  const fr = FONTI.map((_, k) => 0.53 + k * 0.082);
-  fr.forEach((u, k) => { const p = lC.getPointAtLength(Ltot * f1 * u); h += `<div class="srcw" style="left:${p.x}px;top:${p.y}px"><div class="src">${FONTI[k]}</div></div>`; });
-  $('#fonti').innerHTML = h;
-  fr.forEach((u, k) => tl.fromTo(`#fonti .srcw:nth-child(${k + 1}) .src`, { scale: 0, opacity: 0, transformOrigin: '90% 50%' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }, P2 + DC * u));
+  let a = 0, b = 0; const k = 1 - Math.exp(-1 / (FPS * 0.45));
+  for (let i = 0; i < N; i++) { const tgt = Math.max(0, tipY[i] - 1350); a += (tgt - a) * k; b += (a - b) * k; cam[i] = b; }
 }
-insegui('C', lC, '#mC', 16.4, 4.3, 2.2, 0.6, 0.8);
-cambia('#mC', 21.6, { y: -1500 }, MUOVI, EM);
-entra('#c3', 22.0, { w0: 120, s0: 125 });
-tl.fromTo('#c4', { opacity: 0, y: 40, '--w': 300, '--s': 125 }, { opacity: 1, y: 0, '--w': 900, '--s': 72, duration: 0.9, ease: E }, 22.3);
+const arriva = (y) => { for (let i = 0; i < N; i++) if (tipY[i] >= y) return i / FPS; return DUR; };
+
+// ---------------- 1. Prima cercavi ----------------
+tl.fromTo('#ep', { opacity: 0, scale: 0.6, rotate: -14 }, { opacity: 1, scale: 1, rotate: -4, duration: 0.7, ease: 'back.out(1.7)' }, 0.2);
+grande('#p1', 0.5, 70);
+entra('#p2', 1.1, { w0: 120 });
+const tb = 2.0;
+tl.fromTo('#barra', { opacity: 0, scaleX: 0.3, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: 0.7, ease: E }, tb);
+tl.to(caratteri('#cerca'), { opacity: 1, duration: 0.01, stagger: 0.07 }, tb + 0.5);
+tl.fromTo('#cursore', { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 9, yoyo: true, ease: 'steps(1)' }, tb + 0.5);
 {
-  let h = '';
-  [0, 1, 2].forEach(k => { h += `<div class="card c3" style="left:70px;top:${2470 + k * 120}px;width:840px;height:100px"><div class="k" style="left:30px;top:16px;font-size:64px;color:var(--grigio);--w:850;--s:70">${k + 1}</div><div class="bar" style="left:110px;top:39px;width:${[460, 380, 520][k]}px"></div></div>`; });
-  $('#carte').innerHTML = h;
-  tl.fromTo('.c3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: E, stagger: 0.12 }, 22.9);
+  let h = ''; [0, 1, 2].forEach(k => { const y = 1220 + k * 110; h += `<div class="rr" style="position:absolute;left:70px;top:${y}px;width:820px;height:86px"><div style="position:absolute;left:0;top:8px;width:${[420, 360, 470][k]}px;height:22px;border-radius:11px;background:var(--blu);opacity:.75"></div><div style="position:absolute;left:0;top:48px;width:${[700, 640, 720][k]}px;height:16px;border-radius:8px;background:var(--sabbia)"></div></div>`; });
+  $('#risultati').innerHTML = h;
+  tl.fromTo('.rr', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E, stagger: 0.15 }, tb + 1.5);
 }
 
-pan(P3, '#C', '#D');
+// ---------------- 2. Adesso chiedi ----------------
+const tq = arriva(1960);
+tl.fromTo('#q1', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 900, '--s': 72, duration: 1.0, ease: E }, tq);
+tl.fromTo('#q2', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 900, '--s': 80, duration: 1.0, ease: E }, tq + 0.35);
+const tbo = arriva(2350);
+tl.fromTo('#bolla', { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(1.5)' }, tbo);
+tl.to(caratteri('#bolla'), { opacity: 1, duration: 0.01, stagger: 0.026 }, tbo + 0.3);
 
-// ================= ATTO D: cosa conta, una parola alla volta, ognuna col suo effetto =================
-atto('D', P3, P4 + PD);
-gsap.set('#dBand', { scaleX: 0, transformOrigin: '0% 50%' });
-const W1 = lettere('#w1'), W2 = lettere('#w2'), W3 = lettere('#w3');
-entra('#dT', 25.95, { w0: 120, s0: 125, w1: 850, s1: 85 });
-const sotto = (sel, t, fuori) => {
-  tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, t);
-  tl.to(sel, { opacity: 0, y: -20, duration: 0.3, ease: 'power2.in' }, fuori);
+// ---------------- 3. La risposta ----------------
+const tc = arriva(3150);
+tl.fromTo('#card', { opacity: 0, y: 120, rotate: 3 }, { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: E }, tc);
+tl.fromTo('#r0', { opacity: 0 }, { opacity: 1, duration: 0.5 }, tc + 0.5);
+{
+  let h = ''; [0, 1, 2].forEach(k => { h += `<div class="rg" style="position:absolute;left:44px;top:${220 + k * 95}px;width:752px;height:76px;border-radius:20px;background:var(--crema)"><div class="k" style="left:24px;top:10px;font-size:52px;color:var(--blu);--w:900;--s:70">${k + 1}</div><div style="position:absolute;left:90px;top:28px;width:${[400, 330, 450][k]}px;height:20px;border-radius:10px;background:var(--sabbia)"></div></div>`; });
+  $('#righe').innerHTML = h;
+  tl.fromTo('.rg', { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: E, stagger: 0.22 }, tc + 1.0);
+}
+const tt = arriva(3800);
+entra('#t1', tt, { w0: 120 });
+grande('#t2', arriva(4000) + 0.1, 72);
+tl.to('#t2', { rotate: -4, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1, transformOrigin: '30% 70%' }, arriva(4000) + 1.3);
+
+// ---------------- 4. Cosa guarda l'AI: il numero e la parola girano insieme ----------------
+const tg = arriva(4700);
+tl.fromTo('#g1', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 850, '--s': 85, duration: 1.0, ease: E }, tg);
+tl.fromTo('#g2', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 900, '--s': 80, duration: 1.0, ease: E }, tg + 0.3);
+const tn = arriva(5080);
+tl.fromTo('#nCol', { y: 330 }, { y: 0, duration: 0.7, ease: 'back.out(1.4)' }, tn);
+tl.fromTo('#wCol', { y: 150 }, { y: 0, duration: 0.7, ease: 'back.out(1.4)' }, tn + 0.1);
+const giro = (k, t) => { tl.to('#nCol', { y: -330 * k, duration: 0.7, ease: 'back.inOut(1.4)' }, t); tl.to('#wCol', { y: -150 * k, duration: 0.7, ease: 'back.inOut(1.4)' }, t + 0.08); };
+const SUB = ['#s1', '#s2', '#s3'], passo = 1.8;
+SUB.forEach((s, k) => {
+  const t = tn + k * passo;
+  if (k) giro(k, t);
+  tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, t + 0.4);
+  if (k < 2) tl.to(s, { opacity: 0, y: -15, duration: 0.25 }, t + passo - 0.1);
+});
+
+// ---------------- 5. Chiusura ----------------
+const tf = arriva(5950);
+tl.fromTo('#logo', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.9, ease: E }, tf);
+entra('#f1', tf + 0.5, { w0: 120 });
+grande('#f2', tf + 0.8, 74);
+tl.fromTo('#f3', { opacity: 0, scale: 0.7, rotate: -12 }, { opacity: 1, scale: 1, rotate: -3, duration: 0.7, ease: 'back.out(1.6)' }, tf + 1.6);
+
+// ---------------- ogni fotogramma ----------------
+window.DURATA = DUR;
+window.seek = (t) => {
+  tl.time(Math.min(t, tl.duration()), false);
+  el.style.strokeDashoffset = L - Math.min(L, Math.max(0, t * V));
+  const i = Math.min(N - 1, t * FPS), i0 = Math.floor(i), f = i - i0;
+  $('#m').style.transform = `translateY(${-(cam[i0] * (1 - f) + cam[Math.min(N - 1, i0 + 1)] * f)}px)`;
 };
-// «chiarezza.»: le lettere arrivano da destra, da larghe e sottili a strette e piene
-tl.fromTo(W1, { opacity: 0, x: 160, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 900, '--s': 72, duration: 0.7, ease: E, stagger: 0.045 }, 26.3);
-sotto('#s1', 26.9, 28.0);
-tl.to(W1, { opacity: 0, y: -180, '--w': 100, duration: 0.35, ease: 'power2.in', stagger: 0.03 }, 28.0);
-// «coerenza.»: la fascia blu inclinata si stende e la parola sale chiara
-tl.fromTo('#dBand', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E }, 28.4);
-tl.fromTo(W2, { opacity: 0, y: 110, '--w': 100, '--s': 62 }, { opacity: 1, y: 0, '--w': 900, '--s': 72, duration: 0.6, ease: E, stagger: 0.04 }, 28.55);
-sotto('#s2', 29.0, 30.0);
-tl.to(W2, { opacity: 0, y: 130, '--w': 100, duration: 0.35, ease: 'power2.in', stagger: 0.025 }, 30.0);
-tl.set('#dBand', { transformOrigin: '100% 50%' }, 30.09);
-tl.to('#dBand', { scaleX: 0, duration: 0.45, ease: 'power3.in' }, 30.1);
-// «fonti.»: le virgolette arrivano dai lati e la parola si scrive lettera per lettera
-tl.fromTo('#qL', { opacity: 0, x: -320, '--w': 100 }, { opacity: 1, x: 0, '--w': 900, duration: 0.7, ease: 'back.out(1.5)' }, 30.4);
-tl.fromTo('#qR', { opacity: 0, x: 320, '--w': 100 }, { opacity: 1, x: 0, '--w': 900, duration: 0.7, ease: 'back.out(1.5)' }, 30.4);
-tl.fromTo(W3, { opacity: 0, '--w': 250, '--s': 110 }, { opacity: 1, '--w': 900, '--s': 72, duration: 0.3, ease: E, stagger: 0.09 }, 30.65);
-sotto('#s3', 31.1, 40);
-const lD = linea('#lD', () => dopo(lC, -1500).go(380, 1520, 10).curl(260, 170, -1).flow(820, 1600).go(1180, 1540, -5),
-  [[P3, -V, null, 'none']]);
-
-pan(P4, '#D', '#E');
-
-// ================= ATTO E: la chiusura della serie =================
-atto('E', P4, END + 1);
-tl.fromTo('#logoE', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.0, ease: E }, 33.3);
-tl.fromTo('#e1', { opacity: 0, y: 60, scale: 0.8, rotate: -12 }, { opacity: 1, y: 0, scale: 1, rotate: -3, duration: 0.8, ease: 'back.out(1.6)' }, 33.9);
-tl.fromTo('#e2', { opacity: 0, '--w': 100, '--s': 125 }, { opacity: 1, '--w': 700, '--s': 95, duration: 0.9, ease: E }, 34.4);
-linea('#lE', () => dopo(lD, 0).flow(300, 1560).curl(260, 160, 1).flow(760, 1600).go(1180, 1560, 0),
-  [[P4, -V, null, 'none']]);
-
-// ---------------- controllo: nessun angolo, in nessuna linea ----------------
-const ANG = tutteLeLinee.flatMap((d, i) => controllaAngoli(d).map(e => `linea ${i}: ${e}`));
-const OFF = 1.5;
-const master = gsap.timeline({ paused: true });
-// il logo dell'apertura sale, si rimpicciolisce e sfuma, mentre entrano le prime parole
-master.set('#A', { opacity: 1 }, 0);
-master.fromTo('#intro', { x: 0 }, { x: -1080, duration: PD, ease: EM }, 0.25);
-master.fromTo('#A', { x: 1080 }, { x: 0, duration: PD, ease: EM }, 0.25);
-master.add(tl.paused(false), OFF);
-PRIMA.forEach(f => f(master));
-window.DURATA = END + OFF;
-window.seek = (t) => { master.time(t, false); disegnaNastri(t - OFF); };
 window.seek(0);
-if (ANG.length) { window.ERRORE = 'La linea ha degli angoli: ' + ANG.join('; '); throw new Error(window.ERRORE); }
+if (ERR.length) { window.ERRORE = 'La linea ha degli angoli: ' + ERR.join('; '); throw new Error(window.ERRORE); }
 window.READY = true;
 </script>
 </body>
