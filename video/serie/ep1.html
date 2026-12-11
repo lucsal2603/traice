@@ -109,7 +109,7 @@ const pen = new Pen(-40, 260, 0).flow(380, 240).curl(260, 170, 1).flow(820, 280)
   .go(320, 5790, 0).curl(240, 160, 1).flow(760, 5790).go(1000, 6020, 90).go(1000, 6900, 90).go(1180, 7150, 40);
 const ERR = controllaAngoli(pen.d);
 const el = $('#l'); el.setAttribute('d', pen.d);
-const L = el.getTotalLength(), V = 400, FPS = 120;
+const L = el.getTotalLength(), V = 680, FPS = 120;
 el.style.strokeDasharray = `${L} ${L + 10}`;
 const DUR = L / V + 0.6;
 const N = Math.ceil(DUR * FPS) + 1, tipY = new Float32Array(N), cam = new Float32Array(N);
@@ -127,7 +127,7 @@ grande('#p1', 0.5, 70);
 entra('#p2', 1.1, { w0: 120 });
 const tb = 2.0;
 tl.fromTo('#barra', { opacity: 0, scaleX: 0.3, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: 0.7, ease: E }, tb);
-tl.to(caratteri('#cerca'), { opacity: 1, duration: 0.01, stagger: 0.07 }, tb + 0.5);
+tl.to(caratteri('#cerca'), { opacity: 1, duration: 0.01, stagger: 0.05 }, tb + 0.4);
 tl.fromTo('#cursore', { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 9, yoyo: true, ease: 'steps(1)' }, tb + 0.5);
 {
   let h = ''; [0, 1, 2].forEach(k => { const y = 1220 + k * 110; h += `<div class="rr" style="position:absolute;left:70px;top:${y}px;width:820px;height:86px"><div style="position:absolute;left:0;top:8px;width:${[420, 360, 470][k]}px;height:22px;border-radius:11px;background:var(--blu);opacity:.75"></div><div style="position:absolute;left:0;top:48px;width:${[700, 640, 720][k]}px;height:16px;border-radius:8px;background:var(--sabbia)"></div></div>`; });
@@ -141,7 +141,7 @@ tl.fromTo('#q1', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x
 tl.fromTo('#q2', { opacity: 0, x: 200, '--w': 100, '--s': 125 }, { opacity: 1, x: 0, '--w': 900, '--s': 80, duration: 1.0, ease: E }, tq + 0.35);
 const tbo = arriva(2350);
 tl.fromTo('#bolla', { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(1.5)' }, tbo);
-tl.to(caratteri('#bolla'), { opacity: 1, duration: 0.01, stagger: 0.026 }, tbo + 0.3);
+tl.to(caratteri('#bolla'), { opacity: 1, duration: 0.01, stagger: 0.018 }, tbo + 0.2);
 
 // ---------------- 3. La risposta ----------------
 const tc = arriva(3150);
@@ -165,7 +165,7 @@ const tn = arriva(5080);
 tl.fromTo('#nCol', { y: 330 }, { y: 0, duration: 0.7, ease: 'back.out(1.4)' }, tn);
 tl.fromTo('#wCol', { y: 150 }, { y: 0, duration: 0.7, ease: 'back.out(1.4)' }, tn + 0.1);
 const giro = (k, t) => { tl.to('#nCol', { y: -330 * k, duration: 0.7, ease: 'back.inOut(1.4)' }, t); tl.to('#wCol', { y: -150 * k, duration: 0.7, ease: 'back.inOut(1.4)' }, t + 0.08); };
-const SUB = ['#s1', '#s2', '#s3'], passo = 1.8;
+const SUB = ['#s1', '#s2', '#s3'], passo = 1.3;
 SUB.forEach((s, k) => {
   const t = tn + k * passo;
   if (k) giro(k, t);
