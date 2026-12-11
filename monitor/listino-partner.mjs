@@ -51,10 +51,10 @@ export function pagine(s) {
     ${piede(num, tot)}</section>` });
 
   pagina('passi', 'La tua parte', `<div class="righe interv parte">
-    ${riga(`${PREZZI.quota}%`, 'Di quello che paga il primo anno', 'Per ogni cliente che porti e che firma.', 'Il cliente resta sempre tuo: noi gli vendiamo solo il nostro servizio sulle AI, la SEO resta a te. Si parte subito, senza mese di prova.')}
-    ${riga(`${parte(p1)}–${parte(p2)} €`, 'Piccola o media impresa', `Su un contratto da ${euro(p1)} a ${euro(p2)} all'anno.`, 'Uno studio dentistico, per esempio.')}
-    ${riga(`${parte(g1)}–${parte(g2)} €`, 'Grande azienda', `Su un contratto da ${euro(g1)} a ${euro(g2)} all'anno.`, 'Più sedi o più servizi da seguire.')}
-  </div>`, '<b>Come funziona</b>Ci segnali il cliente, gli facciamo l\'analisi gratuita e la ricevi tu per prima. Se firma, la tua parte arriva sul primo anno pagato.');
+    ${riga(`${PREZZI.quota}%`, 'Su ogni singolo cliente', 'Di quello che paga il primo anno, per ogni cliente che porti e che firma.', 'Non è una cifra in totale: ogni cliente ha il suo 15%, senza limiti. Il cliente resta sempre tuo, noi gli vendiamo solo il servizio sulle AI.')}
+    ${riga(`${parte(p1)}–${parte(p2)} €`, 'Per ogni piccola o media impresa', `Su un contratto da ${euro(p1)} a ${euro(p2)} all'anno.`, 'Uno studio dentistico, per esempio. Tre studi, tre volte la tua parte.')}
+    ${riga(`${parte(g1)}–${parte(g2)} €`, 'Per ogni grande azienda', `Su un contratto da ${euro(g1)} a ${euro(g2)} all'anno.`, 'Più sedi o più servizi da seguire.')}
+  </div>`, '<b>Come funziona</b>Ci segnali il cliente, gli facciamo l\'analisi gratuita e la ricevi tu per prima. Per ogni cliente che firma, la tua parte arriva sul suo primo anno pagato.');
 
   out.push({ tipo: 'chiusura', html: () => `<section class="pag chiusura"><!--linea--><div class="fine">${logo('chiaro')}<p>Fatti trovare. Fatti scegliere. Fatti citare.</p></div><p class="contatto">Per qualsiasi dubbio<span>info@traice.it</span></p></section>` });
   return out;
