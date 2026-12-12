@@ -111,7 +111,7 @@ const ERR = controllaAngoli(pen.d);
 const el = $('#l'); el.setAttribute('d', pen.d);
 const L = el.getTotalLength(), V = 680, FPS = 120;
 el.style.strokeDasharray = `${L} ${L + 10}`;
-const DUR = L / V + 0.6;
+const DUR = L / V + 3.5; // alla fine la chiusura resta ferma qualche secondo, per leggerla
 const N = Math.ceil(DUR * FPS) + 1, tipY = new Float32Array(N), cam = new Float32Array(N);
 for (let i = 0; i < N; i++) tipY[i] = el.getPointAtLength(Math.min(L, (i / FPS) * V)).y;
 // telecamera: segue la punta (che resta a 1350 px dall'alto), smorzata due volte per essere morbida
