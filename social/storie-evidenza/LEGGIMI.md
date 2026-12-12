@@ -2,7 +2,7 @@
 
 Richiesta di Luca del 12/12/2026. Cinque cerchi sotto la bio, nomi brevi:
 1. **Chi siamo** (copertina: il ricciolo): chi siamo, la GEO, i tre passi, i settori, l'analisi gratuita.
-2. **Come funziona** (fumetto): come ragionano le AI, prima/adesso, pochi nomi, chiarezza/coerenza/fonti, un vero o falso.
+2. **Come funziona** (scintilla): come ragionano le AI, prima/adesso, pochi nomi, chiarezza/coerenza/fonti, un vero o falso.
 3. **Consigli** (stella): i 5 consigli del carosello «5 cose che puoi fare oggi».
 4. **Analisi** (barre): cosa facciamo (10 domande a 8 AI, 80 risposte), cosa ricevi, report in 48 ore, come chiederla.
 5. **Video** (play): solo la copertina; dentro vanno i video del sito e della serie.

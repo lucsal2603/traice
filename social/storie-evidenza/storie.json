@@ -6,7 +6,7 @@
    { "fondo": "nero", "sopra": "Per chi", "titolo": ["Lavoriamo", "con:"], "extra": [ { "tipo": "etichette", "voci": ["Hotel", "Studi dentistici", "Ristoranti", "Palestre", "Agenzie immobiliari", "Studi professionali", "E-commerce"] } ] },
    { "fondo": "blu", "sopra": "Analisi gratuita", "titolo": ["Come ti", "vedono le", "AI, oggi?"], "ts": 130, "testo": ["Chiedi l’analisi gratuita su [traice.it]"], "extra": [ { "tipo": "link" } ] }
  ] },
- { "cartella": "2-come-funziona", "icona": "fumetto", "storie": [
+ { "cartella": "2-come-funziona", "icona": "scintilla", "storie": [
    { "fondo": "crema", "sopra": "Come funziona", "titolo": ["Come", "ragionano", "[le AI.]"], "ts": 160, "testo": ["Quello che succede quando", "un cliente chiede un consiglio."] },
    { "fondo": "sabbia", "sopra": "Prima cercavi:", "extra": [ { "tipo": "cerca", "testo": "hotel milano" }, { "tipo": "adesivo", "testo": "Adesso chiedi:", "x": 280, "rot": -4 }, { "tipo": "bolla", "righe": ["Un hotel tranquillo vicino", "al Duomo, con una buona", "colazione, per due notti?"] } ] },
    { "fondo": "blu", "sopra": "La risposta", "titolo": ["L’AI non ti", "dà dieci", "link."], "ts": 130, "testo": ["Risponde con pochi nomi.", "Se non ci sei, il cliente", "non ti vede."] },

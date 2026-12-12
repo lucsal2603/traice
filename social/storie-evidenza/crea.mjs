@@ -151,6 +151,11 @@ const res = await page.evaluate(async ({ font, logo, CERCHI }) => {
     g.fillStyle = C.blu; g.fillRect(0, 0, W, H);
     g.save(); g.translate(540, 960); g.strokeStyle = C.chiaro; g.fillStyle = C.chiaro; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round';
     if (icona === 'ricciolo') { const p = new Pen(-300, 60, 0); p.flow(-120, 50).curl(260, 220, 1).flow(300, 40); g.stroke(new Path2D(p.d)); }
+    // la scintilla dell'AI: quattro punte con i lati curvi, più una piccola accanto
+    if (icona === 'scintilla') {
+      const sc = (cx, cy, r) => { g.beginPath(); g.moveTo(cx, cy - r); g.quadraticCurveTo(cx, cy, cx + r, cy); g.quadraticCurveTo(cx, cy, cx, cy + r); g.quadraticCurveTo(cx, cy, cx - r, cy); g.quadraticCurveTo(cx, cy, cx, cy - r); g.closePath(); };
+      sc(-40, 30, 230); g.stroke(); sc(190, -170, 80); g.fill();
+    }
     if (icona === 'fumetto') { g.beginPath(); g.roundRect(-250, -190, 500, 320, 80); g.stroke(); g.beginPath(); g.moveTo(-120, 128); g.quadraticCurveTo(-150, 210, -220, 240); g.quadraticCurveTo(-90, 220, -30, 132); g.stroke(); [-110, 0, 110].forEach(x => { g.beginPath(); g.arc(x, -30, 26, 0, 7); g.fill(); }); }
     if (icona === 'stella') { g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 110 : 250; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr + 20); } g.closePath(); g.stroke(); }
     if (icona === 'barre') { [[-180, 90], [-10, 0], [160, -110]].forEach(([x, top], k) => { g.beginPath(); g.roundRect(x - 55, top - 60, 110, 290 - top, 30); k === 2 ? g.fill() : g.stroke(); }); }
