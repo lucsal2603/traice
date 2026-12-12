@@ -13,7 +13,8 @@ const out = process.argv[2]; mkdirSync(out, { recursive: true });
 const font = readFileSync(here('../post-ai-milano/fonts/opensans-latin.woff2')).toString('base64');
 const logo = readFileSync(here('../post-ai-milano/logo-traice.png')).toString('base64');
 const penna = readFileSync(here('../../video/src/penna.js'), 'utf8');
-const CERCHI = JSON.parse(readFileSync(here('storie.json'), 'utf8'));
+const PROVA = (process.argv.find(x => x.startsWith('--icone=')) || '').slice(8);
+const CERCHI = PROVA ? PROVA.split(',').map(i => ({ cartella: 'prova-' + i, icona: i })) : JSON.parse(readFileSync(here('storie.json'), 'utf8'));
 const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.setContent('<canvas id=c width=1080 height=1920></canvas><canvas id=l width=1080 height=1920></canvas>');
@@ -151,6 +152,19 @@ const res = await page.evaluate(async ({ font, logo, CERCHI }) => {
     g.fillStyle = C.blu; g.fillRect(0, 0, W, H);
     g.save(); g.translate(540, 960); g.strokeStyle = C.chiaro; g.fillStyle = C.chiaro; g.lineWidth = 30; g.lineCap = 'round'; g.lineJoin = 'round';
     if (icona === 'ricciolo') { const p = new Pen(-300, 60, 0); p.flow(-120, 50).curl(260, 220, 1).flow(300, 40); g.stroke(new Path2D(p.d)); }
+    // lente d'ingrandimento
+    if (icona === 'lente') { g.beginPath(); g.arc(-50, -50, 170, 0, 7); g.stroke(); g.beginPath(); g.moveTo(70, 70); g.lineTo(220, 220); g.lineWidth = 46; g.stroke(); g.lineWidth = 30; }
+    // punto interrogativo
+    if (icona === 'domanda') { g.beginPath(); g.arc(0, -120, 135, Math.PI, Math.PI * 2.25); g.quadraticCurveTo(25, 45, 0, 95); g.lineWidth = 40; g.stroke(); g.beginPath(); g.arc(0, 205, 32, 0, 7); g.fill(); g.lineWidth = 30; }
+
+    // ingranaggio
+    if (icona === 'ingranaggio') {
+      g.beginPath(); const n = 8;
+      for (let k = 0; k < n * 4; k++) { const a = k * Math.PI * 2 / (n * 4) - Math.PI / (n * 4), r = (k % 4 < 2) ? 240 : 190; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      g.closePath(); g.stroke(); g.beginPath(); g.arc(0, 0, 80, 0, 7); g.stroke();
+    }
+    // il percorso: un punto, il filo con un ricciolo, un altro punto
+    if (icona === 'percorso') { const p = new Pen(-240, 120, -50); p.go(-120, -10, 0).curl(180, 150, 1).go(240, -120, -50); g.stroke(new Path2D(p.d)); g.beginPath(); g.arc(-240, 120, 44, 0, 7); g.fill(); g.beginPath(); g.arc(240, -120, 44, 0, 7); g.fill(); }
     // la scintilla dell'AI: quattro punte con i lati curvi, più una piccola accanto
     if (icona === 'scintilla') {
       const sc = (cx, cy, r) => { g.beginPath(); g.moveTo(cx, cy - r); g.quadraticCurveTo(cx, cy, cx + r, cy); g.quadraticCurveTo(cx, cy, cx, cy + r); g.quadraticCurveTo(cx, cy, cx - r, cy); g.quadraticCurveTo(cx, cy, cx, cy - r); g.closePath(); };
