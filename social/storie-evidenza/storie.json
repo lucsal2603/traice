@@ -1,0 +1,31 @@
+[
+ { "cartella": "1-chi-siamo", "icona": "ricciolo", "storie": [
+   { "fondo": "blu", "sopra": "Chi siamo", "titolo": ["Ciao,", "siamo", "[TrAIce.]"], "ts": 150, "testo": ["Un’agenzia GEO: aiutiamo le", "aziende a farsi consigliare", "dalle intelligenze artificiali."] },
+   { "fondo": "crema", "sopra": "La GEO", "titolo": ["Quando chiedi", "a ChatGPT", "a chi rivolgerti,"], "ts": 100, "testo": ["lavoriamo perché nomini [te].", "Anche su Gemini, Claude, Perplexity", "e le altre AI."] },
+   { "fondo": "sabbia", "sopra": "Come lavoriamo", "titolo": ["Tre passi."], "extra": [ { "tipo": "passi", "righe": [["Misuriamo cosa", "rispondono 8 AI."], ["Sistemiamo contenuti,", "dati e fonti."], ["Ogni mese ti mandiamo", "i numeri veri."]] } ] },
+   { "fondo": "nero", "sopra": "Per chi", "titolo": ["Lavoriamo", "con:"], "extra": [ { "tipo": "etichette", "voci": ["Hotel", "Studi dentistici", "Ristoranti", "Palestre", "Agenzie immobiliari", "Studi professionali", "E-commerce"] } ] },
+   { "fondo": "blu", "sopra": "Analisi gratuita", "titolo": ["Come ti", "vedono le", "AI, oggi?"], "ts": 130, "testo": ["Chiedi l’analisi gratuita su [traice.it]"], "extra": [ { "tipo": "link" } ] }
+ ] },
+ { "cartella": "2-come-funziona", "icona": "fumetto", "storie": [
+   { "fondo": "crema", "sopra": "Come funziona", "titolo": ["Come", "ragionano", "[le AI.]"], "ts": 160, "testo": ["Quello che succede quando", "un cliente chiede un consiglio."] },
+   { "fondo": "sabbia", "sopra": "Prima cercavi:", "extra": [ { "tipo": "cerca", "testo": "hotel milano" }, { "tipo": "adesivo", "testo": "Adesso chiedi:", "x": 280, "rot": -4 }, { "tipo": "bolla", "righe": ["Un hotel tranquillo vicino", "al Duomo, con una buona", "colazione, per due notti?"] } ] },
+   { "fondo": "blu", "sopra": "La risposta", "titolo": ["L’AI non ti", "dà dieci", "link."], "ts": 130, "testo": ["Risponde con pochi nomi.", "Se non ci sei, il cliente", "non ti vede."] },
+   { "fondo": "crema", "sopra": "Per scegliere guarda:", "extra": [ { "tipo": "voci", "voci": [["chiarezza", "informazioni chiare sul tuo sito"], ["coerenza", "gli stessi dati, ovunque"], ["fonti", "altri siti che parlano di te"]] } ] },
+   { "fondo": "nero", "sopra": "Vero o falso?", "titolo": ["«Per farti", "trovare dalle AI", "devi rifare", "il sito.»"], "ts": 96, "testo": ["Contano contenuti, dati e come", "sono organizzati. La grafica", "può restare com’è."], "extra": [ { "tipo": "adesivo", "testo": "Falso", "x": 760, "y": 470, "rot": 8, "size": 56 } ] }
+ ] },
+ { "cartella": "3-consigli", "icona": "stella", "storie": [
+   { "fondo": "azzurro", "sopra": "Consigli", "titolo": ["5 cose", "da fare", "[oggi.]"], "ts": 160, "testo": ["Per farti trovare dalle AI,", "senza rifare niente."] },
+   { "fondo": "crema", "sopra": "Consiglio", "numero": "1", "titolo": ["Stessi dati,", "ovunque."], "ts": 110, "testo": ["Nome, indirizzo, orari e telefono", "uguali su sito, Google e social.", "Se cambiano, l’AI non sa", "a chi credere."] },
+   { "fondo": "blu", "sopra": "Consiglio", "numero": "2", "titolo": ["Rispondi alle", "domande vere."], "ts": 100, "testo": ["Una pagina di domande e", "risposte, con le parole che", "usano i tuoi clienti."] },
+   { "fondo": "sabbia", "sopra": "Consiglio", "numero": "3", "titolo": ["Chiedi i", "dettagli."], "ts": 110, "extra": [ { "tipo": "recensione", "righe": ["Camera [silenziosa], a due", "passi dal [Duomo]."] } ] },
+   { "fondo": "nero", "sopra": "Consiglio", "numero": "4", "titolo": ["Fai tu", "la prova."], "ts": 110, "testo": ["Chiedi a ChatGPT: «Mi consigli", "un… a Milano?». Guarda chi", "nomina e quali siti cita."] },
+   { "fondo": "crema", "sopra": "Consiglio", "numero": "5", "titolo": ["Parla anche", "alle macchine."], "ts": 100, "testo": ["Con i dati strutturati dici alle", "AI chi sei, dove sei e quando", "sei aperto."] }
+ ] },
+ { "cartella": "4-analisi", "icona": "barre", "storie": [
+   { "fondo": "blu", "sopra": "Analisi gratuita", "titolo": ["Come ti", "vedono", "le AI?"], "ts": 160, "testo": ["Te lo diciamo noi, gratis."] },
+   { "fondo": "crema", "sopra": "Cosa facciamo", "numero": "80", "titolo": ["risposte."], "ts": 110, "testo": ["Facciamo [10] domande del tuo", "settore a [8] intelligenze", "artificiali, e leggiamo", "tutte le risposte."] },
+   { "fondo": "sabbia", "sopra": "Cosa ricevi", "extra": [ { "tipo": "passi", "righe": [["Quante volte le", "AI ti nominano."], ["Chi consigliano", "al posto tuo."], ["Cosa cambiare", "per primo."]] }, { "tipo": "adesivo", "testo": "Report in 48 ore", "x": 560, "rot": -5 } ] },
+   { "fondo": "nero", "sopra": "Come si chiede", "titolo": ["Compila il", "modulo sul", "[sito.]"], "ts": 120, "testo": ["Servono solo nome, email", "e il sito della tua azienda."], "extra": [ { "tipo": "link" } ] }
+ ] },
+ { "cartella": "5-video", "icona": "play" }
+]
