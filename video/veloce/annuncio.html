@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TrAIce annuncio veloce</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4F0E6; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="a" width="1080" height="1920" style="display:none"></canvas>
+<script src="../src/penna.js"></script>
+<script>
+// Annuncio da sponsorizzare (Luca, 14/12/2026), nello stile del video «veloce».
+// Video «veloce» (Luca, 14/12/2026): tutto come l'apertura col logo. La telecamera sta vicinissima al filo,
+// che corre veloce e un po' mosso (sfocatura di movimento vera: ogni fotogramma è la media di più istanti),
+// si allarga di colpo su ogni frase per farla leggere, poi si richiude sul filo e riparte. Alla fine si attacca
+// l'apertura col logo. Il filo: una linea sola, velocità costante, mai angoli (controllaAngoli), mai ferma.
+(async () => {
+const C = { crema: '#F4F0E6', blu: '#2345FF', nero: '#151515', chiaro: '#F7F4EA', grigio: '#5E5B54' };
+await document.fonts.load('900 100px Archivo'); await document.fonts.load('600 100px Archivo');
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const acc = document.getElementById('a'), ga = acc.getContext('2d');
+
+// ---------------- le frasi (una per «stazione»), con le parole in blu tra [ ] ----------------
+// due versioni dello stesso annuncio: ?v=hotel oppure ?v=dentisti
+const V_ = new URLSearchParams(location.search).get('v') || 'hotel';
+const T_ = {
+  hotel: { chi: 'hotel', chiPl: 'primi hotel', clienti: 'I tuoi ospiti', domanda: ['«Mi consigli un hotel', 'boutique a Milano?»'] },
+  dentisti: { chi: 'studio', chiPl: 'primi studi', clienti: 'I tuoi pazienti', domanda: ['«Mi consigli un dentista', 'bravo a Milano?»'] },
+}[V_];
+const ST = [
+  { r: [[T_.clienti, 120], ['chiedono', 150], ['all’[AI.]', 260]] },
+  { r: [[T_.domanda[0], 76, 'bolla'], [T_.domanda[1], 76, 'bolla']], corta: true },
+  { r: [['Risponde con', 130], ['[pochi]', 300], ['nomi.', 180]] },
+  { r: [['Il tuo ' + T_.chi, 140], ['[c’è?]', 400]] },
+  { r: [['Analisi', 230], ['[gratuita.]', 230]], corta: true },
+  { r: [['10 domande a', 150], ['[8 AI.]', 300]], loghi: true, corta: true },
+  { r: [['Chi ti nomina.', 120], ['Chi nominano', 120], ['[al posto tuo.]', 140]] },
+  { r: [['Report in', 180], ['[48 ore.]', 260]], corta: true },
+  { r: [['Cerchiamo i', 130], [T_.chiPl, 150], ['[di Milano.]', 160]] },
+  { r: [['Scrivimi', 150], ['{ANALISI}', 200], ['in DM.', 150]] },
+];
+const PASSO = 1500, Y = [1350, 1480, 1300, 1500, 1360, 1480, 1420, 1360, 1440, 1400];
+// ---------------- il filo ----------------
+const p = new Pen(-700, Y[0] + 120, -10);
+p.flow(-200, Y[0] + 60);
+ST.forEach((s, k) => {
+  const ox = k * PASSO, y = Y[k], lato = k % 2 ? 1 : -1;
+  p.flow(ox + 260, y);
+  if (!s.corta) p.curl(240, 160, lato);
+  p.flow(ox + 820, y + 20);
+  if (k < ST.length - 1) p.go(ox + 1080 + 210, (y + Y[k + 1]) / 2 + (k % 2 ? -120 : 120), 0).go(ox + PASSO - 120, Y[k + 1] - 10, 0);
+  else p.go(ox + 1350, y - 260, -35).go(ox + 1900, y - 650, -35);
+});
+const ERR = controllaAngoli(p.d);
+const path = new Path2D(p.d);
+const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), pe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+pe.setAttribute('d', p.d); sv.appendChild(pe); sv.style.cssText = 'position:absolute;width:0;height:0'; document.body.appendChild(sv);
+const L = pe.getTotalLength(), V = 1500, TOTALE = L / V;
+const PT = [], NPT = Math.ceil(L / 4);
+for (let i = 0; i <= NPT; i++) { const q = pe.getPointAtLength(i * L / NPT); PT.push([q.x, q.y]); }
+const punta = (s) => { const f = Math.max(0, Math.min(1, s / L)) * NPT, i = Math.floor(f), u = f - i, a = PT[i], b = PT[Math.min(NPT, i + 1)]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
+const quandoX = (x) => { for (let i = 0; i <= NPT; i++) if (PT[i][0] >= x) return (i * L / NPT) / V; return TOTALE; };
+ST.forEach((s, k) => { const ox = k * PASSO; s.tIn = quandoX(ox + 40); s.tOut = quandoX(ox + 1040); s.ox = ox; });
+
+// ---------------- i loghi delle 8 AI ----------------
+const AIS = ['openai.svg', 'gemini-color.svg', 'perplexity-color.svg', 'claude-color.svg', 'copilot-color.svg', 'deepseek-color.svg', 'grok.svg', 'mistral-color.svg'];
+const IMG = await Promise.all(AIS.map(f => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = '../../assets/img/ai/' + f; })));
+
+// ---------------- la telecamera ----------------
+const liscio = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const fuori = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
+function peso(t) {           // 0 = vicinissima al filo, 1 = tutta la frase
+  for (const s of ST) {
+    const a = s.tIn - 0.12, b = s.tOut - 0.05;
+    if (t > a - 0.01 && t < b + 0.36) return Math.min(fuori((t - a) / 0.42), 1 - liscio((t - b) / 0.34));
+  }
+  return 0;
+}
+function stazioneVicina(t) { let m = ST[0], d = 1e9; for (const s of ST) { const c = (s.tIn + s.tOut) / 2, dd = Math.abs(t - c); if (dd < d) { d = dd; m = s; } } return m; }
+const VICINO = 8;
+function camera(t) {
+  const w = peso(t), s = stazioneVicina(t);
+  const [tx, ty] = punta(t * V), [tx2, ty2] = punta(t * V + 40);
+  const sc = Math.exp(Math.log(VICINO) * (1 - w));
+  const k = 1 - Math.pow(1 - w, 3);          // il centro va verso la frase più in fretta dello zoom
+  const cx = tx + (s.ox + 540 - tx) * k, cy = ty + (960 - ty) * k;
+  const rot = (1 - w) * (Math.atan2(ty2 - ty, tx2 - tx) * 0.35 + 0.08 * Math.sin(t * 2.1));
+  return { sc, cx, cy, rot };
+}
+
+// ---------------- disegno di un istante ----------------
+function riga(ctx, txt, x, y, size, fondo) {
+  let xx = x;
+  txt.split(/(\[[^\]]+\]|\{[^}]+\})/).forEach(pz => {
+    if (!pz) return;
+    const blu = pz.startsWith('['), pill = pz.startsWith('{'), t = blu || pill ? pz.slice(1, -1) : pz;
+    ctx.font = `condensed 900 ${size}px Archivo`;
+    const w = ctx.measureText(t).width;
+    if (pill) { ctx.fillStyle = C.blu; ctx.beginPath(); ctx.roundRect(xx - 24, y - size * 0.86, w + 48, size * 1.08, size * 0.2); ctx.fill(); }
+    ctx.fillStyle = pill ? C.chiaro : blu ? C.blu : C.nero; ctx.fillText(t, xx, y); xx += w;
+  });
+}
+function scena(ctx, t) {
+  const cam = camera(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = C.crema; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.setTransform(1, 0, 0, 1, 540, 960); ctx.rotate(cam.rot); ctx.scale(cam.sc, cam.sc); ctx.translate(-cam.cx, -cam.cy);
+  // le frasi: entrano quando la telecamera si allarga
+  for (const s of ST) {
+    if (t < s.tIn - 0.25 || t > s.tOut + 0.6) continue;
+    let y = 520;
+    const tot = s.r.reduce((a, [, z]) => a + z * 1.02, 0); y = Math.min(1180, 1180 - tot) + 40;
+    if (s.r[0][2] === 'bolla') {
+      const a = fuori((t - (s.tIn - 0.05)) / 0.35);
+      if (a > 0) {
+        ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6); ctx.translate(s.ox + 1010, 900); const z = 0.6 + 0.4 * a; ctx.scale(z, z);
+        ctx.font = '600 76px Archivo'; const w = Math.max(...s.r.map(([q]) => ctx.measureText(q).width)) + 110, h = 70 + s.r.length * 100;
+        ctx.fillStyle = C.blu; ctx.beginPath(); ctx.roundRect(-w, -h / 2, w, h, [56, 56, 12, 56]); ctx.fill();
+        ctx.fillStyle = C.chiaro; s.r.forEach(([q], j) => ctx.fillText(q, -w + 55, -h / 2 + 112 + j * 100));
+        ctx.restore();
+      }
+      continue;
+    }
+    s.r.forEach(([txt, size], j) => {
+      y += size * 1.02;
+      const a = fuori((t - (s.tIn - 0.05 + j * 0.09)) / 0.35);
+      if (a <= 0) return;
+      ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6); ctx.translate(s.ox + 70, y); const z = 1.25 - 0.25 * a; ctx.scale(z, z); ctx.translate(-120 * (1 - a), 0);
+      riga(ctx, txt, 0, 0, size); ctx.restore();
+    });
+    if (s.loghi) IMG.forEach((im, j) => {
+      const a = fuori((t - (s.tIn + 0.15 + j * 0.06)) / 0.25); if (a <= 0 || !im) return;
+      const r = 62 * a, xx = s.ox + 110 + j * 118, y2 = 1340;   // in fila sotto «8 AI.», sopra il filo
+      ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(xx, y2, r * 0.9, 0, 7); ctx.fill(); ctx.drawImage(im, xx - r * 0.5, y2 - r * 0.5, r, r); ctx.restore();
+    });
+  }
+  // il filo fino alla punta
+  ctx.save(); ctx.lineWidth = 19; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = C.blu;
+  ctx.setLineDash([Math.max(0.01, t * V), L + 100]); ctx.stroke(path); ctx.restore();
+}
+// fotogramma = media di 10 istanti (sfocatura di movimento, come nell'apertura)
+const CAMPIONI = 10, OTTURATORE = 1 / 60;
+window.DURATA = TOTALE;
+window.seek = (t) => {
+  for (let i = 0; i < CAMPIONI; i++) {
+    scena(ga, t - OTTURATORE * (1 - (i + 0.5) / CAMPIONI));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1 / (i + 1); g.drawImage(acc, 0, 0);
+  }
+  g.globalAlpha = 1;
+};
+window.seek(0);
+if (ERR.length) { window.ERRORE = 'La linea ha degli angoli: ' + ERR.join('; '); return; }
+window.READY = true;
+})();
+</script>
+</body>
+</html>

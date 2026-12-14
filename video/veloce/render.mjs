@@ -18,7 +18,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 page.on('console', m => { if (m.type() === 'error') console.error('pagina:', m.text()); });
 page.on('pageerror', e => console.error('errore pagina:', e.message));
 await page.addInitScript(([t, m]) => { window.TIMELINE = t; window.MUTO = m; }, [timeline, 'muto' in opt]);
-await page.goto(pathToFileURL(resolve(here, 'veloce.html')).href);
+await page.goto(pathToFileURL(resolve(here, process.env.PAGINA || 'veloce.html')).href + (process.env.SETTORE ? '?v=' + process.env.SETTORE : ''));
 await page.waitForFunction(() => window.READY === true || window.ERRORE);
 const errore = await page.evaluate(() => window.ERRORE);
 if (errore) { console.error(errore); await browser.close(); process.exit(1); }
