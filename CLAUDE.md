@@ -15,6 +15,8 @@ Vale ovunque: sito, gestionale, report, analisi, video, qualsiasi cosa futura. L
 ## Post social: frasi da non usare (Luca, 7/12/2026)
 Mai «Dicci nei commenti com'è andata», né nelle immagini né nelle descrizioni dei post.
 
+La chiusura dei post che invitano all'analisi gratuita è sempre la stessa: «Scrivimi ANALISI in DM» (Luca, 14/12/2026), così diventa riconoscibile.
+
 ## I report che mandiamo ai clienti (regola di Luca del 4/12/2026)
 
 Ogni report che mandiamo a un cliente (quello settimanale del mese di prova e quello mensile) ha queste parti, in quest'ordine, e la grafica di TrAIce. Le parti vengono dal report di un'altra agenzia GEO che Luca ha visto; la grafica e la disposizione invece sono nostre, prese dal sito, per non copiare nulla (Luca, 4/12/2026). Il file di riferimento non va nel repository. Il programma è `monitor/report-slide.mjs`.
