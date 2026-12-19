@@ -163,7 +163,7 @@ Il giro di Claude (un'attività programmata nella sessione di Claude, ogni ora n
 - `supabase/functions/ai-visit/`: la funzione che riceve le visite dalle AI
 - `monitor/`: il programma di monitoraggio (`run.mjs`), le analisi gratuite (`prospect.mjs`), l'analisi delle risposte (`analyze.mjs`) e i collegamenti agli assistenti (`providers.mjs`)
 - `analisi/`: le pagine delle analisi gratuite e il loro elenco (`index.json`)
-- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI), `003_contatti.sql` (i contatti) `004_zone_milano.sql` (le zone di Milano), `005_visite_sito.sql`, `006_richieste_sito.sql` e `007_chiamate.sql` (le chiamate)
+- `supabase/migrations/001_gestionale.sql`: il database, con le regole di accesso; `002_tutte_le_ai.sql` (le 8 AI), `003_contatti.sql` (i contatti) `004_zone_milano.sql` (le zone di Milano), `005_visite_sito.sql`, `006_richieste_sito.sql` , `007_chiamate.sql` (le chiamate) e `008_partner.sql` (i partner)
 - `app/leads.js` e `monitor/contatti.mjs`: i contatti (settori, stati, numeri) e il comando per segnarli
 - `.github/workflows/monitoraggio.yml`: il giro automatico ogni mattina
 - `.github/workflows/analisi.yml`: l'analisi gratuita, avviata a mano con i campi da compilare
@@ -173,3 +173,13 @@ Prova senza rete e senza chiavi: `node monitor/run.mjs --demo`.
 ## Prossimi passi
 - Salvare le configurazioni GEO direttamente da gestionale (senza passare da GitHub), quando i clienti saranno tanti.
 - Invio automatico del report mensile via email al cliente.
+
+## I partner che ci portano clienti (19/12/2026)
+
+Luca: «fai quello che serve per fargli mettere un link dove anche lui può vedere da una dashboard quante persone hanno cliccato quel link e quante altre hanno inviato la richiesta e chi sono queste ultime».
+- **Il link** del partner è `traice.it/<nome>` (una cartella del sito che porta a `/?p=<nome>#contatti`, il modulo dell'analisi). Il sito (`assets/js/visite.js`) conta il clic con `clic_partner` e ricorda il partner per 60 giorni su quel browser; se in quel tempo la persona chiede l'analisi, anche tornando un altro giorno o da Google, il modulo (`assets/js/main.js`) manda il partner a `richiesta_dal_sito` e nell'email di FormSubmit c'è la riga «partner». Un nuovo link di un altro partner prende il posto del vecchio.
+- **La pagina del partner** è `traice.it/partner/?k=<chiave>` (`partner/index.html`, funzione `pagina_partner`): persone che hanno aperto il link (una volta per browser ogni 60 giorni) e clic in tutto, il grafico degli ultimi 30 giorni, chi ha chiesto l'analisi con nome, sito e a che punto è (Richiesta ricevuta, Analisi fatta, Cliente, Non interessata, preso dallo stato del contatto). Mai email né telefono. La chiave è solo sua: chi la ha vede i suoi numeri.
+- **Nel gestionale** il contatto arrivato da un partner ha `leads.partner_id` (il primo partner che l'ha portato) e nella storia la riga «Arrivato dal link del partner …».
+- **Comandi** (con `NODE_USE_ENV_PROXY=1` davanti nelle sessioni di Claude): `node monitor/partner.mjs nuovo <nome-nel-link> --nome="Nome Cognome"` crea il partner e la cartella del link (poi commit e push su main: il link funziona quando la cartella è online); `node monitor/partner.mjs elenco` dà link, pagina e numeri di ognuno; `node monitor/partner.mjs richiesta <nome-nel-link> --nome="..." [--sito=...]` aggiunge chi è arrivato da lui senza passare dal link (DM, telefonata).
+- **Database**: migrazione `supabase/migrations/008_partner.sql` (tabelle `partners`, `partner_clicks`, `partner_requests`, colonna `leads.partner_id`), da eseguire una volta nell'editor SQL di Supabase. Gli anonimi passano solo dalle funzioni; le tabelle le legge solo il team.
+- La privacy (`privacy/index.html`) dice che il partner vede nome, sito e stato della richiesta.

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I tuoi numeri | TrAIce partner</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FAF6EE">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- TrAIce: la pagina di un partner (Luca, 19/12/2026). Con la sua chiave (?k=...) mostra solo i suoi numeri:
+       chi ha cliccato il suo link, chi ha chiesto l'analisi e a che punto è. Dati da pagina_partner (migrazione 008). -->
+  <style>
+    @font-face { font-family: Archivo; src: url(/assets/fonts/archivo-latin.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+    @font-face { font-family: Archivo; src: url(/assets/fonts/archivo-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-024F, U+20AC; }
+    :root { --blu: #0046FD; --blu-scuro: #00238A; --azzurro: #C9D7FF; --nero: #0A0B0B; --crema: #FAF6EE; --sabbia: #F1EADF; --sabbia-2: #EADFCC; --grigio: #5E5B54; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--crema); color: var(--nero); font: 17px/1.55 Archivo, system-ui, sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 22px 72px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-weight: 800; font-size: 26px; letter-spacing: -.02em; color: var(--nero); text-decoration: none; }
+    .logo span { color: var(--blu); }
+    .tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); }
+    .testa { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; margin: 56px 0 40px; }
+    h1 { font-size: clamp(44px, 8vw, 92px); line-height: .9; font-weight: 900; font-stretch: 68%; text-transform: uppercase; margin: 0; letter-spacing: -.01em; }
+    h1 em { font-style: normal; color: var(--blu); }
+    .misura { border-left: 3px solid var(--blu); padding-left: 14px; color: var(--grigio); font-size: 15px; }
+    .misura b { display: block; color: var(--nero); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    .link { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 36px; }
+    .link code { font: 700 20px/1 Archivo, sans-serif; background: #fff; border: 2px solid var(--nero); border-radius: 999px; padding: 12px 20px; }
+    .btn { font: 700 15px/1 Archivo, sans-serif; background: var(--nero); color: var(--crema); border: 0; border-radius: 999px; padding: 14px 22px; cursor: pointer; }
+    .btn:hover { background: var(--blu); }
+    .numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .num { background: var(--sabbia); border-radius: 22px; padding: 24px 26px 26px; position: relative; overflow: hidden; }
+    .num.blu { background: var(--blu); color: #fff; }
+    .num p { margin: 0; font-size: 15px; color: var(--grigio); }
+    .num.blu p { color: var(--azzurro); }
+    .num .grande { display: block; font-size: clamp(64px, 10vw, 128px); line-height: .9; font-weight: 900; font-stretch: 70%; margin: 14px 0 8px; color: var(--blu); }
+    .num.blu .grande { color: #fff; }
+    .num small { font-size: 15px; }
+    .adesivo { display: inline-block; margin-top: 14px; transform: rotate(-3deg); background: var(--nero); color: var(--crema); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1; font-weight: 900; font-stretch: 72%; text-transform: uppercase; margin: 64px 0 18px; }
+    .grafico { background: #fff; border-radius: 22px; padding: 22px 22px 12px; }
+    .grafico svg { display: block; width: 100%; height: 200px; }
+    .grafico .assi { display: flex; justify-content: space-between; font-size: 13px; color: var(--grigio); margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 22px; overflow: hidden; }
+    th, td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--sabbia-2); vertical-align: top; }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--grigio); background: var(--sabbia); }
+    tr:last-child td { border-bottom: 0; }
+    .stato { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--sabbia); white-space: nowrap; }
+    .stato.cliente { background: var(--blu); color: #fff; }
+    .stato.analisi { background: var(--azzurro); color: var(--blu-scuro); }
+    .stato.no { color: var(--grigio); }
+    .vuoto { color: var(--grigio); background: #fff; border: 2px dashed var(--sabbia-2); border-radius: 22px; padding: 26px; margin: 0; }
+    .note { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .errore { margin: 120px 0; max-width: 640px; }
+    .errore p { color: var(--grigio); font-size: 19px; }
+    .piede { margin-top: 64px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--grigio); border-top: 1px solid var(--sabbia-2); padding-top: 18px; }
+    .piede a { color: var(--grigio); }
+    @media (max-width: 760px) {
+      .testa, .note { grid-template-columns: 1fr; gap: 22px; }
+      .numeri { grid-template-columns: 1fr; }
+      th:nth-child(3), td:nth-child(3) { display: none; }
+      th, td { padding: 13px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="/" aria-label="TrAIce">Tr<span>AI</span>ce</a>
+      <span class="tag">Pagina partner</span>
+    </header>
+    <main id="pagina" aria-live="polite">
+      <div class="errore"><h1>Un <em>attimo</em></h1><p>Stiamo prendendo i tuoi numeri.</p></div>
+    </main>
+    <footer class="piede">
+      <span>TrAIce, agenzia GEO italiana, <a href="mailto:info@traice.it">info@traice.it</a></span>
+      <span id="aggiornato"></span>
+    </footer>
+  </div>
+  <script>
+  (function () {
+    var U = 'https://qpqiiqpkfgqnlagehfvc.supabase.co/rest/v1/rpc/pagina_partner';
+    var K = 'sb_publishable_MMM5ieWd_kzKO3fAuGMm9A_FiN41C8z';
+    var main = document.getElementById('pagina');
+    var chiave = new URLSearchParams(location.search).get('k') || '';
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' });
+    var ora = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    var romaIso = function (d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(d); };
+    var n = function (x) { return new Intl.NumberFormat('it-IT').format(x); };
+
+    function errore(titolo, testo) {
+      main.innerHTML = '<div class="errore"><h1>' + titolo + '</h1><p>' + testo + '</p></div>';
+    }
+
+    function grafico(giorni) {
+      /* le persone nuove degli ultimi 30 giorni, una barra per giorno */
+      var mappa = {}; giorni.forEach(function (g) { mappa[g.giorno] = g.persone; });
+      var dati = [];
+      for (var i = 29; i >= 0; i--) { var d = new Date(Date.now() - i * 864e5); dati.push({ d: d, v: mappa[romaIso(d)] || 0 }); }
+      var max = Math.max(1, Math.max.apply(null, dati.map(function (x) { return x.v; })));
+      var W = 600, H = 200, b = W / dati.length;
+      var barre = dati.map(function (x, i) {
+        var h = x.v ? Math.max(6, (H - 24) * x.v / max) : 2;
+        return '<rect x="' + (i * b + b * 0.18).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (b * 0.64).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(6, b * 0.32).toFixed(1) + '" fill="' + (x.v ? '#0046FD' : '#EADFCC') + '"><title>' + giorno.format(x.d) + ': ' + x.v + (x.v === 1 ? ' persona' : ' persone') + '</title></rect>';
+      }).join('');
+      return '<div class="grafico"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Persone arrivate dal tuo link negli ultimi 30 giorni">' + barre + '</svg>'
+        + '<div class="assi"><span>' + giorno.format(dati[0].d) + '</span><span>oggi</span></div></div>';
+    }
+
+    function mostra(p) {
+      var richieste = p.richieste || [];
+      var clienti = richieste.filter(function (r) { return r.stato === 'cliente'; }).length;
+      var settimana = (p.giorni || []).filter(function (g) { return g.giorno > romaIso(new Date(Date.now() - 7 * 864e5)); }).reduce(function (s, g) { return s + g.persone; }, 0);
+      var nome = String(p.nome || '').split(' ')[0];
+      var STATI = { 'cliente': 'cliente', 'analisi fatta': 'analisi', 'non interessata': 'no' };
+      var righe = richieste.map(function (r) {
+        var q = new Date(r.quando);
+        return '<tr><td>' + esc(giorno.format(q)) + '<br><small style="color:#5E5B54">' + esc(ora.format(q)) + '</small></td>'
+          + '<td><b>' + esc(r.nome) + '</b></td>'
+          + '<td>' + (r.sito ? esc(r.sito) : '<span style="color:#5E5B54">non indicato</span>') + '</td>'
+          + '<td><span class="stato ' + (STATI[r.stato] || '') + '">' + esc(r.stato.charAt(0).toUpperCase() + r.stato.slice(1)) + '</span></td></tr>';
+      }).join('');
+      main.innerHTML =
+        '<section class="testa"><h1>Ciao <em>' + esc(nome) + '</em>, ecco chi arriva da te</h1>'
+        + '<aside class="misura"><b>Come lo misuriamo</b>Una persona conta la prima volta che apre il tuo link da un telefono o da un computer. Se chi ha cliccato chiede l\'analisi entro 60 giorni, anche tornando sul sito un altro giorno, la richiesta è tua.</aside></section>'
+        + '<div class="link"><code>' + esc(p.link) + '</code><button class="btn" type="button" id="copia">Copia il link</button></div>'
+        + '<section class="numeri">'
+        + '<div class="num blu"><p>Persone che hanno aperto il tuo link</p><span class="grande">' + n(p.persone) + '</span><small>' + n(p.clic) + ' clic in tutto, contando chi l\'ha riaperto</small>' + (settimana ? '<br><span class="adesivo">+' + n(settimana) + ' negli ultimi 7 giorni</span>' : '') + '</div>'
+        + '<div class="num"><p>Hanno chiesto l\'analisi gratuita</p><span class="grande">' + n(richieste.length) + '</span><small>' + (p.persone ? 'su ' + n(p.persone) + ' persone arrivate' : 'ancora nessuna') + '</small></div>'
+        + '<div class="num"><p>Diventati clienti</p><span class="grande">' + n(clienti) + '</span><small>fra chi ha chiesto l\'analisi</small></div>'
+        + '</section>'
+        + '<h2>Ultimi 30 giorni</h2>' + grafico(p.giorni || [])
+        + '<h2>Chi ha chiesto l\'analisi</h2>'
+        + (righe ? '<table><thead><tr><th>Quando</th><th>Nome</th><th>Sito</th><th>A che punto è</th></tr></thead><tbody>' + righe + '</tbody></table>'
+          : '<p class="vuoto">Quando qualcuno arrivato dal tuo link chiede l\'analisi gratuita, lo vedi qui con il nome, il sito e a che punto è.</p>')
+        + '<section class="note">'
+        + '<aside class="misura"><b>A che punto è</b>Richiesta ricevuta, poi Analisi fatta quando gliel\'abbiamo mandata, poi Cliente quando parte con noi.</aside>'
+        + '<aside class="misura"><b>Chi non passa dal link</b>Chi ci scrive su Instagram o ci chiama senza usare il tuo link non compare da solo: dicci il nome e lo aggiungiamo noi.</aside>'
+        + '<aside class="misura"><b>Solo per te</b>Questa pagina ha una chiave tua nell\'indirizzo: non condividerla. Email e telefoni delle persone non li mostriamo.</aside>'
+        + '</section>';
+      document.getElementById('aggiornato').textContent = 'Aggiornato alle ' + ora.format(new Date());
+      document.getElementById('copia').addEventListener('click', function () {
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText('https://' + p.link) : Promise.reject()).then(function () { b.textContent = 'Copiato'; }, function () { b.textContent = 'https://' + p.link; });
+        setTimeout(function () { b.textContent = 'Copia il link'; }, 2200);
+      });
+    }
+
+    if (!/^[A-Za-z0-9_-]{24,100}$/.test(chiave)) { errore('Link <em>incompleto</em>', 'Apri la pagina dal link che ti abbiamo mandato, così com\'è: contiene la tua chiave.'); return; }
+    function carica() {
+      fetch(U, { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_chiave: chiave }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (p) { if (!p) errore('Link <em>non valido</em>', 'Questa chiave non corrisponde a nessun partner. Scrivici a info@traice.it e ti mandiamo il link giusto.'); else mostra(p); })
+        .catch(function () { errore('Riprova <em>tra poco</em>', 'Non riusciamo a prendere i numeri in questo momento.'); });
+    }
+    carica();
+    setInterval(function () { if (!document.hidden) carica(); }, 120000);
+  })();
+  </script>
+</body>
+</html>

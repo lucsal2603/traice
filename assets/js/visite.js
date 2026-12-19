@@ -34,6 +34,20 @@
       for (var i = 0; i < FONTI.length && !fonte; i++) if (FONTI[i][1].test(ref)) fonte = FONTI[i][0];
       if (!fonte) fonte = 'altro sito';
     }
+    /* Il link di un partner (traice.it/<nome>, che porta a /?p=<nome>): conta il clic e ricorda il partner per 60 giorni
+       su questo browser, così se la persona chiede l'analisi anche giorni dopo la richiesta è sua (migrazione 008). */
+    var partner = (q.get('p') || '').toLowerCase();
+    if (/^[a-z0-9][a-z0-9-]{1,30}$/.test(partner)) {
+      fonte = 'partner-' + partner;
+      var P = 'traice:partner', prima60 = true;
+      try { var v = JSON.parse(localStorage.getItem(P) || 'null'); prima60 = !(v && v.s === partner && Date.now() - v.t < 60 * 864e5); } catch (e) { prima60 = true; }
+      localStorage.setItem(P, JSON.stringify({ s: partner, t: Date.now() }));
+      if (!sessionStorage.getItem(P + ':' + partner)) {
+        sessionStorage.setItem(P + ':' + partner, '1');
+        fetch(U.replace('conta_visita', 'clic_partner'), { method: 'POST', keepalive: true, headers: { apikey: K, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_slug: partner, p_nuovo: prima60, p_mobile: matchMedia('(max-width: 760px)').matches }) }).catch(function () {});
+      }
+    }
     var S = 'traice:visita';
     var prima = !sessionStorage.getItem(S);
     if (!fonte) fonte = sessionStorage.getItem(S) || 'diretto';

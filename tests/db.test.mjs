@@ -144,3 +144,53 @@ test('chiamate: esito, richiamo e storia della chiamata, solo per il team', asyn
   await db.exec(`reset role; set role anon;`);
   await assert.rejects(db.query('select phone from leads'));
 });
+
+test('partner: clic, richieste e pagina del partner, che vede solo i suoi numeri', async () => {
+  const db = new PGlite();
+  await db.exec(`
+    create role authenticated; create role anon; create role service_role;
+    create schema auth;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('test.jwt', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated, anon;
+  `);
+  const p006 = readFileSync(new URL('../supabase/migrations/006_richieste_sito.sql', import.meta.url), 'utf8');
+  const p008 = readFileSync(new URL('../supabase/migrations/008_partner.sql', import.meta.url), 'utf8');
+  await db.exec(sql + p006 + p008);
+  await db.exec(p008); // si può rilanciare
+  await db.exec(`insert into partners (slug, name, token) values ('marco', 'Marco', 'chiave-di-marco-lunga-abbastanza'), ('altro', 'Altro', 'chiave-dell-altro-lunga-abbastanza');`);
+  await db.exec(`insert into leads (name, sector, domain, email, status) values ('Hotel Già', 'hotel', 'hotelgia.it', 'info@hotelgia.it', 'cliente');`);
+  await db.exec('set role anon;');
+  assert.equal((await db.query(`select clic_partner('marco', true, true) as ok`)).rows[0].ok, true);
+  await db.query(`select clic_partner('marco', false, false)`);
+  await db.query(`select clic_partner('altro', true, false)`);
+  assert.equal((await db.query(`select clic_partner('nessuno') as ok`)).rows[0].ok, false);
+  assert.equal((await db.query(`select clic_partner('X; drop') as ok`)).rows[0].ok, false);
+  assert.equal((await db.query(`select richiesta_dal_sito('Mario Rossi', 'mario@studiorossi.it', 'studiorossi.it', '/', 'partner-marco', 'marco') as ok`)).rows[0].ok, true);
+  await db.query(`select richiesta_dal_sito('Anna', 'anna@hotelgia.it', 'https://www.hotelgia.it/', '/', 'partner-marco', 'marco')`);
+  await db.query(`select richiesta_dal_sito('Luigi', 'luigi@senza.it', 'senza.it', '/', 'google')`); // senza partner
+  await assert.rejects(db.query('select * from partners'));
+  await assert.rejects(db.query('select * from partner_requests'));
+  assert.equal((await db.query(`select pagina_partner('chiave-sbagliata-lunga-abbastanza') as p`)).rows[0].p, null);
+  const p = (await db.query(`select pagina_partner('chiave-di-marco-lunga-abbastanza') as p`)).rows[0].p;
+  assert.equal(p.nome, 'Marco');
+  assert.equal(p.link, 'traice.it/marco');
+  assert.equal(p.clic, 2);
+  assert.equal(p.persone, 1);
+  assert.equal(p.richieste.length, 2);
+  assert.deepEqual(p.richieste.map((r) => [r.nome, r.sito, r.stato]).sort(), [['Anna', 'hotelgia.it', 'cliente'], ['Mario Rossi', 'studiorossi.it', 'richiesta ricevuta']]);
+  assert.ok(!JSON.stringify(p).includes('@'), 'mai le email al partner');
+  await db.exec(`reset role; insert into team_members (email, name) values ('socio@traice.it', 'Socio'); set role authenticated; set test.jwt = '{"email":"socio@traice.it"}';`);
+  const l = await db.query(`select l.domain, p.slug from leads l left join partners p on p.id = l.partner_id order by l.domain`);
+  assert.deepEqual(l.rows, [{ domain: 'hotelgia.it', slug: 'marco' }, { domain: 'senza.it', slug: null }, { domain: 'studiorossi.it', slug: 'marco' }]);
+});
+
+test('partner: il nome nel link e la pagina che porta al modulo', async () => {
+  const { controllaSlug, paginaLink } = await import('../monitor/partner.mjs');
+  assert.equal(controllaSlug('marco-rossi'), null);
+  assert.match(controllaSlug('app'), /usa già/);
+  assert.match(controllaSlug('geo-hotel'), /usa già/);
+  assert.match(controllaSlug('Marco Rossi'), /minuscole/);
+  const html = paginaLink('marco-rossi');
+  assert.match(html, /location\.replace\("\/\?p=marco-rossi#contatti"\)/);
+  assert.match(html, /noindex/);
+});

@@ -560,10 +560,15 @@
         if (data._honey) return; // compilato da un programma, non da una persona
         let fonte = '';
         try { fonte = sessionStorage.getItem('traice:visita') || ''; } catch (e) { fonte = ''; }
+        // arrivato dal link di un partner negli ultimi 60 giorni (assets/js/visite.js): la richiesta è sua
+        let partner = '';
+        try { const v = JSON.parse(localStorage.getItem('traice:partner') || 'null'); if (v && Date.now() - v.t < 60 * 864e5) partner = v.s; } catch (e) { partner = ''; }
+        const corpo = { p_nome: data.nome, p_email: data.email, p_sito: data.sito, p_pagina: location.pathname, p_fonte: fonte };
+        if (partner) { corpo.p_partner = partner; data.partner = partner; }
         const salva = fetch('https://qpqiiqpkfgqnlagehfvc.supabase.co/rest/v1/rpc/richiesta_dal_sito', {
           method: 'POST', keepalive: true,
           headers: { apikey: 'sb_publishable_MMM5ieWd_kzKO3fAuGMm9A_FiN41C8z', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_nome: data.nome, p_email: data.email, p_sito: data.sito, p_pagina: location.pathname, p_fonte: fonte }),
+          body: JSON.stringify(corpo),
         }).then((r) => (r.ok ? r.json() : false)).then((v) => v === true).catch(() => false);
         // FormSubmit risponde 200 anche quando non invia: conta il campo "success"
         const posta = fetch(form.dataset.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
