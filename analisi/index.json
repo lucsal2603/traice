@@ -1,5 +1,18 @@
 [
   {
+    "pratica": 13,
+    "file": "dwa-gioielli-preziosi-fa7faf.html",
+    "nome": "DWA Gioielli Preziosi",
+    "citta": "Palermo",
+    "settore": "altro",
+    "data": "2026-12-22",
+    "presenza": 0,
+    "risposte": 80,
+    "demo": false,
+    "online": false,
+    "referente": "Luca"
+  },
+  {
     "pratica": 12,
     "file": "hotel-ariston-7b8acc.html",
     "nome": "Hotel Ariston",
